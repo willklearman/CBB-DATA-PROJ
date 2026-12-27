@@ -6,7 +6,7 @@ Each trend also gets its own page (t/2026-12-26/) and a picture, so a shared lin
 that day's chart in a text or a post. Chrome takes the pictures; if it can't, the site
 still works, just without them.
 """
-import datetime, email.utils, functools
+import datetime, email.utils, hashlib, functools
 import html
 import http.server
 import json
@@ -73,6 +73,10 @@ def main():
     for d in index:
         png = DAYS / f"{d['date']}.png"; d["img"] = png.exists(); d["text"] = json.loads((DAYS / f"{d['date']}.json").read_text())["text"]
         if d["img"]: shutil.copy(png, DATA)
+    # Stamp each file with a code that changes when it does, so browsers never show an old saved copy
+    shell = (OUT / "index.html").read_text()
+    for f in ("style.css", "charts.js", "app.js", "mark.svg"): shell = shell.replace(f'"{f}"', f'"{f}?{hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]}"')
+    (OUT / "index.html").write_text(shell)
     template = (OUT / "index.html").read_text(); (OUT / "index.html").write_text(page(template, index[-1], True))
     for d in index: p = OUT / "t" / d["date"]; p.mkdir(parents=True); (p / "index.html").write_text(page(template, d, False))
     extras(index)
