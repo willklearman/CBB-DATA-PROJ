@@ -1,84 +1,26 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>College basketball trend of the day</title>
-<meta name="description" content="One college basketball trend every day, found in 20 years of Division I stats, with all the data behind it.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e8641f'/%3E%3Cpath d='M1 16h30M16 1v30M5 5q8 11 0 22M27 5q-8 11 0 22' stroke='%23391505' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1512);--ink:light-dark(#24150e,#f6ebe3);--soft:light-dark(#6d5648,#bfa899);--line:light-dark(#e6d9cf,#43322a);--top:light-dark(#c94c13,#a03b0e);--hit:light-dark(#fbeee5,#30221b);--c0:light-dark(#b9aea6,#6d5d54);--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--top)}header>div,main{max-width:1060px;margin:auto;padding:0 20px}
-header>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:6px}
-header a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0;border-bottom:3px solid transparent}header a.on{border-color:#fff}
-main{padding-block:20px 56px}
-h1{font:700 clamp(32px,6vw,50px)/1.05 "Barlow Condensed",Impact,sans-serif;margin:2px 0 10px;text-wrap:balance}h2{font:700 27px/1.15 "Barlow Condensed",Impact,sans-serif;margin:0}
-.day{color:var(--soft);margin:0}.say{font-size:19px;max-width:66ch;margin:0 0 18px}.note{color:var(--soft);margin:12px 0;max-width:78ch}section .say{margin:10px 0 14px}
-main a{color:inherit;font-weight:600;text-underline-offset:3px}
-button,.go{display:inline-flex;align-items:center;font:600 16px Barlow,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none}
-.go{background:var(--ink);color:var(--bg)}
-.end{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
-:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 4px;padding:0;list-style:none}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
-.plot{position:relative}.plot svg{display:block;width:100%;overflow:visible}.plot text{font:13px Barlow,system-ui,sans-serif;fill:var(--soft)}.plot text.b{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;max-width:260px;z-index:3}
-ol{max-width:72ch;padding-left:22px;margin:8px 0 0}li{margin:6px 0;overflow-wrap:anywhere}
-section{margin-top:36px}.head{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.scroll{overflow:auto;max-height:560px;border-block:1px solid var(--line)}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;min-width:100%}
-th{position:sticky;top:0;background:var(--bg);box-shadow:inset 0 -2px var(--ink);text-align:right;font-weight:600;padding:8px 10px;vertical-align:bottom;max-width:170px}td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.t{text-align:left}
-.nb{white-space:nowrap}dl{max-width:72ch;margin:10px 0 0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0}
-.me img{width:150px;height:150px;border-radius:50%;object-fit:cover;float:left;margin:4px 20px 10px 0}
-tr.me td{background:var(--hit);font-weight:600}
-</style></head><body>
-<header><div><a href="#" id="nav-t">Trend of the day</a><a href="#data" id="nav-d">The data behind it</a><a href="#about" id="nav-a">About</a></div></header>
-<main id="main"><p class="note" role="status">Loading…</p></main>
-<template id="about">
-<h1>About this project</h1>
-<p class="say">I’m using AI to dig through massive college basketball data sets and find the coolest trends hiding in them. It covers more than 120,000 men’s Division I games since the 2005-06 season. Every morning the site pulls in the newest games and puts up one trend, with the data behind it so you can check it yourself.</p>
-<section><h2>Who’s behind it</h2><div class="me"><p class="say">I’m Will Klearman, a Duke student majoring in physics and economics. I grew up loving Northwestern, I’m interested in sports journalism, and I work as a data analyst for the Duke women’s basketball team.</p></div>
-<p class="say">Got a question the data might answer? I’m happy to look into things for people, and I’d love to chat about the project. Email me at <a href="mailto:wsk14@duke.edu">wsk14@duke.edu</a> or find me on <a href="https://www.linkedin.com/in/william-klearman-409707368/">LinkedIn</a>.</p></section>
-<section><h2>Where the data comes from</h2><dl>
-<dt>Games, box scores and play-by-play</dt><dd>All of it starts with <a href="https://www.espn.com/mens-college-basketball/">ESPN</a>. The free <a href="https://sportsdataverse.org">SportsDataverse</a> project, started by Saiem Gilani, collects it and shares it as <a href="https://github.com/sportsdataverse/sportsdataverse-data">downloadable files</a> under a <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. We keep only games with a Division I team and work out our own stats from there.</dd>
-<dt>March Madness results</dt><dd>Worked out from those same ESPN games.</dd>
-<dt>Ratings</dt><dd>Our own math, using those same games. <a href="https://github.com/willklearman/CBB-DATA-PROJ/blob/main/ratings.py">Here’s the code</a>. Every number on the data pages comes from these sources or from our math on top of them.</dd>
-</dl></section>
-<section><h2>Whose ideas we use</h2><dl>
-<dt>Points per 100 possessions</dt><dd>Dean Oliver laid the groundwork in his book <cite>Basketball on Paper</cite>. We count possessions with the <a href="https://kenpom.com/blog/ratings-glossary/">college version</a> Ken Pomeroy uses. Adjusting for opponents is an idea his <a href="https://kenpom.com">KenPom</a> ratings made famous. Ours are separate and won’t match his.</dd>
-<dt>Game Score</dt><dd>Created by John Hollinger. We use the formula in <a href="https://www.basketball-reference.com/about/glossary.html">Basketball Reference’s glossary</a>.</dd>
-<dt>Three-point defense and luck</dt><dd>Ken Pomeroy <a href="https://kenpom.com/blog/defense-has-little-control-over-opponents-3p/">wrote about this</a> long before we tested it.</dd>
-</dl></section>
-<section><h2>What it’s built with</h2><dl>
-<dt>AI</dt><dd><a href="https://claude.com/claude-code">Claude</a>, made by Anthropic, wrote the code with me, including the program that picks each day’s trend.</dd>
-<dt>Free tools</dt><dd><a href="https://www.python.org">Python</a>, <a href="https://duckdb.org">DuckDB</a>, <a href="https://pandas.pydata.org">pandas</a>, <a href="https://numpy.org">NumPy</a> and <a href="https://scipy.org">SciPy</a> do the math. <a href="https://github.com/features/actions">GitHub</a> runs the daily update and hosts the site.</dd>
-<dt>Font</dt><dd><a href="https://fonts.google.com/specimen/Barlow">Barlow</a>, by Jeremy Tribby.</dd>
-<dt>All of our code</dt><dd>It’s <a href="https://github.com/willklearman/CBB-DATA-PROJ">public on GitHub</a>.</dd>
-</dl></section>
-<p class="note">This is a personal project. It isn’t run or endorsed by Duke, ESPN, the NCAA or anyone else credited here.</p>
-</template>
-<script src="charts.js"></script>
-<script>{
-const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.filter(x=>x!=null));return e};
-const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),date=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
-const long=d=>date(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'});let job=0;
-const nb=s=>s.split(/(\S*\w-\w\S*)/).map((x,i)=>i%2&&x.length<18?el('span',{className:'nb'},x):x); // keep "5-point" on one line
-const linked=s=>{const p=s.split(/(https?:\/\/\S+)/);return p.flatMap((x,i)=>i%2?[el('a',{href:x},'see it here')]:nb(x))};
-function csv(t){const q=v=>v==null?'':/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;return'\ufeff'+[t.cols,...t.rows].map(r=>r.map(q).join(',')).join('\n')}
-function save(name,text){const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv'})),download:name.replace(/[^\w]+/g,'-').toLowerCase()+'.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
-function tableOf(t){const text=t.cols.map((c,i)=>t.rows.every(r=>r[i]==null||typeof r[i]==='string'&&!/^[\d.%+−-]+$/.test(r[i]))),dec=t.cols.map((c,i)=>t.rows.some(r=>typeof r[i]==='number'&&r[i]%1));
- const cell=(v,i)=>v==null?'':/^https?:/.test(v)?el('a',{href:v},'ESPN'):dec[i]&&typeof v==='number'?v.toFixed(1):typeof v==='number'&&v>=1e3?v.toLocaleString('en-US'):String(v);
- return el('section',{},el('div',{className:'head'},el('h2',{},t.title),el('button',{onclick:()=>save(t.title,csv(t))},'Download')),t.note?el('p',{className:'note'},...nb(t.note)):null,
-  el('div',{className:'scroll',tabIndex:0},el('table',{},el('thead',{},el('tr',{},...t.cols.map((c,i)=>el('th',{className:text[i]?'t':''},c)))),el('tbody',{},...t.rows.map((r,k)=>el('tr',{className:t.hi.includes(k)?'me':''},...r.map((v,i)=>el('td',{className:text[i]?'t':''},cell(v,i)))))))))}
-const show=(...k)=>$('main').replaceChildren(...k.filter(x=>x!=null));
-async function route(){const me=++job,m=location.hash.match(/^#(data)?-?(\d{4}-\d\d-\d\d)?$/)||[],data=!!m[1],about=location.hash==='#about';scrollTo(0,0);
- for(const[i,on]of[['t',!data&&!about],['d',data],['a',about]]){const a=$('nav-'+i);a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
- if(about){$('nav-t').href='#';$('nav-d').href='#data';return show($('about').content.cloneNode(true))}
- try{const all=await js('index.json'),n=all.length-1,f=all.findIndex(x=>x.date===m[2]),i=f<0?n:f,t=await js(all[i].date+'.json');if(me!==job)return;
-  const at=k=>k===n?'':'-'+all[k].date;$('nav-t').href='#'+at(i).slice(1);$('nav-d').href='#data'+at(i);
-  if(data)show(el('p',{className:'day'},long(t.date)),el('h1',{},...nb(t.title)),el('p',{className:'say'},...nb(t.text)),el('h2',{},'How we got it'),el('ol',{},...t.how.map(x=>el('li',{},...linked(x)))),
-   ...t.tables.map(tableOf),t.file?el('section',{},el('h2',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null,
-   el('p',{className:'note'},'Stats come from ESPN, collected by ',el('a',{href:'https://github.com/sportsdataverse/sportsdataverse-data'},'SportsDataverse'),', with games through '+date(t.through,{month:'long',day:'numeric',year:'numeric'})+'. ',el('a',{href:'#about'},'All sources and credits')));
-  else show(el('p',{className:'day'},long(t.date)),el('h1',{},...nb(t.title)),el('p',{className:'say'},...nb(t.text)),chart(t.chart,t.title),t.note?el('p',{className:'note'},...nb(t.note)):null,
-   el('p',{className:'note'},'Data: ESPN, collected by ',el('a',{href:'https://sportsdataverse.org'},'SportsDataverse'),'. ',el('a',{href:'#about'},'All sources and credits')),
-   el('div',{className:'end'},el('a',{className:'go',href:'#data'+at(i)},'See the data behind this')));
- }catch(e){if(me===job)show(el('p',{},'Today’s trend didn’t load. Try again in a minute.'))}}
-addEventListener('hashchange',route);route();
-}</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>One Shining Stat</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e4aa8">
+<!--share--><meta name="description" content="One college basketball trend every day, with the numbers to back it up."><!--/share-->
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Londrina+Solid:wght@900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="court" id="court"><svg class="lines" viewBox="0 0 940 500" aria-hidden="true"><path d="M5 5h930v490H5zM470 5v490M5 190h190v120H5M935 190H745v120h190M195 190a60 60 0 0 1 0 120M745 190a60 60 0 0 0 0 120M5 32h94a221 221 0 0 1 0 436H5M935 32h-94a221 221 0 0 0 0 436h94"/><circle cx="470" cy="250" r="60"/></svg>
+<header><a class="brand" href="#"><img src="mark.svg" alt="" width="40" height="40">One Shining Stat</a>
+<nav><a href="#" id="nav-t">Today</a><a href="#data" id="nav-d">The data</a><a href="#past" id="nav-p">Past trends</a><a href="#about" id="nav-a">About</a></nav></header>
+<div id="top" class="wrap"><p>Loading…</p></div></div>
+<main id="main" class="wrap"></main>
+<footer class="wrap">Numbers from ESPN, collected by <a href="https://sportsdataverse.org">SportsDataverse</a>. <a href="#credits">Full credits</a></footer>
+
+<template id="about-top"><div class="about"><div class="photo"><img src="will.jpg" alt="Will Klearman" width="640" height="640"></div>
+<div><h1>Hey, I’m Will.</h1>
+<p class="say">I’ve been going to Northwestern games since I was five. My dad and older brother got me hooked, and it stuck. Now I’m at Duke, majoring in physics and economics and working as a data analyst for the women’s basketball team. I’m also really into sports journalism, so this site is kind of all of that in one place.</p></div></div></template>
+<template id="about"><div class="two"><section><h2>What this is</h2>
+<p>I use AI to dig through massive basketball data sets and find the coolest trends in them. Right now that’s 20 years of men’s college basketball, more than 120,000 games.</p>
+<p>You get one trend a day. Every one comes with the numbers behind it, so if you don’t buy it, go check.</p></section>
+<section><h2>Talk to me</h2>
+<p>Got a theory about your team? A stat you’ve always wondered about? Send it over. I’m happy to look into things for people, and I’d love to chat about the project.</p>
+<p class="row"><a class="go" href="mailto:wsk14@duke.edu">wsk14@duke.edu</a><a class="go alt" href="https://www.linkedin.com/in/william-klearman-409707368/">LinkedIn</a></p></section></div>
+<section class="fine" id="credits"><h2>Credits</h2>
+<p>Every game, box score and play comes from <a href="https://www.espn.com/mens-college-basketball/">ESPN</a>. <a href="https://github.com/sportsdataverse/sportsdataverse-data">SportsDataverse</a>, a free project started by Saiem Gilani, collects it all and shares it under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The team ratings and March Madness results are worked out from those same games.</p>
+<p>The possession math builds on Dean Oliver and <a href="https://kenpom.com/blog/ratings-glossary/">Ken Pomeroy</a>. <a href="https://www.basketball-reference.com/about/glossary.html">Game Score</a> is John Hollinger’s. The site was built with <a href="https://claude.com/claude-code">Claude</a>, and <a href="https://github.com/willklearman/CBB-DATA-PROJ">all the code is public</a>. It’s a personal project, not an official Duke, ESPN or NCAA one.</p></section></template>
+<script src="charts.js"></script><script src="app.js"></script></body></html>

@@ -1,5 +1,5 @@
 // Draws the trend charts. chart(spec) returns an element that redraws itself to fit the screen.
-// Kinds: dots (scatter), lines, bars, pairs (two dots per row). Colors: 0 gray, 1 blue, 2 orange.
+// Kinds: dots (scatter), lines, bars, pairs (two dots per row). Colors: 0 gray, 1 orange (the star of the show), 2 blue.
 {
 const NS='http://www.w3.org/2000/svg',C=c=>`var(--c${c})`;
 const s=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const n in a)if(a[n]!=null)e.setAttribute(n,a[n]);e.append(...k);return e};
@@ -12,10 +12,10 @@ const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 function draw(d,W,tip){
  const small=W<560,rowed=d.type==='bars'||d.type==='pairs',svg=s('svg',{role:'img'}),marks=[];
  const T=(x,y,t,a={})=>{const e=s('text',{x,y,...a});e.textContent=t;svg.append(e);return e};
- const wide=t=>String(t).length*(small?6.4:6.9);
+ const wide=t=>String(t).length*(small?7:7.2);
  if(rowed){
-  const pairs=d.type==='pairs',vals=d.rows.flatMap(r=>pairs?[r.a,r.b]:[r.v]),stack=small&&Math.max(...d.rows.map(r=>r.label.length))>17;
-  const L=stack?6:Math.min(W*.45,Math.max(...d.rows.map(r=>wide(r.label)))+18),R=pairs&&d.rows[0].ta?(small?74:96):58,rh=stack?48:pairs?30:34,top=pairs?26:8,H=top+d.rows.length*rh+52;
+  const pairs=d.type==='pairs',vals=d.rows.flatMap(r=>pairs?[r.a,r.b]:[r.v]),longest=Math.max(...d.rows.map(r=>wide(r.label)))+18,stack=small?longest>137:longest>W*.5;
+  const L=stack?6:longest,R=pairs&&d.rows[0].ta?(small?74:96):58,rh=stack?48:pairs?30:34,top=pairs?26:8,H=top+d.rows.length*rh+52;
   let lo=d.lo??Math.min(...vals,d.mid??0),hi=d.hi??Math.max(...vals,d.mid??0);const pad=(hi-lo)*.04;if(d.lo==null&&lo<(d.mid??0))lo-=(hi-lo)*.16;if(d.hi==null)hi+=pad;
   const X=v=>L+(v-lo)/(hi-lo)*(W-L-R),mid=d.mid??lo,f=v=>(d.plus&&v>0?'+':'')+v.toFixed(d.d??1).replace('-','−')+(d.unit||'');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
@@ -44,9 +44,10 @@ function draw(d,W,tip){
  if(d.trend){const[m,b]=d.trend,pts=[];for(let i=0;i<=60;i++){const v=xs.lo+(xs.hi-xs.lo)*i/60,w=m*v+b;if(w>=d.y.lo&&w<=d.y.hi)pts.push([X(v),Y(w)])}if(pts.length)svg.append(s('path',{d:'M'+pts.map(p=>p.join()).join('L'),stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4',fill:'none'}))}
  if(d.mark){svg.append(s('line',{x1:X(d.mark.x),x2:X(d.mark.x),y1:top,y2:H-bot,stroke:C(1),'stroke-width':2}));boxes.push({x:X(d.mark.x)-3,y:top,w:6,h:H-bot-top});label(X(d.mark.x),top+14,d.mark.text+' now',8)}
  if(d.type==='dots'){
-  const P=[...d.points].sort((a,b)=>(a[3]===1?3:a[3])-(b[3]===1?3:b[3])),many=P.length>150;
+  const stars=d.points.filter(p=>p[3]===1),P=[...d.points].sort((a,b)=>(a[3]===1?3:a[3])-(b[3]===1?3:b[3])),many=P.length>150;
+  if(stars.length===1){const q=stars[0],cx=X(q[0]),cy=Y(q[1]);svg.append(s('path',{class:'rays',d:[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return`M${cx+14*c},${cy+14*n}L${cx+21*c},${cy+21*n}`}).join(''),stroke:'#ff8a4c','stroke-width':3.5,'stroke-linecap':'round'}));boxes.push({x:cx-20,y:cy-20,w:40,h:40})}
   for(const p of P){const g=p[3]===0,r=g?(many?3.6:4.6):p[4]?8:6;svg.append(s('circle',{cx:X(p[0]),cy:Y(p[1]),r,fill:C(p[3]),'fill-opacity':g?.6:1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));if(!g)boxes.push({x:X(p[0])-r,y:Y(p[1])-r,w:2*r,h:2*r});marks.push({x:X(p[0]),y:Y(p[1]),t:xs.season?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g?1:0})}
-  for(const p of [...P].reverse().filter(p=>p[4]))label(X(p[0]),Y(p[1]),p[5]||p[2]);
+  for(const p of [...P].reverse().filter(p=>p[4]))label(X(p[0]),Y(p[1]),p[5]||p[2],stars.length===1&&p[3]===1?26:11);
  }else{
   const endY=[];for(const q of [...d.series].sort((a,b)=>(a.color===1?3:a.color)-(b.color===1?3:b.color))){
    let run=[],runs=[run],last=null;for(const p of q.pts){if(xs.season&&last!=null&&p[0]-last>1){run=[];runs.push(run)}run.push(p);last=p[0]}

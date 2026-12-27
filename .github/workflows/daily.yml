@@ -19,11 +19,11 @@ jobs:
       - run: pip install duckdb numpy pandas
       - run: python 01_download.py --refresh --recent-plays
       - run: python 02_build_db.py
-      # Start from the trends already saved, so a problem with today's never empties the page
-      - run: mkdir -p site/data && cp -r trends/days site/data/trends && cp trends/library/*.csv site/data/trends/
       - id: trend
         continue-on-error: true
         run: python 05_trend_of_the_day.py
+      # Builds from every trend saved so far, so a problem with today's never empties the site
+      - run: python 06_build_site.py
       # Remember what was shown, so it doesn't repeat itself
       - id: save
         continue-on-error: true
@@ -33,7 +33,7 @@ jobs:
           git add trends/days
           git diff --cached --quiet || (git commit -m "Trend of the day" && git pull --rebase && git push)
       - uses: actions/upload-pages-artifact@v3
-        with: {path: site}
+        with: {path: _site}
       - id: deploy
         uses: actions/deploy-pages@v4
       # GitHub turns off daily jobs after 60 days without code changes; this resets that clock

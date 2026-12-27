@@ -1,6 +1,8 @@
-# College basketball data project
+# One Shining Stat
 
-Every Division I men's basketball game ESPN has data for, 2005-06 to now, in one file you can query.
+One college basketball trend every day, with the numbers to back it up: https://willklearman.github.io/CBB-DATA-PROJ/
+
+Behind it is every Division I men's basketball game ESPN has data for, 2005-06 to now, in one file you can query.
 
 | Step | What it does |
 |---|---|
@@ -9,12 +11,11 @@ Every Division I men's basketball game ESPN has data for, 2005-06 to now, in one
 | `python 03_export.py` | Makes the data for the stats lookup tool in `browser/` (for your own computer, not on the website): run this, then `python -m http.server -d browser`. |
 | `python 04_find_trends.py` | The big scan: tests 1,300+ possible trends, then keeps only the ones that show up again in seasons it hasn't seen. Results in `trends/ideas.csv`. Add `--scramble` to check it finds nothing in shuffled data. |
 | `python 05_trend_of_the_day.py` | Picks the trend of the day for the website. No AI, so it's free. Add `--list` to see today's candidates. |
+| `python 06_build_site.py` | Builds the website into `_site/`, with a page and a share picture for every trend. |
 | `trends/make_library.py` | Rebuilds the ready-made trends that get mixed in. Needs play-by-play for every season. |
 | `analysis/champions.py` | What national champions had in common and how they have changed (`champions_chart.py` and `champions_flip.py` draw the charts in `analysis/charts`). |
 | `analysis/levers.py` | Which things teams can control go along with getting better (`levers_chart.py` draws the chart). Needs play-by-play for all seasons, so run `python 01_download.py` without `--recent-plays`. |
 | `analysis/` (the rest) | Trend ideas, drafted but **not run yet**. |
-
-**Website:** https://willklearman.github.io/CBB-DATA-PROJ/
 
 Setup: `pip install -r requirements.txt`
 
@@ -54,4 +55,7 @@ print(con.sql("SELECT player, team, season, pts FROM player_games ORDER BY pts D
 Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data) and shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filter them to Division I and work out our own stats. Final AP rankings come from [College Poll Archive](https://www.collegepollarchive.com). The website's About page has the full credits.
 
 ## Daily website update
-`.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database and publishes `site/` (the trend, the data behind it, and an about page) as a public website with GitHub Pages. It's free and needs nobody's computer.
+`.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database, picks the trend, and publishes the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
+
+## Comments
+Comments live in a free Firebase database. To turn them on, put the Firebase project ID in `COMMENTS` at the top of `site/app.js` and paste `comments.rules` into Firestore's Rules tab. To remove a comment, delete it in the Firebase console.
