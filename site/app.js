@@ -101,20 +101,26 @@ function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot 
 {const m=$('menu');$('menu-open').onclick=()=>m.showModal();m.onclick=e=>{if(e.target===m||e.target.closest('.shut,a'))m.close()}}
 addEventListener('hashchange',route);route();
 }
-// The newsletter sign-up. It jumps out every time the site is opened or reloaded, right after the hippo lands. "Not now"
-// puts it away, and the Newsletter button at the top brings it back. Signing up makes it say thanks and hides all of it for good. Set NEWSLETTER to false to hide it.
-const NEWSLETTER=true;
-(()=>{const f=document.getElementById('join');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('.go'),box=f.querySelector('input'),get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+// The newsletter sign-up. It starts as a small line at the top. After 30 seconds the big one drops down over the page, once
+// each time the site is opened or reloaded. "Not now" goes back to the small line. Signing up makes it say thanks and hides
+// all of it for good. Set NEWSLETTER to false to hide it.
+const NEWSLETTER=true,JOIN_AFTER=30;
+(()=>{const f=document.getElementById('join'),slim=document.getElementById('slim');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('.go'),box=f.querySelector('input'),get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
  const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||/^#(card|graph)/.test(location.hash))return joined();
+ slim.hidden=false;new IntersectionObserver(([e])=>document.documentElement.classList.toggle('slim-on',e.isIntersecting)).observe(slim);  // one sign-up button at a time
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
  // Drops past where it belongs, bounces back, and the words and the button pop in behind it
- const open=()=>{if(!f.hidden)return;f.hidden=false;if(calm)return;const h=f.offsetHeight;f.style.overflow='hidden';
+ const open=()=>{due(-1);if(!f.hidden)return;f.hidden=false;if(calm)return;const h=f.offsetHeight;f.style.overflow='hidden';
   f.animate([{height:'0px',easing:'cubic-bezier(.2,.7,.3,1)'},{height:h*1.16+'px',offset:.42,easing:'ease-in-out'},{height:h*.95+'px',offset:.64,easing:'ease-in-out'},{height:h*1.03+'px',offset:.82,easing:'ease-in-out'},{height:h+'px'}],{duration:900}).finished.catch(()=>{}).then(()=>f.style.overflow='');
   [...f.querySelectorAll('label b,label span,.ask,.later')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(-34px) scale(.92)'},{opacity:1,transform:'translateY(5px) scale(1.02)',offset:.65},{opacity:1,transform:'none'}],{duration:520,delay:180+i*90,easing:'ease-out',fill:'backwards'}));
   b.animate([{transform:'none'},{transform:`scale(${innerWidth<600?1.05:1.12}) rotate(${innerWidth<600?-1:-2}deg)`},{transform:'scale(.97) rotate(.5deg)'},{transform:'none'}],{duration:520,delay:1150,easing:'ease-in-out'})},close=()=>slide(f.offsetHeight,0,()=>f.hidden=true);
- window.hippo?window.hippo.then(open):calm&&!document.referrer.startsWith(location.origin+'/')&&open();
- window.openJoin=()=>{scrollTo({top:0,behavior:calm?'auto':'smooth'});open();box.focus({preventScroll:true})};
- f.querySelector('.later').onclick=close;
+ // Clicking from one page of the site to another keeps the same 30 seconds going. It waits if someone is typing or looking at another tab.
+ const inside=document.referrer.startsWith(location.origin+'/')&&performance.getEntriesByType('navigation')[0]?.type==='navigate';
+ function due(at){try{if(at)sessionStorage.join=at;return+sessionStorage.join}catch(e){return at}}
+ const at=inside&&due()||due(Date.now()+JOIN_AFTER*1e3),wait=ms=>setTimeout(()=>{if(due()===-1||!f.hidden||get('joined'))return;document.hidden||document.activeElement?.matches('input,textarea')||document.querySelector('dialog[open]')?wait(3e3):open()},ms);
+ if(at>0)wait(Math.max(at-Date.now(),2e3));
+ window.openJoin=()=>{open();box.focus({preventScroll:true})};
+ f.querySelector('.later').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!f.hidden)close()});
  f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))try{ok=(await fetch(`https://firestore.googleapis.com/v1/${db}:commit`,{method:'POST',body:JSON.stringify({writes:[{update:{name:`${db}/subscribers/${crypto.randomUUID()}`,fields:{email:{stringValue:email}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})})).ok}catch(e){}
   b.disabled=false;say.hidden=false;say.textContent=ok?'You’re in. The next one lands around 7 AM Eastern.':'That didn’t go through. Check your email address and try again.';

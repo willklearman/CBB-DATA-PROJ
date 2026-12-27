@@ -1,0 +1,41 @@
+# The bot's day job: a few rounds of research, then at 9 PM it picks tomorrow's trend and starts over.
+# It only takes notes (trends/notebook.json). daily.yml publishes in the morning, with last night's games added.
+name: Research
+on:
+  schedule:
+    # One round for each area. If GitHub skips one, the next round takes over what it missed.
+    - {cron: "13 10,12,14,16,18 * * *", timezone: America/New_York}
+    # The pick is never made before 9. The later ones are backups, and stop right away if it's already made.
+    - {cron: "4 21 * * *", timezone: America/New_York}
+    - {cron: "34 21 * * *", timezone: America/New_York}
+    - {cron: "19 22 * * *", timezone: America/New_York}
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: research, cancel-in-progress: false}
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: need
+        run: |
+          export TZ=America/New_York; next=$(date -d "$(date -d '6 hours ago' +%F) +1 day" +%F); hour=$(date +%-H); go=yes
+          if { [ "$hour" -ge 21 ] || [ "$hour" -lt 6 ]; } && [ "$(jq -r '.next.date // ""' trends/notebook.json)" = "$next" ]; then go=no; echo "Already picked."; fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
+      - if: steps.need.outputs.go == 'yes'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - if: steps.need.outputs.go == 'yes'
+        run: |
+          pip install duckdb numpy pandas
+          python 01_download.py --refresh --recent-plays
+          python 02_build_db.py
+          python 05_trend_of_the_day.py --research
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trends/notebook.json
+          git diff --cached --quiet || (git commit -m "Research notes" && git pull --rebase && git push)
+      # GitHub turns off scheduled jobs after 60 days without code changes; this resets that clock
+      - if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/research.yml/enable"
+        env: {GH_TOKEN: "${{ github.token }}"}
