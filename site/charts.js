@@ -45,7 +45,7 @@ function draw(d,W,tip){
  if(d.mark){svg.append(s('line',{x1:X(d.mark.x),x2:X(d.mark.x),y1:top,y2:H-bot,stroke:C(1),'stroke-width':2}));boxes.push({x:X(d.mark.x)-3,y:top,w:6,h:H-bot-top});label(X(d.mark.x),top+14,d.mark.text+' now',8)}
  if(d.type==='dots'){
   const stars=d.points.filter(p=>p[3]===1),P=[...d.points].sort((a,b)=>(a[3]===1?3:a[3])-(b[3]===1?3:b[3])),many=P.length>150;
-  if(stars.length===1){const q=stars[0],cx=X(q[0]),cy=Y(q[1]);svg.append(s('path',{class:'rays',d:[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return`M${cx+14*c},${cy+14*n}L${cx+21*c},${cy+21*n}`}).join(''),stroke:'#ff8a4c','stroke-width':3.5,'stroke-linecap':'round'}));boxes.push({x:cx-20,y:cy-20,w:40,h:40})}
+  if(stars.length===1){const q=stars[0],cx=X(q[0]),cy=Y(q[1]);svg.append(s('path',{class:'rays',d:[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return`M${cx+14*c},${cy+14*n}L${cx+21*c},${cy+21*n}`}).join(''),stroke:'#1a1433','stroke-width':3.5,'stroke-linecap':'round'}));boxes.push({x:cx-20,y:cy-20,w:40,h:40})}
   for(const p of P){const g=p[3]===0,r=g?(many?3.6:4.6):p[4]?8:6;svg.append(s('circle',{cx:X(p[0]),cy:Y(p[1]),r,fill:C(p[3]),'fill-opacity':g?.6:1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));if(!g)boxes.push({x:X(p[0])-r,y:Y(p[1])-r,w:2*r,h:2*r});marks.push({x:X(p[0]),y:Y(p[1]),t:xs.season?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g?1:0})}
   for(const p of [...P].reverse().filter(p=>p[4]))label(X(p[0]),Y(p[1]),p[5]||p[2],stars.length===1&&p[3]===1?26:11);
  }else{
