@@ -11,6 +11,7 @@ Behind it is every Division I men's basketball game ESPN has data for, 2005-06 t
 | `python 03_export.py` | Makes the data for the stats lookup tool in `browser/` (for your own computer, not on the website): run this, then `python -m http.server -d browser`. |
 | `python 04_find_trends.py` | The big scan: tests 1,300+ possible trends, then keeps only the ones that show up again in seasons it hasn't seen. Results in `trends/ideas.csv`. Add `--scramble` to check it finds nothing in shuffled data. |
 | `python 05_trend_of_the_day.py` | Picks the trend of the day for the website. No AI, so it's free. Add `--list` to see today's candidates. |
+| `mathsteps.py` | Writes the step-by-step math on the data page, and checks every line by doing the arithmetic again. |
 | `python 06_build_site.py` | Builds the website into `_site/`, with a page and a share picture for every trend. |
 | `trends/make_library.py` | Rebuilds the ready-made trends that get mixed in. Needs play-by-play for every season. |
 | `analysis/champions.py` | What national champions had in common and how they have changed (`champions_chart.py` and `champions_flip.py` draw the charts in `analysis/charts`). |

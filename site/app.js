@@ -9,6 +9,9 @@ const linked=s=>s.split(/(https?:\/\/\S+)/).flatMap((x,i)=>i%2?[el('a',{href:x},
 const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$('main').replaceChildren(...main.filter(x=>x!=null))};
 
 // ---- the data page
+function mathOf(t){if(!(t.math||[]).length)return null;
+ const line=([label,left,ans])=>el('p',{className:'eq'},label?el('span',{className:'lab'},label):null,el('span',{},left+' '),el('b',{},'= '+ans));
+ return el('section',{className:'math'},el('h2',{},'The math, step by step'),el('p',{className:'note'},'These are the real numbers. Type any line into a calculator and you’ll get the same answer, give or take rounding.'),el('ol',{},t.math.map(s=>el('li',{className:s.end?'end':''},el('p',{},nb(s.say)),...s.eq.map(line)))))}
 function csv(t){const q=v=>v==null?'':/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;return'\ufeff'+[t.cols,...t.rows].map(r=>r.map(q).join(',')).join('\n')}
 function save(name,text){const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv'})),download:name.replace(/[^\w]+/g,'-').toLowerCase()+'.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
 function tableOf(t){const text=t.cols.map((c,i)=>t.rows.every(r=>r[i]==null||typeof r[i]==='string'&&!/^[\d.%+−-]+$/.test(r[i]))),dec=t.cols.map((c,i)=>t.rows.some(r=>typeof r[i]==='number'&&r[i]%1));
@@ -42,7 +45,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-t').textContent='Today';$('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · One Shining Stat';
   const head=[el('p',{className:'day'},long(t.date)),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))];
-  if(kind==='data')return show(head,[el('section',{},el('h2',{},'How we got it'),el('ol',{},t.how.map(x=>el('li',{},linked(x))))),...t.tables.map(tableOf),t.file?el('section',{className:'data'},el('h2',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null,el('p',{className:'note',style:'margin-top:36px'},'Includes games through '+short(t.through)+'.')]);
+  if(kind==='data')return show(head,[el('section',{},el('h2',{},'How we got it'),el('ol',{},t.how.map(x=>el('li',{},linked(x))))),mathOf(t),...t.tables.map(tableOf),t.file?el('section',{className:'data'},el('h2',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null,el('p',{className:'note',style:'margin-top:36px'},'Includes games through '+short(t.through)+'.')]);
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?50:n>42?60:72}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   show([el('div',{className:'hero'},el('div',{},head,el('p',{className:'row'},el('a',{className:'go main',href:'#data'+(last?'':'-'+t.date)},'See the data'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`one-shining-stat-${t.date}.png`},'Save image'):null)),
    el('div',{className:'panel'},chart(t.chart,t.title),t.note?el('p',{className:'note'},nb(t.note)):null))],[comments(t.date)]);

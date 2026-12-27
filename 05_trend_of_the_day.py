@@ -15,6 +15,7 @@ trends/library/   ready-made trends from the big scan (04_find_trends.py), mixed
 """
 import datetime as dt
 import json
+import math
 import sys
 import zlib
 from pathlib import Path
@@ -22,6 +23,7 @@ from zoneinfo import ZoneInfo
 import duckdb
 import numpy as np
 import pandas as pd
+from mathsteps import calc, many, step
 from ratings import rate
 
 ROOT = Path(__file__).parent
@@ -36,7 +38,7 @@ def last_name(p):
     w = p.split(); return " ".join(w[-2:]) if w[-1] in ("Jr.", "Sr.", "II", "III", "IV", "V") and len(w) > 2 else w[-1]
 best = lambda n: "best" if n == 1 else f"{nth(n)}-best"
 f1 = lambda v: f"{v:.1f}"
-poss = lambda name: name + ("’" if name.endswith("s") else "’s")
+poss = lambda name: name if name.endswith(("'s", "’s")) else name + ("’" if name.endswith("s") else "’s")
 def listing(a): a = list(a); return a[0] if len(a) == 1 else f"{a[0]} and {a[1]}" if len(a) == 2 else ", ".join(a[:-1]) + " and " + a[-1]
 
 
@@ -73,9 +75,9 @@ class Data:
         self.P = P.reset_index(drop=True)
 
 
-def idea(kind, subject, key, cool, title, text, chart, how, tables, note=""):
-    """`how` and `tables` fill the data page, so anyone can check the claim. `tables` is a function because only the winner needs them."""
-    return dict(id=f"{kind}:{key}", kind=kind, subject=str(subject), cool=round(float(cool), 1), title=title, text=text, chart=chart, how=how, tables=tables, note=note)
+def idea(kind, subject, key, cool, title, text, chart, how, tables, note="", math=None):
+    """`how`, `math` and `tables` fill the data page, so anyone can check the claim. The last two are functions because only the winner needs them."""
+    return dict(id=f"{kind}:{key}", kind=kind, subject=str(subject), cool=round(float(cool), 1), title=title, text=text, chart=chart, how=how, math=math, tables=tables, note=note)
 
 # ---------- the data page ----------
 CODE = "https://github.com/willklearman/CBB-DATA-PROJ/blob/main"
@@ -114,6 +116,40 @@ def player_games(D, r):
     q = con.execute(f"""SELECT p.game_date, t.opp, (CASE WHEN t.won THEN 'W ' ELSE 'L ' END) || t.pts || '-' || t.opp_pts, p.minutes, p.pts, p.fgm || '-' || p.fga, p.fg3m || '-' || p.fg3a, p.ftm || '-' || p.fta, p.orb + p.drb, p.ast, p.stl, p.blk, p.tov,
       p.pts + .4 * p.fgm - .7 * p.fga - .4 * (p.fta - p.ftm) + .7 * p.orb + .3 * p.drb + p.stl + .7 * p.ast + .7 * p.blk - .4 * p.fouls - p.tov, p.game_id FROM player_games p JOIN g t USING (game_id, team_id) WHERE p.season = {r.season} AND p.player_id = {r.player_id} AND p.minutes > 0 ORDER BY 1""").fetchall()
     return table(f"{r.player}, {r.team} {yr(r.season)}, game by game", ["Date", "Opponent", "Result", "Min", "Pts", "FG", "3P", "FT", "Reb", "Ast", "Stl", "Blk", "TO", "Game Score", "Box score"], [[f"{x[0]:%b} {x[0].day}", *x[1:-1], box(x[-1])] for x in q])
+# the arithmetic behind each team stat: (how to write it, the totals it needs)
+SUMS = {"fg3m": ("{} threes ÷ {} games", "sum(fg3m), count(*)"), "ast": ("{} assists ÷ {} games", "sum(ast), count(*)"), "blk": ("{} blocks ÷ {} games", "sum(blk), count(*)"), "stl": ("{} steals ÷ {} games", "sum(stl), count(*)"), "ppg": ("{} points ÷ {} games", "sum(pts), count(*)"),
+    "margin": ("({} points scored − {} allowed) ÷ {} games", "sum(pts), sum(opp_pts), count(*)"), "pace": ("{} possessions ÷ {} games", "sum(poss), count(*)"), "ortg": ("{} points ÷ {} possessions × 100", "sum(pts), sum(poss)"), "fg3": ("{} threes made ÷ {} tried × 100", "sum(fg3m), sum(fg3a)"), "fg2": ("{} twos made ÷ {} tried × 100", "sum(fgm - fg3m), sum(fga - fg3a)"),
+    "ft": ("{} free throws made ÷ {} tried × 100", "sum(ftm), sum(fta)"), "threes": ("{} threes tried ÷ {} total shots × 100", "sum(fg3a), sum(fga)"), "ftr": ("{} free throws ÷ {} shots × 100", "sum(fta), sum(fga)"), "tov": ("{} turnovers ÷ {} possessions × 100", "sum(tov), sum(poss)"), "forced": ("{} turnovers forced ÷ {} possessions × 100", "sum(opp_tov), sum(poss)"),
+    "orb": ("{} offensive rebounds ÷ ({} + {} misses the other team got) × 100", "sum(orb), sum(orb), sum(opp_drb)"), "assisted": ("{} assists ÷ {} baskets × 100", "sum(ast), sum(fgm)")}
+def stat_line(season, team_id, c, value, unit="", label=""):
+    q = con.execute(f"SELECT {SUMS[c][1]} FROM g WHERE season = {season} AND team_id = {team_id}").fetchone()
+    return calc(SUMS[c][0], *[int(v) if float(v).is_integer() else float(v) for v in q], to=value, unit=unit, label=label)
+def adjusted(D, season, team_id, stat):
+    """Each D1 game's adjusted score, the same numbers as in the game log."""
+    avg, home = D.base[season]; R = D.R.loc[season]; faced = {"off": "dfn", "dfn": "off", "net": "net"}[stat]
+    q = con.execute(f"""SELECT game_date, opp, opp_id, CASE WHEN coalesce(neutral_site, false) THEN 0 WHEN home_away = 'home' THEN 1 ELSE -1 END h, off_eff, def_eff, poss, pts, opp_pts, fga, orb, tov, fta, opp_fga, opp_orb, opp_tov, opp_fta
+        FROM g WHERE season = {season} AND team_id = {team_id} AND d1_game ORDER BY game_date, game_id""").df()
+    q["o"] = [float(R[faced][i]) for i in q.opp_id]; q["v"] = q.o + {"off": q.off_eff - avg - home * q.h, "dfn": avg - q.def_eff - home * q.h, "net": q.off_eff - q.def_eff - 2 * home * q.h}[stat]
+    return q
+def total_line(D, season, team_id, stat, label=""):
+    q = adjusted(D, season, team_id, stat); return calc("{} ÷ ({} games + 4)", float(q.v.sum()), len(q), to=float(D.R.loc[season][stat][team_id]), label=label)
+def rating_math(D, season, team_id, stat):
+    """From one box score to a season rating."""
+    name = D.T[(D.T.season == season) & (D.T.team_id == team_id)].team.iloc[0]; q = adjusted(D, season, team_id, stat); x = q.iloc[-1]; avg, home = D.base[season]; h = int(x.h); what = {"off": "defense", "dfn": "offense", "net": ""}[stat]
+    count = "{} shots − {} offensive rebounds + {} turnovers + 0.475 × {} free throws"
+    out = [step(f"Start with one game: {name} vs. {x.opp} on {x.game_date:%B} {x.game_date.day}. First we count possessions, meaning each team’s chances to score. ESPN doesn’t list them, so we estimate them from the box score, then average the two teams. (Only about half of free throws end a possession, so each counts as 0.475.)",
+                calc(count, x.fga, x.orb, x.tov, x.fta, label=name), calc(count, x.opp_fga, x.opp_orb, x.opp_tov, x.opp_fta, label=x.opp), calc("({} + {}) ÷ 2", x.fga - x.orb + x.tov + .475 * x.fta, x.opp_fga - x.opp_orb + x.opp_tov + .475 * x.opp_fta, to=x.poss, label="Average")),
+           step("Next, points per 100 possessions, so fast teams and slow teams are compared fairly.", *([calc("{} points ÷ {} × 100", x.pts, x.poss, to=x.off_eff, label="Scored")] if stat != "dfn" else []), *([calc("{} points ÷ {} × 100", x.opp_pts, x.poss, to=x.def_eff, label="Allowed")] if stat != "off" else []))]
+    gym = "It was a neutral court, so nothing changes for that." if h == 0 else f"{'Playing at home' if h > 0 else 'The home team'} gets a boost worth {f1(2 * home if stat == 'net' else home)} points, so we {'take that off' if h > 0 else 'add that back'}."
+    base = "" if stat == "net" else f"The D1 average is {f1(avg)}. "; tail = "" if h == 0 else " − {} home boost" if h > 0 else " + {} home boost"; boost = [] if h == 0 else [2 * home if stat == "net" else home]
+    front, vals = {"off": ("{} − {} average + {} opponent", [x.off_eff, avg]), "dfn": ("{} average − {} allowed + {} opponent", [avg, x.def_eff]), "net": ("{} scored − {} allowed + {} opponent", [x.off_eff, x.def_eff])}[stat]
+    out.append(step(f"Then we adjust for who they played and where. {base}{poss(x.opp)} {what + ' ' if what else ''}rating is {x.o:+.1f}, so a good night against them counts for {'more' if x.o > 0 else 'less'}. {gym} An adjusted score of 0 would be an average D1 night.".replace("-", "−"),
+        calc(front + tail, *map(float, vals), float(x.o), *boost, to=float(x.v), plus=True, label="Adjusted score")))
+    out.append(step(f"Do that for all {len(q)} D1 games and add them up. The total is {q.v.sum():,.1f}. Then divide by the number of games plus 4. The extra 4 act like four average games, so a few hot nights don’t count too much.", total_line(D, season, team_id, stat, f"{poss(name)} rating")))
+    return out
+def closing(me, top, a, b, first, high=True, unit=""):
+    """Last step: how far apart today's number and the comparison are, using the rounded numbers people see."""
+    a, b = round(float(a), 1), round(float(b), 1); return step(f"Last, compare. {'The best before this was' if first else 'The best is'} {top}.", calc("{} − {}", max(a, b), min(a, b), unit=unit, label=f"{me} is {'ahead' if a >= b else 'behind'} by"), end=True)
 record = lambda r: f"{int(r.w)}-{int(r.g - r.w)}"
 def axis(label, vals, unit="", pad=.06, zero=False):
     lo, hi = float(np.nanmin(vals)), float(np.nanmax(vals)); d = (hi - lo) * pad or 1
@@ -149,10 +185,31 @@ def team_records(D):
         bg = A.groupby("season").head(12); show = {i: STAR, others.index[0]: OTHER}
         pts = [[int(r.season), round(r[c], 1), f"{r.team} {yr(r.season)}", show.get(j, GRAY), int(j in show)] for j, r in bg.iterrows()]
         yield idea("team record", me.team_id, f"{D.S}:{c}:{me.team_id}", 72 - 2.2 * (rank - 1) + base + min(gap * 12, 14), title, text, dict(type="dots", x=SEASONS, y=axis(lab, [p[1] for p in pts]), points=pts, legend=["Each season’s top 12 teams", me.team, "Best before this" if rank == 1 else "Best"]), [f"We took every D1 team in every season since 2006 {D.when if D.live else 'before the NCAA tournament'} and worked out this number for each: “{lab}.”", *([SAME + D.gap] if D.live else []), "Then we ranked them all. The list is below, followed by the games behind the top spots.", *([RATING] if c in ("net", "off", "dfn") else [])],
-                   lambda A=A, c=c, me=me, top=top, lab=lab: (lambda k: [table(f"Top 100 since 2006{', on this date' if D.live else ''}", k[2], k[0], "", k[1]), team_games(D, me.season, me.team_id, c), team_games(D, top.season, top.team_id, c)])(ranking(A.assign(rec=A.apply(record, axis=1), fin=A.finish), c, lab, pd.concat([me, pd.Series({"key": "team_id"})]), [("rec", "Record"), *([("ortg", "Points per 100, not adjusted")] if c == "off" else []), ("fin", "March Madness")])))
+                   lambda A=A, c=c, me=me, top=top, lab=lab: (lambda k: [table(f"Top 100 since 2006{', on this date' if D.live else ''}", k[2], k[0], "", k[1]), team_games(D, me.season, me.team_id, c), team_games(D, top.season, top.team_id, c)])(ranking(A.assign(rec=A.apply(record, axis=1), fin=A.finish), c, lab, pd.concat([me, pd.Series({"key": "team_id"})]), [("rec", "Record"), *([("ortg", "Points per 100, not adjusted")] if c == "off" else []), ("fin", "March Madness")])),
+                   math=lambda c=c, me=me, top=top, rank=rank: [*rating_math(D, me.season, me.team_id, c), step(f"{top.team} in {yr(top.season)} gets the same treatment.", total_line(D, top.season, top.team_id, c, f"{poss(top.team)} rating")), closing(me.team, f"{f1(top[c])}, by {top.team} in {yr(top.season)}", me[c], top[c], rank == 1)] if c in ("net", "off", "dfn") else
+                       [step(f"Add up all of {poss(me.team)} games {D.when if D.live else 'before the NCAA tournament'}. The totals come from the game log below.", stat_line(me.season, me.team_id, c, me[c], label=me.team)), step(f"Do the same for {top.team} in {yr(top.season)}.", stat_line(top.season, top.team_id, c, top[c], label=top.team)), closing(me.team, f"{f1(top[c])}, by {top.team} in {yr(top.season)}", me[c], top[c], rank == 1)])
 
 
 PLAYER_STATS = {"pts_g": ("points", "scoring", 0), "reb_g": ("rebounds", "rebounding", 0), "ast_g": ("assists", "passing", 0), "stl_g": ("steals", "steals", -4), "blk_g": ("blocks", "shot-blocking", -2), "f3m_g": ("threes", "three-point", 0), "score": ("", "all-around", 6)}
+def player_line(c, r, label):
+    if c == "reb_g": return calc("({} offensive + {} defensive rebounds) ÷ {} games", int(r.orb), int(r.drb), int(r.g), to=r[c], label=label)
+    if c == "score": return calc("{} total ÷ {} games", float(r.score * r.g), int(r.g), to=r[c], label=label)
+    return calc("{} " + PLAYER_STATS[c][0] + " ÷ {} games", int(r[c[:-2]]), int(r.g), to=r[c], label=label)
+def score_line(x):
+    """Game Score for one game, leaving out whatever is zero."""
+    form, vals = many(x.pts, "point"), [int(x.pts)]
+    for sign, w, n, *word in (("+", .4, x.fgm, "made shot"), ("−", .7, x.fga, "shot"), ("−", .4, x.fta - x.ftm, "missed free throw"), ("+", .7, x.orb, "offensive rebound"), ("+", .3, x.drb, "defensive rebound"), ("+", 1, x.stl, "steal"), ("+", .7, x.ast, "assist"), ("+", .7, x.blk, "block"), ("−", .4, x.fouls, "foul"), ("−", 1, x.tov, "turnover")):
+        if n: form += f" {sign} " + (f"{w} × " if w != 1 else "") + many(n, *word); vals.append(int(n))
+    return calc(form, *vals, label="Game Score")
+def player_math(D, c, me, top, rank):
+    out = []
+    if c == "score":
+        x = con.execute(f"SELECT p.*, t.opp FROM player_games p JOIN g t USING (game_id, team_id) WHERE p.season = {me.season} AND p.player_id = {me.player_id} AND p.minutes > 0 ORDER BY p.game_date DESC LIMIT 1").df().iloc[0]
+        out.append(step(f"Game Score turns a whole box score into one number. Here’s {poss(me.player)} latest game in this data, vs. {x.opp} on {x.game_date:%B} {x.game_date.day}. Good things add, bad things subtract.",
+            score_line(x)))
+        out.append(step(f"Do that for all {int(me.g)} games, add them up and divide by the number of games.", player_line(c, me, me.player)))
+    else: out.append(step(f"Add up all {int(me.g)} of {poss(me.player)} games {D.when if D.live else 'before the NCAA tournament'} and divide. Every game is in the log below.", player_line(c, me, me.player)))
+    return out + [step(f"Do the same for {top.player} of {top.team} in {yr(top.season)}.", player_line(c, top, top.player)), closing(me.player, f"{f1(top[c])}, by {top.player} in {yr(top.season)}", me[c], top[c], rank == 1)]
 def player_records(D):
     for c, (unit, name, base) in PLAYER_STATS.items():
         A = D.P.sort_values(c, ascending=False).reset_index(drop=True)
@@ -167,9 +224,14 @@ def player_records(D):
             bg = A.groupby("season").head(12); bg = pd.concat([bg, A.loc[[i]]]).drop_duplicates(["season", "player_id"]); show = {i: STAR, others.index[0]: OTHER}
             pts = [[int(r.season), round(r[c], 1), f"{r.player}, {r.team} {yr(r.season)}", show.get(j, GRAY), int(j in show)] for j, r in bg.iterrows()]
             yield idea("player record", me.player_id, f"{D.S}:{c}:{me.player_id}", 76 - .8 * (rank - 1) + base, title, text, dict(type="dots", x=SEASONS, y=axis((unit[0].upper() + unit[1:] if unit else "Game Score") + (" per game" if unit else ""), [p[1] for p in pts]), points=pts, legend=["Each season’s top 12", me.player, "Best on the list"]), [f"We took every player averaging 20 or more minutes a game in every season since 2006 {D.when if D.live else 'before the NCAA tournament'}.", *([SAME + D.gap] if D.live else []), "Then we ranked them. The list is below, followed by the games behind it.", *(["Game Score = points + 0.4 × field goals made − 0.7 × field goals tried − 0.4 × free throws missed + 0.7 × offensive rebounds + 0.3 × defensive rebounds + steals + 0.7 × assists + 0.7 × blocks − 0.4 × fouls − turnovers."] if c == "score" else [])],
-                       lambda A=A, c=c, me=me, top=top, unit=unit: (lambda k: [table(f"Top 100 since 2006{', on this date' if D.live else ''}", k[2], k[0], "", k[1]), player_games(D, me), player_games(D, top)])(ranking(A, c, (unit[0].upper() + unit[1:] if unit else "Game Score") + (" per game" if unit else ""), pd.concat([me, pd.Series({"key": "player_id"})]), [("mpg", "Minutes per game")], who="Player")))
+                       lambda A=A, c=c, me=me, top=top, unit=unit: (lambda k: [table(f"Top 100 since 2006{', on this date' if D.live else ''}", k[2], k[0], "", k[1]), player_games(D, me), player_games(D, top)])(ranking(A, c, (unit[0].upper() + unit[1:] if unit else "Game Score") + (" per game" if unit else ""), pd.concat([me, pd.Series({"key": "player_id"})]), [("mpg", "Minutes per game")], who="Player")),
+                       math=lambda c=c, me=me, top=top, rank=rank: player_math(D, c, me, top, rank))
 
 
+def champ_math(D, C, hot, mid):
+    top = hot.iloc[0]; v = C.net.sort_values().tolist(); n = len(v); names = {r.net: f"{r.team} {yr(r.season)}" for r in C.itertuples()}
+    bar = step(f"Next, the bar. Line up all {n} champions by their rating on this date. With {n}, the middle is halfway between numbers {n // 2} and {n // 2 + 1}: {names[v[n // 2 - 1]]} and {names[v[n // 2]]}.", calc("({} + {}) ÷ 2", v[n // 2 - 1], v[n // 2], to=mid, label="The bar")) if n % 2 == 0 else step(f"Next, the bar. Line up all {n} champions by their rating on this date. The one in the middle is {names[v[n // 2]]}, at {f1(mid)}.")
+    return [*rating_math(D, top.season, top.team_id, "net"), bar, step(f"Last, compare every team this year with {f1(mid)}. {top.team} clears it by the most. {len(hot)} team{'s are' if len(hot) > 1 else ' is'} at or above it.", calc("{} − {}", round(top.net, 1), round(mid, 1), label=f"{top.team} clears it by"), end=True)]
 def champion_starts(D):
     if not D.live: return
     now, C = D.T[D.T.season == D.S], D.T[D.T.finish == "Champion"]; mid = C.net.median(); hot = now[now.net >= mid].sort_values("net", ascending=False)
@@ -180,7 +242,7 @@ def champion_starts(D):
     for p in pts[-n:]: p.append(p[2].split(" now")[0])
     yield idea("champion check", "champions", f"{D.S}:{D.cut:%m}", 80, f"{n} team{'s' if n > 1 else ''} " + (f"{'have' if n > 1 else 'has'} started like a national champion" if D.early else f"{'look' if n > 1 else 'looks'} like a national champion"), text, dict(type="dots", x=axis("Offense: points better than average →", [p[0] for p in pts]), y=axis("Defense: points better than average →", [p[1] for p in pts]), points=pts, legend=["Everyone else this year", "Started like a champ" if D.early else "Looks like a champ", "Past champions, same date"]), [f"We rated every team in every season using only games {D.when}.", SAME + D.gap, f"The bar is the middle champion: half of past title teams were better than {f1(mid)} on this date and half were worse.", RATING],
                lambda: [table("Every past champion on this date", ["Season", "Champion", "Record", "Offense", "Defense", "Rating", "National rank"], [[yr(r.season), r.team, record(r), r.off, r.dfn, r.net, int((D.T[D.T.season == r.season].net > r.net).sum()) + 1] for r in C.sort_values("season", ascending=False).itertuples()]),
-                        table("This year’s top 40", ["Rank", "Team", "Record", "Offense", "Defense", "Rating", "Above the bar?"], [[i + 1, r.team, record(r), r.off, r.dfn, r.net, "Yes" if r.net >= mid else ""] for i, r in enumerate(now.sort_values("net", ascending=False).head(40).itertuples())], hi=range(n))], "Up and to the right is better at both.")
+                        table("This year’s top 40", ["Rank", "Team", "Record", "Offense", "Defense", "Rating", "Above the bar?"], [[i + 1, r.team, record(r), r.off, r.dfn, r.net, "Yes" if r.net >= mid else ""] for i, r in enumerate(now.sort_values("net", ascending=False).head(40).itertuples())], hi=range(n))], "Up and to the right is better at both.", math=lambda: champ_math(D, C, hot, mid))
 
 
 def lucky(D):
@@ -203,9 +265,20 @@ def lucky(D):
             if p[4]: p.append(me.team)
         yield idea("luck", me.team_id, f"{D.S}:{word}:{me.team_id}", 70 + min(abs(me.luck) - 12, 12) * .6, title, text, dict(type="dots", x=axis("Average scoring margin", now.margin), y=axis("Games won", now.win, "%"), points=pts, trend=[round(b[0], 4), round(b[1], 2)], legend=["Every D1 team", me.team]), ["For every team, we compared its record with its average scoring margin. Good teams win by a lot, so margin tells you what a record should be.", f"Then we found every past team in a similar spot on this date: about the same record, and at least 80% as far from what its margin says. There are {len(past)}.", "Last, we checked how those teams did the rest of the season, before the NCAA tournament.", SAME + D.gap],
                    lambda me=me, past=past, sign=sign: [team_games(D, me.season, me.team_id, "margin"), table(f"All {len(past)} similar past teams", ["Team", "Season", "Record then", "Margin", "Win % then", "Win % the rest of the way"], [[r.team, yr(r.season), record(r), r.margin, r.win, r.rest] for r in past.sort_values("season", ascending=False).itertuples()]),
-                            table(f"This year’s {'luckiest' if sign > 0 else 'unluckiest'} teams", ["Team", "Record", "Margin", "Win %", "Win % you’d expect"], [[r.team, record(r), r.margin, r.win, r.win - r.luck] for r in now.sort_values("luck", ascending=sign < 0).head(25).itertuples()], "Includes teams with losing margins, which we skip when picking the headline.")], "The line shows the record you’d expect from the scoring margin.")
+                            table(f"This year’s {'luckiest' if sign > 0 else 'unluckiest'} teams", ["Team", "Record", "Margin", "Win %", "Win % you’d expect"], [[r.team, record(r), r.margin, r.win, r.win - r.luck] for r in now.sort_values("luck", ascending=sign < 0).head(25).itertuples()], "Includes teams with losing margins, which we skip when picking the headline.")], "The line shows the record you’d expect from the scoring margin.",
+                   math=lambda me=me, past=past, same=same: [step(f"First, how much does {me.team} win or lose by on average?", stat_line(me.season, me.team_id, "margin", me.margin, label="Margin")),
+                       step(f"Next, what record goes with that? We drew the line that best fits all {len(D.T):,} team seasons in our data: each point of margin is worth {b[0]:.1f}% more wins, starting from {b[1]:.1f}%.", calc("{} × {} + {}", float(b[0]), float(me.margin), float(b[1]), to=float(np.polyval(b, me.margin)), d=0, unit="%", label="Expected")),
+                       step("Now the real record.", calc("{} wins ÷ {} games × 100", int(me.w), int(me.g), to=me.win, d=0, unit="%", label="Actual")),
+                       step(f"Then we took the {len(past)} past teams in a similar spot and averaged how often each one won the rest of the way.", calc("{} ÷ {} teams", float(past.rest.sum()), len(past), to=past.rest.mean(), d=0, unit="%", label="Similar teams")),
+                       step(f"And the {len(same)} past teams with about the same record, no matter their margin.", calc("{} ÷ {} teams", float(same.rest.sum()), len(same), to=same.rest.mean(), d=0, unit="%", label="Same record"), end=True)])
 
 
+def twin_math(A, cols, w, me, o, i, j, gap):
+    sd = A[list(cols)].std(); part = {c: abs(me[c] - o[c]) / sd[c] * k for c, k in zip(cols, w)}
+    lines = [calc(f"({{}} − {{}}) ÷ {{}} × {k:g}", max(me[c], o[c]), min(me[c], o[c]), float(sd[c]), d=3, to=part[c], label=n, places=2) for (c, n), k in zip(cols.items(), w)]
+    return [step(f"For each stat, take the difference between {me.player} and {o.player}. Divide by how much that stat usually varies from player to player, so blocks and points can be compared. Then multiply by how much we count it.", *lines),
+            step("Square the eight gaps, add them up and take the square root. It’s the same way you’d measure the distance between two points on a map.", calc("√(" + " + ".join(["{}²"] * len(cols)) + ")", *part.values(), d=2, to=gap, places=3, label="Total gap")),
+            step(f"We did that for every season in the top 3% since 2006. The smallest gap wins, and that was {o.player} at {gap:.2f}.", end=True)]
 def twins(D):
     cols = {"pts_g": "Points", "reb_g": "Rebounds", "ast_g": "Assists", "stl_g": "Steals", "blk_g": "Blocks", "f3m_g": "Threes made", "tov_g": "Turnovers", "ts": "True shooting %"}; w = np.array([1.5, 1.2, 1.2, .8, .9, 1, .5, 1])
     A = D.P; Z = ((A[list(cols)] - A[list(cols)].mean()) / A[list(cols)].std()).values * w; pct = A[list(cols)].rank(pct=True) * 100; fin = D.T.set_index(["season", "team_id"]).finish
@@ -217,7 +290,7 @@ def twins(D):
         text = f"We compared {me.player} ({me.team}) with every high-level season since 2006{' on the same date' if D.live else ''}. The closest match: {o.player}, {o.team}, {yr(o.season)}. {last_name(me.player)} {'is averaging' if D.live else 'averaged'} {line(me)}. {last_name(o.player)} was at {line(o)}." + (f" {o.team} {end} that year." if end else "")
         rows = [dict(label=n, a=round(pct.loc[i, c]), b=round(pct.loc[j, c]), ta=f1(me[c]), tb=f1(o[c])) for c, n in cols.items()]
         yield idea("twin", me.player_id, f"{D.S}:{me.player_id}", 80 - 6 * d[j] - .35 * k + (o.score - 17) * .8, f"{me.player} {'is playing' if D.live else 'played'} just like {o.player} in {yr(o.season)}", text, dict(type="pairs", names=[f"{me.player}, {yr(D.S)}", f"{o.player}, {yr(o.season)}"], rows=rows, lo=0, hi=100, xlabel="Percentile among rotation players since 2006 (100 is the most)"), ["We compared eight stats per game: points, rebounds, assists, steals, blocks, threes made, turnovers and true shooting (scoring efficiency on all shots).", "Each stat is measured by how unusual it is, so one extra block counts for more than one extra point. Points, rebounds and assists count a bit more.", "The gap is the total distance between two players. Smaller means more alike. We only match with the top 3% of past seasons by Game Score.", *([SAME + D.gap] if D.live else [])],
-                   lambda me=me, o=o, d=d: [table("The closest matches", ["Gap", "Player", "Team", "Season", "Pts", "Reb", "Ast", "Stl", "Blk", "3PM", "TO", "TS%"], [[f"{g:.2f}" if g else "", r.player, r.team, yr(r.season), r.pts_g, r.reb_g, r.ast_g, r.stl_g, r.blk_g, r.f3m_g, r.tov_g, r.ts] for g, r in [(0, me)] + [(d[x], A.loc[x]) for x in np.argsort(d)[:15]]], hi=[0]), player_games(D, me), player_games(D, o)], "Actual per-game numbers are at the right.")
+                   lambda me=me, o=o, d=d: [table("The closest matches", ["Gap", "Player", "Team", "Season", "Pts", "Reb", "Ast", "Stl", "Blk", "3PM", "TO", "TS%"], [[f"{g:.2f}" if g else "", r.player, r.team, yr(r.season), r.pts_g, r.reb_g, r.ast_g, r.stl_g, r.blk_g, r.f3m_g, r.tov_g, r.ts] for g, r in [(0, me)] + [(d[x], A.loc[x]) for x in np.argsort(d)[:15]]], hi=[0]), player_games(D, me), player_games(D, o)], "Actual per-game numbers are at the right.", math=lambda i=i, j=j, me=me, o=o, d=d: twin_math(A, cols, w, me, o, i, j, d[j]))
 
 
 def hot_shooters(D):
@@ -231,9 +304,17 @@ def hot_shooters(D):
     text = f"{me.player} ({me.team}) is {int(me.f3m)} for {int(me.f3a)} from three {D.when}. Since 2006, {len(past)} other players were about that hot on this date with enough attempts. They averaged {past.fg3.mean():.0f}% to that point and {past.rest.mean():.0f}% the rest of the season. {'Not one' if keep == 0 else 'Only one' if keep == 1 else f'Just {keep}'} kept up a {me.fg3:.0f}% pace. {past.rest.mean():.0f}% is still a great shooter, just not magic."
     pts = [[round(r.fg3, 1), round(r.rest, 1), f"{r.player}, {r.team} {yr(r.season)}: {r.fg3:.0f}% then {r.rest:.0f}%", GRAY, 0] for r in past.itertuples()]
     yield idea("hot shooter", me.player_id, f"{D.S}:{me.player_id}", 75, f"{me.player} is hitting {me.fg3:.0f}% from three. Can it last?", text, dict(type="dots", x=axis(f"Three-point % {D.when}", [p[0] for p in pts] + [me.fg3], "%"), y=axis("Three-point % the rest of the season", [p[1] for p in pts] + [me.fg3], "%"), points=pts, trend=[1, 0], mark=dict(x=round(me.fg3, 1), text=me.player), legend=["Past hot starts"]), [f"We found every player since 2006 who was making at least {max(me.fg3 - 5, 44):.0f}% of their threes on this date, on 3.5 or more tries per team game, with at least 50 more tries after it.", "Then we looked up what they shot the rest of that season, including the postseason.", "Each player’s season is cut off at the same date." + D.gap],
-               lambda: [table(f"All {len(past)} past hot starts", ["Player", "Team", "Season", "Threes then", "3P% then", "Threes after", "3P% after"], [[r.player, r.team, yr(r.season), f"{int(r.f3m)}-{int(r.f3a)}", r.fg3, f"{int(r.m3 - r.f3m)}-{int(r.rest_a)}", r.rest] for r in past.sort_values("fg3", ascending=False).itertuples()]), player_games(D, me)], "Dots below the line cooled off. Dots above it got even hotter.")
+               lambda: [table(f"All {len(past)} past hot starts", ["Player", "Team", "Season", "Threes then", "3P% then", "Threes after", "3P% after"], [[r.player, r.team, yr(r.season), f"{int(r.f3m)}-{int(r.f3a)}", r.fg3, f"{int(r.m3 - r.f3m)}-{int(r.rest_a)}", r.rest] for r in past.sort_values("fg3", ascending=False).itertuples()]), player_games(D, me)], "Dots below the line cooled off. Dots above it got even hotter.",
+               math=lambda: [step(f"First, {poss(me.player)} percentage {D.when}.", calc("{} made ÷ {} tried × 100", int(me.f3m), int(me.f3a), to=me.fg3, unit="%", label=me.player)),
+                   step(f"Next, average the {len(past)} past players who were about that hot on this date.", calc("{} ÷ {} players", float(past.fg3.sum()), len(past), to=past.fg3.mean(), d=0, unit="%", label="At this point")),
+                   step("Then do the same with what each of them shot the rest of the season.", calc("{} ÷ {} players", float(past.rest.sum()), len(past), to=past.rest.mean(), d=0, unit="%", label="The rest of the way")),
+                   step(f"Last, count how many shot {me.fg3:.1f}% or better after this date.", calc("{} ÷ {} players × 100", int(keep), len(past), unit="%", label="Kept it up"), end=True)])
 
 
+def conf_math(D, me, h, rank, low):
+    q = D.T[(D.T.season == D.S) & (D.T.conf == me.conf)].sort_values("net", ascending=False); top = q.iloc[0]; old = h[h.season != D.S].sort_values("net"); old = old.iloc[0] if low == 1 else old.iloc[-1]; a, b = round(me.net, 1), round(old.net, 1)
+    return [*rating_math(D, D.S, top.team_id, "net"), step(f"Do that for every team in the {me.conf}, add up the {len(q)} ratings and divide by {len(q)}.", calc("(" + " + ".join(["{}"] * len(q)) + ") ÷ {} teams", *map(float, q.net), len(q), to=me.net, label=f"{me.conf} average")),
+            step(f"Last, compare it with the {me.conf}’s {'next highest' if rank == 1 else 'next lowest' if low == 1 else 'best'} season, {yr(int(old.season))}.", calc("{} − {}", max(a, b), min(a, b), label=f"{'Higher' if a >= b else 'Lower'} by"), end=True)]
 def conferences(D):
     A = D.T[D.T.conf.notna()].groupby(["season", "conf"]).agg(net=("net", "mean"), n=("net", "size")).reset_index(); A = A[A.n >= 6]; now = A[A.season == D.S].sort_values("net", ascending=False)
     for k, me in enumerate(now.head(8).itertuples()):
@@ -246,7 +327,7 @@ def conferences(D):
         yield idea("conference", me.conf, f"{D.S}:{me.conf}", 66 + 8 * (overall <= 3) + 4 * (rank == 1) - 2 * k, title, text, dict(type="lines", x=SEASONS, y=axis("Points better than an average team", [p[1] for s in series for p in s["pts"]]), series=series), [f"We rated every D1 team {D.when}, then averaged the teams in each conference.", RATING, *([SAME + D.gap] if D.live else []), "Conferences change members over the years, so this compares the league as it was each season."],
                    lambda me=me: [table(f"{me.conf} teams in {yr(D.S)}", ["Team", "Record", "Offense", "Defense", "Rating"], [[r.team, record(r), r.off, r.dfn, r.net] for r in D.T[(D.T.season == D.S) & (D.T.conf == me.conf)].sort_values("net", ascending=False).itertuples()]),
                             table(f"Every conference in {yr(D.S)}", ["Rank", "Conference", "Teams", "Average rating"], [[i + 1, r.conf, r.n, r.net] for i, r in enumerate(now.itertuples())], hi=[now.conf.tolist().index(me.conf)]), table("The strongest conferences in any season", ["Rank", "Conference", "Season", "Teams", "Average rating"], [[i + 1, r.conf, yr(r.season), r.n, r.net] for i, r in enumerate(A.sort_values("net", ascending=False).head(30).itertuples())]),
-                            table(f"The {me.conf} every season", ["Season", "Teams", "Average rating"], [[yr(r.season), r.n, r.net] for r in A[A.conf == me.conf].sort_values("season", ascending=False).itertuples()])], "Conferences change members over the years.")
+                            table(f"The {me.conf} every season", ["Season", "Teams", "Average rating"], [[yr(r.season), r.n, r.net] for r in A[A.conf == me.conf].sort_values("season", ascending=False).itertuples()])], "Conferences change members over the years.", math=lambda me=me, low=low, rank=rank, h=h: conf_math(D, me, h, rank, low))
 
 
 def movers(D):
@@ -261,7 +342,8 @@ def movers(D):
         pts = [[round(q.before, 1), round(q.net, 1), f"{q.team}: {q.before:+.1f} to {q.net:+.1f}", STAR if q.team_id == me.team_id else GRAY, int(q.team_id == me.team_id)] for q in A.itertuples()]
         for p in pts:
             if p[4]: p.append(me.team)
-        yield idea("mover", me.team_id, f"{D.S}:{sign}:{me.team_id}", (71 if sign > 0 else 68) + 8 * champ, title, text, dict(type="dots", x=axis(f"Rating at the end of {yr(D.S - 1)}", A.before), y=axis(f"Rating {D.when}", A.net), points=pts, trend=[1, 0], legend=["Every D1 team", me.team]), [f"We rated every D1 team at the end of {yr(D.S - 1)} (before the NCAA tournament) and again {D.when}, then ranked the change.", RATING], lambda me=me, A=A, sign=sign: [table("Every team’s change", ["Team", f"Rating {yr(D.S - 1)}", f"Rating {'now' if D.live else yr(D.S)}", "Change"], [[q.team, q.before, q.net, q.jump] for q in A.sort_values("jump", ascending=sign < 0).itertuples()], hi=[0]), team_games(D, D.S, me.team_id)], "Rating is points better than an average team per 100 possessions. Above the line means better than last year.")
+        yield idea("mover", me.team_id, f"{D.S}:{sign}:{me.team_id}", (71 if sign > 0 else 68) + 8 * champ, title, text, dict(type="dots", x=axis(f"Rating at the end of {yr(D.S - 1)}", A.before), y=axis(f"Rating {D.when}", A.net), points=pts, trend=[1, 0], legend=["Every D1 team", me.team]), [f"We rated every D1 team at the end of {yr(D.S - 1)} (before the NCAA tournament) and again {D.when}, then ranked the change.", RATING], lambda me=me, A=A, sign=sign: [table("Every team’s change", ["Team", f"Rating {yr(D.S - 1)}", f"Rating {'now' if D.live else yr(D.S)}", "Change"], [[q.team, q.before, q.net, q.jump] for q in A.sort_values("jump", ascending=sign < 0).itertuples()], hi=[0]), team_games(D, D.S, me.team_id)], "Rating is points better than an average team per 100 possessions. Above the line means better than last year.",
+                   math=lambda me=me: [*rating_math(D, D.S, me.team_id, "net"), step(f"Last season’s rating is worked out the same way, using every game before the NCAA tournament. {me.team} finished at {me.before:+.1f}.".replace("-", "−")), step("Now subtract last season from this one.", calc("{} − {}", float(me.net), float(me.before), to=me.jump, plus=True, label="Change"), end=True)])
 def LAST_YEAR(D):
     q = con.execute(f"SELECT t.team_id, opp_id, off_eff, CASE WHEN coalesce(t.neutral_site, false) THEN 0 WHEN home_away = 'home' THEN 1 ELSE -1 END h FROM team_games t JOIN games x USING (game_id) WHERE t.season = {D.S - 1} AND t.d1_game AND NOT x.ncaa_tourney").fetchnumpy()
     r, _ = rate(q["team_id"], q["opp_id"], q["h"], q["off_eff"]); return pd.DataFrame([(i, a - b) for i, (a, b) in r.items()], columns=["team_id", "before"])
@@ -273,6 +355,10 @@ SPORT = {"threes": ("Teams have never shot this many threes", "Teams have never 
          "ftr": ("Everyone is living at the foul line", "Trips to the foul line are drying up", "teams shoot {v} free throws per 100 shots", "Free throws per 100 shots", ""), "ppg": ("Scoring is the highest it’s been", "Scoring is the lowest it’s been", "the average team scores {v} points a game", "Points per game", ""),
          "pace": ("The fastest college basketball in 20 years", "The slowest college basketball in 20 years", "teams get {v} possessions a game", "Possessions per game", ""), "ortg": ("Offenses have never been this good", "Offenses are the worst they’ve been", "teams score {v} points per 100 possessions", "Points per 100 possessions", ""),
          "assisted": ("The most team ball in 20 years", "Basketball has never been this one-on-one", "{v}% of baskets are assisted", "Share of baskets that are assisted", "%"), "stl": ("Pickpockets are everywhere", "Steals are disappearing", "the average team gets {v} steals a game", "Steals per game", "")}
+def sport_math(D, c, unit, me, ref, when):
+    now, old = D.T[D.T.season == D.S], D.T[D.T.season == when]; t = now.sort_values("net", ascending=False).iloc[0]; a, b = round(me, 1), round(ref, 1)
+    return [step(f"Start with one team. Here’s {t.team} {D.when}.", stat_line(D.S, t.team_id, c, t[c], unit, t.team)), step(f"Do that for all {len(now)} teams this season, add them up and divide.", calc("{} ÷ {} teams", float(now[c].sum()), len(now), to=me, unit=unit, label=yr(D.S))),
+            step(f"Now the same thing for {yr(when)}, the old {'high' if me > ref else 'low'}.", calc("{} ÷ {} teams", float(old[c].sum()), len(old), to=ref, unit=unit, label=yr(when))), step("Last, compare.", calc("{} − {}", max(a, b), min(a, b), label="Up by" if me > ref else "Down by"), end=True)]
 def sport_wide(D):
     A = D.T.groupby("season")[list(SPORT)].mean()
     for c, (hi, lo, phrase, lab, unit) in SPORT.items():
@@ -281,7 +367,7 @@ def sport_wide(D):
         ref = past.max() if up else past.min(); when = past.idxmax() if up else past.idxmin(); far = past.min() if up else past.max(); fw = past.idxmin() if up else past.idxmax()
         text = f"{D.when[0].upper() + D.when[1:]}, {phrase.format(v=f1(me))}. That’s the {'highest' if up else 'lowest'} on this date in any season we have (the old {'high' if up else 'low'} was {f1(ref)} in {yr(when)}). The other extreme was {f1(far)} in {yr(fw)}."
         yield idea("whole sport", c, f"{D.S}:{c}", 67 + min(abs(me - ref) / past.std() * 6, 8), hi if up else lo, text, dict(type="lines", x=SEASONS, y=axis(lab, v, unit, pad=.15), series=[dict(name="D1 average", color=STAR, pts=[[int(s), round(q, 1)] for s, q in v.items()])], callouts=[[int(D.S), f1(me) + unit], [int(fw), f1(far) + unit]]), [f"We worked out this number for every D1 team {D.when} in each season: “{lab}.”", "Then we averaged all the teams, so each one counts the same.", SAME + D.gap], lambda c=c, lab=lab, unit=unit: [table("Every season on this date", ["Season", "Teams", "Games per team", lab], [[yr(s), len(q), q.g.mean(), f"{q[c].mean():.2f}{unit}"] for s, q in sorted(D.T.groupby("season"), key=lambda t: -t[0])], hi=[0]),
-                    table(f"Every team this season", ["Team", "Games", lab], [[q.team, q.g, q[c]] for _, q in D.T[D.T.season == D.S].sort_values(c, ascending=False).iterrows()])], "All D1 teams, every season measured on the same date.")
+                    table(f"Every team this season", ["Team", "Games", lab], [[q.team, q.g, q[c]] for _, q in D.T[D.T.season == D.S].sort_values(c, ascending=False).iterrows()])], "All D1 teams, every season measured on the same date.", math=lambda c=c, lab=lab, unit=unit, ref=ref, when=when, me=me: sport_math(D, c, unit, me, ref, when))
 
 
 FINDERS = [team_records, player_records, champion_starts, lucky, twins, hot_shooters, conferences, movers, sport_wide]
@@ -317,10 +403,14 @@ def main():
         print(len(I), "ideas"); return
     today = DAYS / f"{TODAY}.json"
     if (not today.exists() or "--redo" in sys.argv) and I and I[0][0] > -500:
-        i = I[0][1]; i["tables"] = i["tables"]() if callable(i["tables"]) else i["tables"]; i["date"], i["through"] = str(TODAY), str(last); today.write_text(json.dumps(i, ensure_ascii=False, separators=(",", ":")))
+        i = I[0][1]; i["tables"] = i["tables"]() if callable(i["tables"]) else i["tables"]
+        try: i["math"], wrong = i["math"]() if callable(i.get("math")) else i.get("math", []), None
+        except Exception as e: i["math"], wrong = [], e  # still publish the trend, just without the math
+        i["date"], i["through"] = str(TODAY), str(last); today.write_text(json.dumps(i, ensure_ascii=False, separators=(",", ":")))
         (DAYS / f"{TODAY}.png").unlink(missing_ok=True)  # the share picture gets redrawn
         index = old + [dict(date=str(TODAY), id=i["id"], kind=i["kind"], subject=i["subject"], title=i["title"])]
         (DAYS / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=0)); print("Today’s trend:", i["title"])
+        if wrong: sys.exit(f"Published, but the math section was left out: {wrong!r}")  # GitHub emails about this
     else: print("Today already has a trend.")
 
 
