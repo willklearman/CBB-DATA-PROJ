@@ -1,4 +1,4 @@
-# The robot: every morning, get new games, rebuild everything, publish the website.
+# The robot: every morning, get new games, rebuild everything, pick the trend of the day, publish the website.
 name: Daily update
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:         # adds a "Run workflow" button on GitHub
-permissions: {contents: read, pages: write, id-token: write, actions: write}
+permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: {group: pages, cancel-in-progress: false}
 jobs:
   update:
@@ -16,10 +16,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: pip install duckdb numpy
+      - run: pip install duckdb numpy pandas
       - run: python 01_download.py --refresh --recent-plays
       - run: python 02_build_db.py
       - run: python 03_export.py --site
+      # Start from the trends already saved, so a problem with today's never empties the page
+      - run: cp -r trends/days browser/data/trends
+      - id: trend
+        continue-on-error: true
+        run: python 05_trend_of_the_day.py
+      # Remember what was shown, so it doesn't repeat itself
+      - id: save
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trends/days
+          git diff --cached --quiet || (git commit -m "Trend of the day" && git pull --rebase && git push)
       - uses: actions/upload-pages-artifact@v3
         with: {path: browser}
       - id: deploy
@@ -28,3 +41,6 @@ jobs:
       - if: always()
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/enable"
         env: {GH_TOKEN: "${{ github.token }}"}
+      # The site is already updated by now; this just makes GitHub email about a trend problem
+      - if: steps.trend.outcome == 'failure' || steps.save.outcome == 'failure'
+        run: exit 1

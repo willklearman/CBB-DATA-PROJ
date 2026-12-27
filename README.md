@@ -7,6 +7,9 @@ Every Division I men's basketball game ESPN has data for, 2005-06 to now, in one
 | `python 01_download.py` | Downloads the raw data (1.1 GB). Add `--refresh` to update the current season. |
 | `python 02_build_db.py` | Organizes it into `cbb.duckdb`. Safe to rerun any time. |
 | `python 03_export.py` | Works out season stats, then makes the website's data and spreadsheets to download. |
+| `python 04_find_trends.py` | The big scan: tests 1,300+ possible trends, then keeps only the ones that show up again in seasons it hasn't seen. Results in `trends/ideas.csv`. Add `--scramble` to check it finds nothing in shuffled data. |
+| `python 05_trend_of_the_day.py` | Picks the trend of the day for the website. No AI, so it's free. Add `--list` to see today's candidates. |
+| `trends/make_library.py` | Rebuilds the ready-made trends that get mixed in. Needs play-by-play for every season. |
 | `analysis/champions.py` | What national champions had in common and how they have changed (`champions_chart.py` and `champions_flip.py` draw the charts in `analysis/charts`). |
 | `analysis/levers.py` | Which things teams can control go along with getting better (`levers_chart.py` draws the chart). Needs play-by-play for all seasons, so run `python 01_download.py` without `--recent-plays`. |
 | `analysis/` (the rest) | Trend ideas, drafted but **not run yet**. |

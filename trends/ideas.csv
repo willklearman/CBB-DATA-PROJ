@@ -1,0 +1,120 @@
+idea,family,x,y,find,confirm,n,p_find,p_confirm,steady,bonus,bonus_lo,bonus_hi,change,typical,real,cool,myth
+Teams high in schedule strength tend to be better next season than equally rated teams,next,sos,net,0.2636,0.2691,6973,0.0,0.0,1.0,,,,,,True,86.7541,False
+"Minutes from new transfers has gone steadily down for the Ivy, compared with the rest of D1",drift,transfers,the Ivy,-0.9833,-0.9879,19,0.0,0.0,0.7584,,,,-28.4566,8.6545,True,85.5448,False
+"Minutes from new transfers has gone steadily down for the Patriot, compared with the rest of D1",drift,transfers,the Patriot,-0.9636,-0.9879,20,0.0,0.0,0.7155,,,,-26.1827,8.6545,True,84.041,False
+"Turnovers forced has gone steadily up for the WAC, compared with the rest of D1",drift,forced,the WAC,0.9394,0.8909,21,0.0,0.0001,0.7805,,,,3.6798,2.2396,True,80.9647,False
+"Free throws given up per 100 shots has gone steadily up for the WAC, compared with the rest of D1",drift,oftr,the WAC,0.9515,0.8,21,0.0,0.0026,0.768,,,,9.5167,5.7045,True,80.903,False
+Players with high offensive rebounds per 40 tend to have less free throw percentage next year than others who are equal now,player,orb,ft,-0.1797,-0.1681,20269,0.0,0.0,1.0,,,,,,True,78.6143,False
+Teams high in minutes from returning players tend to be worse next season than equally rated teams,next,returning,net,-0.1162,-0.1114,6640,0.0,0.0,1.0,,,,,,True,77.9928,False
+"Through mid-January, teams high in free throws given up per 100 shots go on to be better than they look",early,oftr,net,0.1027,0.1092,7285,0.0,0.0,1.0,,,,,,True,76.9871,False
+Players with high assists per 40 tend to have more turnovers per 40 next year than others who are equal now,player,ast,tov,0.1531,0.1793,31209,0.0,0.0,1.0,,,,,,True,76.8589,False
+Turnover rate has gone steadily down for the average D1 team,drift,tov,the average D1 team,-0.9636,-0.8545,21,0.0,0.0005,0.8774,,,,-4.3898,2.0781,True,74.7102,False
+"Share of baskets assisted has gone steadily up for the MEAC, compared with the rest of D1",drift,assisted,the MEAC,0.9273,0.8364,21,0.0,0.0009,0.7758,,,,6.5899,5.3459,True,74.6452,False
+"Schedule strength has gone steadily down for the Horizon, compared with the rest of D1",drift,sos,the Horizon,-0.9273,-0.8091,21,0.0,0.002,0.7744,,,,-5.8963,4.8804,True,74.2251,False
+Players with high free throw percentage tend to have less offensive rebounds per 40 next year than others who are equal now,player,ft,orb,-0.1159,-0.1413,22642,0.0,0.0,1.0,,,,,,True,72.5273,False
+Teams that raise their turnover rate from one year to the next tend to get worse,lever,tov,net,-0.2247,-0.2133,13676,0.0,0.0,1.0,,,,,,True,71.8898,False
+Players with high turnovers per 40 tend to have more offensive rebounds per 40 next year than others who are equal now,player,tov,orb,0.1244,0.1094,31209,0.0,0.0,1.0,,,,,,True,71.7618,False
+Turnovers forced has gone steadily down for the average D1 team,drift,forced,the average D1 team,-0.9515,-0.8364,21,0.0,0.0009,0.856,,,,-4.1458,2.2396,True,71.7284,False
+"Through mid-January, teams high in schedule strength go on to be worse than they look",early,sos,net,-0.1342,-0.2678,7285,0.0,0.0,1.0,,,,,,True,71.6573,False
+Share of opponents' shots from midrange has gone steadily down for the average D1 team,drift,omid,the average D1 team,-0.8788,-0.9182,21,0.0004,0.0,0.7813,,,,-9.239,4.6127,True,71.3439,False
+Players with high share of shots that are threes tend to have less offensive rebounds per 40 next year than others who are equal now,player,threes,orb,-0.2222,-0.2061,31209,0.0,0.0,1.0,,,,,,True,71.0416,False
+"Minutes from new transfers has gone steadily down for the NEC, compared with the rest of D1",drift,transfers,the NEC,-0.8667,-0.8667,20,0.0007,0.0007,0.6431,,,,-11.2041,8.6545,True,70.927,False
+Players with high free throws drawn per 100 shots tend to have more turnovers per 40 next year than others who are equal now,player,ftr,tov,0.1147,0.0982,31209,0.0,0.0,1.0,,,,,,True,70.4523,False
+Players with high offensive rebounds per 40 tend to have more turnovers per 40 next year than others who are equal now,player,orb,tov,0.101,0.0941,31209,0.0,0.0,1.0,,,,,,True,69.9838,False
+Players with high three-point percentage tend to have less free throws drawn per 100 shots next year than others who are equal now,player,fg3,ftr,-0.0933,-0.1181,17833,0.0,0.0,1.0,,,,,,True,69.8818,False
+Defensive rebound rate has gone steadily up for the average D1 team,drift,drb,the average D1 team,0.8424,0.8,21,0.0016,0.0026,0.7529,,,,5.698,2.8999,True,69.8241,False
+Players with high fouls per 40 tend to have more offensive rebounds per 40 next year than others who are equal now,player,pf,orb,0.113,0.0905,31209,0.0,0.0,1.0,,,,,,True,69.5576,False
+Players with high assists per 40 tend to have less offensive rebounds per 40 next year than others who are equal now,player,ast,orb,-0.1163,-0.0903,31209,0.0,0.0,1.0,,,,,,True,69.5392,False
+Minutes from new transfers has gone steadily up for the average D1 team,drift,transfers,the average D1 team,0.9879,1.0,20,0.0,0.0,0.7278,,,,29.6745,8.6545,True,69.4727,False
+Players with high offensive rebounds per 40 tend to have more fouls per 40 next year than others who are equal now,player,orb,pf,0.0897,0.1017,31209,0.0,0.0,1.0,,,,,,True,69.4703,False
+"Minutes from new transfers has gone steadily down for the ASUN, compared with the rest of D1",drift,transfers,the ASUN,-0.8545,-0.7939,20,0.0011,0.0054,0.6261,,,,-10.6561,8.6545,True,69.3809,False
+"Turnover rate has gone steadily down for the ASUN, compared with the rest of D1",drift,tov,the ASUN,-0.8424,-0.7818,21,0.0016,0.0039,0.6313,,,,-2.5037,2.0781,True,69.1663,False
+Players with high turnovers per 40 tend to have more free throws drawn per 100 shots next year than others who are equal now,player,tov,ftr,0.0892,0.0824,31209,0.0,0.0,1.0,,,,,,True,68.619,False
+Players with high free throw percentage tend to have more three-point percentage next year than others who are equal now,player,ft,fg3,0.1971,0.1835,12382,0.0,0.0,1.0,,,,,,True,68.4098,False
+Players with high blocks per 40 tend to have more offensive rebounds per 40 next year than others who are equal now,player,blk,orb,0.1848,0.1817,31209,0.0,0.0,1.0,,,,,,True,68.1949,False
+Players with high free throws drawn per 100 shots tend to have less free throw percentage next year than others who are equal now,player,ftr,ft,-0.0958,-0.0784,20269,0.0,0.0,1.0,,,,,,True,68.151,False
+Players with high three-point percentage tend to have less offensive rebounds per 40 next year than others who are equal now,player,fg3,orb,-0.0773,-0.0853,17833,0.0,0.0,1.0,,,,,,True,68.0205,False
+Players with high points per 40 minutes tend to have less free throws drawn per 100 shots next year than others who are equal now,player,pts,ftr,-0.0903,-0.0765,31209,0.0,0.0,1.0,,,,,,True,67.9258,False
+Players with high offensive rebounds per 40 tend to have less three-point percentage next year than others who are equal now,player,orb,fg3,-0.0874,-0.0699,16500,0.0,0.0,1.0,,,,,,True,67.1553,False
+"Through mid-January, teams high in opponents' three-point percentage go on to be better than they look",early,ofg3,net,0.1046,0.0825,7285,0.0,0.0,1.0,,,,,,True,66.6236,False
+Share of shots from midrange has gone steadily down for the average D1 team,drift,mid,the average D1 team,-0.8909,-0.9182,21,0.0002,0.0,0.8116,,,,-10.2192,6.3429,True,66.5727,False
+Players with high steals per 40 tend to have less three-point percentage next year than others who are equal now,player,stl,fg3,-0.0638,-0.0748,16500,0.0,0.0,1.0,,,,,,True,66.4471,False
+Share of opponents' shots that are threes has gone steadily up for the average D1 team,drift,othrees,the average D1 team,0.8424,0.8,21,0.0016,0.0026,0.7697,,,,6.643,3.9103,True,66.4238,False
+Players with high free throw percentage tend to have less free throws drawn per 100 shots next year than others who are equal now,player,ft,ftr,-0.0687,-0.0635,22642,0.0,0.0,1.0,,,,,,True,66.4037,False
+Players with high three-point percentage tend to have less points per 40 minutes next year than others who are equal now,player,fg3,pts,-0.0621,-0.0697,17833,0.0,0.0,1.0,,,,,,True,66.2425,False
+Players with high offensive rebounds per 40 tend to have more two-point percentage next year than others who are equal now,player,orb,fg2,0.1678,0.164,24131,0.0,0.0,1.0,,,,,,True,66.1388,False
+Teams that raise their steal rate from one year to the next tend to get better,lever,stl,net,0.1607,0.1624,13676,0.0,0.0,1.0,,,,,,True,65.7483,False
+Teams that raise their share of shots from midrange from one year to the next tend to get worse,lever,mid,net,-0.0994,-0.0829,11674,0.0,0.0,1.0,,,,,,True,65.6733,False
+Teams that raise their offensive rebound rate from one year to the next tend to get better,lever,orb,net,0.1502,0.1488,13676,0.0,0.0,1.0,,,,,,True,64.3589,False
+Teams that raise their share of opponents' shots from midrange from one year to the next tend to get better,lever,omid,net,0.0713,0.1036,11674,0.0,0.0,1.0,,,,,,True,64.3201,False
+Players with high share of shots that are threes tend to have less free throws drawn per 100 shots next year than others who are equal now,player,threes,ftr,-0.1678,-0.1467,31209,0.0,0.0,1.0,,,,,,True,64.1207,False
+Players with high points per 40 minutes tend to have more three-point percentage next year than others who are equal now,player,pts,fg3,0.1658,0.146,16500,0.0,0.0,1.0,,,,,,True,64.029,False
+Players with high share of shots that are threes tend to have less turnovers per 40 next year than others who are equal now,player,threes,tov,-0.1457,-0.1633,31209,0.0,0.0,1.0,,,,,,True,63.9983,False
+Opponents' free throw percentage has gone steadily up for the average D1 team,drift,oft,the average D1 team,0.9758,0.9273,21,0.0,0.0,0.8882,,,,3.5999,2.3787,True,63.7866,False
+"Defensive rating (points allowed) has gone steadily up for the Horizon, compared with the rest of D1",drift,def,the Horizon,0.8424,0.7909,21,0.0016,0.0032,0.7116,,,,5.0557,5.4971,True,63.7008,False
+Teams that raise their share of shots at the rim from one year to the next tend to get better,lever,rim,net,0.1122,0.0653,11674,0.0,0.0,1.0,,,,,,True,63.6215,False
+Teams that raise their minutes from returning players from one year to the next tend to get better,lever,returning,net,0.2136,0.1399,13022,0.0,0.0,1.0,,,,,,True,63.3244,False
+Players with high assists per 40 tend to have more steals per 40 next year than others who are equal now,player,ast,stl,0.1559,0.1396,31209,0.0,0.0,1.0,,,,,,True,63.2866,False
+Teams high in top scorer's share of points tend to be worse next season than equally rated teams,next,star,net,-0.1027,-0.0601,6959,0.0,0.0007,1.0,,,,,,True,63.0089,False
+Players with high turnovers per 40 tend to have more fouls per 40 next year than others who are equal now,player,tov,pf,0.1378,0.1362,31209,0.0,0.0,1.0,,,,,,True,62.8882,False
+Players with high share of shots that are threes tend to have more free throw percentage next year than others who are equal now,player,threes,ft,0.1327,0.1664,20269,0.0,0.0,1.0,,,,,,True,62.4864,False
+Players with high turnovers per 40 tend to have less minutes per game next year than others who are equal now,player,tov,mpg,-0.1462,-0.1327,31209,0.0,0.0,1.0,,,,,,True,62.4795,False
+"Overall rating has gone steadily down for the Horizon, compared with the rest of D1",drift,net,the Horizon,-0.9273,-0.8,21,0.0,0.0026,0.7532,,,,-7.7322,10.4579,True,62.4542,False
+Players with high three-point percentage tend to have more share of shots that are threes next year than others who are equal now,player,fg3,threes,0.1299,0.1708,17833,0.0,0.0,1.0,,,,,,True,62.151,False
+"Through mid-January, teams high in minutes from returning players go on to be better than they look",early,returning,net,0.1421,0.1296,6956,0.0,0.0,1.0,,,,,,True,62.1173,False
+Players with high offensive rebounds per 40 tend to have more free throws drawn per 100 shots next year than others who are equal now,player,orb,ftr,0.1488,0.1291,31209,0.0,0.0,1.0,,,,,,True,62.0668,False
+Players with high offensive rebounds per 40 tend to have more blocks per 40 next year than others who are equal now,player,orb,blk,0.1253,0.1534,31209,0.0,0.0,1.0,,,,,,True,61.6214,False
+Teams that raise their defensive rebound rate from one year to the next tend to get better,lever,drb,net,0.1247,0.1529,13676,0.0,0.0,1.0,,,,,,True,61.5465,False
+Players with high steals per 40 tend to have more assists per 40 next year than others who are equal now,player,stl,ast,0.1357,0.118,31209,0.0,0.0,1.0,,,,,,True,60.7698,False
+Players with high points per 40 minutes tend to have more minutes per game next year than others who are equal now,player,pts,mpg,0.1575,0.1159,31209,0.0,0.0,1.0,,,,,,True,60.5226,False
+Share of shots that are threes has gone steadily up for the average D1 team,drift,threes,the average D1 team,0.8545,0.8091,21,0.0011,0.002,0.7803,,,,6.7955,5.3387,True,60.4029,False
+Teams that raise their turnovers forced from one year to the next tend to get better,lever,forced,net,0.1137,0.1356,13676,0.0,0.0,1.0,,,,,,True,60.2652,False
+Players with high turnovers per 40 tend to have less three-point percentage next year than others who are equal now,player,tov,fg3,-0.1089,-0.1131,16500,0.0,0.0,1.0,,,,,,True,59.7008,False
+Players with high three-point percentage tend to have more free throw percentage next year than others who are equal now,player,fg3,ft,0.1374,0.1065,11909,0.0,0.0,1.0,,,,,,True,59.422,False
+Players with high points per 40 minutes tend to have less fouls per 40 next year than others who are equal now,player,pts,pf,-0.1342,-0.1064,31209,0.0,0.0,1.0,,,,,,True,59.4101,False
+Players with high free throws drawn per 100 shots tend to have more offensive rebounds per 40 next year than others who are equal now,player,ftr,orb,0.1131,0.1061,31209,0.0,0.0,1.0,,,,,,True,59.3775,False
+Players with high blocks per 40 tend to have more two-point percentage next year than others who are equal now,player,blk,fg2,0.1047,0.1456,24131,0.0,0.0,1.0,,,,,,True,59.2183,False
+Players with high free throw percentage tend to have more share of shots that are threes next year than others who are equal now,player,ft,threes,0.0991,0.1236,22642,0.0,0.0,1.0,,,,,,True,58.5586,False
+Players with high assists per 40 tend to have more minutes per game next year than others who are equal now,player,ast,mpg,0.1111,0.0958,31209,0.0,0.0,1.0,,,,,,True,58.1738,False
+Players with high free throw percentage tend to have more minutes per game next year than others who are equal now,player,ft,mpg,0.0977,0.095,22642,0.0,0.0,1.0,,,,,,True,58.0798,False
+Players with high fouls per 40 tend to have less minutes per game next year than others who are equal now,player,pf,mpg,-0.1298,-0.0924,31209,0.0,0.0,1.0,,,,,,True,57.7819,False
+Players with high free throw percentage tend to have less fouls per 40 next year than others who are equal now,player,ft,pf,-0.0894,-0.0913,22642,0.0,0.0,1.0,,,,,,True,57.4315,False
+Offensive rebound rate has gone steadily down for the average D1 team,drift,orb,the average D1 team,-0.8424,-0.8,21,0.0016,0.0026,0.6834,,,,-5.0917,3.9303,True,57.3509,False
+Players with high share of shots that are threes tend to have less fouls per 40 next year than others who are equal now,player,threes,pf,-0.1013,-0.0862,31209,0.0,0.0,1.0,,,,,,True,57.056,False
+Players with high turnovers per 40 tend to have less free throw percentage next year than others who are equal now,player,tov,ft,-0.1154,-0.0846,20269,0.0,0.0,1.0,,,,,,True,56.8656,False
+Teams that raise their share of baskets assisted from one year to the next tend to get better,lever,assisted,net,0.082,0.0982,13676,0.0,0.0,1.0,,,,,,True,56.5663,False
+Minutes from returning players has gone steadily down for the average D1 team,drift,returning,the average D1 team,-0.9394,-0.9879,20,0.0,0.0,0.6844,,,,-22.7803,18.7886,True,56.1402,False
+Players with high three-point percentage tend to have less fouls per 40 next year than others who are equal now,player,fg3,pf,-0.0851,-0.0783,17833,0.0,0.0,1.0,,,,,,True,56.1322,False
+Players with high blocks per 40 tend to have more defensive rebounds per 40 next year than others who are equal now,player,blk,drb,0.1295,0.0762,31209,0.0,0.0,1.0,,,,,,True,55.8935,False
+Players with high fouls per 40 tend to have more turnovers per 40 next year than others who are equal now,player,pf,tov,0.0762,0.0947,31209,0.0,0.0,1.0,,,,,,True,55.8934,False
+Free throw percentage has gone steadily up for the average D1 team,drift,ft,the average D1 team,0.9758,0.9273,21,0.0,0.0,0.8932,,,,3.6332,3.7331,True,55.8593,False
+Players with high two-point percentage tend to have more offensive rebounds per 40 next year than others who are equal now,player,fg2,orb,0.0751,0.0718,25837,0.0,0.0,1.0,,,,,,True,55.3725,False
+Players with high share of plays used tend to have more turnovers per 40 next year than others who are equal now,player,usg,tov,0.1242,0.0715,31209,0.0,0.0,1.0,,,,,,True,55.3417,False
+Players with high blocks per 40 tend to have less share of shots that are threes next year than others who are equal now,player,blk,threes,-0.0711,-0.0716,31209,0.0,0.0,1.0,,,,,,True,55.2901,False
+Players with high two-point percentage tend to have more share of plays used next year than others who are equal now,player,fg2,usg,0.1203,0.0701,25837,0.0,0.0,1.0,,,,,,True,55.1735,False
+Players with high two-point percentage tend to have more three-point percentage next year than others who are equal now,player,fg2,fg3,0.0884,0.0691,13583,0.0,0.0,1.0,,,,,,True,55.0626,False
+Players with high share of shots that are threes tend to have more three-point percentage next year than others who are equal now,player,threes,fg3,0.0673,0.0989,16500,0.0,0.0,1.0,,,,,,True,54.8496,False
+Players with high share of shots that are threes tend to have less blocks per 40 next year than others who are equal now,player,threes,blk,-0.0731,-0.0655,31209,0.0,0.0,1.0,,,,,,True,54.6442,False
+Players with high three-point percentage tend to have less turnovers per 40 next year than others who are equal now,player,fg3,tov,-0.064,-0.0857,17833,0.0,0.0,1.0,,,,,,True,54.461,False
+Players with high offensive rebounds per 40 tend to have less share of shots that are threes next year than others who are equal now,player,orb,threes,-0.0699,-0.0631,31209,0.0,0.0,1.0,,,,,,True,54.3639,False
+Players with high free throw percentage tend to have less turnovers per 40 next year than others who are equal now,player,ft,tov,-0.0781,-0.0626,22642,0.0,0.0,1.0,,,,,,True,54.2982,False
+"Through mid-January, teams high in turnovers forced go on to be better than they look",early,forced,net,0.0623,0.0939,7285,0.0001,0.0,1.0,,,,,,True,54.2677,False
+Players with high points per 40 minutes tend to have more free throw percentage next year than others who are equal now,player,pts,ft,0.1059,0.0616,20269,0.0,0.0,1.0,,,,,,True,54.1881,False
+Players with high share of shots that are threes tend to have less assists per 40 next year than others who are equal now,player,threes,ast,-0.0604,-0.095,31209,0.0,0.0,1.0,,,,,,True,54.046,False
+Players with high three-point percentage tend to have more minutes per game next year than others who are equal now,player,fg3,mpg,0.0873,0.0603,17833,0.0,0.0,1.0,,,,,,True,54.0388,False
+Players with high offensive rebounds per 40 tend to have more defensive rebounds per 40 next year than others who are equal now,player,orb,drb,0.215,0.2079,31209,0.0,0.0,1.0,,,,,,True,53.2556,False
+Share of baskets assisted has gone steadily down for the average D1 team,drift,assisted,the average D1 team,-0.9273,-0.7818,21,0.0,0.0039,0.7581,,,,-3.833,5.3459,True,51.2892,False
+Players with high defensive rebounds per 40 tend to have more offensive rebounds per 40 next year than others who are equal now,player,drb,orb,0.1732,0.1662,31209,0.0,0.0,1.0,,,,,,True,48.3923,False
+Top scorer's share of points has gone steadily down for the average D1 team,drift,star,the average D1 team,-0.9152,-0.7818,21,0.0001,0.0039,0.6152,,,,-0.7077,2.5813,True,39.646,False
+Players with high points per 40 minutes tend to have more share of plays used next year than others who are equal now,player,pts,usg,0.1496,0.0837,31209,0.0,0.0,1.0,,,,,,True,38.7647,False
+"In March, teams higher in minutes from returning players win less than their rating says",march,returning,won,-0.0276,-0.0491,1257,0.4801,0.2307,0.8,-2.1873,-5.3846,1.028,,,False,0.0,True
+"In March, teams higher in pace win less than their rating says",march,pace,won,-0.0199,-0.0109,1321,0.5949,0.7902,0.8,-0.9443,-4.0633,2.182,,,False,0.0,True
+"In March, teams higher in top scorer's share of points win less than their rating says",march,star,won,-0.0087,-0.0361,1321,0.8155,0.3781,0.8,-1.2022,-4.3268,1.9319,,,False,0.0,True
+"In March, teams higher in turnover rate win less than their rating says",march,tov,won,-0.0104,0.0207,1321,0.7803,0.6128,0.6,0.0928,-3.182,3.3668,,,False,0.0,True
+"In March, teams higher in free throw percentage win less than their rating says",march,ft,won,-0.0019,0.0269,1321,0.9595,0.5112,0.4,0.5649,-2.5668,3.6923,,,False,0.0,True
+"In March, teams higher in lean toward offense over defense win less than their rating says",march,tilt,won,-0.0054,0.0365,1321,0.8851,0.3725,0.6,0.8117,-2.3517,3.9686,,,False,0.0,True
+"In March, teams higher in share of shots that are threes win more than their rating says",march,threes,won,0.013,-0.0392,1321,0.7269,0.3384,0.4,-0.6123,-3.7097,2.4897,,,False,0.0,True
+"In March, teams higher in bench share of minutes win more than their rating says",march,bench,won,0.0133,-0.0531,1321,0.7214,0.1946,0.4,-1.0471,-4.22,2.1342,,,False,0.0,True
+"In March, teams higher in offensive rebound rate win more than their rating says",march,orb,won,0.0479,0.0311,1321,0.1989,0.4479,0.8,2.3825,-0.8952,5.6397,,,False,0.0,True
+"In March, teams higher in how up-and-down it is from game to game win less than their rating says",march,swing,won,-0.043,-0.0032,1321,0.2493,0.9383,0.6,-1.4682,-4.5937,1.6688,,,False,0.0,True
+"In March, teams higher in how hot it is over the last 10 games win less than their rating says",march,form,won,-0.0445,0.0134,1321,0.233,0.743,0.4,-1.0574,-4.186,2.0796,,,False,0.0,True
