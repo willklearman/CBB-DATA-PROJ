@@ -2,7 +2,8 @@
  "next": {},
  "looked": [
   "teams",
-  "players"
+  "players",
+  "games"
  ],
  "liked": [
   {
@@ -10,6 +11,13 @@
    "area": "teams",
    "title": "Illinois is off to the best start since 2006",
    "cool": 90.4,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "chain:2027:12:356",
+   "area": "games",
+   "title": "By this logic, Canisius is better than Illinois",
+   "cool": 89.0,
    "since": "2026-12-27"
   },
   {
@@ -21,9 +29,30 @@
   },
   {
    "id": "big night:2027:401919766:5239571",
-   "area": "players",
+   "area": "games",
    "title": "Braden Frager just had the 3rd-best game of the season",
    "cool": 86.8,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "upset:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State had no business beating Wichita State",
+   "cool": 86.3,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "comeback:2027:401922518",
+   "area": "games",
+   "title": "Northern Iowa was down 18 and won",
+   "cool": 85.4,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "wild game:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State and Wichita State traded the lead 21 times",
+   "cool": 81.6,
    "since": "2026-12-27"
   },
   {
