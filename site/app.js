@@ -55,20 +55,21 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
  b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:t.title,url})}catch{}return}
   try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch{prompt('Copy this link:',url)}setTimeout(()=>b.textContent='Copy link',2500)};return b}
 
-// ---- comments: kept in a small free Firebase database. comments.rules says what's allowed in.
+// ---- comments: one line until someone taps it, and the two newest until someone asks for all of them.
+// Kept in a small free Firebase database. comments.rules says what's allowed in.
 function comments({date:day}){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/databases/(default)/documents`,post=(what,body)=>fetch(`https://firestore.googleapis.com/v1/${db}:${what}`,{method:'POST',body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;return r.json()});
- const list=el('ul',{className:'said'}),empty=el('p',{className:'note'},'Loading comments…'),say=el('p',{className:'note',role:'status'}),send=el('button',{type:'submit',className:'main'},'Post');
- const num=el('span',{className:'c-count'}),count=n=>{total+=n;num.textContent=total||''};let total=0;
+ const list=el('ul',{className:'said'}),empty=el('p',{className:'note',hidden:true}),say=el('p',{className:'note',role:'status'}),send=el('button',{type:'submit',className:'main'},'Post');
+ const num=el('span',{className:'c-count'}),SHOW=2,rest=el('button',{type:'button',className:'quiet',hidden:true,onclick:()=>{list.classList.add('all');rest.hidden=true}}),count=n=>{total+=n;num.textContent=total||'';rest.textContent=`Show all ${total}`;rest.hidden=total<=SHOW||list.classList.contains('all')};let total=0;
  const add=(name,text,at,first)=>{const li=el('li',{},el('i',{ariaHidden:'true'},name[0].toUpperCase()),el('div',{},el('b',{},name),el('time',{},at.toLocaleDateString('en-US',{month:'short',day:'numeric'})),el('p',{},text)));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
- const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (stays private)',ariaLabel:'Email, only Will sees this',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',placeholder:'What do you think?',ariaLabel:'Your comment on this trend',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.email||''}catch{}
+ const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (stays private)',ariaLabel:'Email, only Will sees this',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',rows:1,placeholder:'Add a comment',onfocus:()=>form.classList.add('open'),ariaLabel:'Your comment on this trend',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.email||''}catch{}
  const form=el('form',{onsubmit:async e=>{e.preventDefault();const n=name.value.trim(),t=text.value.trim(),m=email.value.trim();if(!n||!t||!m||trap.value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){say.textContent='That email doesn’t look right.';return}
   if(/https?:\/\/|www\./i.test(n+' '+t)){say.textContent='Links aren’t allowed. Take it out and try again.';return}
   send.disabled=true;say.textContent='';try{const f=v=>({stringValue:v});const id=crypto.randomUUID(),doc=(where,fields)=>({update:{name:`${db}/${where}/${id}`,fields},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}),c=doc('comments',{day:f(day),name:f(n),text:f(t)});
    // the email goes in its own private folder. If the database rules are still the old ones, post without it.
-   await post('commit',{writes:[c,doc('emails',{email:f(m)})]}).catch(()=>post('commit',{writes:[c]}));add(n,t,new Date(),true);text.value='';say.textContent='Posted.';try{localStorage.name=n;localStorage.email=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
+   await post('commit',{writes:[c,doc('emails',{email:f(m)})]}).catch(()=>post('commit',{writes:[c]}));add(n,t,new Date(),true);text.value='';form.classList.remove('open');say.textContent='Posted.';try{localStorage.name=n;localStorage.email=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
   el('div',{className:'write'},text,el('div',{className:'who'},name,email,send)),trap,say);
- post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:day}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)empty.textContent='Nobody’s said anything about this one yet. Go first.'}).catch(()=>empty.textContent='Comments didn’t load.');
- const box=sec('',form,empty,list);box.id='comments';box.firstChild.replaceChildren(el('h2',{},'Comments on this trend',num),el('p',{className:'note about-this'},short(day)));return box}
+ post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:day}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)text.placeholder='Be the first to comment'}).catch(()=>{empty.hidden=false;empty.textContent='Comments didn’t load.'});
+ const box=sec('',form,empty,list,rest);box.id='comments';box.firstChild.replaceChildren(el('h2',{},'Comments on this trend',num),el('p',{className:'note about-this'},short(day)));return box}
 
 // ---- pages
 const mini=d=>{const box=el('div',{className:'mini'});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,true))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
@@ -98,16 +99,20 @@ function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot 
 {const m=$('menu');$('menu-open').onclick=()=>m.showModal();m.onclick=e=>{if(e.target===m||e.target.closest('.shut,a'))m.close()}}
 addEventListener('hashchange',route);route();
 }
-// The newsletter sign-up. It drops down once the hippo lands. "Not now" puts it away for a day, and the Newsletter button
-// at the top brings it back. Signing up makes it say thanks and hides all of it for good. Set NEWSLETTER to false to hide it.
+// The newsletter sign-up. It jumps out every time the site is opened or reloaded, right after the hippo lands. "Not now"
+// puts it away, and the Newsletter button at the top brings it back. Signing up makes it say thanks and hides all of it for good. Set NEWSLETTER to false to hide it.
 const NEWSLETTER=true;
 (()=>{const f=document.getElementById('join');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('.go'),box=f.querySelector('input'),get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
  const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||location.hash.startsWith('#card'))return joined();
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
- const open=()=>{if(!f.hidden)return;f.hidden=false;slide(0,f.offsetHeight)},close=()=>slide(f.offsetHeight,0,()=>f.hidden=true);
- if(Date.now()-(get('later')||0)>864e5)window.hippo?window.hippo.then(open):calm&&open();
+ // Drops past where it belongs, bounces back, and the words and the button pop in behind it
+ const open=()=>{if(!f.hidden)return;f.hidden=false;if(calm)return;const h=f.offsetHeight;f.style.overflow='hidden';
+  f.animate([{height:'0px',easing:'cubic-bezier(.2,.7,.3,1)'},{height:h*1.16+'px',offset:.42,easing:'ease-in-out'},{height:h*.95+'px',offset:.64,easing:'ease-in-out'},{height:h*1.03+'px',offset:.82,easing:'ease-in-out'},{height:h+'px'}],{duration:900}).finished.catch(()=>{}).then(()=>f.style.overflow='');
+  [...f.querySelectorAll('label b,label span,.ask,.later')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(-34px) scale(.92)'},{opacity:1,transform:'translateY(5px) scale(1.02)',offset:.65},{opacity:1,transform:'none'}],{duration:520,delay:180+i*90,easing:'ease-out',fill:'backwards'}));
+  b.animate([{transform:'none'},{transform:`scale(${innerWidth<600?1.05:1.12}) rotate(${innerWidth<600?-1:-2}deg)`},{transform:'scale(.97) rotate(.5deg)'},{transform:'none'}],{duration:520,delay:1150,easing:'ease-in-out'})},close=()=>slide(f.offsetHeight,0,()=>f.hidden=true);
+ window.hippo?window.hippo.then(open):calm&&!document.referrer.startsWith(location.origin+'/')&&open();
  window.openJoin=()=>{scrollTo({top:0,behavior:calm?'auto':'smooth'});open();box.focus({preventScroll:true})};
- f.querySelector('.later').onclick=()=>{set('later',Date.now());close()};
+ f.querySelector('.later').onclick=close;
  f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))try{ok=(await fetch(`https://firestore.googleapis.com/v1/${db}:commit`,{method:'POST',body:JSON.stringify({writes:[{update:{name:`${db}/subscribers/${crypto.randomUUID()}`,fields:{email:{stringValue:email}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})})).ok}catch(e){}
   b.disabled=false;say.hidden=false;say.textContent=ok?'You’re in. The next one lands around 7 AM Eastern.':'That didn’t go through. Check your email address and try again.';
