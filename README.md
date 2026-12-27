@@ -12,7 +12,7 @@ Behind it is every Division I men's basketball game ESPN has data for, 2005-06 t
 | `python 04_find_trends.py` | The big scan: tests 1,300+ possible trends, then keeps only the ones that show up again in seasons it hasn't seen. Results in `trends/ideas.csv`. Add `--scramble` to check it finds nothing in shuffled data. |
 | `python 05_trend_of_the_day.py` | Researches, picks and publishes the trend of the day. No AI, so it's free. Add `--list` to see today's candidates, or `--research` for a round of research. |
 | `mathsteps.py` | Writes the step-by-step math on the data page, and checks every line by doing the arithmetic again. |
-| `plain.py` | The words on every graph: a plain label, the exact meaning in small print, and a line on how to read it. Change a label here and it changes on every graph, old ones too. |
+| `plain.py` | The words on every graph: a plain label that says what the number is, and the exact meaning in small print. Change a label here and it changes on every graph, old ones too. |
 | `python 06_build_site.py` | Builds the website into `_site/`, with a page and a share picture for every trend. |
 | `python 07_newsletter.py` | Emails the trend of the day to the newsletter through Resend. Needs `RESEND_API_KEY` and `FIREBASE_KEY` in the repository secrets. Add `--draft` to save a draft and send nothing. |
 | `lab.py` | The deeper trends: shot quality, runs, shot clock, rule breakers, title odds and more. Run it by itself once a year to refresh `trends/history.parquet`. |
@@ -61,7 +61,7 @@ Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse
 
 ## How a trend gets picked
 `.github/workflows/research.yml` runs all day on GitHub, for free:
-- **10 AM to 6 PM:** five rounds of research, each in a different area (teams, players, shots, styles, big trends). What the bot likes goes in `trends/notebook.json`.
+- **9 AM to 7 PM:** six rounds of research, each in a different area (games, teams, players, shots, styles, big trends). What the bot likes goes in `trends/notebook.json`.
 - **9 PM:** it checks its list again, picks a favorite for tomorrow, and starts over. The ones it liked but didn't pick go into the next day's batch.
 - **Morning:** the favorite is worked out again with last night's games. If it stopped being true, the runner-up goes instead.
 
@@ -70,7 +70,7 @@ Trends are about this season's teams and players. Past seasons are only used for
 ## Daily website update
 `.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database, publishes the trend picked the night before, and updates the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
 
-To choose a day's trend by hand, put its date and id in `trends/picks.json` (`python 05_trend_of_the_day.py --list` shows the ids). If that trend stops being true, the bot's own pick goes instead.
+To choose a day's trend by hand, put its date and id in `trends/picks.json`, like `{"2026-12-28": {"id": "the id"}}`, with `"graphs": 1` to skip any second graph (`python 05_trend_of_the_day.py --list` shows the ids). If that trend stops being true, the bot's own pick goes instead.
 
 ## Posts on X
 `08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.

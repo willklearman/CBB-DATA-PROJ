@@ -1,4 +1,4 @@
-"""Post today's stat on X, with just its graph (or both, on days with two), through Buffer (buffer.com, free plan).
+"""Post today's stat on X, with just its graph (or both in one picture, on days with two), through Buffer (buffer.com, free plan).
 
 python 08_tweet.py          set today's post for 7 AM Eastern (or a couple of minutes from now if it's past 7)
 python 08_tweet.py --draft  save the newest trend as a draft in Buffer, but post nothing
@@ -75,7 +75,7 @@ def main(draft=False, now=None):
     if not file.exists():
         return print("No trend for today, so no post.")
     trend = json.loads(file.read_text())
-    pictures = [n for n in (f"{day}-graph.png", f"{day}-graph2.png") if (DAYS / n).exists()] or [n for n in (f"{day}.png",) if (DAYS / n).exists()]
+    pictures = [n for n in (f"{day}-both.png", f"{day}-graph.png", f"{day}.png") if (DAYS / n).exists()][:1]
     post = {"channelId": x_account(), "text": words(trend, day), "schedulingType": "automatic", "needsApproval": False,
             "assets": [{"image": {"url": f"{SITE}data/trends/{n}"}} for n in pictures]}
     if draft:

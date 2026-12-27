@@ -2,7 +2,7 @@
 // Plays every time the site is opened or reloaded, but not when someone clicks from one page of it to another, and never
 // for people who ask for less motion. Tap or press a key to skip. `hippo` tells the newsletter sign-up when it's over.
 (()=>{const inside=document.referrer.startsWith(location.origin+'/')&&performance.getEntriesByType('navigation')[0]?.type==='navigate';
- if(inside||/^#(card|graph)/.test(location.hash)||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
+ if(inside||/^#(card|graph|both)/.test(location.hash)||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
  let done;window.hippo=new Promise(ok=>done=ok);
  const box=document.createElement('div');box.className='intro';box.setAttribute('aria-hidden','true');
  // The same drawing as mark.svg, in two layers: the head moves, the jaw stays put, and the ball is free to drop.

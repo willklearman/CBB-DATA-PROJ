@@ -4,7 +4,7 @@ name: Research
 on:
   schedule:
     # One round for each area. If GitHub skips one, the next round takes over what it missed.
-    - {cron: "13 10,12,14,16,18 * * *", timezone: America/New_York}
+    - {cron: "13 9,11,13,15,17,19 * * *", timezone: America/New_York}
     # The pick is never made before 9. The later ones are backups, and stop right away if it's already made.
     - {cron: "4 21 * * *", timezone: America/New_York}
     - {cron: "34 21 * * *", timezone: America/New_York}

@@ -3,15 +3,16 @@
 const COMMENTS='cbbproj-76bec';   // Firebase project id. Empty = no comment box.
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.flat().filter(x=>x!=null));return e};
 const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),date=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
-const long=d=>date(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),short=d=>date(d,{month:'long',day:'numeric',year:'numeric'}),brief=d=>date(d,{weekday:'short',month:'short',day:'numeric'});let job=0;
+const short=d=>date(d,{month:'long',day:'numeric',year:'numeric'}),day=d=>date(d,{weekday:'long',month:'long',day:'numeric'}),plainDay=d=>date(d,{month:'long',day:'numeric'});let job=0;
 const nb=s=>s.split(/(\S*\w-\w\S*)/).map((x,i)=>i%2&&x.length<18?el('span',{className:'nb'},x):x); // keep "5-point" on one line
 const linked=s=>s.split(/(https?:\/\/\S+)/).flatMap((x,i)=>i%2?[el('a',{href:x},'see it here')]:nb(x));
 const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$('main').replaceChildren(...main.filter(x=>x!=null))};
 
 // Every section on the site: its name, then what's in it
 const sec=(name,...k)=>el('section',{className:'sec'},el('h2',{},name),...k);
-// A graph with a line on how to read it. A stat that makes two points gets two graphs.
-const graph=(c,title,again)=>el('div',{className:'chart'+(again?' again':'')},again?el('h2',{},title):null,c.read?el('p',{className:'read'},nb(c.read)):null,chart(c,title)),graphs=t=>[graph(t.chart,t.title),...(t.more||[]).map(m=>graph(m.chart,m.title,true))];
+// Today's graph fills whatever is left of the first screen. A stat that makes two points gets two graphs.
+const fill=top=>{const phone=innerWidth<600;return Math.round(Math.max(phone?380:420,Math.min(phone?540:700,innerHeight-top-(phone?14:26))))};
+const graph=(c,title,again)=>el('div',{className:'chart'+(again?' again':'')},again?el('h2',{},title):null,c.read?el('p',{className:'read'},nb(c.read)):null,chart(c,title,false,again?null:fill));
 
 // ---- the data page: a walk from the raw games to today's finding
 // What we did, then the math with the real numbers, then the answer, then the chart it all adds up to.
@@ -56,44 +57,49 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
 
 // ---- comments: one line until someone taps it, and the two newest until someone asks for all of them.
 // Kept in a small free Firebase database. comments.rules says what's allowed in.
-function comments({date:day}){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/databases/(default)/documents`,post=(what,body)=>fetch(`https://firestore.googleapis.com/v1/${db}:${what}`,{method:'POST',body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;return r.json()});
+function comments({date:on}){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/databases/(default)/documents`,post=(what,body)=>fetch(`https://firestore.googleapis.com/v1/${db}:${what}`,{method:'POST',body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;return r.json()});
  const list=el('ul',{className:'said'}),empty=el('p',{className:'note',hidden:true}),say=el('p',{className:'note',role:'status'}),send=el('button',{type:'submit',className:'main'},'Post');
  const num=el('span',{className:'c-count'}),SHOW=2,rest=el('button',{type:'button',className:'quiet',hidden:true,onclick:()=>{list.classList.add('all');rest.hidden=true}}),count=n=>{total+=n;num.textContent=total||'';rest.textContent=`Show all ${total}`;rest.hidden=total<=SHOW||list.classList.contains('all')};let total=0;
  const add=(name,text,at,first)=>{const li=el('li',{},el('b',{},name),el('time',{},at.toLocaleDateString('en-US',{month:'short',day:'numeric'})),el('p',{},text));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
  const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (stays private)',ariaLabel:'Email, only Will sees this',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',rows:1,placeholder:'Add a comment',onfocus:()=>form.classList.add('open'),ariaLabel:'Your comment on this stat',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.email||''}catch{}
  const form=el('form',{onsubmit:async e=>{e.preventDefault();const n=name.value.trim(),t=text.value.trim(),m=email.value.trim();if(!n||!t||!m||trap.value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){say.textContent='That email doesn’t look right.';return}
   if(/https?:\/\/|www\./i.test(n+' '+t)){say.textContent='Links aren’t allowed. Take it out and try again.';return}
-  send.disabled=true;say.textContent='';try{const f=v=>({stringValue:v});const id=crypto.randomUUID(),doc=(where,fields)=>({update:{name:`${db}/${where}/${id}`,fields},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}),c=doc('comments',{day:f(day),name:f(n),text:f(t)});
+  send.disabled=true;say.textContent='';try{const f=v=>({stringValue:v});const id=crypto.randomUUID(),doc=(where,fields)=>({update:{name:`${db}/${where}/${id}`,fields},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}),c=doc('comments',{day:f(on),name:f(n),text:f(t)});
    // the email goes in its own private folder. If the database rules are still the old ones, post without it.
    await post('commit',{writes:[c,doc('emails',{email:f(m)})]}).catch(()=>post('commit',{writes:[c]}));add(n,t,new Date(),true);text.value='';form.classList.remove('open');say.textContent='Posted.';try{localStorage.name=n;localStorage.email=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
   el('div',{className:'write'},text,el('div',{className:'who'},name,email,send)),trap,say);
- post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:day}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)text.placeholder='Be the first to comment'}).catch(()=>{empty.hidden=false;empty.textContent='Comments didn’t load.'});
- const box=el('section',{className:'sec',id:'comments'},el('h2',{},'Comments on this stat',num),el('p',{className:'note about-this'},short(day)),form,empty,list,rest);return box}
+ post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:on}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)text.placeholder='Be the first to comment'}).catch(()=>{empty.hidden=false;empty.textContent='Comments didn’t load.'});
+ const box=el('section',{className:'sec',id:'comments'},el('h2',{},`Comments on the ${plainDay(on)} stat`,num),form,empty,list,rest);return box}
 
 // ---- pages
-const mini=d=>{const box=el('div',{className:'mini'});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,true))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
-const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},el('span',{},long(d.date)),el('h3',{},nb(d.title)),mini(d))));
+const mini=(d,tall)=>{const box=el('div',{className:'mini',style:`height:${tall}px`});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,tall))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
+const wall=(days,tall=250)=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},el('span',{},day(d.date)),el('h3',{},nb(d.title)),mini(d,tall))));
 // Past stats, 12 at a time. Remembers how far you got, so going back lands in the same place.
 const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=el('div',{}),more=el('button',{type:'button',onclick:()=>{const at=n;n+=12;try{sessionStorage.seen=n}catch(e){}paint();box.querySelectorAll('.wall a')[at]?.focus({preventScroll:true})}},'Show more'),
  paint=()=>{box.replaceChildren(wall(days.slice(0,n)));if(n<days.length)box.append(el('p',{className:'more'},more))};paint();return box};
-async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph2?)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
+async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph2?|both)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
  if(kind==='about'){document.title='About · Hoopothesis';show([$('about').content.cloneNode(true)],[$('used').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
  try{const all=await js('index.json');if(me!==job)return;
-  if(kind==='past'){document.title='Past stats · Hoopothesis';return show([el('h1',{},'Past stats'),el('p',{className:'say'},'There’s one for every day, newest first.')],[pages([...all].reverse())])}
+  if(kind==='past'){document.title='Past stats · Hoopothesis';return show([el('h1',{},'Past stats')],[pages([...all].reverse())])}
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
-  const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`,step=(j,text)=>all[j]?el('a',{href:go(j)},text):null;
-  const steps=[step(i-1,'← '+brief(all[i-1]?.date)),step(i+1,brief(all[i+1]?.date)+' →')].filter(Boolean),turn=el('nav',{},steps);turn.setAttribute('aria-label','Other days');
-  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},long(t.date)),steps.length?turn:null),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))],
-   next=el('div',{className:'next'},el('p',{},...(last?[el('b',{},'That’s today’s stat.'),' There’s a new one every morning around 7 Eastern.']:[el('b',{},`That was the stat for ${date(t.date,{month:'long',day:'numeric'})}.`),' There’s a new one every morning.'])),last?el('button',{type:'button',className:'quiet news',onclick:()=>openJoin()},'Get it by email'):el('a',{href:'#'},'See today’s'));
-  if(kind==='data')return show(head,[didOf(t),mathOf(t),answerOf(t),rowsOf(t),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
-  // Just the graph, for the picture in the daily post on X. Short charts get blown up to fill it.
-  if(kind.startsWith('graph')){const c=kind==='graph'?t.chart:t.more[0].chart;document.body.className='card graph';const p=el('div',{className:'panel'},chart(c,t.title));show([p]);return requestAnimationFrame(function go(){const s=p.querySelector('svg');if(!s)return requestAnimationFrame(go);const tall=()=>+p.querySelector('svg').getAttribute('height')+(p.querySelector('.key')?.offsetHeight||0),z=Math.min(1.8,Math.max(1.35,612/tall()));p.style.zoom=z;setTimeout(()=>{const s=p.querySelector('svg'),over=tall()-612/z;if(over>0){s.style.height=s.getAttribute('height')-over+'px';s.style.width='100%'}document.body.dataset.ready=1},300)})}
+  const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`;
+  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},day(t.date))),el('h1',{},nb(t.title))],text=el('p',{className:'say'},nb(t.text)),
+   next=el('div',{className:'next'},el('p',{},last?'New stat every morning around 7 Eastern.':`This was the ${plainDay(t.date)} stat. There’s a new one every morning.`),last?el('button',{type:'button',className:'quiet news',onclick:()=>openJoin()},'Get it by email'):el('a',{href:'#'},'See today’s'));
+  if(kind==='data')return show([...head,text],[didOf(t),mathOf(t),answerOf(t),rowsOf(t),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
+  // Just the graph, for the daily post on X, blown up to fill the picture. A day with two gets both in one tall picture (#both),
+  // because X trims the sides off pictures that sit next to each other.
+  if(/^(graph2?|both)$/.test(kind)){const cs=kind==='both'?[t.chart,t.more[0].chart]:[kind==='graph'?t.chart:t.more[0].chart],room=kind==='both'?1350:612;document.body.className='card graph '+kind;
+   const ps=cs.map((c,i)=>el('div',{className:'panel'},i?el('h2',{},t.more[0].title):null,chart(c,t.title)));show(ps);return requestAnimationFrame(function go(){if(ps.some(p=>!p.querySelector('svg')))return requestAnimationFrame(go);
+    const svg=p=>p.querySelector('svg'),tall=p=>+svg(p).getAttribute('height')+[...p.querySelectorAll('h2,.key')].reduce((n,e)=>n+e.offsetHeight,0);
+    const all=()=>ps.reduce((n,p)=>n+tall(p),0),z=Math.min(1.8,Math.max(1.35,room/all())),big=ps.reduce((a,b)=>tall(b)>tall(a)?b:a);for(const p of ps)p.style.zoom=z;
+    setTimeout(()=>{const s=svg(big),over=all()-room/z;if(over>0){s.style.height=s.getAttribute('height')-over+'px';s.style.width='100%'}document.body.dataset.ready=1},300)})}
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?37:n>42?43:52}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
-  show([...head,...graphs(t),el('div',{className:'foot'},el('p',{className:'note'},nb(t.note||'')),el('p',{className:'row'},el('a',{className:'go',href:go(i,'data')},'How we got it'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save picture'):null)),next],
-   [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'The last few days'),el('a',{href:'#past'},'All past stats')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse())):null]);
+  // The headline, then the graph. Everything else comes after it.
+  show([...head,graph(t.chart,t.title),text,...(t.more||[]).map(m=>graph(m.chart,m.title,true)),el('div',{className:'foot'},el('p',{className:'row'},el('a',{className:'go',href:go(i,'data')},'How we got it'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save picture'):null),t.note?el('p',{className:'note'},nb(t.note)):null),next],
+   [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'The last few days'),el('a',{href:'#past'},'All past stats')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse(),180)):null]);
  }catch(e){if(me===job)show([el('p',{},'Today’s stat didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
@@ -106,7 +112,7 @@ addEventListener('hashchange',route);route();
 // all of it for good. Set NEWSLETTER to false to hide it.
 const NEWSLETTER=true,JOIN_AFTER=30;
 (()=>{const f=document.getElementById('join'),slim=document.getElementById('slim');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('.go'),box=f.querySelector('input'),get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
- const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||/^#(card|graph)/.test(location.hash))return joined();
+ const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||/^#(card|graph|both)/.test(location.hash))return joined();
  slim.hidden=false;new IntersectionObserver(([e])=>document.documentElement.classList.toggle('slim-on',e.isIntersecting)).observe(slim);  // one sign-up button at a time
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
  // Drops a little past where it belongs, then bounces back
