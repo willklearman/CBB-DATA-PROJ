@@ -12,9 +12,13 @@ const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$
 // What we did, then the math with the real numbers, then the answer, then the chart it all adds up to.
 const lineOf=([label,left,ans],big)=>el('p',{className:'eq'+(big?' big':'')},label?el('span',{className:'lab'},label):null,el('span',{},left+'\u00a0='),el('b',{},ans));
 const didOf=t=>el('section',{className:'did'},el('h2',{},'What we did'),el('ol',{},t.how.map(x=>el('li',{},el('p',{},linked(x))))));
-const mathOf=t=>{const m=(t.math||[]).filter(s=>!s.end);return m.length?el('section',{className:'steps'},el('div',{className:'head'},el('h2',{},'The math, with the real numbers')),el('ol',{},m.map(s=>el('li',{},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map((q,i)=>lineOf(q,s.eq.length<4||i===s.eq.length-1&&s.eq.length>4&&/All|Together/i.test(q[0]||'')))))))):null};
-const answerOf=t=>{const s=(t.math||[]).find(s=>s.end),last=s?.eq.at(-1)||(t.math||[]).flatMap(s=>s.eq).at(-1);if(!s||!last)return null;const n=el('strong',{},last[2]);countUp(n,last[2]);
- return el('section',{className:'answer'},el('div',{},el('p',{className:'say'},nb(s.say)),s.eq.length>1?el('div',{className:'eqs'},s.eq.slice(0,-1).map(q=>lineOf(q))):null),el('div',{className:'total'},last[0]?el('span',{},last[0]):null,n,el('em',{},last[1])))};
+// Splits the math into the steps and the last one, the answer. When the last step has no numbers of its own, the step before it joins in.
+const split=t=>{const m=t.math||[],steps=m.filter(s=>!s.end),end=m.find(s=>s.end);if(!end)return{steps};if(end.eq.length)return{steps,say:[end.say],eq:end.eq};
+ const p=steps.at(-1);return p?.eq.length===1?{steps:steps.slice(0,-1),say:[p.say,end.say],eq:p.eq}:{steps,say:[end.say],eq:p?.eq.slice(-1)||[]}};
+const total=/^(All|Together)/i;
+const mathOf=t=>{const{steps:m}=split(t);return m.length?el('section',{className:'steps'},el('h2',{},'The math'),el('ol',{},m.map(s=>el('li',{},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map((q,i)=>lineOf(q,s.eq.length<4||i===s.eq.length-1&&total.test(q[0]||'')))))))):null};
+const answerOf=t=>{const{say,eq=[]}=split(t),last=eq.at(-1);if(!last)return null;const n=el('strong',{},last[2]);countUp(n,last[2]);
+ return el('section',{className:'answer'},el('div',{},say.map(x=>el('p',{className:'say'},nb(x))),eq.length>1?el('div',{className:'eqs'},eq.slice(0,-1).map(q=>lineOf(q))):null),el('div',{className:'total'},last[0]&&!total.test(last[0])?el('span',{},last[0]):null,n,el('em',{},last[1])))};
 // The answer counts up when you scroll to it, and always lands on the exact text
 function countUp(node,text){const m=text.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const goal=+m[2].replace(/,/g,''),d=(m[2].split('.')[1]||'').length;
  new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();const t0=performance.now(),tick=now=>{const k=Math.min((now-t0)/900,1),v=goal*(1-(1-k)**3);node.textContent=k<1?m[1]+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+m[3]:text;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.6}).observe(node)}
@@ -66,17 +70,20 @@ function comments({date:day,title}){if(!COMMENTS)return null;const db=`projects/
 // ---- pages
 const mini=d=>{const box=el('div',{className:'mini'});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,true))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
 const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},mini(d),el('b',{},nb(d.title)),el('span',{},long(d.date)))));
+// Past trends, 12 at a time. Remembers how far you got, so going back lands in the same place.
+const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=el('div',{}),more=el('button',{type:'button',onclick:()=>{const at=n;n+=12;try{sessionStorage.seen=n}catch(e){}paint();box.querySelectorAll('.wall a')[at]?.focus({preventScroll:true})}},'Show more'),
+ paint=()=>{box.replaceChildren(wall(days.slice(0,n)));if(n<days.length)box.append(el('p',{className:'more'},more))};paint();return box};
 async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;if(h!=='#credits')scrollTo(0,0);
  if(kind==='about'){document.title='About · Hoopothesis';show([$('about-top').content.cloneNode(true)],[$('about').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
  try{const all=await js('index.json');if(me!==job)return;
-  if(kind==='past'){document.title='Past trends · Hoopothesis';return show([el('h1',{},'Every trend so far')],[wall([...all].reverse())])}
+  if(kind==='past'){document.title='Past trends · Hoopothesis';return show([el('h1',{},'Every trend so far')],[pages([...all].reverse())])}
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-t').textContent='Today';$('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const head=[el('p',{className:'day'},long(t.date)),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))];
-  if(kind==='data')return show(head,[didOf(t),mathOf(t),answerOf(t),el('section',{className:'adds-up'},el('h2',{},'Put it all together and you get this'),el('div',{className:'panel'+(t.chart.rows?' rows':'')},chart(t.chart,t.title)),t.note?el('p',{className:'note'},nb(t.note)):null,el('p',{className:'row'},el('a',{className:'go',href:last?'#':`t/${t.date}/`},'Back to the trend'))),
-   proofOf(t),rowsOf(t),el('p',{className:'note thru'},'Includes games through '+short(t.through)+'.')]);
+  if(kind==='data')return show(head,[didOf(t),mathOf(t),answerOf(t),el('section',{className:'adds-up'},el('h2',{},'Put it together'),el('div',{className:'panel'+(t.chart.rows?' rows':'')},chart(t.chart,t.title)),t.note?el('p',{className:'note'},nb(t.note)):null),
+   proofOf(t),rowsOf(t),el('div',{className:'end'},el('a',{className:'go',href:last?'#':`t/${t.date}/`},'Back to the trend'),el('p',{className:'note'},'Includes games through '+short(t.through)+'.'))]);
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?44:n>42?52:62}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   const n=t.title.length;show([el('div',{className:'lead'},head[0],el('h1',{className:n>58?'long':n>40?'mid':''},nb(t.title)),head[2]),
    el('div',{className:'panel'+(t.chart.rows?' rows':'')},chart(t.chart,t.title),el('div',{className:'foot'},el('p',{className:'note'},nb(t.note||'')),

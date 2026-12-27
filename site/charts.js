@@ -12,13 +12,13 @@ const logo=(id,x,y,z,c=0)=>{const e=s('image',{href:`logos/${id}.png`,x:x-z/2,y:
 const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 
 function draw(d,W,mini){
- if(mini&&d.rows)d={...d,rows:d.rows.slice(0,5)};
+ const TH=250;   // every thumbnail is this tall, so the past trends page lines up
  const small=W<560,rowed=d.type==='bars'||d.type==='pairs',svg=s('svg',{role:'img'}),marks=[];
  const T=(x,y,t,a={})=>{const e=s('text',{x,y,...a});e.textContent=t;svg.append(e);return e};
  const wide=t=>String(t).length*(small?7.2:8.1);
  if(d.type==='court'){
   // Half court seen from above, basket at the top. Feet to pixels: 50 wide, 34 deep.
-  const DEEP=33,k=Math.min(W/50,(mini?240:small?400:560)/DEEP),ox=(W-50*k)/2,H=Math.round(DEEP*k)+(mini?4:10),X=v=>ox+(v+25)*k,Y=v=>v*k+2,line={fill:'none',stroke:'#b9b3cc','stroke-width':1.5};
+  const DEEP=33,k=Math.min(W/50,(mini?240:small?400:560)/DEEP),ox=(W-50*k)/2,H=mini?TH:Math.round(DEEP*k)+10,X=v=>ox+(v+25)*k,Y=v=>v*k+2,line={fill:'none',stroke:'#b9b3cc','stroke-width':1.5};
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   const hoop=4.25,r3=22.146,cy=9.9;   // the corner lines are 21'8" out and meet the arc about 10 feet from the baseline
   svg.append(s('path',{...line,d:`M${X(-25)},${Y(0)}H${X(25)}V${Y(DEEP)}M${X(-25)},${Y(0)}V${Y(DEEP)}`}),s('path',{...line,d:`M${X(-6)},${Y(0)}V${Y(19)}H${X(6)}V${Y(0)}M${X(-6)},${Y(19)}A${6*k},${6*k} 0 0 0 ${X(6)},${Y(19)}`}),s('path',{...line,d:`M${X(-21.65)},${Y(0)}V${Y(cy)}A${r3*k},${r3*k} 0 0 0 ${X(21.65)},${Y(cy)}V${Y(0)}`}));
@@ -28,12 +28,12 @@ function draw(d,W,mini){
   return{svg,H,marks}}
  if(rowed){
   const pairs=d.type==='pairs',vals=d.rows.flatMap(r=>pairs?[r.a,r.b]:[r.v]),faces=!mini&&d.rows.some(r=>r.id),longest=Math.max(...d.rows.map(r=>wide(r.label)))+18+(faces?34:0),stack=small?longest>137:longest>W*.5;
-  const L=stack?6:longest,tw=k=>Math.max(...d.rows.map(r=>String(r[k]||'').length))*(small?7.4:8)+(small?8:12),R=pairs&&d.rows[0].ta?tw('ta')+tw('tb')+12:58,rh=stack?48:pairs?30:34,top=pairs?26:8,H=top+d.rows.length*rh+52;
+  const L=stack?6:longest,tw=k=>Math.max(...d.rows.map(r=>String(r[k]||'').length))*(small?7.4:8)+(small?8:12),R=pairs&&d.rows[0].ta?tw('ta')+tw('tb')+12:58,rh=stack?48:pairs?30:34,rows=mini?d.rows.slice(0,Math.floor(TH/rh)):d.rows,top=mini?(TH-rows.length*rh)/2:pairs?26:8,H=mini?TH:top+rows.length*rh+52,floor=mini?top+rows.length*rh+4:H-46;
   let lo=d.lo??Math.min(...vals,d.mid??0),hi=d.hi??Math.max(...vals,d.mid??0);const pad=(hi-lo)*.04;if(d.lo==null&&lo<(d.mid??0))lo-=(hi-lo)*.16;if(d.hi==null)hi+=pad;
   const X=v=>L+(v-lo)/(hi-lo)*(W-L-R),mid=d.mid??lo,f=v=>(d.plus&&v>0?'+':'')+v.toFixed(d.d??1).replace('-','−')+(d.unit||'');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
-  if(d.mid!=null&&!stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:top-4,y2:H-46,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'6 4':null}));
-  d.rows.forEach((r,i)=>{const y=top+i*rh+(stack?33:rh/2);
+  if(d.mid!=null&&!stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:top-4,y2:floor,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'6 4':null}));
+  rows.forEach((r,i)=>{const y=top+i*rh+(stack?33:rh/2);
    if(d.mid!=null&&stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:y-12,y2:y+12,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'5 4':null}));
    T(stack?(r.id&&faces?30:0):L-12-(faces?34:0),stack?y-17:y+4.5,r.label,{'text-anchor':stack?'start':'end',class:'b',style:'font-weight:400'});if(r.id&&faces)svg.append(logo(r.id,stack?12:L-26,stack?y-22:y,stack?22:26));
    if(pairs){svg.append(s('line',{x1:X(r.a),x2:X(r.b),y1:y,y2:y,stroke:C(r.a>=r.b?1:2),'stroke-opacity':.35,'stroke-width':7}));
@@ -43,9 +43,9 @@ function draw(d,W,mini){
    else{const a=X(Math.min(mid,r.v)),b=X(Math.max(mid,r.v)),w=Math.max(b-a,2),q=Math.min(4,w);const right=r.v>=mid,p=right?`M${a},${y-9}h${w-q}q${q},0 ${q},${q}v${18-2*q}q0,${q} ${-q},${q}h${-(w-q)}z`:`M${b},${y-9}h${-(w-q)}q${-q},0 ${-q},${q}v${18-2*q}q0,${q} ${q},${q}h${w-q}z`;
     svg.append(s('path',{d:p,fill:C(r.hi?1:0)}));T(right?b+7:a-7,y+4.5,f(r.v),{'text-anchor':right?'start':'end',class:'b'});marks.push({x:(a+b)/2,y,row:rh/2,t:`${r.label}: ${f(r.v)}`})}});
   const cap=d.xlabel||'',cut=wide(cap)>W-20?cap.lastIndexOf(' ',Math.ceil(cap.length/2)+4):-1,cx=wide(cap)>W-L-R?W/2:L+(W-L-R)/2;
-  (cut>0?[cap.slice(0,cut),cap.slice(cut+1)]:[cap]).forEach((t,i,a)=>T(cx,H-10-(a.length-1-i)*16,t,{'text-anchor':'middle'}));
+  if(!mini)(cut>0?[cap.slice(0,cut),cap.slice(cut+1)]:[cap]).forEach((t,i,a)=>T(cx,H-10-(a.length-1-i)*16,t,{'text-anchor':'middle'}));
   return{svg,H,marks}}
- const H=mini?250:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?50:54,fold=t=>{if(!t||mini||t.length*6.7<=W-8)return[t||''];const c=t.lastIndexOf(' ',Math.ceil(t.length/2)+4);return[t.slice(0,c),t.slice(c+1)]},yl=fold(d.y.label),xl=fold(d.x.season?'Season (’27 means 2026-27)':d.x.label),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=14+16*yl.length,bot=28+16*xl.length;
+ const H=mini?TH:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?50:54,fold=t=>{if(!t||mini||t.length*6.7<=W-8)return[t||''];const c=t.lastIndexOf(' ',Math.ceil(t.length/2)+4);return[t.slice(0,c),t.slice(c+1)]},yl=fold(d.y.label),xl=fold(d.x.season?'Season (’27 means 2026-27)':d.x.label),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=mini?14:14+16*yl.length,bot=mini?28:28+16*xl.length;
  let xs=d.x;if(xs.season){const a=(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0]);xs={...xs,lo:Math.min(...a)-.6,hi:Math.max(...a)+.6}}
  const X=v=>L+(v-xs.lo)/(xs.hi-xs.lo)*(W-L-R),Y=v=>H-bot-(v-d.y.lo)/(d.y.hi-d.y.lo)*(H-bot-top);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
@@ -62,11 +62,13 @@ function draw(d,W,mini){
  if(d.type==='dots'){
   const stars=d.points.filter(p=>p[3]===1),faces=d.points.some(p=>p[6]),rank=p=>(p[3]===1?6:p[6]?4:p[3])+(p[4]?.5:0),P=[...d.points].sort((a,b)=>rank(a)-rank(b)),many=P.length>150,big=p=>p[4]&&p[3]===1&&stars.length<4;
   if(stars.length===1&&!stars[0][6]){const q=stars[0],cx=X(q[0]),cy=Y(q[1]);svg.append(s('path',{class:'rays',d:[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return`M${cx+14*c},${cy+14*n}L${cx+21*c},${cy+21*n}`}).join(''),stroke:'#1a1433','stroke-width':3.5,'stroke-linecap':'round'}));boxes.push({x:cx-20,y:cy-20,w:40,h:40})}
+  // Logos that would sit on top of each other turn back into dots (point at one and it still says the team)
+  const size=p=>big(p)?(mini?26:small?38:48):mini?15:small?21:28,placed=[],shown=new Set();for(const p of [...P].reverse()){if(!p[6])continue;const x=X(p[0]),y=Y(p[1]),z=size(p);if(p[3]===0&&placed.some(o=>Math.hypot(o.x-x,o.y-y)<(o.z+z)*.42))continue;shown.add(p);placed.push({x,y,z})}
   for(const p of P){const g=p[3]===0,x=X(p[0]),y=Y(p[1]);let r=g?(many||faces?3.6:4.6):p[4]?8:6;
-   if(p[6]){const z=big(p)?(mini?26:small?38:48):mini?15:small?21:28;r=z/2;if(big(p))svg.append(s('circle',{cx:x,cy:y,r:r+(mini?3:5),fill:'#fff',stroke:C(1),'stroke-width':mini?2:3.5}));svg.append(logo(p[6],x,y,z,p[3]));if(big(p))r+=5}
+   if(shown.has(p)){const z=size(p);r=z/2;if(big(p))svg.append(s('circle',{cx:x,cy:y,r:r+(mini?3:5),fill:'#fff',stroke:C(1),'stroke-width':mini?2:3.5}));svg.append(logo(p[6],x,y,z,p[3]));if(big(p))r+=5}
    else svg.append(s('circle',{cx:x,cy:y,r,fill:C(p[3]),'fill-opacity':g?(faces?.35:.6):1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));
-   if(!g||p[6])boxes.push({x:x-r,y:y-r,w:2*r,h:2*r});marks.push({x,y,t:xs.season&&!p[6]?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g&&!p[6]?1:0})}
-  for(const p of [...P].reverse().filter(p=>p[4]&&!mini))label(X(p[0]),Y(p[1]),p[5]||p[2],p[6]?(big(p)?(small?28:34):small?14:18):stars.length===1&&p[3]===1?26:11);
+   if(!g||shown.has(p))boxes.push({x:x-r,y:y-r,w:2*r,h:2*r});marks.push({x,y,t:xs.season&&!p[6]?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g&&!p[6]?1:0})}
+  for(const p of [...P].reverse().filter(p=>p[4]&&!mini&&(!p[6]||shown.has(p))))label(X(p[0]),Y(p[1]),p[5]||p[2],p[6]?(big(p)?(small?28:34):small?14:18):stars.length===1&&p[3]===1?26:11);
  }else{
   const endY=[],starts=[];for(const q of [...d.series].sort((a,b)=>(a.color===1?3:a.color)-(b.color===1?3:b.color))){
    let run=[],runs=[run],last=null;for(const p of q.pts){if(xs.season&&last!=null&&p[0]-last>1){run=[];runs.push(run)}run.push(p);last=p[0]}
