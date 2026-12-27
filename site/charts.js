@@ -103,7 +103,7 @@ function draw(d,W,mini,room){
   if(starts.length<d.series.filter(q=>q.color).length)starts.forEach(e=>e.remove());
   endY.sort((a,b)=>a.y-b.y);for(let i=1;i<endY.length;i++)endY[i].y=Math.max(endY[i].y,endY[i-1].y+16);
   for(const e of endY)T(e.x+11,e.y+4.5,e.n,e.b?{class:'b'}:{});
-  for(const[x,t]of mini?[]:d.callouts||[]){const p=d.series.at(-1).pts.find(p=>p[0]===x);if(p){boxes.push({x:X(x)-5,y:Y(p[1])-5,w:10,h:10});const v=d.series.at(-1).pts.map(q=>q[1]),low=p[1]<=Math.min(...v),w=wide(t)+6,y=Y(p[1])+(low?21:-12);T(Math.min(X(x),W-R-w/2+8),y,t,{'text-anchor':'middle',class:'b'})}}
+  for(const[x,t]of mini?[]:d.callouts||[]){const p=d.series.at(-1).pts.find(p=>p[0]===x);if(p){boxes.push({x:X(x)-5,y:Y(p[1])-5,w:10,h:10});const v=d.series.at(-1).pts.map(q=>q[1]),i=d.series.at(-1).pts.indexOf(p),low=p[1]<=Math.min(...v)||i===v.length-1&&v[i-1]>v[i]||!i&&v[1]>v[0],w=wide(t)+6,y=Y(p[1])+(low?21:-12);T(Math.min(X(x),W-R-w/2+8),y,t,{'text-anchor':'middle',class:'b'})}}
  }
  return{svg,H,marks,line:d.type==='lines'&&{X,Y,top,bot:H-bot,span:xs.hi-xs.lo,
   at:v=>xs.season?season(v):xs.neg?-v+(v===-1?' minute left':' minutes left'):`${xs.label}: ${fmt(xs,v)}`}}}
