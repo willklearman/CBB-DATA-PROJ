@@ -410,7 +410,6 @@ def main():
             if d.get("look") == look(i): s -= {1: 16, 2: 9, 3: 4}.get(ago, 0)  # every day should look different
         return s
     I = sorted(((score(i), i) for i in I), key=lambda t: -t[0])
-    if D.live and "--list" not in sys.argv: (DAYS / "teams.json").write_text(json.dumps(lab.team_file(D, last), ensure_ascii=False, separators=(",", ":")))  # for "Build your own chart"
     if "--list" in sys.argv:
         for s, i in I[:45]: print(f"{s:6.1f}  {i['kind']:<14} {i['title']}\n{'':24}{i['text']}")
         print(len(I), "ideas"); return
