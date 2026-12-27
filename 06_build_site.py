@@ -20,8 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT, DAYS, DATA = ROOT / "_site", ROOT / "trends" / "days", ROOT / "_site" / "data" / "trends"
-owner, repo = os.environ.get("GITHUB_REPOSITORY", "willklearman/CBB-DATA-PROJ").split("/")
-URL = os.environ.get("SITE_URL", f"https://{owner}.github.io/{repo}/")
+URL = os.environ.get("SITE_URL", "https://hoopothesiscbb.com/")
 
 
 def picture(chrome, port, day):

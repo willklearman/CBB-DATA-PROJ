@@ -23,7 +23,7 @@ jobs:
         run: |
           export TZ=America/New_York; today=$(date +%F); go=yes
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            if curl -sfL -o /dev/null "https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/t/$today/"; then go=no; echo "Already up."
+            if curl -sfL -o /dev/null "https://hoopothesiscbb.com/t/$today/"; then go=no; echo "Already up."
             elif [ "$(date +%H)" -lt 7 ]; then
               games=https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules
               posted=$(curl -sIL "$games/mbb_schedule_$(date -d '+2 months' +%Y).parquet" | tr -d '\r' | sed -n 's/^last-modified: //Ip' | tail -1)

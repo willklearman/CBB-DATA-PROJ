@@ -1,6 +1,6 @@
 # Hoopothesis
 
-One college basketball trend every day, with the numbers to back it up: https://willklearman.github.io/CBB-DATA-PROJ/
+One college basketball trend every day, with the numbers to back it up: https://hoopothesiscbb.com/
 
 Behind it is every Division I men's basketball game ESPN has data for, 2005-06 to now, in one file you can query.
 
