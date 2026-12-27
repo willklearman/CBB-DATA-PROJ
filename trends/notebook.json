@@ -1,7 +1,8 @@
 {
  "next": {},
  "looked": [
-  "teams"
+  "teams",
+  "players"
  ],
  "liked": [
   {
@@ -12,10 +13,52 @@
    "since": "2026-12-27"
   },
   {
+   "id": "heavy load:2027:12:5174954",
+   "area": "players",
+   "title": "Nobody since 2006 has done what Motiejus Krivas is doing",
+   "cool": 88.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "big night:2027:401919766:5239571",
+   "area": "players",
+   "title": "Braden Frager just had the 3rd-best game of the season",
+   "cool": 86.8,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:ast_g-stl_g:4873112",
+   "area": "players",
+   "title": "Nobody passes and steals the ball like Dellquan Warren",
+   "cool": 81.2,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:reb_g-blk_g:5174954",
+   "area": "players",
+   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
+   "cool": 80.6,
+   "since": "2026-12-27"
+  },
+  {
    "id": "team record:2027:fg2:356",
    "area": "teams",
    "title": "Illinois is off to the best two-point shooting start since 2006",
    "cool": 80.4,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:reb_g-ast_g:5313686",
+   "area": "players",
+   "title": "Nobody rebounds and passes like Connor Igoe",
+   "cool": 77.2,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:ast_g-f3m_g:5060708",
+   "area": "players",
+   "title": "Nobody passes and makes threes like John Mobley Jr.",
+   "cool": 76.7,
    "since": "2026-12-27"
   },
   {
@@ -30,6 +73,20 @@
    "area": "teams",
    "title": "Nobody has fallen harder than Michigan",
    "cool": 76.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:blk_g-stl_g:5458814",
+   "area": "players",
+   "title": "Nobody blocks shots and steals the ball like Bryson Lucas",
+   "cool": 75.9,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:reb_g-stl_g:5238222",
+   "area": "players",
+   "title": "Nobody rebounds and steals the ball like Jacolb Fredson-Cole",
+   "cool": 75.5,
    "since": "2026-12-27"
   },
   {
