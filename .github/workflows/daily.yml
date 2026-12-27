@@ -1,0 +1,30 @@
+# The robot: every morning, get new games, rebuild everything, publish the website.
+name: Daily update
+on:
+  schedule:
+    - cron: "17 13 * * *"   # 13:17 UTC, morning in the US, after the source posts new games
+  push:
+    branches: [main]
+  workflow_dispatch:         # adds a "Run workflow" button on GitHub
+permissions: {contents: read, pages: write, id-token: write, actions: write}
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install duckdb numpy
+      - run: python 01_download.py --refresh --recent-plays
+      - run: python 02_build_db.py
+      - run: python 03_export.py --site
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: browser}
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      # GitHub turns off daily jobs after 60 days without code changes; this resets that clock
+      - if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/enable"
+        env: {GH_TOKEN: "${{ github.token }}"}

@@ -1,0 +1,51 @@
+# College basketball data project
+
+Every Division I men's basketball game ESPN has data for, 2005-06 to now, in one file you can query.
+
+| Step | What it does |
+|---|---|
+| `python 01_download.py` | Downloads the raw data (1.1 GB). Add `--refresh` to update the current season. |
+| `python 02_build_db.py` | Organizes it into `cbb.duckdb`. Safe to rerun any time. |
+| `python 03_export.py` | Works out season stats, then makes the website's data and spreadsheets to download. |
+| `analysis/` | Trend ideas, drafted but **not run yet**. |
+
+**Website:** https://willklearman.github.io/CBB-DATA-PROJ/
+
+Setup: `pip install -r requirements.txt`
+
+## Tables
+| Table | One row per |
+|---|---|
+| `games` | game |
+| `teams` | team per season |
+| `results` | team per season: March Madness finish, conference tournament title and final AP rank |
+| `team_games` | team per game, with possessions and efficiency |
+| `player_games` | player per game |
+| `plays` | play |
+| `shots` | field goal attempt with a court location |
+
+A season is named for the year it ends: 2027 means 2026-27.
+
+## Try a question
+```python
+import duckdb
+con = duckdb.connect("cbb.duckdb", read_only=True)
+print(con.sql("SELECT player, team, season, pts FROM player_games ORDER BY pts DESC LIMIT 10"))
+```
+
+## Know your data
+- Division I only. Games against smaller schools count in D1 teams' records and averages, but are marked `d1_game = false`.
+- Play-by-play is patchy early on: about 1,100 games in 2006, versus about 6,300 in 2026.
+- Shot locations start in 2014, cover only some games through 2025, and cover nearly everything from 2026.
+- Neutral-site flags don't exist before 2008.
+- Layups aren't labeled separately from other shots before 2014.
+
+- Schedule-adjusted ratings (AdjO, AdjD, AdjNet) are our own, from `ratings.py`. They're similar in spirit to KenPom's but won't match them.
+- Final AP rankings come from [College Poll Archive](https://www.collegepollarchive.com). Add a finished season each April with `python get_ap_poll.py 2027`.
+- **Careful:** through 2023 the final AP poll came out before the NCAA tournament. From 2024 on it comes out after, so those ranks already reflect March Madness results. Don't mix the two when testing which stats matter.
+- Season stats include tournament games. To test what *predicts* March Madness, recompute them using only games before it.
+
+Source: [sportsdataverse](https://github.com/sportsdataverse/sportsdataverse-data) (originally ESPN).
+
+## Daily website update
+`.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database and publishes `browser/` as a public website with GitHub Pages. It's free and needs nobody's computer.

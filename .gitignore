@@ -1,0 +1,6 @@
+data/
+cbb.duckdb*
+results/
+__pycache__/
+download/
+browser/data/

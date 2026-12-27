@@ -1,0 +1,526 @@
+season,ap_rank,team,wins,losses
+2006,1,Duke,,
+2006,2,UConn,,
+2006,3,Villanova,,
+2006,4,Memphis,,
+2006,5,Gonzaga,,
+2006,6,Ohio State,,
+2006,7,Boston College,,
+2006,7,UCLA,,
+2006,9,Texas,,
+2006,10,North Carolina,,
+2006,11,Florida,,
+2006,12,Kansas,,
+2006,13,Illinois,,
+2006,14,George Washington,,
+2006,15,Iowa,,
+2006,16,Pittsburgh,,
+2006,17,Washington,,
+2006,18,Tennessee,,
+2006,19,LSU,,
+2006,20,Nevada,,
+2006,21,Syracuse,,
+2006,22,West Virginia,,
+2006,23,Georgetown,,
+2006,24,Oklahoma,,
+2006,25,UAB,,
+2007,1,Ohio State,,
+2007,2,Kansas,,
+2007,3,Florida,,
+2007,4,North Carolina,,
+2007,5,Memphis,,
+2007,6,Wisconsin,,
+2007,7,UCLA,,
+2007,8,Georgetown,,
+2007,9,Texas A&M,,
+2007,10,Oregon,,
+2007,11,Texas,,
+2007,12,Pittsburgh,,
+2007,13,Washington State,,
+2007,14,Southern Illinois,,
+2007,15,Nevada,,
+2007,16,Louisville,,
+2007,17,Notre Dame,,
+2007,18,Maryland,,
+2007,19,UNLV,,
+2007,20,Marquette,,
+2007,21,Butler,,
+2007,22,Winthrop,,
+2007,23,USC,,
+2007,24,BYU,,
+2007,25,Tennessee,,
+2008,1,North Carolina,,
+2008,2,Memphis,,
+2008,3,UCLA,,
+2008,4,Kansas,,
+2008,5,Tennessee,,
+2008,6,Wisconsin,,
+2008,7,Texas,,
+2008,8,Georgetown,,
+2008,9,Duke,,
+2008,10,Stanford,,
+2008,11,Butler,,
+2008,12,Xavier,,
+2008,13,Louisville,,
+2008,14,Drake,,
+2008,15,Notre Dame,,
+2008,16,UConn,,
+2008,17,Pittsburgh,,
+2008,18,Michigan State,,
+2008,19,Vanderbilt,,
+2008,20,Purdue,,
+2008,21,Washington State,,
+2008,22,Clemson,,
+2008,23,Davidson,,
+2008,24,Gonzaga,,
+2008,25,Marquette,,
+2009,1,Louisville,28,5
+2009,2,North Carolina,28,4
+2009,3,Memphis,31,3
+2009,4,Pittsburgh,28,4
+2009,5,UConn,27,4
+2009,6,Duke,28,6
+2009,7,Oklahoma,27,5
+2009,8,Michigan State,26,6
+2009,9,Missouri,28,6
+2009,10,Gonzaga,26,5
+2009,11,Villanova,26,7
+2009,12,Wake Forest,24,6
+2009,13,Syracuse,26,9
+2009,14,Kansas,25,7
+2009,15,Washington,25,8
+2009,16,Florida State,25,9
+2009,17,Purdue,25,9
+2009,18,UCLA,25,8
+2009,19,Arizona State,24,9
+2009,20,Xavier,25,7
+2009,21,LSU,26,7
+2009,22,Butler,26,5
+2009,23,Marquette,24,9
+2009,24,Clemson,23,8
+2009,25,Utah,24,9
+2010,1,Kansas,32,2
+2010,2,Kentucky,32,2
+2010,3,Duke,29,5
+2010,4,Syracuse,28,4
+2010,5,Ohio State,27,7
+2010,6,West Virginia,27,6
+2010,7,Kansas State,26,7
+2010,8,New Mexico,29,4
+2010,9,Villanova,24,7
+2010,10,Purdue,27,5
+2010,11,Butler,28,4
+2010,12,Temple,29,5
+2010,13,Michigan State,24,8
+2010,14,Georgetown,23,10
+2010,15,Tennessee,25,8
+2010,16,Wisconsin,23,8
+2010,17,BYU,29,5
+2010,18,Pittsburgh,24,8
+2010,19,Baylor,25,7
+2010,20,Maryland,23,8
+2010,21,Vanderbilt,24,8
+2010,22,Gonzaga,26,6
+2010,23,Texas A&M,23,9
+2010,24,Richmond,26,8
+2010,25,Xavier,24,8
+2011,1,Ohio State,32,2
+2011,2,Kansas,32,2
+2011,3,Duke,30,4
+2011,4,Pittsburgh,27,5
+2011,5,Notre Dame,26,6
+2011,6,San Diego State,32,2
+2011,7,North Carolina,26,7
+2011,8,Texas,27,7
+2011,9,UConn,26,9
+2011,10,BYU,30,4
+2011,11,Kentucky,25,8
+2011,12,Syracuse,26,7
+2011,13,Purdue,25,7
+2011,14,Louisville,25,9
+2011,15,Florida,26,7
+2011,16,Wisconsin,23,8
+2011,17,Arizona,27,7
+2011,18,St. John's,21,11
+2011,19,Utah State,30,3
+2011,20,Xavier,24,7
+2011,21,Kansas State,22,10
+2011,22,West Virginia,20,11
+2011,23,Washington,23,10
+2011,24,Texas A&M,24,8
+2011,25,Vanderbilt,23,10
+2012,1,Kentucky,32,2
+2012,2,Syracuse,31,2
+2012,3,Missouri,30,4
+2012,4,North Carolina,29,5
+2012,5,Michigan State,27,7
+2012,6,Kansas,27,6
+2012,7,Ohio State,27,7
+2012,8,Duke,27,6
+2012,9,Baylor,27,7
+2012,10,Florida State,24,9
+2012,11,Marquette,25,7
+2012,12,Murray State,30,1
+2012,13,Michigan,24,9
+2012,14,Wisconsin,24,9
+2012,15,Georgetown,23,8
+2012,16,Indiana,25,8
+2012,17,Louisville,26,9
+2012,18,Wichita State,27,5
+2012,19,Creighton,28,5
+2012,20,Vanderbilt,24,10
+2012,21,New Mexico,27,6
+2012,22,San Diego State,26,7
+2012,23,UNLV,26,8
+2012,24,Saint Mary's,27,5
+2012,25,Florida,23,10
+2013,1,Gonzaga,31,2
+2013,2,Louisville,29,5
+2013,3,Kansas,29,5
+2013,4,Indiana,27,6
+2013,5,Miami,27,6
+2013,6,Duke,27,5
+2013,7,Ohio State,26,7
+2013,8,Georgetown,25,6
+2013,9,Michigan State,25,8
+2013,10,Michigan,26,7
+2013,10,New Mexico,29,5
+2013,12,Kansas State,27,7
+2013,13,Saint Louis,27,6
+2013,14,Florida,26,7
+2013,15,Marquette,23,8
+2013,16,Syracuse,26,9
+2013,17,Oklahoma State,24,8
+2013,18,Wisconsin,23,11
+2013,19,Memphis,30,4
+2013,20,Pittsburgh,24,8
+2013,21,Arizona,25,7
+2013,22,Creighton,27,7
+2013,23,Notre Dame,25,9
+2013,24,UCLA,25,9
+2013,25,Oregon,26,8
+2014,1,Florida,32,2
+2014,2,Wichita State,34,0
+2014,3,Virginia,28,6
+2014,4,Arizona,30,4
+2014,5,Louisville,29,5
+2014,6,Villanova,28,4
+2014,7,Michigan,25,8
+2014,8,Duke,26,8
+2014,9,Iowa State,26,7
+2014,10,Kansas,24,9
+2014,11,Michigan State,26,8
+2014,12,Wisconsin,26,7
+2014,13,San Diego State,29,4
+2014,14,Syracuse,27,5
+2014,15,Cincinnati,27,6
+2014,16,Creighton,26,7
+2014,17,New Mexico,27,6
+2014,18,UConn,26,8
+2014,19,North Carolina,23,9
+2014,20,UCLA,26,8
+2014,21,Oklahoma,23,9
+2014,22,Ohio State,25,9
+2014,23,Baylor,24,11
+2014,24,VCU,26,8
+2014,25,Saint Louis,26,6
+2015,1,Kentucky,34,0
+2015,2,Villanova,32,2
+2015,3,Wisconsin,31,3
+2015,4,Duke,29,4
+2015,5,Arizona,31,3
+2015,6,Virginia,29,3
+2015,7,Gonzaga,32,2
+2015,8,Notre Dame,29,5
+2015,9,Iowa State,25,8
+2015,10,Kansas,26,8
+2015,11,Northern Iowa,30,3
+2015,12,Maryland,27,6
+2015,13,Oklahoma,22,10
+2015,14,Wichita State,28,4
+2015,15,North Carolina,24,11
+2015,16,Baylor,24,9
+2015,17,Louisville,24,8
+2015,18,SMU,27,6
+2015,19,Utah,24,8
+2015,20,West Virginia,23,9
+2015,21,Arkansas,26,8
+2015,22,Georgetown,21,10
+2015,23,Michigan State,23,11
+2015,24,Butler,22,10
+2015,25,VCU,26,9
+2016,1,Kansas,30,4
+2016,2,Michigan State,29,5
+2016,3,North Carolina,28,6
+2016,4,Virginia,26,7
+2016,5,Oregon,28,6
+2016,6,Villanova,29,5
+2016,7,Oklahoma,25,7
+2016,8,West Virginia,26,8
+2016,9,Xavier,27,5
+2016,10,Kentucky,26,8
+2016,10,Miami,25,7
+2016,12,Purdue,26,8
+2016,13,Utah,26,8
+2016,14,Indiana,25,7
+2016,15,Texas A&M,26,8
+2016,16,Louisville,23,8
+2016,17,Arizona,25,8
+2016,18,Maryland,25,8
+2016,19,Duke,23,10
+2016,20,Seton Hall,25,8
+2016,21,Baylor,22,11
+2016,22,Iowa State,21,11
+2016,23,California,23,10
+2016,24,SMU,25,5
+2016,25,Iowa,21,10
+2017,1,Villanova,31,3
+2017,2,Gonzaga,32,1
+2017,3,Kansas,28,4
+2017,4,Arizona,30,4
+2017,5,Kentucky,29,5
+2017,6,North Carolina,27,7
+2017,7,Duke,27,8
+2017,8,UCLA,29,4
+2017,9,Oregon,29,5
+2017,10,Louisville,24,8
+2017,11,SMU,30,4
+2017,12,Baylor,25,7
+2017,13,West Virginia,26,8
+2017,14,Notre Dame,25,9
+2017,15,Purdue,25,7
+2017,16,Florida State,25,8
+2017,17,Iowa State,23,10
+2017,18,Cincinnati,29,5
+2017,19,Wichita State,30,4
+2017,20,Florida,24,8
+2017,21,Butler,23,8
+2017,22,Saint Mary's,28,4
+2017,23,Michigan,24,11
+2017,24,Virginia,22,10
+2017,25,Wisconsin,25,9
+2018,1,Virginia,31,2
+2018,2,Villanova,30,4
+2018,3,Xavier,28,5
+2018,4,Kansas,27,7
+2018,5,Michigan State,29,4
+2018,6,Cincinnati,30,4
+2018,7,Michigan,28,7
+2018,8,Gonzaga,30,4
+2018,9,Duke,26,7
+2018,10,North Carolina,25,10
+2018,11,Purdue,28,6
+2018,12,Arizona,27,7
+2018,13,Tennessee,25,8
+2018,14,Texas Tech,24,9
+2018,15,West Virginia,24,10
+2018,16,Wichita State,25,7
+2018,17,Ohio State,24,8
+2018,18,Kentucky,24,10
+2018,19,Auburn,25,7
+2018,20,Clemson,23,9
+2018,21,Houston,26,7
+2018,22,Miami,22,9
+2018,23,Florida,20,12
+2018,24,Nevada,27,7
+2018,25,Saint Mary's,28,5
+2019,1,Duke,29,5
+2019,2,Virginia,29,3
+2019,3,North Carolina,27,6
+2019,4,Gonzaga,30,3
+2019,5,Michigan State,28,6
+2019,6,Tennessee,29,5
+2019,7,Kentucky,27,6
+2019,8,Michigan,28,6
+2019,9,Texas Tech,26,6
+2019,10,Florida State,27,7
+2019,11,Houston,31,3
+2019,12,LSU,26,6
+2019,13,Purdue,23,9
+2019,14,Auburn,26,9
+2019,15,Buffalo,31,3
+2019,16,Virginia Tech,24,8
+2019,17,Kansas,25,9
+2019,18,Kansas State,25,8
+2019,19,Wofford,29,4
+2019,20,Nevada,29,4
+2019,21,Wisconsin,23,10
+2019,22,Cincinnati,28,6
+2019,23,Villanova,25,9
+2019,24,Iowa State,23,11
+2019,25,Utah State,28,6
+2020,1,Kansas,28,3
+2020,2,Gonzaga,31,2
+2020,3,Dayton,29,2
+2020,4,Florida State,26,5
+2020,5,Baylor,26,4
+2020,6,San Diego State,30,2
+2020,7,Creighton,24,7
+2020,8,Kentucky,25,6
+2020,9,Michigan State,22,9
+2020,10,Villanova,24,7
+2020,11,Duke,25,6
+2020,12,Maryland,24,7
+2020,13,Oregon,24,7
+2020,14,Louisville,24,7
+2020,15,Seton Hall,21,9
+2020,16,Virginia,23,7
+2020,17,Wisconsin,21,10
+2020,18,BYU,24,8
+2020,19,Ohio State,21,10
+2020,20,Auburn,25,6
+2020,21,Illinois,21,10
+2020,22,Houston,23,8
+2020,23,Butler,22,9
+2020,24,West Virginia,21,10
+2020,25,Iowa,20,11
+2021,1,Gonzaga,26,0
+2021,2,Illinois,23,6
+2021,3,Baylor,22,2
+2021,4,Michigan,20,4
+2021,5,Alabama,24,6
+2021,6,Houston,24,3
+2021,7,Ohio State,21,9
+2021,8,Iowa,21,8
+2021,9,Texas,19,7
+2021,10,Arkansas,22,6
+2021,11,Oklahoma State,20,8
+2021,12,Kansas,20,8
+2021,13,West Virginia,18,9
+2021,14,Florida State,16,6
+2021,15,Virginia,18,6
+2021,16,San Diego State,23,4
+2021,17,Loyola Chicago,24,4
+2021,18,Villanova,16,6
+2021,19,Creighton,20,8
+2021,20,Purdue,18,9
+2021,21,Texas Tech,17,10
+2021,22,Colorado,22,8
+2021,23,BYU,20,6
+2021,23,USC,22,7
+2021,25,Virginia Tech,15,6
+2022,1,Gonzaga,26,3
+2022,2,Arizona,31,3
+2022,3,Kansas,28,6
+2022,4,Baylor,26,6
+2022,5,Tennessee,26,7
+2022,6,Villanova,26,7
+2022,7,Kentucky,26,7
+2022,8,Auburn,27,5
+2022,9,Duke,28,6
+2022,10,Purdue,27,7
+2022,11,UCLA,25,7
+2022,12,Texas Tech,25,9
+2022,13,Providence,25,5
+2022,14,Wisconsin,24,7
+2022,15,Houston,29,5
+2022,16,Iowa,26,9
+2022,17,Arkansas,25,8
+2022,18,Saint Mary's,25,7
+2022,19,Illinois,22,9
+2022,20,Murray State,30,2
+2022,21,UConn,23,9
+2022,22,USC,26,7
+2022,23,Boise State,27,7
+2022,24,Colorado State,25,5
+2022,25,Texas,21,11
+2023,1,Alabama,29,5
+2023,2,Houston,31,3
+2023,3,Purdue,29,5
+2023,4,Kansas,27,7
+2023,5,Texas,26,8
+2023,6,Marquette,28,6
+2023,7,UCLA,29,5
+2023,8,Arizona,28,6
+2023,9,Gonzaga,28,5
+2023,10,UConn,25,8
+2023,11,Baylor,22,10
+2023,12,Duke,26,8
+2023,13,Xavier,25,9
+2023,14,Virginia,25,7
+2023,15,Kansas State,23,9
+2023,16,Miami,25,7
+2023,17,Texas A&M,25,9
+2023,18,San Diego State,27,6
+2023,19,Saint Mary's,26,7
+2023,20,Tennessee,23,10
+2023,21,Indiana,22,11
+2023,22,TCU,21,12
+2023,23,Missouri,24,9
+2023,24,Memphis,26,8
+2023,25,Florida Atlantic,31,3
+2024,1,UConn,37,3
+2024,2,Purdue,34,5
+2024,3,Alabama,25,12
+2024,3,Houston,32,5
+2024,5,Tennessee,27,9
+2024,6,Illinois,29,9
+2024,7,North Carolina,29,8
+2024,8,Iowa State,29,8
+2024,9,Duke,27,9
+2024,10,NC State,26,15
+2024,11,Marquette,27,10
+2024,12,Arizona,27,9
+2024,13,Creighton,25,10
+2024,14,Clemson,24,12
+2024,15,Gonzaga,27,8
+2024,16,Baylor,24,11
+2024,17,San Diego State,26,11
+2024,18,Auburn,27,8
+2024,19,Kansas,23,11
+2024,20,Kentucky,23,10
+2024,21,Saint Mary's,26,8
+2024,22,Utah State,28,7
+2024,23,Washington State,25,10
+2024,24,Dayton,25,8
+2024,25,South Carolina,26,8
+2025,1,Florida,36,4
+2025,2,Houston,35,5
+2025,3,Duke,35,4
+2025,4,Auburn,32,6
+2025,5,Tennessee,30,8
+2025,6,Alabama,28,9
+2025,7,Michigan State,30,7
+2025,8,Texas Tech,28,9
+2025,9,Maryland,27,9
+2025,10,Michigan,27,10
+2025,11,St. John's,31,5
+2025,12,Kentucky,24,12
+2025,13,BYU,26,10
+2025,14,Purdue,24,12
+2025,15,Arizona,24,13
+2025,16,Wisconsin,27,10
+2025,17,Iowa State,25,10
+2025,18,Ole Miss,24,12
+2025,19,Texas A&M,23,11
+2025,20,Arkansas,22,14
+2025,21,Louisville,27,8
+2025,22,Clemson,27,7
+2025,23,Gonzaga,26,9
+2025,24,Saint Mary's,29,6
+2025,25,Memphis,29,6
+2026,1,Michigan,37,3
+2026,2,UConn,34,6
+2026,3,Arizona,36,3
+2026,4,Duke,35,3
+2026,5,Illinois,28,9
+2026,6,Purdue,30,9
+2026,7,Houston,30,7
+2026,8,Iowa State,29,8
+2026,9,Florida,27,8
+2026,10,St. John's,30,7
+2026,11,Michigan State,27,8
+2026,12,Tennessee,25,12
+2026,13,Arkansas,28,9
+2026,14,Nebraska,28,7
+2026,15,Iowa,24,13
+2026,16,Alabama,25,10
+2026,17,Virginia,30,6
+2026,18,Gonzaga,31,4
+2026,19,Vanderbilt,27,9
+2026,20,Kansas,24,11
+2026,21,Texas Tech,23,11
+2026,22,Texas,21,15
+2026,23,Louisville,24,11
+2026,24,Miami,26,9
+2026,25,Wisconsin,24,11
