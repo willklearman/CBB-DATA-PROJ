@@ -76,8 +76,8 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
 addEventListener('hashchange',route);route();
 }
-// The newsletter strip at the top. It stays hidden until NEWSLETTER is true.
-const NEWSLETTER=false;
+// The newsletter strip at the top. Set NEWSLETTER to false to hide it.
+const NEWSLETTER=true;
 (()=>{const f=document.getElementById('join');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('button'),box=f.querySelector('input');let done;try{done=localStorage.joined}catch(e){}
  if(!NEWSLETTER||done||location.hash.startsWith('#card'))return;f.hidden=false;
  f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
