@@ -9,10 +9,11 @@ const fmt=(ax,v)=>ax.season?`’${String(v).slice(2)}`:ax.neg?String(Math.abs(v)
 function ticks(ax,n){if(ax.ticks)return ax.ticks;const step0=(ax.hi-ax.lo)/n,p=10**Math.floor(Math.log10(step0)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=step0),o=[];for(let v=Math.ceil(ax.lo/st)*st;v<=ax.hi+1e-9;v+=st)o.push(+v.toFixed(6));return o}
 const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 
-function draw(d,W,tip){
+function draw(d,W,mini){
+ if(mini&&d.rows)d={...d,rows:d.rows.slice(0,5)};
  const small=W<560,rowed=d.type==='bars'||d.type==='pairs',svg=s('svg',{role:'img'}),marks=[];
  const T=(x,y,t,a={})=>{const e=s('text',{x,y,...a});e.textContent=t;svg.append(e);return e};
- const wide=t=>String(t).length*(small?7:7.2);
+ const wide=t=>String(t).length*(small?7.2:8.1);
  if(rowed){
   const pairs=d.type==='pairs',vals=d.rows.flatMap(r=>pairs?[r.a,r.b]:[r.v]),longest=Math.max(...d.rows.map(r=>wide(r.label)))+18,stack=small?longest>137:longest>W*.5;
   const L=stack?6:longest,R=pairs&&d.rows[0].ta?(small?74:96):58,rh=stack?48:pairs?30:34,top=pairs?26:8,H=top+d.rows.length*rh+52;
@@ -32,14 +33,14 @@ function draw(d,W,tip){
   const cap=d.xlabel||'',cut=wide(cap)>W-20?cap.lastIndexOf(' ',Math.ceil(cap.length/2)+4):-1,cx=wide(cap)>W-L-R?W/2:L+(W-L-R)/2;
   (cut>0?[cap.slice(0,cut),cap.slice(cut+1)]:[cap]).forEach((t,i,a)=>T(cx,H-10-(a.length-1-i)*16,t,{'text-anchor':'middle'}));
   return{svg,H,marks}}
- const H=small?380:460,ends=d.type==='lines'&&d.series.length>1,L=46,R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+16):18,top=30,bot=44;
+ const H=mini?250:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?48:54,R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=30,bot=44;
  let xs=d.x;if(xs.season){const a=(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0]);xs={...xs,lo:Math.min(...a)-.6,hi:Math.max(...a)+.6}}
  const X=v=>L+(v-xs.lo)/(xs.hi-xs.lo)*(W-L-R),Y=v=>H-bot-(v-d.y.lo)/(d.y.hi-d.y.lo)*(H-bot-top);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
- for(const v of ticks(d.y,5)){svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'}));T(L-8,Y(v)+4.5,fmt(d.y,v),{'text-anchor':'end'})}
- const xt=xs.season?Array.from({length:Math.round(xs.hi-xs.lo)},(_,i)=>Math.ceil(xs.lo)+i).filter((v,i,a)=>(a.at(-1)-v)%(small?4:2)===0):ticks(xs,small?4:7);
+ for(const v of ticks(d.y,mini?3:5)){svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'}));T(L-8,Y(v)+4.5,fmt(d.y,v),{'text-anchor':'end'})}
+ const xt=xs.season?Array.from({length:Math.round(xs.hi-xs.lo)},(_,i)=>Math.ceil(xs.lo)+i).filter((v,i,a)=>(a.at(-1)-v)%(mini?5:small?4:2)===0):ticks(xs,small?4:7).filter((v,i,a)=>!mini||a.length<5||i%2===0);
  for(const v of xt)T(X(v),H-bot+20,fmt(xs,v),{'text-anchor':'middle'});
- T(L-38,14,d.y.label,{});T(L+(W-L-R)/2,H-4,xs.season?'Season (’27 means 2026-27)':xs.label,{'text-anchor':'middle'});
+ if(!mini)T(small?2:L-46,14,d.y.label,{});if(!mini)T(L+(W-L-R)/2,H-4,xs.season?'Season (’27 means 2026-27)':xs.label,{'text-anchor':'middle'});
  const boxes=[],label=(x,y,t,near=11)=>{const w=wide(t)+6;for(const[dx,dy,a]of[[near,4,'start'],[-near,4,'end'],[0,-near-3,'middle'],[0,near+13,'middle'],[near,-12,'start'],[-near,-12,'end'],[near,20,'start'],[-near,20,'end']]){const bx={x:a==='start'?x+dx:a==='end'?x+dx-w:x-w/2,y:y+dy-13,w,h:17};if(bx.x<2||bx.x+w>W-2||bx.y<16||bx.y+17>H-bot+4||boxes.some(b=>hit(b,bx)))continue;boxes.push(bx);T(x+dx,y+dy,t,{'text-anchor':a,class:'b'});return true}return false};
  if(d.trend){const[m,b]=d.trend,pts=[];for(let i=0;i<=60;i++){const v=xs.lo+(xs.hi-xs.lo)*i/60,w=m*v+b;if(w>=d.y.lo&&w<=d.y.hi)pts.push([X(v),Y(w)])}if(pts.length)svg.append(s('path',{d:'M'+pts.map(p=>p.join()).join('L'),stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4',fill:'none'}))}
  if(d.mark){svg.append(s('line',{x1:X(d.mark.x),x2:X(d.mark.x),y1:top,y2:H-bot,stroke:C(1),'stroke-width':2}));boxes.push({x:X(d.mark.x)-3,y:top,w:6,h:H-bot-top});label(X(d.mark.x),top+14,d.mark.text+' now',8)}
@@ -47,25 +48,36 @@ function draw(d,W,tip){
   const stars=d.points.filter(p=>p[3]===1),P=[...d.points].sort((a,b)=>(a[3]===1?3:a[3])-(b[3]===1?3:b[3])),many=P.length>150;
   if(stars.length===1){const q=stars[0],cx=X(q[0]),cy=Y(q[1]);svg.append(s('path',{class:'rays',d:[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);return`M${cx+14*c},${cy+14*n}L${cx+21*c},${cy+21*n}`}).join(''),stroke:'#1a1433','stroke-width':3.5,'stroke-linecap':'round'}));boxes.push({x:cx-20,y:cy-20,w:40,h:40})}
   for(const p of P){const g=p[3]===0,r=g?(many?3.6:4.6):p[4]?8:6;svg.append(s('circle',{cx:X(p[0]),cy:Y(p[1]),r,fill:C(p[3]),'fill-opacity':g?.6:1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));if(!g)boxes.push({x:X(p[0])-r,y:Y(p[1])-r,w:2*r,h:2*r});marks.push({x:X(p[0]),y:Y(p[1]),t:xs.season?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g?1:0})}
-  for(const p of [...P].reverse().filter(p=>p[4]))label(X(p[0]),Y(p[1]),p[5]||p[2],stars.length===1&&p[3]===1?26:11);
+  for(const p of [...P].reverse().filter(p=>p[4]&&!mini))label(X(p[0]),Y(p[1]),p[5]||p[2],stars.length===1&&p[3]===1?26:11);
  }else{
-  const endY=[];for(const q of [...d.series].sort((a,b)=>(a.color===1?3:a.color)-(b.color===1?3:b.color))){
+  const endY=[],starts=[];for(const q of [...d.series].sort((a,b)=>(a.color===1?3:a.color)-(b.color===1?3:b.color))){
    let run=[],runs=[run],last=null;for(const p of q.pts){if(xs.season&&last!=null&&p[0]-last>1){run=[];runs.push(run)}run.push(p);last=p[0]}
-   for(const a of runs)svg.append(s('path',{d:'M'+a.map(p=>`${X(p[0])},${Y(p[1])}`).join('L'),fill:'none',stroke:C(q.color),'stroke-width':q.color?2.5:2,'stroke-linejoin':'round','stroke-linecap':'round'}));
-   for(const p of q.pts){if(q.color||q.pts.length<16)svg.append(s('circle',{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:C(q.color),stroke:'var(--bg)','stroke-width':1.5}));marks.push({x:X(p[0]),y:Y(p[1]),t:`${q.name}, ${xs.season?season(p[0]):xs.neg?-p[0]+' min left':fmt(xs,p[0])}: ${p[1]}${d.y.unit||''}${p[2]?` (${p[2]})`:''}`,w:q.color?0:1})}
-   const e=q.pts.at(-1);if(ends&&q.name.length<=18)endY.push({y:Y(e[1]),x:X(e[0]),n:q.name,b:q.color===1})}
+   for(const a of runs)svg.append(s('path',{d:'M'+a.map(p=>`${X(p[0])},${Y(p[1])}`).join('L'),fill:'none',class:'ln',pathLength:1,stroke:C(q.color),'stroke-width':q.color===1?(mini?3:4):q.color?3:2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+   for(const p of q.pts){if(!mini&&(q.color===1||q.pts.length<2))svg.append(s('circle',{class:'pt',cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:C(q.color),stroke:'var(--bg)','stroke-width':1.5}));marks.push({x:X(p[0]),y:Y(p[1]),t:`${q.name}, ${xs.season?season(p[0]):xs.neg?-p[0]+' min left':fmt(xs,p[0])}: ${p[1]}${d.y.unit||''}${p[2]?` (${p[2]})`:''}`,w:q.color?0:1})}
+   const e=q.pts.at(-1);if(ends&&q.name.length<=18)endY.push({y:Y(e[1]),x:X(e[0]),n:q.name,b:q.color>0});
+   // say where the coloured lines start, so the story reads without hovering
+   const f=q.pts[0];if(!mini&&ends&&q.color&&d.y.unit==='%'){const t=Math.round(f[1])+'%',w=wide(t)+10,b={x:X(f[0])-w/2,y:Y(f[1])-31,w,h:19};if(!boxes.some(o=>hit(o,b))&&!d.series.some(o=>o!==q&&o.pts.some(z=>Math.abs(X(z[0])-X(f[0]))<w&&Y(z[1])>b.y-4&&Y(z[1])<b.y+b.h+4))){boxes.push(b);starts.push(T(Math.max(X(f[0]),L+w/2),Y(f[1])-15,t,{'text-anchor':'middle',class:'b num'}))}}}
+  if(starts.length<d.series.filter(q=>q.color).length)starts.forEach(e=>e.remove());
   endY.sort((a,b)=>a.y-b.y);for(let i=1;i<endY.length;i++)endY[i].y=Math.max(endY[i].y,endY[i-1].y+16);
   for(const e of endY)T(e.x+11,e.y+4.5,e.n,e.b?{class:'b'}:{});
-  for(const[x,t]of d.callouts||[]){const p=d.series.at(-1).pts.find(p=>p[0]===x);if(p){boxes.push({x:X(x)-5,y:Y(p[1])-5,w:10,h:10});const v=d.series.at(-1).pts.map(q=>q[1]),low=p[1]<=Math.min(...v),w=wide(t)+6,y=Y(p[1])+(low?21:-12);T(Math.min(X(x),W-R-w/2+8),y,t,{'text-anchor':'middle',class:'b'})}}
+  for(const[x,t]of mini?[]:d.callouts||[]){const p=d.series.at(-1).pts.find(p=>p[0]===x);if(p){boxes.push({x:X(x)-5,y:Y(p[1])-5,w:10,h:10});const v=d.series.at(-1).pts.map(q=>q[1]),low=p[1]<=Math.min(...v),w=wide(t)+6,y=Y(p[1])+(low?21:-12);T(Math.min(X(x),W-R-w/2+8),y,t,{'text-anchor':'middle',class:'b'})}}
  }
- return{svg,H,marks}}
+ return{svg,H,marks,line:d.type==='lines'&&{X,Y,top,bot:H-bot,span:xs.hi-xs.lo,
+  at:v=>xs.season?season(v):xs.neg?-v+(v===-1?' minute left':' minutes left'):`${xs.label}: ${fmt(xs,v)}`}}}
 
 function legend(d){const items=d.type==='pairs'?d.names.map((n,i)=>[n,i+1]):d.type==='dots'&&d.legend?d.legend.map((n,i)=>[n,d.points.some(p=>p[3]===i)?i:null]).filter(q=>q[1]!=null):d.type==='lines'&&d.series.some(q=>q.name.length>18)?d.series.map(q=>[q.name,q.color]):[];
  return items.length>1||d.type==='pairs'?h('ul',{className:'key'},...items.map(([n,c])=>{const i=h('i');i.style.background=C(c);return h('li',{},i,n)})):null}
-window.chart=(d,title)=>{const plot=h('div',{className:'plot'}),tip=h('div',{className:'tip',hidden:true}),key=legend(d);let now,w0;
- const paint=()=>{const w=Math.round(plot.clientWidth);if(!w||w===w0)return;w0=w;now=draw(d,w);now.svg.setAttribute('aria-label',title||'Chart');plot.replaceChildren(now.svg,tip);tip.hidden=true};
- const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,best=1e9;for(const k of now.marks){const r=k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
-  if(!m||best>(m.row?m.row:34)){tip.hidden=true;return}tip.hidden=false;tip.textContent=m.t;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-14;tip.style.top=(up<0?m.y+14:up)+'px'};
- plot.onpointermove=move;plot.onpointerdown=move;plot.onpointerleave=()=>tip.hidden=true;new ResizeObserver(paint).observe(plot);
+window.chart=(d,title,mini)=>{const plot=h('div',{className:'plot'}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide;
+ const paint=()=>{const w=Math.round(plot.clientWidth);if(!w||w===w0)return;if(w0)plot.classList.add('still');w0=w;now=draw(d,w,mini);guide=null;now.svg.setAttribute('aria-label',title||'Chart');plot.replaceChildren(now.svg,tip);tip.hidden=true};
+ const gone=()=>{tip.hidden=true;guide?.remove();guide=null};
+ // On line charts, show every line's number at the spot you point to
+ const along=(x,y)=>{const g=now.line;let v=null,best=1e9;for(const q of d.series)for(const p of q.pts){const r=Math.abs(g.X(p[0])-x);if(r<best){best=r;v=p[0]}}if(best>60)return gone();
+  const got=d.series.map(q=>{const p=q.pts.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);return Math.abs(p[0]-v)<=g.span*.03?{q,p}:null}).filter(Boolean).sort((a,b)=>b.p[1]-a.p[1]),cx=g.X(v);
+  guide?.remove();guide=s('g',{},s('line',{x1:cx,x2:cx,y1:g.top,y2:g.bot,stroke:'var(--soft)','stroke-width':1}),...got.map(({q,p})=>s('circle',{cx:g.X(p[0]),cy:g.Y(p[1]),r:6,fill:C(q.color),stroke:'var(--top)','stroke-width':2.5})));now.svg.append(guide);
+  tip.hidden=false;tip.replaceChildren(h('b',{},g.at(v)),...got.map(({q,p})=>{const i=h('i');i.style.background=C(q.color);return h('span',{},i,h('em',{},q.name),h('strong',{},p[1]+(d.y.unit||'')),p[2]?h('small',{},p[2]):'')}));
+  const b=plot.clientWidth,tw=tip.offsetWidth;tip.style.left=(cx+18+tw<b?cx+18:Math.max(0,cx-18-tw))+'px';tip.style.top=Math.max(0,Math.min(y-30,now.H-tip.offsetHeight-40))+'px'};
+ const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
+  if(!m||best>(m.row?m.row:34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row?null:s('circle',{cx:m.x,cy:m.y,r:10,fill:'none',stroke:'var(--ink)','stroke-width':2});if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-14;tip.style.top=(up<0?m.y+14:up)+'px'};
+ if(!mini){plot.onpointermove=move;plot.onpointerdown=move;plot.onpointerleave=gone}new ResizeObserver(paint).observe(plot);
  return h('div',{},...(key?[key]:[]),plot)};
 }

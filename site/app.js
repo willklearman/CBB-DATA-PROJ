@@ -10,14 +10,30 @@ const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$
 
 // ---- the data page
 function mathOf(t){if(!(t.math||[]).length)return null;
- const line=([label,left,ans])=>el('p',{className:'eq'},label?el('span',{className:'lab'},label):null,el('span',{},left+' '),el('b',{},'= '+ans));
- return el('section',{className:'math'},el('h2',{},'The math, step by step'),el('p',{className:'note'},'These are the real numbers. Type any line into a calculator and you’ll get the same answer, give or take rounding.'),el('ol',{},t.math.map(s=>el('li',{className:s.end?'end':''},el('p',{},nb(s.say)),...s.eq.map(line)))))}
+ const line=([label,left,ans])=>el('p',{className:'eq'},label?el('span',{className:'lab'},label):null,el('span',{},left+' ='),el('b',{},ans));
+ return el('section',{className:'side math'},el('div',{},el('h2',{},'The math, step by step'),el('p',{className:'note'},'These are the real numbers. Type any line into a calculator and you’ll get the same answer, give or take rounding.')),el('ol',{},t.math.map(s=>el('li',{className:s.end?'end':''},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map(line))))))}
 function csv(t){const q=v=>v==null?'':/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;return'\ufeff'+[t.cols,...t.rows].map(r=>r.map(q).join(',')).join('\n')}
 function save(name,text){const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv'})),download:name.replace(/[^\w]+/g,'-').toLowerCase()+'.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
-function tableOf(t){const text=t.cols.map((c,i)=>t.rows.every(r=>r[i]==null||typeof r[i]==='string'&&!/^[\d.%+−-]+$/.test(r[i]))),dec=t.cols.map((c,i)=>t.rows.some(r=>typeof r[i]==='number'&&r[i]%1));
- const cell=(v,i)=>v==null?'':/^https?:/.test(v)?el('a',{href:v},'ESPN'):dec[i]&&typeof v==='number'?v.toFixed(1):typeof v==='number'&&v>=1e3?v.toLocaleString('en-US'):String(v);
- return el('section',{className:'data'},el('div',{className:'head'},el('h2',{},t.title),el('button',{onclick:()=>save(t.title,csv(t))},'Download')),t.note?el('p',{className:'note'},nb(t.note)):null,
-  el('div',{className:'scroll',tabIndex:0},el('table',{},el('thead',{},el('tr',{},t.cols.map((c,i)=>el('th',{className:text[i]?'t':''},c)))),el('tbody',{},t.rows.map((r,k)=>el('tr',{className:t.hi.includes(k)?'me':''},r.map((v,i)=>el('td',{className:text[i]?'t':''},cell(v,i)))))))))}
+// Tables: a bar inside the column that matters, tap a heading to sort, first 10 rows until you ask for more.
+// Tables with the same columns share one spot, with tabs to switch.
+const KEY=['Midrange %','Threes tried','Made the change','Chance to win an even game','Home team won','Champion’s minutes from transfers'],DULL=/^(Rank|Games|Teams|Players|Player pairs|Season|Date|Box score|Minutes)$/;
+const num=v=>typeof v==='number'?v:typeof v==='string'&&/^[+−-]?[\d,.]+%?$/.test(v)?parseFloat(v.replace('−','-').replace(/,/g,'')):null;
+function tableOf(set){let t=set[0],sort=null,open=false;const box=el('section',{className:'data'});
+ const paint=()=>{const {cols,rows}=t,every=(i,f)=>rows.every(r=>r[i]==null||f(r[i])),nums=cols.map((c,i)=>every(i,v=>num(v)!=null)&&rows.some(r=>r[i]!=null)),dec=cols.map((c,i)=>rows.some(r=>typeof r[i]==='number'&&r[i]%1));
+  let key=cols.findIndex((c,i)=>KEY.includes(c)&&nums[i]);if(key<0)key=cols.findLastIndex((c,i)=>nums[i]&&!DULL.test(c));
+  const vals=key<0?[]:rows.map(r=>num(r[key])||0),lo=Math.min(0,...vals),hi=Math.max(0,...vals),span=hi-lo||1;
+  const word=(v,i)=>v==null?'':/^https?:/.test(v)?el('a',{href:v},'Box score'):dec[i]&&typeof v==='number'?v.toFixed(1).replace('-','−'):typeof v==='number'&&v>=1e3?v.toLocaleString('en-US'):String(v);
+  const cell=(v,i)=>{if(i!==key||v==null)return word(v,i);const n=num(v),b=el('i');b.style.left=(Math.min(n,0)-lo)/span*100+'%';b.style.width=Math.max(Math.abs(n)/span*100,1)+'%';return el('div',{className:'bar'},el('span',{},b),el('b',{},word(v,i)))};
+  const can=(c,i)=>nums[i]||every(i,v=>!/^https?:/.test(v))&&!/^(Date|Result)$/.test(c);
+  let order=rows.map((r,k)=>k);if(sort)order.sort((a,b)=>{const x=rows[a][sort.i],y=rows[b][sort.i];if(x==null||y==null)return(x==null)-(y==null);return sort.d*(nums[sort.i]?num(x)-num(y):String(x).localeCompare(String(y),'en',{numeric:true}))});
+  const many=rows.length>14&&!open,shown=many?order.slice(0,10):order;
+  const head=(c,i)=>{const on=sort?.i===i,th=el('th',{className:(nums[i]?'':'t')+(i===key?' big':'')},can(c,i)?el('button',{onclick:()=>{sort=on?(sort.n===2?null:{i,d:-sort.d,n:2}):{i,d:nums[i]&&c!=='Rank'?-1:1,n:1};paint();box.querySelectorAll('th')[i].firstChild.focus()}},c,on?el('span',{ariaHidden:'true'},sort.d<0?' ↓':' ↑'):null):c);if(on)th.setAttribute('aria-sort',sort.d<0?'descending':'ascending');return th};
+  box.replaceChildren(...[set.length>1?el('div',{className:'tabs'},set.map(x=>{const b=el('button',{onclick:()=>{t=x;sort=null;open=false;paint();box.querySelectorAll('.tabs button')[set.indexOf(x)].focus()}},x.title);b.setAttribute('aria-pressed',x===t);return b})):null,
+   el('div',{className:'head'},el('h2',{},t.title),el('button',{className:'quiet',onclick:()=>save(t.title,csv(t))},'Download')),t.note?el('p',{className:'note'},nb(t.note)):null,
+   el('div',{className:'scroll',tabIndex:0},el('table',{className:cols.length<5?'slim':''},el('thead',{},el('tr',{},cols.map(head))),el('tbody',{},shown.map(k=>el('tr',{className:t.hi.includes(k)?'me':''},rows[k].map((v,i)=>el('td',{className:(nums[i]?'':'t')+(i===key?' big':'')},cell(v,i)))))))),
+   rows.length>14?el('button',{className:'more',onclick:()=>{open=!open;paint();if(!open)box.scrollIntoView()}},many?`Show all ${rows.length}`:'Show fewer'):null].filter(Boolean))};
+ paint();return box}
+const tables=all=>{const sets=[];for(const t of all){const s=sets.at(-1);s&&s[0].cols.join()===t.cols.join()&&s.length<6?s.push(t):sets.push([t])}return sets.map(tableOf)};
 
 // ---- sharing
 function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,b=el('button',{className:'share'},navigator.share?'Share':'Copy link');
@@ -34,12 +50,13 @@ function comments(day){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/d
   send.disabled=true;say.textContent='';try{const f=v=>({stringValue:v});const id=crypto.randomUUID(),doc=(where,fields)=>({update:{name:`${db}/${where}/${id}`,fields},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}),c=doc('comments',{day:f(day),name:f(n),text:f(t)});
    // the email goes in its own private folder. If the database rules are still the old ones, post without it.
    await post('commit',{writes:[c,doc('emails',{email:f(m)})]}).catch(()=>post('commit',{writes:[c]}));add(n,t,new Date(),true);text.value='';say.textContent='Posted.';try{localStorage.name=n;localStorage.email=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
-  el('label',{htmlFor:'c-name'},'Name',name),el('label',{htmlFor:'c-email'},'Email (only Will sees this)',email),el('label',{htmlFor:'c-text'},'Comment',text),trap,send,say);
+  el('div',{className:'pair'},el('label',{htmlFor:'c-name'},'Name',name),el('label',{htmlFor:'c-email'},'Email (only Will sees this)',email)),el('label',{htmlFor:'c-text'},'Comment',text),trap,send,say);
  post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:day}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)empty.textContent='Nobody’s said anything yet. Go first.'}).catch(()=>empty.textContent='Comments didn’t load.');
  return el('div',{className:'two',id:'comments'},el('section',{},el('h2',{},'What do you think?'),form),el('section',{},el('h2',{},'Comments'),empty,list))}
 
 // ---- pages
-const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},d.img?el('img',{src:`data/trends/${d.date}.png`,alt:'',loading:'lazy',width:1200,height:630}):el('div',{className:'blank'},d.title),el('b',{},nb(d.title)),el('span',{},long(d.date)))));
+const mini=d=>{const box=el('div',{className:'mini'});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,true))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
+const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},mini(d),el('b',{},nb(d.title)),el('span',{},long(d.date)))));
 async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;if(h!=='#credits')scrollTo(0,0);
@@ -49,10 +66,10 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-t').textContent='Today';$('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const head=[el('p',{className:'day'},long(t.date)),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))];
-  if(kind==='data')return show(head,[el('section',{},el('h2',{},'How we got it'),el('ol',{},t.how.map(x=>el('li',{},linked(x))))),mathOf(t),...t.tables.map(tableOf),t.file?el('section',{className:'data'},el('h2',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null,el('p',{className:'note',style:'margin-top:36px'},'Includes games through '+short(t.through)+'.')]);
+  if(kind==='data')return show([...head,el('p',{className:'row'},el('a',{className:'go',href:last?'#':`t/${t.date}/`},'See the chart'))],[el('section',{className:'side'},el('h2',{},'How we got it'),el('ol',{},t.how.map(x=>el('li',{},linked(x))))),...tables(t.tables),mathOf(t),t.file?el('section',{className:'data'},el('h2',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null,el('p',{className:'note',style:'margin-top:36px'},'Includes games through '+short(t.through)+'.')]);
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?44:n>42?52:62}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
-  show([el('div',{className:'hero'},el('div',{className:'words'},head,el('p',{className:'row'},el('a',{className:'go main',href:'#data'+(last?'':'-'+t.date)},'See the data'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save image'):null)),
-   el('div',{className:'panel'},chart(t.chart,t.title),t.note?el('p',{className:'note'},nb(t.note)):null))],[comments(t.date),all.length>1?el('section',{className:'data'},el('div',{className:'head'},el('h2',{},'More trends'),el('a',{href:'#past'},'See them all')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse())):null]);
+  const n=t.title.length;show([el('div',{className:'lead'},el('div',{},head[0],el('h1',{className:n>58?'long':n>40?'mid':''},nb(t.title))),el('div',{},head[2],el('p',{className:'row'},el('a',{className:'go main',href:'#data'+(last?'':'-'+t.date)},'See the data'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save image'):null))),
+   el('div',{className:'panel'+(t.chart.rows?' rows':'')},chart(t.chart,t.title),t.note?el('p',{className:'note'},nb(t.note)):null)],[comments(t.date),all.length>1?el('section',{className:'data'},el('div',{className:'head'},el('h2',{},'More trends'),el('a',{href:'#past'},'See them all')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse())):null]);
  }catch(e){if(me===job)show([el('p',{},'Today’s trend didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
