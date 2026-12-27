@@ -8,7 +8,7 @@ const season=v=>`${v-1}-${String(v).slice(2)}`;
 const fmt=(ax,v)=>ax.season?`’${String(v).slice(2)}`:ax.neg?String(Math.abs(v)):+v.toFixed(2)+(ax.unit||'');
 function ticks(ax,n){if(ax.ticks)return ax.ticks;const step0=(ax.hi-ax.lo)/n,p=10**Math.floor(Math.log10(step0)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=step0),o=[];for(let v=Math.ceil(ax.lo/st)*st;v<=ax.hi+1e-9;v+=st)o.push(+v.toFixed(6));return o}
 // A team logo centered on x,y. If the picture won't load, a plain dot takes its place.
-const logo=(id,x,y,z,c=0)=>{const e=s('image',{href:`logos/${id}.png`,x:x-z/2,y:y-z/2,width:z,height:z});e.onerror=()=>e.replaceWith(s('circle',{cx:x,cy:y,r:6,fill:C(c),stroke:'var(--bg)','stroke-width':2}));return e};
+const logo=(id,x,y,z,c=0)=>{const e=s('image',{href:`logos/${id}.png`,x:x-z/2,y:y-z/2,width:z,height:z,style:`--i:${Math.round(x/22)}`});e.onerror=()=>e.replaceWith(s('circle',{cx:x,cy:y,r:6,fill:C(c),stroke:'var(--bg)','stroke-width':2}));return e};
 const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 
 function draw(d,W,mini){

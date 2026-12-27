@@ -75,7 +75,7 @@ def main():
         if d["img"]: shutil.copy(png, DATA)
     # Stamp each file with a code that changes when it does, so browsers never show an old saved copy
     shell = (OUT / "index.html").read_text()
-    for f in ("style.css", "charts.js", "app.js", "mark.svg"): shell = shell.replace(f'"{f}"', f'"{f}?{hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]}"')
+    for f in ("style.css", "charts.js", "app.js", "intro.js", "mark.svg"): shell = shell.replace(f'"{f}"', f'"{f}?{hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]}"')
     (OUT / "index.html").write_text(shell)
     template = (OUT / "index.html").read_text(); (OUT / "index.html").write_text(page(template, index[-1], True))
     for d in index: p = OUT / "t" / d["date"]; p.mkdir(parents=True); (p / "index.html").write_text(page(template, d, False))
