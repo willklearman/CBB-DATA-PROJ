@@ -14,6 +14,8 @@ Behind it is every Division I men's basketball game ESPN has data for, 2005-06 t
 | `mathsteps.py` | Writes the step-by-step math on the data page, and checks every line by doing the arithmetic again. |
 | `python 06_build_site.py` | Builds the website into `_site/`, with a page and a share picture for every trend. |
 | `python 07_newsletter.py` | Emails the trend of the day to the newsletter through Resend. Needs `RESEND_API_KEY` and `FIREBASE_KEY` in the repository secrets. Add `--draft` to save a draft and send nothing. |
+| `lab.py` | The deeper trends: shot quality, runs, shot clock, title odds and more, each with a test on past seasons. Run it by itself once a year to refresh `trends/history.parquet`. |
+| `trends/coach_questions.py` | Rebuilds the coaching trends (2-for-1, timeouts, second-half teams). |
 | `trends/make_library.py` | Rebuilds the ready-made trends that get mixed in. Needs play-by-play for every season. |
 | `analysis/champions.py` | What national champions had in common and how they have changed (`champions_chart.py` and `champions_flip.py` draw the charts in `analysis/charts`). |
 | `analysis/levers.py` | Which things teams can control go along with getting better (`levers_chart.py` draws the chart). Needs play-by-play for all seasons, so run `python 01_download.py` without `--recent-plays`. |

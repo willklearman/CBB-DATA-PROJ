@@ -1,0 +1,258 @@
+"""The lab: newer, deeper stories for the trend of the day (05_trend_of_the_day.py runs these with its own finders).
+
+What belongs here: numbers a coach or a front office would argue about, about this season, measured against
+every past season we have. Each story carries a `proof`: a test on past seasons showing how much to trust it.
+A number that didn't hold up when we tested it doesn't get a story. Two popular ones failed: how a team does
+with a player on or off the floor (link of 0.11 between halves of a season) and how much a team improves
+after halftime (0.02). So nothing here ranks anyone by those.
+"""
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from mathsteps import calc, step
+
+GRAY, STAR, OTHER = 0, 1, 2
+BIG = 30  # how many of the best teams get a logo
+
+
+def use(**tools):
+    """05_trend_of_the_day.py lends its database connection and helpers."""
+    globals().update(tools)
+
+
+def logos(D, X, x, y, stars, tip, n=BIG):
+    """Points for a logo chart: the best teams as logos, everyone else as small dots, the subject biggest."""
+    order = X.sort_values("net", ascending=False).team_id.tolist(); shown = set(order[:n]) | set(stars); out = []
+    for r in X.itertuples():
+        k = int(r.team_id); p = [round(getattr(r, x), 2), round(getattr(r, y), 2), tip(r), STAR if k in stars else GRAY, int(k in stars), r.team]
+        out.append(p + [k] if k in shown else p)
+    return out
+def ordinal_best(n): return "the most" if n == 1 else f"the {nth(n)}-most"
+def holds(title, text, chart): return dict(title=title, text=text, chart=chart)
+def corr_words(r): return "That’s a strong link" if r >= .65 else "That’s a real link, but far from perfect" if r >= .4 else "That’s a weak link"
+def split_proof(title, q, lab1, lab2, what, unit=""):
+    """Did teams that were good at this early stay good at it later? q has columns a (before) and b (after)."""
+    r = q.a.corr(q.b); keep = np.polyfit(q.a, q.b, 1)
+    pts = [[round(t.a, 2), round(t.b, 2), t.name_, GRAY, 0] for t in q.itertuples()]
+    say = f"We took {len(q):,} teams from past seasons and compared {what} up to this date with the rest of their season. On a scale where 0 means random and 1 means perfect, the link is {r:.2f}. {corr_words(r)}. On average, teams kept about {100 * keep[0]:.0f}% of whatever edge they had."
+    return holds(title, say, dict(type="dots", x=axis(lab1, q.a, unit), y=axis(lab2, q.b, unit), points=pts, trend=[round(keep[0], 4), round(keep[1], 3)]))
+def cut_sql(D, alias="x"): return f"{alias}.game_date <= DATE '{D.cut}' - to_years({D.S} - {alias}.season)"
+
+
+# ---------- where shots come from ----------
+KIND = "CASE WHEN s.type = 'LayUpShot' THEN 'layup' WHEN s.type = 'DunkShot' THEN 'dunk' WHEN s.type = 'TipShot' THEN 'tip' ELSE 'jumper' END"
+ZONE = "CASE WHEN s.shot_value = 3 AND abs(s.y) >= 21 AND 47 - abs(s.x) <= 14 THEN 'Corner three' WHEN s.shot_value = 3 THEN 'Other three' WHEN s.shot_distance < 5 THEN 'At the rim' WHEN s.shot_distance < 10 THEN 'Short two' ELSE 'Long two' END"
+def shot_tables(D):
+    """What a normal D1 player would score on each team's shots, and what they really scored."""
+    if hasattr(D, "shots"): return D.shots
+    past = D.S - 1 if D.S > 2026 else D.S
+    con.execute(f"CREATE OR REPLACE TEMP TABLE ep AS SELECT {KIND} k, least(floor(s.shot_distance / 2), 16) d, s.shot_value v, avg(s.made::INT) * s.shot_value e, count(*) n FROM shots s WHERE s.season = {past} GROUP BY 1, 2, 3")
+    con.execute(f"CREATE OR REPLACE TEMP TABLE sq AS SELECT s.season, s.game_id, s.team_id, x.game_date, s.x, s.y, s.shot_distance, s.shot_value, s.made::INT * s.shot_value pts, e, {ZONE} zone, x.ncaa_tourney FROM shots s JOIN games x USING (game_id) JOIN ep ON ep.k = {KIND} AND ep.d = least(floor(s.shot_distance / 2), 16) AND ep.v = s.shot_value WHERE s.season IN ({past}, {D.S}) AND x.d1_game")
+    q = con.execute(f"SELECT team_id, count(*) n, sum(e) exp, sum(pts) pts FROM sq x WHERE season = {D.S} AND NOT ncaa_tourney AND {cut_sql(D)} GROUP BY 1").df()
+    q["quality"] = 100 * q.exp / q.n; q["actual"] = 100 * q.pts / q.n; q["making"] = q.actual - q.quality
+    D.shots = D.T[D.T.season == D.S].merge(q, on="team_id"); return D.shots
+def shot_proof(D, col, title, lab, what):
+    past = D.S - 1
+    if past < 2026: return None
+    q = con.execute(f"""SELECT team_id, avg(e) FILTER ({cut_sql(D)}) * 100 qa, avg(pts) FILTER ({cut_sql(D)}) * 100 pa, avg(e) FILTER (NOT ({cut_sql(D)})) * 100 qb, avg(pts) FILTER (NOT ({cut_sql(D)})) * 100 pb, count(*) FILTER ({cut_sql(D)}) na, count(*) FILTER (NOT ({cut_sql(D)})) nb
+        FROM sq x WHERE season = {past} GROUP BY 1""").df(); q = q[(q.na > 300) & (q.nb > 300)]
+    q["a"], q["b"] = (q.qa, q.qb) if col == "quality" else (q.pa - q.qa, q.pb - q.qb); names = dict(con.execute(f"SELECT team_id, team FROM teams WHERE season = {past}").fetchall()); q["name_"] = [f"{names.get(i, '')}: {a:.1f}, then {b:.1f}" for i, a, b in zip(q.team_id, q.a, q.b)]
+    return split_proof(title, q.dropna(), f"{lab}, up to this date last season", f"{lab}, rest of the season", what)
+SHOT_HOW = ["Every shot this season has a spot on the floor. For each spot and type of shot (jumper, layup, dunk or tip-in), we looked up how many points it was worth last season, across all of D1.", "Add those up for all of a team’s shots and you get shot quality: what an average D1 team would score on the exact same shots.", "Then we compare that with what the team really scored. The gap is shot making.", "Fouls and free throws aren’t in here, and the data doesn’t say how closely a shot was guarded. A wide-open three and a contested one from the same spot count the same."]
+def shot_quality(D):
+    if not D.live or D.S < 2027 or D.games < 6: return
+    A = shot_tables(D); A = A[A.n > 250]; good = A.sort_values("net", ascending=False).head(75); tip = lambda r: f"{r.team}: an average team would score {r.quality:.0f} on 100 of its shots. It scores {r.actual:.0f}."
+    rank = lambda c, me: int((A[c] > me[c]).sum()) + 1
+    def tables(me): return [table("Shot quality and shot making, every team", ["Rank", "Team", "Shots", "Expected per 100 shots", "Scored per 100 shots", "Shot making"], [[i + 1, r.team, int(r.n), r.quality, r.actual, r.making] for i, r in enumerate(A.sort_values("making", ascending=False).itertuples())], hi=[A.sort_values("making", ascending=False).team_id.tolist().index(me.team_id)]), zone_table(D, me)]
+    def math(me):
+        z = con.execute(f"SELECT zone, count(*), sum(e) FROM sq x WHERE season = {D.S} AND team_id = {me.team_id} AND NOT ncaa_tourney AND {cut_sql(D)} GROUP BY 1 ORDER BY 2 DESC").fetchall()
+        return [step(f"{me.team} has taken {int(me.n):,} shots. Each one is worth whatever D1 averaged from that spot last season. Here’s what they add up to in each area.", *[calc("{} points ÷ {} shots", float(e), int(n), d=2, label=k, places=1) for k, n, e in z]),
+                step("Add all the areas together. That’s shot quality.", calc("{} points ÷ {} shots × 100", float(me.exp), int(me.n), to=me.quality, label="Expected")), step("Now what they really scored on those shots.", calc("{} points ÷ {} shots × 100", int(me.pts), int(me.n), to=me.actual, label="Actual")),
+                step("The difference is shot making.", calc("{} − {}", round(me.actual, 1), round(me.quality, 1), plus=True, label=me.team), end=True)]
+    chart = lambda ids: dict(type="dots", x=axis("Shot quality: what an average team would score on 100 of these shots →", A.quality), y=axis("Shot making: points above or below that ↑", A.making), points=logos(D, A, "quality", "making", ids, tip), cross=[round(A.quality.mean(), 1), 0], corners=["Tough shots, going in", "Great shots, going in", "Tough shots, missing", "Great shots, missing"])
+    me = good.sort_values("making", ascending=False).iloc[0]; r = rank("making", me)
+    yield idea("shot making", me.team_id, f"{D.S}:{D.cut:%m}:{me.team_id}", 88 - r, f"{me.team} is scoring on shots that shouldn’t go in" if me.quality < A.quality.mean() else f"{me.team} is making good shots look automatic", f"Give an average D1 team {poss(me.team)} exact shots and it would score {me.quality:.0f} points per 100. {me.team} is scoring {me.actual:.0f}. That gap of {me.making:.1f} is {'the biggest' if r == 1 else 'the ' + nth(r) + '-biggest'} in the country, and it’s part skill, part luck. How much of it lasts? Last season, teams kept about {{keep}} of their early gap the rest of the way.", chart([me.team_id]), SHOT_HOW, lambda me=me: tables(me), math=lambda me=me: math(me), note="Logos are the 30 best teams in our ratings.") | dict(look="logos", explore=["quality", "making"], proof=shot_proof(D, "making", "Does hot shooting last?", "Shot making", "their shot making"))
+    me = good.sort_values("quality", ascending=False).iloc[0]; r = rank("quality", me); rm = rank("making", me)
+    yield idea("shot quality", me.team_id, f"{D.S}:{D.cut:%m}:{me.team_id}", 87 - r, f"Nobody good gets better shots than {me.team}" if r > 1 else f"{me.team} gets the best shots in America", f"Forget whether they go in. An average D1 team would score {me.quality:.0f} points on every 100 shots {me.team} takes, {'the most' if r == 1 else nth(r) + '-most'} of any team and well above the usual {A.quality.mean():.0f}. {me.team} is {'making even more than that' if me.making > 1 else 'actually leaving some points out there' if me.making < -1 else 'making about what it should'}, at {me.actual:.0f}. Getting good shots is a habit: it carries over from month to month far better than making them does.", chart([me.team_id]), SHOT_HOW, lambda me=me: tables(me), math=lambda me=me: math(me), note="Logos are the 30 best teams in our ratings.") | dict(look="logos", explore=["quality", "making"], proof=shot_proof(D, "quality", "Is getting good shots a skill?", "Shot quality", "their shot quality"))
+    cold = good[(good.making < -2) & (good.net.rank(ascending=False) <= 40)].sort_values("quality", ascending=False)
+    if len(cold) and rank("quality", cold.iloc[0]) <= 40:
+        me = cold.iloc[0]; r = rank("quality", me)
+        yield idea("shot making", me.team_id, f"{D.S}:{D.cut:%m}:cold:{me.team_id}", 87 - r * .15, f"{me.team} gets great shots. They just aren’t falling", f"An average D1 team would score {me.quality:.0f} points on every 100 shots {me.team} takes. That’s {'the best' if r == 1 else 'the ' + nth(r) + '-best'} shot quality in the country. {me.team} is only scoring {me.actual:.0f}. Here’s why that could be good news: getting good shots is the part that lasts, and missing them mostly isn’t. Last season, teams kept only about {{keep}} of their early shot-making gap the rest of the way.", chart([me.team_id]), SHOT_HOW, lambda me=me: tables(me), math=lambda me=me: math(me), note="Logos are the 30 best teams in our ratings.") | dict(look="logos", explore=["quality", "making"], proof=shot_proof(D, "making", "Do cold teams stay cold?", "Shot making", "their shot making"))
+
+
+def zone_table(D, me):
+    q = con.execute(f"SELECT zone, count(*) FILTER (team_id = {me.team_id}) n, avg(pts) FILTER (team_id = {me.team_id}) p, count(*) an, avg(pts) ap FROM sq x WHERE season = {D.S} AND NOT ncaa_tourney AND {cut_sql(D)} GROUP BY 1 ORDER BY 2 DESC").fetchall(); n, an = sum(r[1] for r in q), sum(r[3] for r in q)
+    return table(f"{poss(me.team)} shots by area", ["Area", "Shots", "Share of shots %", "D1 share %", "D1 points per 100 shots", "Points per 100 shots"], [[r[0], r[1], 100 * r[1] / n, 100 * r[3] / an, 100 * r[4], 100 * (r[2] or 0)] for r in q])
+def shot_map(D):
+    """The whole floor for one team: where it shoots, and how that compares with everyone else from the same spots."""
+    if not D.live or D.S < 2027 or D.games < 6: return
+    A = shot_tables(D); m = con.execute(f"SELECT team_id, 100.0 * avg((zone IN ('Long two', 'Short two'))::INT) mid, 100.0 * avg((zone = 'At the rim')::INT) rim FROM sq x WHERE season = {D.S} AND NOT ncaa_tourney AND {cut_sql(D)} GROUP BY 1").df(); A = A.merge(m, on="team_id"); A = A[A.n > 250]; top = A.sort_values("net", ascending=False).head(40); avg = A.mid.mean()
+    for low in (True, False, None):  # None is the team that lives at the rim
+        c = "rim" if low is None else "mid"; up = bool(low); me = top.sort_values(c, ascending=up).iloc[0]; r = int((A[c] < me[c]).sum() if up else (A[c] > me[c]).sum()) + 1; avg = A[c].mean()
+        q = con.execute(f"""SELECT 47 - abs(s.x) v, s.y * sign(s.x) u, s.pts, s.e FROM sq s JOIN (SELECT 1) ON true WHERE s.season = {D.S} AND s.team_id = {me.team_id} AND NOT s.ncaa_tourney AND {cut_sql(D, 's')} AND s.shot_distance < 32""").df()
+        R = 1.45; w = R * 3 ** .5; row = np.round(q.v / (1.5 * R)); col = np.round((q.u - (row % 2) * w / 2) / w); q["hx"], q["hy"] = (col * w + (row % 2) * w / 2).round(2), (row * 1.5 * R).round(2)
+        near = lambda h, k: [((q.hx - h) ** 2 + (q.hy - k) ** 2) < 16][0]  # a small neighborhood, so one lucky make doesn't light up a spot
+        H = [[h, k, len(g), round(100 * float((q.pts - q.e)[near(h, k)].mean()), 0)] for (h, k), g in q.groupby(["hx", "hy"])]
+        text = f"{'Short jumpers, floaters and long twos make up' if low else 'Floaters, hooks and long twos make up'} just {me.mid:.0f}% of {poss(me.team)} shots. The average team is at {avg:.0f}%. " if low else f"Everyone else is running away from the midrange. {me.team} lives there: {me.mid:.0f}% of its shots are twos from outside 5 feet, compared with {avg:.0f}% for the average team. "
+        text += f"{'That’s the ' + ('lowest' if low else 'highest') + ' in the country' if r == 1 else 'Only ' + str(r - 1) + ' of ' + str(len(A)) + ' teams ' + ('take fewer' if low else 'take more')}. It’s working: {me.team} is {f1(me.net)} points better than an average team per 100 possessions."
+        if low is None: text = f"{me.rim:.0f}% of {poss(me.team)} shots come from inside 5 feet. The average team is at {avg:.0f}%. " + (f"Nobody in the country gets there more. " if r == 1 else f"Only {r - 1} of {len(A)} teams get there more. ") + f"Those shots are the best deal in basketball, and {me.team} is {f1(me.net)} points better than an average team per 100 possessions."
+        yield idea("shot map", me.team_id, f"{D.S}:{D.cut:%m}:{low}:{me.team_id}", 86 - min(r, 12) * .4, f"{me.team} lives at the rim" if low is None else f"{me.team} has almost deleted the midrange" if low else f"{me.team} is winning from the spots everyone else gave up", text, dict(type="court", shots=H, team=me.team, legend=["Worse than D1", "About average", "Better than D1"]),
+                   ["Every dot is a spot on the floor. A bigger dot means more shots from there.", "Color compares the points the team scores from there with what D1 averaged on the same shots last season. Nearby spots are blended together, so one lucky bounce doesn’t change the picture.", "Here, midrange means any two-pointer from 5 feet or farther.", SHOT_HOW[3]], lambda me=me, A=A, low=low, c=c, up=up: [zone_table(D, me), table("Who gets to the rim the most" if low is None else "Who shoots the least from the midrange" if low else "Who shoots the most from the midrange", ["Rank", "Team", "Rating", "Share at the rim %", "Share from midrange %"], [[i + 1, t.team, t.net, t.rim, t.mid] for i, t in enumerate(A.sort_values(c, ascending=up).itertuples())], hi=[A.sort_values(c, ascending=up).team_id.tolist().index(me.team_id)])],
+                   math=lambda me=me, avg=avg, col=c: (lambda c: [step(f"Count {poss(me.team)} shots, then count the ones from inside 5 feet." if col == "rim" else f"Count {poss(me.team)} shots, then count the twos from 5 feet or farther.", calc("{} ÷ {} shots × 100", c, int(me.n), to=me[col], unit="%", label=me.team)), step(f"The average D1 team is at {avg:.1f}%.", calc("{} − {}", max(round(me[col], 1), round(avg, 1)), min(round(me[col], 1), round(avg, 1)), label="Difference"), end=True)])(int(con.execute(f"SELECT count(*) FROM sq x WHERE season = {D.S} AND team_id = {me.team_id} AND zone IN ({'\'At the rim\'' if col == 'rim' else '\'Long two\', \'Short two\''}) AND NOT ncaa_tourney AND {cut_sql(D)}").fetchone()[0])), note="Shots from beyond 32 feet aren’t drawn.") | dict(look="court", explore=["quality", "net"])
+
+
+# ---------- two ways to win ----------
+def edges(D):
+    if not hasattr(D, "edge"):
+        q = con.execute("""SELECT season, team_id, count(*) ng, sum(fga) fga, sum(fta) fta, sum(opp_fga) ofga, sum(opp_fta) ofta, sum(pts) p, sum(opp_pts) op FROM g WHERE d1_game GROUP BY 1, 2""").df()
+        s, o = q.fga + .475 * q.fta, q.ofga + .475 * q.ofta; q["extra"] = (s - o) / q.ng; q["shoot"] = 100 * (q.p / s - q.op / o); q["s"], q["o"] = s, o
+        D.edge = D.T.merge(q, on=["season", "team_id"])
+        for k in ("extra", "shoot"): D.edge[k + "_rank"] = D.edge.groupby("season")[k].rank(ascending=False, method="min").astype(int)
+    return D.edge
+def two_ways(D):
+    if not D.live: return
+    A = edges(D); now = A[A.season == D.S]; C = A[A.finish == "Champion"].sort_values("season"); top = now.sort_values("net", ascending=False).head(40); sr, er = C.shoot_rank.median(), C.extra_rank.median(); n20s, n20e = int((C.shoot_rank <= 30).sum()), int((C.extra_rank <= 30).sum())
+    tip = lambda r: f"{r.team}: {r.extra:+.1f} shots a game, {r.shoot:+.0f} points per 100 shots"; me = top.sort_values("extra", ascending=False).iloc[0]; s = top.sort_values("shoot", ascending=False).iloc[0]
+    pts = [[round(r.extra, 2), round(r.shoot, 2), f"{r.team} {yr(r.season)}, champion: {r.extra:+.1f} shots a game, {r.shoot:+.0f} per 100 shots", OTHER, 0] for r in C.itertuples()] + logos(D, now, "extra", "shoot", [me.team_id, s.team_id], tip)
+    text = f"You can take more shots than the other team (rebounds and turnovers), or you can make more of them. {me.team} gets {me.extra:.0f} extra shots a game, the most of any top-40 team. {s.team} has the best shooting edge. History has a favorite: {D.when}, {n20s} of {len(C)} future champions were already top 30 in shooting edge. Only {n20e} were top 30 in extra shots."
+    H = A[(A.season < D.S) & A.finish.notna()]; far = H[H.finish.isin(["Final Four", "Runner-up", "Champion"])]
+    proof = holds("Which one gets you to the Final Four?", f"We checked all {len(far)} Final Four teams since 2006, as they were on this date. Being top 30 in shooting edge came with a {100 * (far.shoot_rank <= 30).sum() / (H.shoot_rank <= 30).sum():.0f}% chance of making it. Being top 30 in extra shots: {100 * (far.extra_rank <= 30).sum() / (H.extra_rank <= 30).sum():.0f}%. The best spot is top 30 in both: {100 * ((far.extra_rank <= 30) & (far.shoot_rank <= 30)).sum() / max(((H.extra_rank <= 30) & (H.shoot_rank <= 30)).sum(), 1):.0f}%.",
+        dict(type="bars", rows=[dict(label=l, v=round(100 * far[m(far)].shape[0] / max(H[m(H)].shape[0], 1), 1), hi=h) for l, m, h in (("Top 30 in both", lambda q: (q.extra_rank <= 30) & (q.shoot_rank <= 30), 1), ("Top 30 in shooting edge", lambda q: q.shoot_rank <= 30, 0), ("Top 30 in extra shots", lambda q: q.extra_rank <= 30, 0), ("Top 30 in neither", lambda q: (q.extra_rank > 30) & (q.shoot_rank > 30), 0))], unit="%", lo=0, xlabel="Chance of making the Final Four"))
+    yield idea("two ways to win", "two_ways", f"{D.S}:{D.cut:%m}", 90, "There are two ways to win. Only one usually wins titles", text, dict(type="dots", x=axis("Extra shots per game →", list(now.extra) + list(C.extra)), y=axis("Shooting edge: points per 100 shots, minus the opponent’s ↑", list(now.shoot) + list(C.shoot)), points=pts, cross=[0, 0], legend=["This season", me.team, "Past champions, same date"], corners=["Win with shooting", "Do both", "Do neither", "Win with extra shots"]),
+               ["Every game comes down to two things: how many shots you get, and how many points each one is worth.", "Extra shots counts field goals plus 0.475 for each free throw, for the team minus its opponents, per game. You earn them with offensive rebounds and by winning the turnover battle.", "Shooting edge is points per 100 of those shots, minus the same number for the opponents.", "We did this for every team in every season using only games " + D.when + "." + D.gap, "Only games against D1 teams count. These two numbers aren’t adjusted for schedule."],
+               lambda: [table("Every past champion on this date", ["Season", "Champion", "Extra shots a game", "Extra shots rank", "Shooting edge", "Shooting edge rank"], [[yr(r.season), r.team, r.extra, r.extra_rank, r.shoot, r.shoot_rank] for r in C.sort_values("season", ascending=False).itertuples()]), table("Every team this season", ["Team", "Record", "Rating", "Extra shots a game", "Shooting edge"], [[r.team, record(r), r.net, r.extra, r.shoot] for r in now.sort_values("net", ascending=False).itertuples()])], "Logos are this season’s 30 best teams. Purple dots are past champions.",
+               math=lambda: [step(f"Take {me.team}. Add up its shots, then its opponents’ shots. A free throw counts as 0.475 of a shot, because about half of them end a trip.", calc("{} shots + 0.475 × {} free throws", int(me.fga), int(me.fta), label=me.team), calc("{} shots + 0.475 × {} free throws", int(me.ofga), int(me.ofta), label="Opponents"), calc("({} − {}) ÷ {} games", float(me.s), float(me.o), int(me.ng), to=me.extra, plus=True, label="Extra shots a game")),
+                   step(f"Now the shooting edge, for {s.team}.", calc("{} points ÷ {} × 100", int(s.p), float(s.s), label=s.team), calc("{} points ÷ {} × 100", int(s.op), float(s.o), label="Opponents"), calc("({} ÷ {} − {} ÷ {}) × 100", int(s.p), float(s.s), int(s.op), float(s.o), to=s.shoot, plus=True, label="Shooting edge")),
+                   step(f"Do that for all {len(C)} past champions on this date and rank them in their season. The table shows where each one stood.", calc("{} ÷ {} champions × 100", n20s, len(C), d=0, unit="%", label="Top 30 in shooting edge"), calc("{} ÷ {} champions × 100", n20e, len(C), d=0, unit="%", label="Top 30 in extra shots"), end=True)]) | dict(look="logos", explore=["extra", "shoot"], proof=proof)
+
+
+def short_list(D):
+    """Where the eventual champion stood on this date, and who stands there now."""
+    if not D.live: return
+    T = D.T.copy(); T["rk"] = T.groupby("season").net.rank(ascending=False, method="min").astype(int); C = T[T.finish == "Champion"].sort_values("season"); now = T[T.season == D.S].sort_values("rk")
+    n = next((k for k in (8, 10, 12, 15, 20) if (C.rk <= k).mean() >= .8), None)
+    if not n: return
+    inside = int((C.rk <= n).sum()); out = C[C.rk > n].sort_values("rk"); L = now.head(n); deep = int(max(C.rk.max(), 25)) + 3
+    pts = [[int(r.season), -int(r.rk), f"{r.team} {yr(r.season)}: {nth(r.rk)} on this date, won the title", OTHER, int(r.rk > n), r.team, int(r.team_id)] for r in C.itertuples()]
+    text = f"{inside} of the last {len(C)} national champions were already in our top {n} on this date. This year’s top {n}: {listing(L.team.tolist())}. " + (f"The exceptions: {listing(f'{r.team} in {yr(r.season)} ({nth(r.rk)})' for r in out.itertuples())}." if len(out) else "")
+    F = T[(T.season < D.S) & T.finish.isin(["Final Four", "Runner-up", "Champion"])]; chance = [(l, a, b) for l, a, b in (("1 to 4", 1, 4), ("5 to 8", 5, 8), ("9 to 16", 9, 16), ("17 to 32", 17, 32), ("33 to 64", 33, 64))]; S = T[(T.season < D.S) & T.season.isin(F.season.unique())]
+    rows = [dict(label=f"Ranked {l}", v=round(100 * F.rk.between(a, b).sum() / S.rk.between(a, b).sum(), 1), hi=int(a == 1)) for l, a, b in chance]
+    yield idea("champion check", "short_list", f"{D.S}:short:{D.cut:%m}", 88, f"The next champion is probably already one of these {n} teams", text, dict(type="dots", x=SEASONS, y=dict(label="Rank on this date in the year they won it all", lo=-deep, hi=1.5, neg=True, ticks=[-1, -10, -20, -30, -40, -50][: 2 + deep // 10]), points=pts, band=[-n - .5, 0]),
+               [f"We rated every team in every season using only games {D.when}, then found where the eventual national champion ranked.", SAME + D.gap, "There was no 2020 tournament, so that year is missing.", RATING],
+               lambda: [table(f"This year’s top {n}", ["Rank", "Team", "Record", "Offense", "Defense", "Rating"], [[r.rk, r.team, record(r), r.off, r.dfn, r.net] for r in L.itertuples()]), table("Every champion on this date", ["Season", "Champion", "Record then", "Rating then", "Rank then"], [[yr(r.season), r.team, record(r), r.net, r.rk] for r in C.sort_values("season", ascending=False).itertuples()])], f"The shaded area is the top {n}.",
+               math=lambda: [*rating_math(D, D.S, int(L.iloc[0].team_id), "net"), step(f"Do that for every champion’s season, on this date, and count how many were in the top {n}.", calc("{} ÷ {} champions × 100", inside, len(C), d=0, unit="%", label=f"Top {n}"), end=True)]) | dict(look="timeline logos", explore=["off", "dfn"], proof=holds("What about just making the Final Four?", f"Same idea, but for all {len(F)} Final Four teams in those seasons. The top of the list matters a lot, and the odds drop fast.", dict(type="bars", rows=rows, unit="%", lo=0, xlabel="Share of those teams that made the Final Four")))
+
+
+# ---------- from the play-by-play: runs and the shot clock ----------
+# The daily robot only downloads recent play-by-play, because all of it is huge. Older seasons come from a small
+# file with one row per team per game, made by `python lab.py` on a computer that has everything.
+HISTORY = Path(__file__).parent / "trends" / "history.parquet"
+FROM_PLAYS = """WITH s AS (SELECT game_id, play_no, team_id, score_value v FROM plays WHERE scoring_play AND team_id IS NOT NULL AND {which}),
+    c AS (SELECT *, (team_id IS DISTINCT FROM lag(team_id) OVER w)::INT new FROM s WINDOW w AS (PARTITION BY game_id ORDER BY play_no)), r AS (SELECT *, sum(new) OVER (PARTITION BY game_id ORDER BY play_no) run FROM c),
+    z AS (SELECT game_id, team_id, run, sum(v) pts FROM r GROUP BY ALL), k AS (SELECT game_id, team_id, (count(*) FILTER (pts >= 10))::INT runs, max(pts)::INT longest, sum(pts)::INT total FROM z GROUP BY 1, 2),
+    t AS (SELECT game_id, team_id, sum(least(seconds_into_possession, 30))::INT s, count(*)::INT n FROM plays WHERE is_field_goal AND team_id IS NOT NULL AND seconds_into_possession BETWEEN 0 AND 35 AND {which} GROUP BY 1, 2)
+    SELECT coalesce(k.game_id, t.game_id) game_id, coalesce(k.team_id, t.team_id) team_id, runs, longest, total, s, n FROM k FULL JOIN t ON k.game_id = t.game_id AND k.team_id = t.team_id"""
+def plays_by_game(D, everything=False):
+    """10-0 runs and shot timing for each team in each game. `early` marks games up to this date in their season."""
+    if not hasattr(D, "by_game"):
+        old = con.execute(f"SELECT max(season) FROM games JOIN '{HISTORY}' USING (game_id)").fetchone()[0]; new = FROM_PLAYS.format(which=f"season BETWEEN {old + 1} AND {D.S}")
+        D.by_game = con.execute(f"""SELECT x.season, q.*, CASE WHEN q.team_id = x.home_id THEN x.away_id ELSE x.home_id END opp, ({cut_sql(D)}) early FROM (SELECT * FROM '{HISTORY}' UNION ALL BY NAME ({new})) q JOIN games x USING (game_id)
+            WHERE x.d1_game AND NOT x.ncaa_tourney AND x.season <= {D.S}""").df()
+        # Some old play logs are missing chunks. Only trust runs when the plays add up to the final score.
+        score = con.execute("SELECT game_id, team_id, pts FROM team_games").df(); q = D.by_game.merge(score, on=["game_id", "team_id"], how="left"); off = q[~((q.total - q.pts).abs() <= 3)].game_id; q.loc[q.game_id.isin(set(off)), ["runs", "longest"]] = np.nan; q.loc[q.n > 110, ["s", "n"]] = np.nan; D.by_game = q
+    return D.by_game if everything else D.by_game[D.by_game.early]
+
+
+def kill_shots(D):
+    if not D.live or D.games < 6: return
+    R = plays_by_game(D); R = R[R.runs.notna()]
+    B = R.merge(R[["game_id", "team_id", "runs"]].rename(columns={"team_id": "opp", "runs": "against"}), on=["game_id", "opp"]); K = B.groupby(["season", "team_id"]).agg(gm=("runs", "size"), r=("runs", "sum"), a=("against", "sum"), big=("longest", "max")).reset_index()
+    K = K[K.gm >= .5 * D.games]; K["rf"], K["ra"] = K.r / K.gm, K.a / K.gm; K["d"] = K.rf - K.ra; A = D.T.merge(K, on=["season", "team_id"]); now = A[A.season == D.S]; D.runs = now
+    top = now.sort_values("net", ascending=False).head(60); me = top.sort_values("d", ascending=False).iloc[0]; o = A.sort_values("d", ascending=False).reset_index(drop=True); rank = int((A.d > me.d).sum()) + 1; before = o[(o.season != D.S)].iloc[0]
+    W = B.merge(con.execute("SELECT game_id, team_id, won::INT won FROM g").df(), on=["game_id", "team_id"]); solo = W[(W.runs > 0) & (W.against == 0)]; win = 100 * solo.won.mean()
+    per = me.rf; often = "almost twice a game" if 1.7 <= per < 2 else "twice a game" if 2 <= per < 2.3 else f"{per:.1f} times a game"
+    text = f"A 10-0 run is the closest thing basketball has to a knockout punch. Since 2014, when only one team in a game lands one, that team wins {win:.0f}% of the time. {me.team} has {int(me.r)} of them in {int(me.gm)} games and has given up {'none' if me.a == 0 else 'just ' + str(int(me.a)) if me.a <= 4 else str(int(me.a))}. " + (f"That gap is the biggest by this date in any season we have. The old high was {before.team} in {yr(before.season)}." if rank == 1 else f"That’s the {nth(rank)}-best gap by this date since 2014. The best was {o.iloc[0].team} in {yr(o.iloc[0].season)}.")
+    full = A[A.season < D.S]; f = full[full.finish.notna()].copy(); f["rk"] = f.groupby("season").d.rank(ascending=False, method="min"); f["b"] = pd.cut(f.rk, [0, 10, 25, 50, 100, 400], labels=["Top 10", "11 to 25", "26 to 50", "51 to 100", "Everyone else"]); dep = f.assign(s=f.finish.isin(["Sweet 16", "Elite 8", "Final Four", "Runner-up", "Champion"])).groupby("b", observed=True).s.agg(["mean", "size"])
+    proof = holds("Do teams that go on runs win in March?", f"We ranked every team since 2014 by its run gap on this date, then checked who reached the Sweet 16. The top 10 got there {100 * dep['mean'].iloc[0]:.0f}% of the time. Part of that is simple: good teams go on runs. So read it as a sign of a great team, not a secret trick.", dict(type="bars", rows=[dict(label=str(k), v=round(100 * r["mean"], 1), hi=int(i == 0)) for i, (k, r) in enumerate(dep.iterrows())], unit="%", lo=0, xlabel="Reached the Sweet 16, by run gap on this date"))
+    log = B[(B.season == D.S) & (B.team_id == me.team_id)]; names = dict(con.execute(f"SELECT DISTINCT team_id, team FROM team_games WHERE season = {D.S}").fetchall())
+    yield idea("runs", me.team_id, f"{D.S}:{D.cut:%m}:{me.team_id}", 89 - min(rank - 1, 20) * .5, f"{me.team} throws a knockout punch {often}", text, dict(type="dots", x=axis("10-0 runs per game →", now.rf), y=axis("10-0 runs allowed per game", now.ra), points=logos(D, now, "rf", "ra", [me.team_id], lambda r: f"{r.team}: {int(r.r)} runs of 10-0 or more in {int(r.gm)} games, {int(r.a)} allowed"), corners=[None, None, None, "Lands punches, takes none"]),
+               ["We went through the play-by-play and found every time a team scored 10 or more points in a row without the other team scoring. A 17-0 run counts once.", "Then we counted runs for and against each team, per game.", SAME + " Play-by-play coverage gets good in 2014, so we start there." + D.gap, "Only games against D1 teams count, and only when the play-by-play adds up to the final score."],
+               lambda: [table(f"The best run gaps since 2014, on this date", ["Rank", "Team", "Season", "Games", "Runs per game", "Allowed per game", "Gap per game"], [[i + 1, r.team, yr(r.season), int(r.gm), f"{r.rf:.2f}", f"{r.ra:.2f}", f"{r.d:.2f}"] for i, r in o.head(100).iterrows()], hi=[i for i in o.index[:100] if o.season[i] == D.S and o.team_id[i] == me.team_id]), table(f"{me.team}, game by game", ["Opponent", "Longest run", "10-0 runs allowed", "10-0 runs", "Box score"], [[names.get(r.opp, ""), int(r.longest), int(r.against), int(r.runs), box(r.game_id)] for r in log.itertuples()])], "Lower right is where you want to be. Logos are the 30 best teams in our ratings.",
+               math=lambda: [step(f"Count {poss(me.team)} runs of 10-0 or longer and divide by games.", calc("{} runs ÷ {} games", int(me.r), int(me.gm), d=2, label="For"), calc("{} runs ÷ {} games", int(me.a), int(me.gm), d=2, label="Against")), step("Subtract.", calc("({} − {}) ÷ {} games", int(me.r), int(me.a), int(me.gm), d=2, plus=True, label="Gap per game")),
+                   step(f"Now the {win:.0f}%. Since 2014 and up to this date each year, there were {len(solo):,} games where exactly one team had a 10-0 run.", calc("{} wins ÷ {} games × 100", int(solo.won.sum()), len(solo), d=0, unit="%", label="The team with the run won"), end=True)]) | dict(look="logos", explore=["rf", "ra"], proof=proof)
+
+
+# ---------- the shot clock ----------
+def shot_clock(D):
+    if not D.live or D.games < 6: return
+    Q = plays_by_game(D, everything=True); Q = Q[Q.n.notna()]
+    E = Q[Q.early]; own = E.groupby(["season", "team_id"])[["s", "n"]].sum(); opp = E.groupby(["season", "opp"])[["s", "n"]].sum(); opp.index.names = ["season", "team_id"]; own["own"] = own.s / own.n; opp["wait"] = opp.s / opp.n; opp = opp.rename(columns={"s": "os", "n": "on"})
+    A = D.T.merge(own[["own"]].reset_index(), on=["season", "team_id"]).merge(opp.reset_index(), on=["season", "team_id"]); now = A[A.season == D.S]; D.clock = now
+    top = now.sort_values("net", ascending=False).head(50); me = top.sort_values("wait", ascending=False).iloc[0]; r = int((now.wait > me.wait).sum()) + 1; ever = int((A.wait > me.wait).sum()) + 1; avg = now.wait.mean()
+    v = dict(con.execute(f"SELECT CASE WHEN seconds_into_possession < 8 THEN 'a' WHEN seconds_into_possession >= 22 THEN 'b' ELSE 'c' END, 100 * avg(CASE WHEN is_made_shot THEN shot_value ELSE 0 END) FROM plays WHERE season = {D.S} AND is_field_goal AND seconds_into_possession BETWEEN 0 AND 35 GROUP BY 1").fetchall())
+    text = f"The best defense might be patience. This season a shot in the first 8 seconds is worth {v['a']:.0f} points per 100. After 22 seconds, it’s {v['b']:.0f}. So the longer you make a team wait, the worse it gets for them, and {poss(me.team)} opponents wait {me.wait:.1f} seconds for a shot. That’s {'the longest in the country' if r == 1 else f'{nth(r)}-longest in the country and the longest of any top-50 team'}. The average is {avg:.1f}."
+    P = Q[(Q.season < D.S) & (Q.season >= D.S - 5)].groupby(["season", "opp", "early"])[["s", "n"]].sum().reset_index(); P["w"] = P.s / P.n; P = P[P.n > 250].pivot(index=["season", "opp"], columns="early", values="w").dropna().reset_index(); names = {(s, i): t for s, i, t in con.execute("SELECT season, team_id, team FROM teams").fetchall()}
+    q = pd.DataFrame(dict(a=P[True], b=P[False], name_=[f"{names.get((s, i), '')} {yr(s)}: {a:.1f}, then {b:.1f}" for s, i, a, b in zip(P.season, P.opp, P[True], P[False])]))
+    yield idea("shot clock", me.team_id, f"{D.S}:{D.cut:%m}:{me.team_id}", 87 - min(r - 1, 10) * .5, f"{me.team} makes everyone wait" if r > 1 else f"Nobody makes offenses wait like {me.team}", text, dict(type="dots", x=axis("Seconds before its own shots", now.own), y=axis("Seconds before opponents’ shots ↑", now.wait), points=logos(D, now, "own", "wait", [me.team_id], lambda t: f"{t.team}: shoots after {t.own:.1f} seconds, opponents after {t.wait:.1f}"), cross=[round(now.own.mean(), 1), round(avg, 1)], corners=["Plays fast, slows you down", "Slow at both ends", "Fast at both ends", "Plays slow, gives up quick shots"]),
+               ["For every shot in the play-by-play, we counted the seconds since the team got the ball.", "Then we averaged that for each team’s own shots, and for its opponents’ shots.", "The clock keeps running after an offensive rebound in our count, and we cap it at 30 seconds. Trips that end in a turnover or only free throws have no shot, so they aren’t included.", "Games against non-D1 teams are left out."],
+               lambda: [table("Every team this season", ["Rank", "Team", "Rating", "Seconds before own shots", "Seconds opponents wait"], [[i + 1, t.team, t.net, t.own, t.wait] for i, t in enumerate(now.sort_values("wait", ascending=False).itertuples())], hi=[now.sort_values("wait", ascending=False).team_id.tolist().index(me.team_id)]), table("The longest waits since 2016, on this date", ["Rank", "Team", "Season", "Rating", "Seconds opponents wait"], [[i + 1, t.team, yr(t.season), t.net, t.wait] for i, t in enumerate(A.sort_values("wait", ascending=False).head(50).itertuples())])], "Logos are the 30 best teams in our ratings. The crossing lines are the D1 averages.",
+               math=lambda: [step(f"Add up the seconds before every shot {poss(me.team)} opponents took, then divide by the shots.", calc("{} seconds ÷ {} shots", int(me.os), int(me.on), label=me.team)), step("Compare with the average team.", calc("{} − {}", round(me.wait, 1), round(avg, 1), label="Extra wait")), step("Why it matters: what a shot is worth early and late in the clock, across D1 this season.", calc("{} − {}", round(v["a"], 1), round(v["b"], 1), label="Points lost per 100 shots"), end=True)]) | dict(look="logos", explore=["wait", "dfn"], proof=split_proof("Is this a real skill, or just the schedule?", q, "Seconds opponents waited, up to this date", "Seconds opponents waited, rest of the season", "how long their opponents waited"))
+
+
+# ---------- one of a kind ----------
+STYLE = {"pace": "Pace", "threes": "Share of shots that are threes", "ftr": "Getting to the line", "tov": "Turnovers", "forced": "Forcing turnovers", "orb": "Offensive rebounding", "drb": "Defensive rebounding", "assisted": "Assisted baskets"}
+def one_of_a_kind(D):
+    if not D.live or D.games < 7: return
+    A = D.T.reset_index(drop=True); c = list(STYLE); Z = (A[c] - A.groupby("season")[c].transform("mean")) / A.groupby("season")[c].transform("std"); X = Z.values; now = A.index[A.season == D.S]; U = {}
+    for i in now: d = np.sqrt(((X - X[i]) ** 2).sum(1)); d[i] = 99; k = np.argsort(d)[:5]; U[i] = (d[k].mean(), k, d)
+    A["u"] = pd.Series({i: u[0] for i, u in U.items()}); top = A.loc[now].sort_values("net", ascending=False).head(30); i = top.u.idxmax(); me = A.loc[i]; _, k, d = U[i]; r = int((A.u > me.u).sum()) + 1; pct = (A.loc[now, c].rank(pct=True) * 100).loc[i]; near = A.loc[k[0]]; big = sorted(c, key=lambda s: -abs(Z.loc[i, s]))[:3]
+    word = {"pace": ("plays at a blazing pace", "plays slow"), "threes": ("shoots a ton of threes", "barely shoots threes"), "ftr": ("lives at the free throw line", "never gets to the line"), "tov": ("turns it over a lot", "never turns it over"), "forced": ("forces turnovers nonstop", "hardly forces any turnovers"), "orb": ("dominates the offensive glass", "ignores the offensive glass"), "drb": ("owns the defensive glass", "gives up second chances"), "assisted": ("assists almost everything", "plays one-on-one")}
+    text = f"{me.team} {listing(word[s][int(Z.loc[i, s] < 0)] for s in big)}. Teams just don’t come in that combination. We measured how {len(A):,} teams since 2006 played, in eight ways, and looked for a match. Of this season’s 30 best teams, {me.team} is the hardest to find a twin for. The closest is {near.team} in {yr(near.season)}" + (f", which {finish_words(near.finish)}" if finish_words(near.finish) else "") + ", and even that’s a stretch."
+    yield idea("one of a kind", me.team_id, f"{D.S}:{D.cut:%m}:{me.team_id}", 86, f"Nobody plays like {me.team}", text, dict(type="pairs", names=[f"{me.team}, {yr(D.S)}", f"{near.team}, {yr(near.season)}"], rows=[dict(label=n, a=round(pct[s]), b=round((A[A.season == near.season][s] < near[s]).mean() * 100), ta=f1(me[s]), tb=f1(near[s])) for s, n in STYLE.items()], lo=0, hi=100, xlabel="Percentile in its own season (100 is the most in D1)"),
+               ["We described every team’s style with eight numbers: pace, threes, free throws, turnovers, forced turnovers, both kinds of rebounding, and assists. None of them say if a team is good, just how it plays.", "Each one is measured against the other teams that season, because the whole sport shoots more threes now than in 2006.", "The distance between two teams is all eight gaps put together. We averaged the distance to each team’s five closest matches. A bigger number means more unusual.", SAME + D.gap],
+               lambda: [table(f"{poss(me.team)} closest matches since 2006", ["Match", "Team", "Season", "Rating", "March Madness", "Distance"], [[n + 1, A.team[j], yr(A.season[j]), A.net[j], A.finish[j], f"{d[j]:.2f}"] for n, j in enumerate(np.argsort(d)[:15])]), table("The most unusual teams this season", ["Rank", "Team", "Rating", "How unusual"], [[n + 1, t.team, t.net, f"{t.u:.2f}"] for n, t in enumerate(A.loc[now].sort_values("u", ascending=False).head(50).itertuples())])], "Actual numbers are at the right.",
+               math=lambda: [step(f"For each number, how far is {me.team} from {near.team}? We count in “typical gaps,” so pace and turnovers can be compared: 1 is a normal-sized difference between two D1 teams.", *[calc("{} − {}", max(Z.loc[i, s], Z.loc[k[0], s]), min(Z.loc[i, s], Z.loc[k[0], s]), d=2, label=n, places=2) for s, n in STYLE.items()]),
+                   step("Square them, add them up, take the square root. That’s the distance.", calc("√(" + " + ".join(["{}²"] * 8) + ")", *[float(abs(Z.loc[i, s] - Z.loc[k[0], s])) for s in c], d=2, to=float(d[k[0]]), places=2, label="Distance")), step("Average the five closest matches.", calc("(" + " + ".join(["{}"] * 5) + ") ÷ 5", *map(float, d[k]), d=2, to=float(me.u), places=2, label="How unusual"), end=True)]) | dict(look="pairs", explore=["pace", "threes"])
+
+
+# ---------- the heaviest loads ----------
+def heavy_load(D):
+    if not D.live or D.games < 7: return
+    t = con.execute("SELECT season, team_id, sum(fga + .475 * fta + tov) used, count(*) * 40 mins FROM g GROUP BY 1, 2").df(); A = D.P.merge(t, on=["season", "team_id"]).merge(D.T[["season", "team_id", "net", "finish"]], on=["season", "team_id"]); A = A[A.m >= 24 * A.g]
+    A["mine"] = A.fga + .475 * A.fta + A.tov; A["load"] = 100 * A.mine * A.mins / (A.m * A.used); now = A[(A.season == D.S) & (A.load >= 25) & (A.net > 6)].copy()
+    if len(now) < 8: return
+    past = A[A.season < D.S]; now["same"] = [int(((past.load >= r.load) & (past.ts >= r.ts)).sum()) for r in now.itertuples()]; me = now.sort_values(["same", "score"], ascending=[True, False]).iloc[0]; like = past[(past.load >= me.load) & (past.ts >= me.ts)].sort_values("score", ascending=False)
+    if me.same > 15: return
+    S = now.sort_values("score", ascending=False).head(28); S = pd.concat([S, now[now.player_id == me.player_id]]).drop_duplicates("player_id")
+    pts = [[round(r.load, 1), round(r.ts, 1), f"{r.player}, {r.team}: uses {r.load:.0f}% of trips, {r.ts:.0f}% true shooting", STAR if r.player_id == me.player_id else GRAY, int(r.player_id == me.player_id), r.player, int(r.team_id)] for r in S.itertuples()] + [[round(r.load, 1), round(r.ts, 1), f"{r.player}, {r.team} {yr(r.season)}", OTHER, int(n < 3), f"{last_name(r.player)} ’{r.season % 100:02d}"] for n, r in enumerate(like.head(12).itertuples())]
+    who = "Nobody since 2006 has" if me.same == 0 else f"Only {me.same} player{'s' if me.same > 1 else ''} since 2006 {'have' if me.same > 1 else 'has'}"
+    text = f"Usually, the more a player has to do, the less efficient he gets. {me.player} is breaking that rule. When he’s on the floor, {me.load:.0f}% of {poss(me.team)} trips end with his shot, his free throws or his turnover, and his true shooting is {me.ts:.0f}%. " + ("No player on a list going back to 2006 was at both of those marks on this date." if me.same == 0 else f"By this date, {'just one other player' if me.same == 1 else f'just {me.same} other players'} since 2006 matched him in both: {listing(f'{r.player} ({r.team}, {yr(r.season)})' for r in like.head(4).itertuples())}{' and others' if me.same > 4 else ''}.")
+    keep = A[(A.season < D.S) & (A.load >= 25)]; b = pd.cut(keep.load, [25, 27, 29, 31, 33, 45], labels=["25 to 27%", "27 to 29%", "29 to 31%", "31 to 33%", "Over 33%"]); k = keep.groupby(b, observed=True).ts.agg(["mean", "size"])
+    yield idea("heavy load", me.player_id, f"{D.S}:{D.cut:%m}:{me.player_id}", 88 - .4 * me.same, f"{who} carried this much, this well" if me.same else f"{who} done what {me.player} is doing", text, dict(type="dots", x=axis("Load: share of team trips he ends while on the floor →", [p[0] for p in pts], "%"), y=axis("True shooting ↑", [p[1] for p in pts], "%"), points=pts, legend=["Stars this season", me.player, "Past players who matched both"]),
+               ["Load (scouts call it usage) is the share of a team’s trips that end with one player’s shot, free throws or turnover, counting only his minutes.", "True shooting is points for every shot he takes, counting threes and free throws. About 53% is average for D1.", "We counted players who play 24 or more minutes a game. For this season’s chart, the team also has to be better than average, so nobody gets there by feasting on a weak schedule alone.", SAME + D.gap],
+               lambda: [table("The heaviest loads on good teams this season", ["Player", "Team", "Minutes per game", "Points per game", "True shooting %", "Load %"], [[r.player, r.team, r.mpg, r.pts_g, r.ts, r.load] for r in now.sort_values("load", ascending=False).itertuples()], hi=[now.sort_values("load", ascending=False).player_id.tolist().index(me.player_id)]), *([table("Everyone who matched both since 2006", ["Player", "Team", "Season", "Points per game", "True shooting %", "Load %"], [[r.player, r.team, yr(r.season), r.pts_g, r.ts, r.load] for r in like.itertuples()])] if len(like) else []), player_games(D, me)], "Logos are this season’s stars. Up and to the right is the hardest place to be.",
+               math=lambda: [step(f"First, count how many trips {me.player} ended himself.", calc("{} shots + 0.475 × {} free throws + {} turnovers", int(me.fga), int(me.fta), int(me.tov), label=me.player)), step(f"{me.team} ended {me.used:,.1f} trips in all, over {int(me.mins)} minutes. He played {me.m:,.0f} of those minutes, so his share of the trips while he was out there is:", calc("{} ÷ ({} × {} ÷ {}) × 100", float(me.mine), float(me.used), float(me.m), int(me.mins), to=me.load, unit="%", label="Load")),
+                   step("True shooting is points divided by twice the shots, with a free throw counted as 0.475 of a shot.", calc("{} points ÷ (2 × ({} + 0.475 × {})) × 100", int(me.pts), int(me.fga), int(me.fta), to=me.ts, unit="%", label="True shooting"), end=True)]) | dict(look="logos", explore=["off", "ftr"], proof=holds("Does a bigger load really hurt efficiency?", f"Here’s every player since 2006 with a load of 25% or more on this date, {len(keep):,} of them. Notice how little it drops. The players trusted with the biggest loads are also the best ones, which hides the cost.", dict(type="bars", rows=[dict(label=str(n), v=round(r['mean'], 1), hi=int(i == len(k) - 1)) for i, (n, r) in enumerate(k.iterrows())], unit="%", lo=40, xlabel="Average true shooting, by load")))
+
+
+FINDERS = [shot_quality, shot_map, two_ways, short_list, kill_shots, shot_clock, one_of_a_kind, heavy_load]
+
+
+# ---------- the chart people build themselves, on the data page ----------
+STATS = [("net", "Overall rating"), ("off", "Offense rating"), ("dfn", "Defense rating"), ("win", "Win %"), ("margin", "Scoring margin"), ("quality", "Shot quality"), ("making", "Shot making"), ("extra", "Extra shots per game"), ("shoot", "Shooting edge"), ("rf", "10-0 runs per game"), ("ra", "10-0 runs allowed per game"), ("own", "Seconds before own shots"), ("wait", "Seconds opponents wait"),
+         ("pace", "Pace"), ("threes", "Threes, share of shots %"), ("fg3", "Three-point %"), ("fg2", "Two-point %"), ("ofg2", "Opponents’ two-point %"), ("ftr", "Free throws per 100 shots"), ("ft", "Free throw %"), ("tov", "Turnovers per 100 trips"), ("forced", "Turnovers forced per 100 trips"), ("orb", "Offensive rebound %"), ("drb", "Defensive rebound %"), ("assisted", "Assisted baskets %"), ("blk", "Blocks per game"), ("stl", "Steals per game")]
+LESS = {"tov", "ra", "ofg2"}  # lower is better
+def team_file(D, through):
+    A = edges(D) if D.live else D.T; now = A[A.season == D.S]
+    for extra, cols in ((getattr(D, "shots", None), ["quality", "making"]), (getattr(D, "runs", None), ["rf", "ra"]), (getattr(D, "clock", None), ["own", "wait"])):
+        if extra is not None: now = now.merge(extra[["team_id", *cols]], on="team_id", how="left")
+    cols = [(k, l) for k, l in STATS if k in now.columns]; val = lambda r, k: None if k not in r or pd.isna(r[k]) else round(float(r[k]), 2 if k in ("rf", "ra") else 1)
+    pack = lambda q, name: [[int(r.team_id), name(r), r.conf if isinstance(r.conf, str) else "", record(r), *[val(r, k) for k, _ in cols]] for _, r in q.iterrows()]
+    return dict(season=yr(D.S), through=str(through), cols=[[k, l, int(k not in LESS)] for k, l in cols], teams=pack(now.sort_values("net", ascending=False), lambda r: r.team), champs=pack(A[(A.finish == "Champion") & (A.season < D.S)].sort_values("season"), lambda r: f"{r.team} {yr(r.season)}"))
+
+
+if __name__ == "__main__":  # rebuild the history file, once a year, with every season's play-by-play on hand
+    import duckdb
+    db = duckdb.connect(str(Path(__file__).parent / "cbb.duckdb"), read_only=True); db.execute("SET memory_limit = '4GB'"); last = db.execute("SELECT max(season) - 1 FROM games").fetchone()[0]
+    parts = [db.execute(FROM_PLAYS.format(which=f"season = {s}")).df() for s in range(2014, last + 1)]; whole = pd.concat(parts); whole.loc[whole.game_id.isin(set(db.execute("SELECT game_id FROM games WHERE season < 2016").df().game_id)), ["s", "n"]] = np.nan
+    db.execute(f"COPY (SELECT game_id, team_id, runs::UTINYINT runs, longest::USMALLINT longest, total::USMALLINT total, s::USMALLINT s, n::USMALLINT n FROM whole ORDER BY game_id, team_id) TO '{HISTORY}' (FORMAT parquet, COMPRESSION zstd)"); print(len(whole), "rows")

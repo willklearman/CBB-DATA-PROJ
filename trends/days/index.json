@@ -4,13 +4,15 @@
 "id": "team record:2027:off:356",
 "kind": "team record",
 "subject": "356",
-"title": "Illinois is off to the best offensive start since 2006"
+"title": "Illinois is off to the best offensive start since 2006",
+"look": "dots"
 },
 {
 "date": "2026-12-27",
 "id": "library:safe_lead",
 "kind": "big picture",
 "subject": "safe_lead",
-"title": "How safe is a lead?"
+"title": "How safe is a lead?",
+"look": "lines"
 }
 ]
