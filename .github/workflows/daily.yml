@@ -60,10 +60,15 @@ jobs:
         with: {path: _site}
       - id: deploy
         uses: actions/deploy-pages@v4
+      - id: email
+        if: steps.trend.outcome == 'success' && steps.save.outcome == 'success'
+        continue-on-error: true
+        run: python 07_newsletter.py
+        env: {KIT_API_KEY: "${{ secrets.KIT_API_KEY }}"}
       # GitHub turns off daily jobs after 60 days without code changes; this resets that clock
       - if: always()
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/enable"
         env: {GH_TOKEN: "${{ github.token }}"}
       # The site is already updated by now; this just makes GitHub email about a trend problem
-      - if: steps.trend.outcome == 'failure' || steps.save.outcome == 'failure'
+      - if: steps.trend.outcome == 'failure' || steps.save.outcome == 'failure' || steps.email.outcome == 'failure'
         run: exit 1

@@ -1,0 +1,11 @@
+# Run by hand to save a draft of the latest trend's email in Kit. It never sends anything.
+name: Newsletter draft
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 07_newsletter.py --draft
+        env: {KIT_API_KEY: "${{ secrets.KIT_API_KEY }}"}
