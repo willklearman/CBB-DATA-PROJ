@@ -33,14 +33,14 @@ function draw(d,W,mini){
   const cap=d.xlabel||'',cut=wide(cap)>W-20?cap.lastIndexOf(' ',Math.ceil(cap.length/2)+4):-1,cx=wide(cap)>W-L-R?W/2:L+(W-L-R)/2;
   (cut>0?[cap.slice(0,cut),cap.slice(cut+1)]:[cap]).forEach((t,i,a)=>T(cx,H-10-(a.length-1-i)*16,t,{'text-anchor':'middle'}));
   return{svg,H,marks}}
- const H=mini?250:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?48:54,R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=30,bot=44;
+ const H=mini?250:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?50:54,R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=30,bot=44;
  let xs=d.x;if(xs.season){const a=(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0]);xs={...xs,lo:Math.min(...a)-.6,hi:Math.max(...a)+.6}}
  const X=v=>L+(v-xs.lo)/(xs.hi-xs.lo)*(W-L-R),Y=v=>H-bot-(v-d.y.lo)/(d.y.hi-d.y.lo)*(H-bot-top);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
  for(const v of ticks(d.y,mini?3:5)){svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'}));T(L-8,Y(v)+4.5,fmt(d.y,v),{'text-anchor':'end'})}
  const xt=xs.season?Array.from({length:Math.round(xs.hi-xs.lo)},(_,i)=>Math.ceil(xs.lo)+i).filter((v,i,a)=>(a.at(-1)-v)%(mini?5:small?4:2)===0):ticks(xs,small?4:7).filter((v,i,a)=>!mini||a.length<5||i%2===0);
  for(const v of xt)T(X(v),H-bot+20,fmt(xs,v),{'text-anchor':'middle'});
- if(!mini)T(small?2:L-46,14,d.y.label,{});if(!mini)T(L+(W-L-R)/2,H-4,xs.season?'Season (’27 means 2026-27)':xs.label,{'text-anchor':'middle'});
+ if(!mini)T(0,14,d.y.label,{});if(!mini)T(L+(W-L-R)/2,H-4,xs.season?'Season (’27 means 2026-27)':xs.label,{'text-anchor':'middle'});
  const boxes=[],label=(x,y,t,near=11)=>{const w=wide(t)+6;for(const[dx,dy,a]of[[near,4,'start'],[-near,4,'end'],[0,-near-3,'middle'],[0,near+13,'middle'],[near,-12,'start'],[-near,-12,'end'],[near,20,'start'],[-near,20,'end']]){const bx={x:a==='start'?x+dx:a==='end'?x+dx-w:x-w/2,y:y+dy-13,w,h:17};if(bx.x<2||bx.x+w>W-2||bx.y<16||bx.y+17>H-bot+4||boxes.some(b=>hit(b,bx)))continue;boxes.push(bx);T(x+dx,y+dy,t,{'text-anchor':a,class:'b'});return true}return false};
  if(d.trend){const[m,b]=d.trend,pts=[];for(let i=0;i<=60;i++){const v=xs.lo+(xs.hi-xs.lo)*i/60,w=m*v+b;if(w>=d.y.lo&&w<=d.y.hi)pts.push([X(v),Y(w)])}if(pts.length)svg.append(s('path',{d:'M'+pts.map(p=>p.join()).join('L'),stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4',fill:'none'}))}
  if(d.mark){svg.append(s('line',{x1:X(d.mark.x),x2:X(d.mark.x),y1:top,y2:H-bot,stroke:C(1),'stroke-width':2}));boxes.push({x:X(d.mark.x)-3,y:top,w:6,h:H-bot-top});label(X(d.mark.x),top+14,d.mark.text+' now',8)}
