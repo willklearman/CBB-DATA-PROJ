@@ -19,7 +19,7 @@
  const finish=()=>{if(over)return;over=true;svg.getAnimations().forEach(x=>x.cancel());const mark=document.querySelector('.brand img'),a=svg.getBoundingClientRect(),b=mark.getBoundingClientRect(),o={duration:620,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'};
   // Fly to where the logo sits, while the screen fades off the page behind it
   const fly=svg.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${b.height/a.height})`}],o);
-  box.animate([{backgroundColor:'#f1eff8'},{backgroundColor:'rgba(241,239,248,0)'}],{...o,duration:480,delay:80});document.documentElement.classList.remove('opening');document.documentElement.classList.add('opened');
+  box.animate([{backgroundColor:'#fff'},{backgroundColor:'rgba(255,255,255,0)'}],{...o,duration:480,delay:80});document.documentElement.classList.remove('opening');document.documentElement.classList.add('opened');
   const end=()=>{done();box.remove();document.documentElement.classList.remove('opened')};fly.finished.then(end,end);setTimeout(end,1200)};
  svg.animate([{transform:'translateY(60vh)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
  go('.in-eyes',[{transform:'none'},{transform:'translate(3px,-3.5px)',offset:.25},{transform:'translate(1px,-4px)',offset:.6},{transform:'none'}],{duration:860,delay:340});  // watches the ball

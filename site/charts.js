@@ -94,7 +94,7 @@ window.chart=(d,title,mini)=>{const plot=h('div',{className:'plot'}),tip=h('div'
  // On line charts, show every line's number at the spot you point to
  const along=(x,y)=>{const g=now.line;let v=null,best=1e9;for(const q of d.series)for(const p of q.pts){const r=Math.abs(g.X(p[0])-x);if(r<best){best=r;v=p[0]}}if(best>60)return gone();
   const got=d.series.map(q=>{const p=q.pts.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);return Math.abs(p[0]-v)<=g.span*.03?{q,p}:null}).filter(Boolean).sort((a,b)=>b.p[1]-a.p[1]),cx=g.X(v);
-  guide?.remove();guide=s('g',{},s('line',{x1:cx,x2:cx,y1:g.top,y2:g.bot,stroke:'var(--soft)','stroke-width':1}),...got.map(({q,p})=>s('circle',{cx:g.X(p[0]),cy:g.Y(p[1]),r:6,fill:C(q.color),stroke:'var(--top)','stroke-width':2.5})));now.svg.append(guide);
+  guide?.remove();guide=s('g',{},s('line',{x1:cx,x2:cx,y1:g.top,y2:g.bot,stroke:'var(--soft)','stroke-width':1}),...got.map(({q,p})=>s('circle',{cx:g.X(p[0]),cy:g.Y(p[1]),r:6,fill:C(q.color),stroke:'var(--bg)','stroke-width':2.5})));now.svg.append(guide);
   tip.hidden=false;tip.replaceChildren(h('b',{},g.at(v)),...got.map(({q,p})=>{const i=h('i');i.style.background=C(q.color);return h('span',{},i,h('em',{},q.name),h('strong',{},p[1]+(d.y.unit||'')),p[2]?h('small',{},p[2]):'')}));
   const b=plot.clientWidth,tw=tip.offsetWidth;tip.style.left=(cx+18+tw<b?cx+18:Math.max(0,cx-18-tw))+'px';tip.style.top=Math.max(0,Math.min(y-30,now.H-tip.offsetHeight-40))+'px'};
  const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
