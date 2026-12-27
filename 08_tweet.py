@@ -55,13 +55,15 @@ def buffer(query, **variables):
 
 
 def x_account():
+    seen = []
     for group in buffer("{ account { organizations { id } } }")["account"]["organizations"]:
         for channel in buffer("query($id: OrganizationId!) { channels(input: {organizationId: $id}) { id service isDisconnected } }", id=group["id"])["channels"]:
-            if channel["service"] in ("twitter", "x"):
+            seen.append(channel["service"])
+            if channel["service"].lower() in ("twitter", "x"):
                 if channel["isDisconnected"]:
                     sys.exit("Buffer got logged out of X. Reconnect it at publish.buffer.com.")
                 return channel["id"]
-    sys.exit("No X account is connected in Buffer yet.")
+    sys.exit("No X account is connected in Buffer yet. Connected: " + (", ".join(seen) or "nothing"))
 
 
 def main(draft=False, now=None):
