@@ -8,6 +8,7 @@ Every Division I men's basketball game ESPN has data for, 2005-06 to now, in one
 | `python 02_build_db.py` | Organizes it into `cbb.duckdb`. Safe to rerun any time. |
 | `python 03_export.py` | Works out season stats, then makes the website's data and spreadsheets to download. |
 | `analysis/champions.py` | What national champions had in common and how they have changed (`champions_chart.py` and `champions_flip.py` draw the charts in `analysis/charts`). |
+| `analysis/levers.py` | Which things teams can control go along with getting better (`levers_chart.py` draws the chart). Needs play-by-play for all seasons, so run `python 01_download.py` without `--recent-plays`. |
 | `analysis/` (the rest) | Trend ideas, drafted but **not run yet**. |
 
 **Website:** https://willklearman.github.io/CBB-DATA-PROJ/
