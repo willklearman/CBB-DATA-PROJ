@@ -6,7 +6,7 @@ Each trend also gets its own page (t/2026-12-26/) and a picture, so a shared lin
 that day's chart in a text or a post. Chrome takes the pictures; if it can't, the site
 still works, just without them.
 """
-import functools
+import datetime, email.utils, functools
 import html
 import http.server
 import json
@@ -38,8 +38,23 @@ def page(template, day, home):
     tags = {"og:type": "article", "og:site_name": "Hoopothesis", "og:title": day["title"], "og:description": day["text"], "og:url": link}
     if day["img"]: tags |= {"og:image": f"{URL}data/trends/{day['date']}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": day["title"]}
     share = "".join(f'<meta property="{k}" content="{e(v)}">' for k, v in tags.items()) + f'<meta name="description" content="{e(day["text"])}"><meta name="twitter:card" content="summary_large_image">'
+    about = {"@context": "https://schema.org", "@type": "Article", "headline": day["title"], "description": day["text"], "datePublished": day["date"], "url": f"{URL}t/{day['date']}/", "author": {"@type": "Person", "name": "Will Klearman"}, "publisher": {"@type": "Organization", "name": "Hoopothesis", "url": URL}}
+    if day["img"]: about["image"] = f"{URL}data/trends/{day['date']}.png"
+    share += f'<link rel="canonical" href="{e(link)}"><script type="application/ld+json">{json.dumps(about).replace("</", "<" + chr(92) + "/")}</script>'
     out = re.sub(r"<!--share-->.*?<!--/share-->", lambda m: share, template, flags=re.S)
     return out if home else out.replace('<html lang="en"><head>', f'<html lang="en" data-day="{day["date"]}"><head><base href="../../">')
+
+
+def extras(index):
+    """Things for search engines and feed readers, and the page people see on a broken link."""
+    e = html.escape; days = index[::-1]
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n")
+    urls = [(URL, days[0]["date"])] + [(f"{URL}t/{d['date']}/", d["date"]) for d in days]
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{e(u)}</loc><lastmod>{day}</lastmod></url>" for u, day in urls) + "</urlset>")
+    items = "".join(f"<item><title>{e(d['title'])}</title><link>{URL}t/{d['date']}/</link><guid>{URL}t/{d['date']}/</guid><pubDate>{email.utils.format_datetime(datetime.datetime.fromisoformat(d['date'] + 'T12:00:00+00:00'))}</pubDate><description>{e(d['text'])}</description></item>" for d in days[:30])
+    (OUT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Hoopothesis</title><link>{URL}</link><description>One college basketball trend every day.</description>{items}</channel></rss>')
+    fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', (OUT / "index.html").read_text())[0]
+    (OUT / "404.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="{URL}"><title>Air ball · Hoopothesis</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg">{fonts}<link rel="stylesheet" href="style.css"></head><body class="lost"><img src="mark.svg" alt="" width="150" height="160"><h1>Air ball.</h1><p>There’s no page here.</p><a class="go" href="{URL}">Go to today’s trend</a></body></html>')
 
 
 def main():
@@ -61,6 +76,7 @@ def main():
         if d["img"]: shutil.copy(png, DATA)
     template = (OUT / "index.html").read_text(); (OUT / "index.html").write_text(page(template, index[-1], True))
     for d in index: p = OUT / "t" / d["date"]; p.mkdir(parents=True); (p / "index.html").write_text(page(template, d, False))
+    extras(index)
     (DATA / "index.json").write_text(json.dumps([dict(date=d["date"], title=d["title"], img=d["img"]) for d in index], ensure_ascii=False))
     print(f"built {len(index)} trend pages in _site/")
 
