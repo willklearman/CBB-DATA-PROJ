@@ -36,7 +36,7 @@ def page(template, day, home):
     e = html.escape; link = URL if home else f"{URL}t/{day['date']}/"
     tags = {"og:type": "article", "og:site_name": "Hoopothesis", "og:title": day["title"], "og:description": day["text"], "og:url": link}
     if day["img"]: tags |= {"og:image": f"{URL}data/trends/{day['date']}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": day["title"]}
-    share = "".join(f'<meta property="{k}" content="{e(v)}">' for k, v in tags.items()) + f'<meta name="description" content="{e(day["text"])}"><meta name="twitter:card" content="summary_large_image">'
+    share = "".join(f'<meta property="{k}" content="{e(v)}">' for k, v in tags.items()) + f'<meta name="description" content="{e(day["text"])}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@hoopothesis">'
     about = {"@context": "https://schema.org", "@type": "Article", "headline": day["title"], "description": day["text"], "datePublished": day["date"], "url": f"{URL}t/{day['date']}/", "author": {"@type": "Person", "name": "Will Klearman"}, "publisher": {"@type": "Organization", "name": "Hoopothesis", "url": URL}}
     if day["img"]: about["image"] = f"{URL}data/trends/{day['date']}.png"
     share += f'<link rel="canonical" href="{e(link)}"><script type="application/ld+json">{json.dumps(about).replace("</", "<" + chr(92) + "/")}</script>'
