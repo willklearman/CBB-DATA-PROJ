@@ -1,4 +1,4 @@
-# One Shining Stat
+# Hoopothesis
 
 One college basketball trend every day, with the numbers to back it up: https://willklearman.github.io/CBB-DATA-PROJ/
 

@@ -35,7 +35,7 @@ def picture(chrome, port, day):
 def page(template, day, home):
     """The same page with this day's title and picture for link previews."""
     e = html.escape; link = URL if home else f"{URL}t/{day['date']}/"
-    tags = {"og:type": "article", "og:site_name": "One Shining Stat", "og:title": day["title"], "og:description": day["text"], "og:url": link}
+    tags = {"og:type": "article", "og:site_name": "Hoopothesis", "og:title": day["title"], "og:description": day["text"], "og:url": link}
     if day["img"]: tags |= {"og:image": f"{URL}data/trends/{day['date']}.png", "og:image:width": "1200", "og:image:height": "630", "og:image:alt": day["title"]}
     share = "".join(f'<meta property="{k}" content="{e(v)}">' for k, v in tags.items()) + f'<meta name="description" content="{e(day["text"])}"><meta name="twitter:card" content="summary_large_image">'
     out = re.sub(r"<!--share-->.*?<!--/share-->", lambda m: share, template, flags=re.S)
