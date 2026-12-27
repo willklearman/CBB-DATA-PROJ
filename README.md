@@ -6,7 +6,7 @@ Every Division I men's basketball game ESPN has data for, 2005-06 to now, in one
 |---|---|
 | `python 01_download.py` | Downloads the raw data (1.1 GB). Add `--refresh` to update the current season. |
 | `python 02_build_db.py` | Organizes it into `cbb.duckdb`. Safe to rerun any time. |
-| `python 03_export.py` | Works out season stats, then makes the website's data and spreadsheets to download. |
+| `python 03_export.py` | Makes the data for the stats lookup tool in `browser/` (for your own computer, not on the website): run this, then `python -m http.server -d browser`. |
 | `python 04_find_trends.py` | The big scan: tests 1,300+ possible trends, then keeps only the ones that show up again in seasons it hasn't seen. Results in `trends/ideas.csv`. Add `--scramble` to check it finds nothing in shuffled data. |
 | `python 05_trend_of_the_day.py` | Picks the trend of the day for the website. No AI, so it's free. Add `--list` to see today's candidates. |
 | `trends/make_library.py` | Rebuilds the ready-made trends that get mixed in. Needs play-by-play for every season. |
@@ -50,7 +50,8 @@ print(con.sql("SELECT player, team, season, pts FROM player_games ORDER BY pts D
 - **Careful:** through 2023 the final AP poll came out before the NCAA tournament. From 2024 on it comes out after, so those ranks already reflect March Madness results. Don't mix the two when testing which stats matter.
 - Season stats include tournament games. To test what *predicts* March Madness, recompute them using only games before it.
 
-Source: [sportsdataverse](https://github.com/sportsdataverse/sportsdataverse-data) (originally ESPN).
+## Sources
+Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-data) and shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filter them to Division I and work out our own stats. Final AP rankings come from [College Poll Archive](https://www.collegepollarchive.com). The website's About page has the full credits.
 
 ## Daily website update
-`.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database and publishes `browser/` as a public website with GitHub Pages. It's free and needs nobody's computer.
+`.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database and publishes `site/` (the trend, the data behind it, and an about page) as a public website with GitHub Pages. It's free and needs nobody's computer.

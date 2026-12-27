@@ -31,18 +31,10 @@ td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-a
 td[style] small{color:inherit;opacity:.8}
 [title]{cursor:help}.pg{display:flex;gap:8px;align-items:center;margin-top:12px}
 @media(max-width:600px){.name{max-width:38vw;overflow:hidden;text-overflow:ellipsis}main{padding-inline:12px}}
-.trend{max-width:1000px}.trend .day{color:var(--soft);margin:14px 0 0}.trend h2{font-size:clamp(30px,6vw,46px);margin:4px 0 8px;text-wrap:balance}.trend .say{font-size:18px;line-height:1.5;max-width:68ch;margin:0 0 14px}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 4px;padding:0;list-style:none}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
-.plot{position:relative}.plot svg{display:block;width:100%;overflow:visible}.plot text{font:13px Barlow,system-ui,sans-serif;fill:var(--soft)}.plot text.b{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;max-width:260px;z-index:3}
-.past{list-style:none;padding:0;margin:0}.past a{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.past a:hover{background:var(--hit)}.past span{color:var(--soft);flex:0 0 64px}
-details.nums{margin-top:12px}details.nums summary{cursor:pointer;color:var(--soft)}
-:root{--c0:light-dark(#b9aea6,#6d5d54);--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624)}
 </style></head><body>
-<header><div class="top"><h1><a href="#trend">College basketball database</a></h1><a class="tab" href="#trend" id="nav-d">Trend of the day</a><a class="tab" href="#players" id="nav-p">Players</a><a class="tab" href="#teams" id="nav-t">Teams</a>
+<header><div class="top"><h1><a href="#players">College basketball database</a></h1><a class="tab" href="#players" id="nav-p">Players</a><a class="tab" href="#teams" id="nav-t">Teams</a>
 <div class="find"><input id="find" type="search" autocomplete="off" placeholder="Look up any player or team since 2005-06" aria-label="Look up any player or team"><div id="hits" hidden></div></div></div></header>
 <main id="main"><p class="note" role="status">Loading…</p></main>
-<script src="charts.js"></script>
 <script>{
 const $=i=>document.getElementById(i),yr=s=>`${s-1}-${String(s).slice(2)}`;
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)if(a in e)e[a]=p[a];else e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
@@ -166,19 +158,7 @@ find.oninput=async()=>{const w=plainText(find.value).split(/\s+/).filter(Boolean
  hits.replaceChildren(...(a.length?a.map(([h,n,s])=>el('a',{href:h},n,el('span',{},s))):[el('a',{},'Nobody by that name')]));hits.hidden=false};
 find.onkeydown=e=>{if(e.key==='Enter'){const a=hits.querySelector('a[href]');if(a&&!hits.hidden)location.hash=a.getAttribute('href')}if(e.key==='Escape')hits.hidden=true};
 document.addEventListener('click',e=>{if(!e.target.closest('.find'))hits.hidden=true});
-// ---------- trend of the day ----------
-const long=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),short=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
-async function trend(date){const me=++job;main(el('p',{className:'note'},'Loading…'));const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
- const all=(await js('index.json')).reverse(),i=Math.max(0,all.findIndex(x=>x.date===date)),t=await js(all[i].date+'.json');if(me!==job)return;
- const rest=all.filter((x,k)=>k!==i),list=(a)=>a.map(x=>el('li',{},el('a',{href:'#trend-'+x.date},el('span',{},short(x.date)),x.title)));
- const past=el('ul',{className:'past'},...list(rest.slice(0,30))),more=rest.length>30?el('button',{onclick(){past.append(...list(rest.slice(30)));this.remove()}},'Show all'):null;
- main(el('article',{className:'trend'},el('p',{className:'day'},(i?'':'Trend of the day · ')+long(t.date)),el('h2',{},t.title),el('p',{className:'say'},t.text),chart(t.chart,t.title),t.note?el('p',{className:'note'},t.note):null,
-  t.links.length?el('p',{},...t.links.flatMap((l,k)=>[k?' · ':'',el('a',{href:l.href},l.text)])):null,rest.length?el('h3',{},i?'More trends':'Past trends'):null,past,more))}
-function route(){const h=location.hash,m=h.match(/^#([pt])-(\d+)$/),d=!h||h.startsWith('#trend');hits.hidden=true;find.value='';scrollTo(0,0);const tm=!d&&(h==='#teams'||m?.[1]==='t');
- for(const[n,on]of[['nav-d',d],['nav-t',tm],['nav-p',!d&&!tm]])$(n).className='tab'+(on?' on':'');
- if(d){trend(h.slice(7)).catch(()=>main(el('p',{},'Today’s trend didn’t load. Try again in a minute, or look up players and teams above.')));return}
- if(!info){job++;main(el('p',{className:'note'},'Loading…'));return}
+function route(){const h=location.hash,m=h.match(/^#([pt])-(\d+)$/);hits.hidden=true;find.value='';scrollTo(0,0);$('nav-p').className='tab'+(h==='#teams'||m?.[1]==='t'?'':' on');$('nav-t').className='tab'+(h==='#teams'||m?.[1]==='t'?' on':'');
  const fail=()=>main(el('p',{},'The data didn’t load. Reload the page to try again.'));if(m)(m[1]==='p'?player:team)(+m[2]).catch(fail);else board(h==='#teams'?'t':'p')}
-addEventListener('hashchange',route);route();
-Promise.all([fetch('data/info.json',{cache:'no-cache'}).then(r=>r.json()),get('teams')]).then(([i,t])=>{info=i;teams=t;mem.p.season=mem.t.season=i.seasons[0];tl=[...new Map([...t].reverse().map(x=>[x.tid,x])).values()].sort((a,b)=>a.team<b.team?-1:1);if(location.hash&&!location.hash.startsWith('#trend'))route()}).catch(()=>{if(location.hash&&!location.hash.startsWith('#trend'))$('main').textContent='The data didn’t load. Reload the page to try again.'});
+Promise.all([fetch('data/info.json',{cache:'no-cache'}).then(r=>r.json()),get('teams')]).then(([i,t])=>{info=i;teams=t;mem.p.season=mem.t.season=i.seasons[0];tl=[...new Map([...t].reverse().map(x=>[x.tid,x])).values()].sort((a,b)=>a.team<b.team?-1:1);addEventListener('hashchange',route);route()}).catch(()=>{$('main').textContent='The data didn’t load. Reload the page to try again.'});
 }</script></body></html>

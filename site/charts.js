@@ -19,8 +19,9 @@ function draw(d,W,tip){
   let lo=d.lo??Math.min(...vals,d.mid??0),hi=d.hi??Math.max(...vals,d.mid??0);const pad=(hi-lo)*.04;if(d.lo==null&&lo<(d.mid??0))lo-=(hi-lo)*.16;if(d.hi==null)hi+=pad;
   const X=v=>L+(v-lo)/(hi-lo)*(W-L-R),mid=d.mid??lo,f=v=>(d.plus&&v>0?'+':'')+v.toFixed(d.d??1).replace('-','−')+(d.unit||'');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
-  if(d.mid!=null)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:top-4,y2:H-46,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'6 4':null}));
+  if(d.mid!=null&&!stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:top-4,y2:H-46,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'6 4':null}));
   d.rows.forEach((r,i)=>{const y=top+i*rh+(stack?33:rh/2);
+   if(d.mid!=null&&stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:y-12,y2:y+12,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'5 4':null}));
    T(stack?0:L-12,stack?y-17:y+4.5,r.label,{'text-anchor':stack?'start':'end',class:'b',style:'font-weight:400'});
    if(pairs){svg.append(s('line',{x1:X(r.a),x2:X(r.b),y1:y,y2:y,stroke:C(r.a>=r.b?1:2),'stroke-opacity':.35,'stroke-width':7}));
     for(const[v,c]of[[r.b,2],[r.a,1]])svg.append(s('circle',{cx:X(v),cy:y,r:6.5,fill:C(c),stroke:'var(--bg)','stroke-width':2}));
@@ -60,17 +61,10 @@ function draw(d,W,tip){
 
 function legend(d){const items=d.type==='pairs'?d.names.map((n,i)=>[n,i+1]):d.type==='dots'&&d.legend?d.legend.map((n,i)=>[n,d.points.some(p=>p[3]===i)?i:null]).filter(q=>q[1]!=null):d.type==='lines'&&d.series.some(q=>q.name.length>18)?d.series.map(q=>[q.name,q.color]):[];
  return items.length>1||d.type==='pairs'?h('ul',{className:'key'},...items.map(([n,c])=>{const i=h('i');i.style.background=C(c);return h('li',{},i,n)})):null}
-function table(d){let head,rows;
- if(d.type==='bars'){head=['',d.xlabel||''];rows=d.rows.map(r=>[r.label,r.v+(d.unit||'')])}
- else if(d.type==='pairs'){head=['',...d.names];rows=d.rows.map(r=>[r.label,r.ta,r.tb])}
- else if(d.type==='lines'){const xs=[...new Set(d.series.flatMap(q=>q.pts.map(p=>p[0])))].sort((a,b)=>a-b);head=[d.x.label,...d.series.map(q=>q.name)];rows=xs.map(x=>[d.x.season?season(x):fmt(d.x,x),...d.series.map(q=>q.pts.find(p=>p[0]===x)?.[1]??'')])}
- else{head=['',d.x.label,d.y.label];rows=[...d.points].sort((a,b)=>(b[3]===1)-(a[3]===1)||b[1]-a[1]).slice(0,60).map(p=>[p[2],d.x.season?season(p[0]):p[0],p[1]])}
- return h('details',{className:'nums'},h('summary',{},'See the numbers'),h('div',{className:'scroll'},h('table',{},h('thead',{},h('tr',{},...head.map((t,i)=>h('th',{className:i?'p':'p t'},t)))),h('tbody',{},...rows.map(r=>h('tr',{},...r.map((t,i)=>h('td',{className:i?'':'t'},String(t)))))))))}
-
 window.chart=(d,title)=>{const plot=h('div',{className:'plot'}),tip=h('div',{className:'tip',hidden:true}),key=legend(d);let now,w0;
  const paint=()=>{const w=Math.round(plot.clientWidth);if(!w||w===w0)return;w0=w;now=draw(d,w);now.svg.setAttribute('aria-label',title||'Chart');plot.replaceChildren(now.svg,tip);tip.hidden=true};
  const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,best=1e9;for(const k of now.marks){const r=k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
   if(!m||best>(m.row?m.row:34)){tip.hidden=true;return}tip.hidden=false;tip.textContent=m.t;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-14;tip.style.top=(up<0?m.y+14:up)+'px'};
  plot.onpointermove=move;plot.onpointerdown=move;plot.onpointerleave=()=>tip.hidden=true;new ResizeObserver(paint).observe(plot);
- return h('div',{},...(key?[key]:[]),plot,table(d))};
+ return h('div',{},...(key?[key]:[]),plot)};
 }

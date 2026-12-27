@@ -1,0 +1,7358 @@
+season,team,games,offensive_rebound_pct
+2006,Air Force,29,25.86
+2006,Akron,33,34.38
+2006,Alabama,27,38.57
+2006,Alabama A&M,22,33.56
+2006,Alabama State,26,35.26
+2006,Albany,29,33.77
+2006,Alcorn State,18,30.59
+2006,American University,28,36.15
+2006,Appalachian State,30,34.61
+2006,Arizona,30,36.61
+2006,Arizona State,26,32.03
+2006,Arkansas,31,35.66
+2006,Arkansas State,28,32.64
+2006,Arkansas-Pine Bluff,21,29.02
+2006,Army,26,26.16
+2006,Auburn,26,36.99
+2006,Austin Peay,31,32.15
+2006,BYU,28,32.69
+2006,Ball State,28,33.78
+2006,Baylor,17,27.82
+2006,Belmont,29,35.95
+2006,Bethune-Cookman,22,31.41
+2006,Binghamton,29,32.15
+2006,Birmingham-Southern,25,34.86
+2006,Boise State,25,27.67
+2006,Boston College,33,41.24
+2006,Boston University,25,32.34
+2006,Bowling Green,30,26.22
+2006,Bradley,30,35.36
+2006,Brown,27,29.78
+2006,Bucknell,27,33.05
+2006,Buffalo,31,37.09
+2006,Butler,33,25.32
+2006,Cal Poly,28,35.19
+2006,Cal State Fullerton,27,36.93
+2006,Cal State Northridge,27,32.62
+2006,California,30,31.4
+2006,Campbell,27,39.08
+2006,Canisius,29,31.84
+2006,Centenary Louisiana,26,32.61
+2006,Central Connecticut,28,37.96
+2006,Central Michigan,28,32.53
+2006,Charleston,27,41.29
+2006,Charleston Southern,20,32.99
+2006,Charlotte,32,37.56
+2006,Chattanooga,31,32.11
+2006,Chicago State,30,34.57
+2006,Cincinnati,33,34.35
+2006,Clemson,30,36.92
+2006,Cleveland State,28,34.11
+2006,Coastal Carolina,28,35.35
+2006,Colgate,27,32.99
+2006,Colorado,28,40.02
+2006,Colorado State,31,34.7
+2006,Columbia,27,34.06
+2006,Coppin State,26,26.98
+2006,Cornell,26,29.37
+2006,Creighton,29,33.23
+2006,Dartmouth,26,31.21
+2006,Davidson,30,35.89
+2006,Dayton,30,36.23
+2006,DePaul,27,32.52
+2006,Delaware,30,32.77
+2006,Delaware State,33,32.85
+2006,Denver,31,29.14
+2006,Detroit Mercy,31,39.76
+2006,Drake,31,40.48
+2006,Drexel,29,36.3
+2006,Duke,33,30.46
+2006,Duquesne,27,31.02
+2006,East Carolina,28,33.86
+2006,East Tennessee State,27,37.99
+2006,Eastern Illinois,26,32.17
+2006,Eastern Kentucky,29,31.77
+2006,Eastern Michigan,27,33.21
+2006,Eastern Washington,30,35.06
+2006,Elon,28,32.28
+2006,Evansville,29,27.58
+2006,Fairfield,28,30.81
+2006,Fairleigh Dickinson,31,33.1
+2006,Florida,32,35.19
+2006,Florida A&M,27,37.36
+2006,Florida Atlantic,28,34.25
+2006,Florida International,27,31.06
+2006,Florida State,29,34.82
+2006,Fordham,32,34.63
+2006,Fresno State,25,30.04
+2006,Furman,28,32.93
+2006,Gardner-Webb,25,33.29
+2006,George Mason,30,32.62
+2006,George Washington,28,38.2
+2006,Georgetown,29,36.38
+2006,Georgia,29,35.2
+2006,Georgia Southern,28,32.92
+2006,Georgia State,28,33.03
+2006,Georgia Tech,28,38.68
+2006,Gonzaga,27,37.76
+2006,Grambling,17,34.29
+2006,Green Bay,29,33.05
+2006,Hampton,19,37.61
+2006,Hartford,28,41.9
+2006,Harvard,27,36.21
+2006,Hawai'i,19,34.12
+2006,High Point,25,31.05
+2006,Hofstra,30,36.12
+2006,Holy Cross,32,35.08
+2006,Houston,30,32.49
+2006,Howard,24,32.09
+2006,IUPUI,29,33.05
+2006,Idaho,28,31.23
+2006,Idaho State,27,35.15
+2006,Illinois,29,37.96
+2006,Illinois State,27,29.3
+2006,Indiana,28,31.46
+2006,Indiana State,29,28.37
+2006,Iona,30,38.24
+2006,Iowa,33,32.1
+2006,Iowa State,27,33.78
+2006,Jackson State,23,30.06
+2006,Jacksonville,26,31.98
+2006,Jacksonville State,29,35.0
+2006,James Madison,26,38.11
+2006,Kansas,32,38.26
+2006,Kansas City,26,30.68
+2006,Kansas State,28,38.22
+2006,Kennesaw State,28,32.7
+2006,Kent State,32,33.49
+2006,Kentucky,32,37.26
+2006,LSU,30,40.59
+2006,La Salle,28,35.31
+2006,Lafayette,26,27.7
+2006,Lamar,30,33.64
+2006,Lehigh,30,30.87
+2006,Liberty,30,29.79
+2006,Lipscomb,30,36.71
+2006,Little Rock,28,38.49
+2006,Long Beach State,27,33.56
+2006,Long Island University,27,31.22
+2006,Longwood,29,35.86
+2006,Louisiana,28,31.57
+2006,Louisiana Tech,31,41.97
+2006,Louisville,34,33.94
+2006,Loyola Chicago,30,36.56
+2006,Loyola Maryland,27,37.77
+2006,Loyola Marymount,28,33.61
+2006,Maine,27,28.85
+2006,Manhattan,31,32.71
+2006,Marist,28,32.96
+2006,Marquette,30,35.62
+2006,Marshall,28,37.63
+2006,Maryland,32,38.29
+2006,Maryland-Eastern Shore,27,33.36
+2006,McNeese,26,37.76
+2006,Memphis,33,41.53
+2006,Mercer,26,32.65
+2006,Miami,30,38.67
+2006,Miami (OH),28,28.55
+2006,Michigan,31,33.7
+2006,Michigan State,33,36.05
+2006,Middle Tennessee,27,34.82
+2006,Milwaukee,29,39.93
+2006,Minnesota,31,35.37
+2006,Mississippi State,30,38.21
+2006,Mississippi Valley State,19,35.73
+2006,Missouri,27,35.91
+2006,Missouri State,31,35.46
+2006,Monmouth,31,27.35
+2006,Montana,28,35.59
+2006,Montana State,29,30.86
+2006,Morehead State,26,31.93
+2006,Morgan State,27,29.09
+2006,Mount St. Mary's,30,30.99
+2006,Murray State,29,37.14
+2006,NC State,30,28.44
+2006,Navy,28,37.13
+2006,Nebraska,33,36.69
+2006,Nevada,28,37.18
+2006,New Hampshire,29,27.01
+2006,New Mexico,29,27.18
+2006,New Mexico State,28,33.98
+2006,New Orleans,28,32.34
+2006,Niagara,29,38.8
+2006,Nicholls,26,27.83
+2006,Norfolk State,30,40.49
+2006,North Carolina,28,42.04
+2006,North Carolina A&T,29,30.85
+2006,North Dakota State,26,40.36
+2006,North Florida,28,34.95
+2006,North Texas,28,36.54
+2006,Northeastern,30,33.62
+2006,Northern Arizona,32,33.13
+2006,Northern Colorado,27,38.85
+2006,Northern Illinois,27,34.14
+2006,Northern Iowa,31,27.03
+2006,Northwestern,29,23.02
+2006,Northwestern State,30,37.98
+2006,Notre Dame,30,34.1
+2006,Oakland,28,39.41
+2006,Ohio,30,34.55
+2006,Ohio State,29,31.3
+2006,Oklahoma,28,44.04
+2006,Oklahoma State,33,39.03
+2006,Old Dominion,34,35.44
+2006,Ole Miss,29,36.78
+2006,Oral Roberts,31,38.74
+2006,Oregon,31,34.37
+2006,Oregon State,31,31.75
+2006,Pacific,30,32.47
+2006,Penn State,29,35.09
+2006,Pennsylvania,26,31.71
+2006,Pepperdine,27,31.45
+2006,Pittsburgh,30,38.65
+2006,Portland,29,29.42
+2006,Portland State,27,36.36
+2006,Prairie View A&M,26,31.16
+2006,Princeton,27,21.37
+2006,Providence,27,39.46
+2006,Purdue,27,34.2
+2006,Purdue Fort Wayne,26,26.59
+2006,Quinnipiac,26,33.67
+2006,Radford,26,32.25
+2006,Rhode Island,27,37.91
+2006,Rice,27,31.73
+2006,Richmond,30,28.27
+2006,Rider,28,29.25
+2006,Robert Morris,29,36.43
+2006,Rutgers,31,32.07
+2006,SE Louisiana,28,35.6
+2006,SMU,27,36.36
+2006,Sacramento State,29,33.36
+2006,Sacred Heart,28,34.98
+2006,Saint Joseph's,32,30.79
+2006,Saint Louis,29,32.61
+2006,Saint Mary's,27,36.42
+2006,Saint Peter's,31,37.62
+2006,Sam Houston,29,34.57
+2006,Samford,31,27.29
+2006,San Diego,30,33.2
+2006,San Diego State,32,39.66
+2006,San Francisco,28,34.17
+2006,San José State,29,33.21
+2006,Santa Clara,25,34.28
+2006,Savannah State,22,23.61
+2006,Seton Hall,29,34.83
+2006,Siena,27,30.08
+2006,South Alabama,29,33.37
+2006,South Carolina,38,36.1
+2006,South Carolina State,30,35.01
+2006,South Dakota State,28,35.99
+2006,South Florida,27,35.52
+2006,Southeast Missouri State,27,32.57
+2006,Southern,27,35.91
+2006,Southern Illinois,32,34.81
+2006,Southern Miss,30,34.54
+2006,Southern Utah,27,23.12
+2006,St. Bonaventure,27,35.98
+2006,St. Francis (PA),26,29.94
+2006,St. Francis Brooklyn,25,32.63
+2006,St. John's,21,37.55
+2006,Stanford,28,33.81
+2006,Stephen F. Austin,27,36.2
+2006,Stetson,30,32.91
+2006,Stony Brook,25,29.45
+2006,Syracuse,33,36.53
+2006,TCU,30,34.3
+2006,Temple,32,32.94
+2006,Tennessee,28,31.45
+2006,Tennessee State,27,34.73
+2006,Tennessee Tech,31,36.75
+2006,Texas,32,41.64
+2006,Texas A&M,28,31.41
+2006,Texas A&M-Corpus Christi,26,36.7
+2006,Texas Southern,19,34.74
+2006,Texas State,26,34.73
+2006,Texas Tech,32,28.13
+2006,The Citadel,30,35.07
+2006,Toledo,30,30.94
+2006,Towson,28,31.66
+2006,Troy,27,29.85
+2006,Tulane,27,34.65
+2006,Tulsa,27,29.85
+2006,UAB,29,29.71
+2006,UC Davis,28,27.34
+2006,UC Irvine,26,32.18
+2006,UC Riverside,28,33.1
+2006,UC Santa Barbara,28,31.86
+2006,UCF,28,34.7
+2006,UCLA,31,37.21
+2006,UConn,29,44.09
+2006,UIC,29,40.48
+2006,UL Monroe,27,32.72
+2006,UMBC,29,32.94
+2006,UMass,28,38.51
+2006,UNC Asheville,27,35.26
+2006,UNC Greensboro,31,34.84
+2006,UNC Wilmington,31,33.64
+2006,UNLV,29,35.87
+2006,USC,30,28.94
+2006,UT Arlington,27,37.79
+2006,UT Martin,27,34.34
+2006,UT Rio Grande Valley,20,32.03
+2006,UTEP,31,32.44
+2006,UTSA,26,37.26
+2006,Utah,27,34.8
+2006,Utah State,27,32.13
+2006,Utah Valley,18,27.88
+2006,VCU,28,32.76
+2006,VMI,27,32.34
+2006,Valparaiso,28,35.65
+2006,Vanderbilt,30,34.03
+2006,Vermont,30,35.2
+2006,Villanova,29,36.99
+2006,Virginia,30,38.44
+2006,Virginia Tech,30,32.25
+2006,Wagner,26,36.07
+2006,Wake Forest,33,39.7
+2006,Washington,30,42.5
+2006,Washington State,28,27.7
+2006,Weber State,25,34.44
+2006,West Virginia,30,23.56
+2006,Western Carolina,30,32.93
+2006,Western Illinois,25,32.52
+2006,Western Kentucky,30,43.24
+2006,Western Michigan,31,34.52
+2006,Wichita State,30,36.62
+2006,William & Mary,24,35.84
+2006,Winthrop,29,38.27
+2006,Wisconsin,29,35.0
+2006,Wofford,29,27.59
+2006,Wright State,28,34.98
+2006,Wyoming,31,38.32
+2006,Xavier,30,34.54
+2006,Yale,28,31.33
+2006,Youngstown State,28,35.12
+2007,Air Force,34,24.09
+2007,Akron,30,36.51
+2007,Alabama,32,39.3
+2007,Alabama A&M,30,29.45
+2007,Alabama State,29,33.48
+2007,Albany,31,34.54
+2007,Alcorn State,21,33.12
+2007,American University,30,31.78
+2007,Appalachian State,29,34.56
+2007,Arizona,29,37.41
+2007,Arizona State,29,36.37
+2007,Arkansas,34,35.37
+2007,Arkansas State,31,31.34
+2007,Arkansas-Pine Bluff,27,30.2
+2007,Army,31,29.26
+2007,Auburn,29,34.59
+2007,Austin Peay,33,34.54
+2007,BYU,32,36.52
+2007,Ball State,30,34.89
+2007,Baylor,31,36.23
+2007,Belmont,29,33.93
+2007,Bethune-Cookman,28,31.91
+2007,Binghamton,29,30.53
+2007,Boise State,28,32.88
+2007,Boston College,30,37.93
+2007,Boston University,29,33.81
+2007,Bowling Green,30,26.29
+2007,Bradley,34,25.81
+2007,Brown,29,22.39
+2007,Bucknell,31,31.85
+2007,Buffalo,31,39.79
+2007,Butler,31,29.87
+2007,Cal Poly,28,30.13
+2007,Cal State Fullerton,28,35.08
+2007,Cal State Northridge,29,39.52
+2007,California,30,27.09
+2007,Campbell,31,30.47
+2007,Canisius,30,38.82
+2007,Centenary Louisiana,30,29.68
+2007,Central Arkansas,28,34.08
+2007,Central Connecticut,33,35.71
+2007,Central Michigan,31,34.13
+2007,Charleston,33,31.74
+2007,Charleston Southern,27,33.64
+2007,Charlotte,29,34.94
+2007,Chattanooga,33,34.13
+2007,Chicago State,26,33.93
+2007,Cincinnati,30,35.59
+2007,Clemson,34,38.14
+2007,Cleveland State,29,33.33
+2007,Coastal Carolina,29,36.09
+2007,Colgate,27,32.32
+2007,Colorado,27,34.33
+2007,Colorado State,30,36.28
+2007,Columbia,28,34.02
+2007,Coppin State,30,30.64
+2007,Cornell,28,30.5
+2007,Creighton,31,33.3
+2007,Dartmouth,26,27.93
+2007,Davidson,33,36.48
+2007,Dayton,30,34.0
+2007,DePaul,33,32.51
+2007,Delaware,31,26.45
+2007,Delaware State,31,36.89
+2007,Denver,29,26.87
+2007,Detroit Mercy,29,34.85
+2007,Drake,31,39.78
+2007,Drexel,31,32.53
+2007,Duke,31,36.1
+2007,Duquesne,27,35.55
+2007,East Carolina,29,29.75
+2007,East Tennessee State,32,32.85
+2007,Eastern Illinois,30,33.2
+2007,Eastern Kentucky,31,28.8
+2007,Eastern Michigan,32,33.36
+2007,Eastern Washington,29,33.85
+2007,Elon,29,30.69
+2007,Evansville,31,28.1
+2007,Fairfield,30,40.57
+2007,Fairleigh Dickinson,29,34.62
+2007,Florida,33,37.0
+2007,Florida A&M,34,37.7
+2007,Florida Atlantic,29,29.49
+2007,Florida International,28,32.34
+2007,Florida State,35,35.01
+2007,Fordham,30,32.39
+2007,Fresno State,29,26.12
+2007,Furman,29,31.02
+2007,Gardner-Webb,27,30.32
+2007,George Mason,33,32.57
+2007,George Washington,30,36.75
+2007,Georgetown,31,39.95
+2007,Georgia,31,39.62
+2007,Georgia Southern,30,35.99
+2007,Georgia State,31,32.59
+2007,Georgia Tech,30,41.06
+2007,Gonzaga,28,33.78
+2007,Grambling,23,32.94
+2007,Green Bay,33,31.08
+2007,Hampton,28,39.11
+2007,Hartford,31,28.29
+2007,Harvard,28,34.35
+2007,Hawai'i,17,38.77
+2007,High Point,32,36.14
+2007,Hofstra,31,32.63
+2007,Holy Cross,32,37.93
+2007,Houston,31,29.79
+2007,Howard,28,30.08
+2007,IUPUI,29,34.89
+2007,Idaho,30,26.0
+2007,Idaho State,29,32.59
+2007,Illinois,33,37.43
+2007,Illinois State,30,32.09
+2007,Indiana,30,36.05
+2007,Indiana State,31,29.85
+2007,Iona,29,36.61
+2007,Iowa,31,33.46
+2007,Iowa State,30,34.8
+2007,Jackson State,28,36.79
+2007,Jacksonville,27,36.91
+2007,Jacksonville State,29,32.78
+2007,James Madison,28,32.48
+2007,Kansas,33,38.25
+2007,Kansas City,31,32.25
+2007,Kansas State,34,37.09
+2007,Kennesaw State,30,40.1
+2007,Kent State,29,33.88
+2007,Kentucky,30,34.87
+2007,LSU,32,36.58
+2007,La Salle,30,41.05
+2007,Lafayette,30,24.17
+2007,Lamar,31,34.64
+2007,Lehigh,30,33.54
+2007,Liberty,31,33.18
+2007,Lipscomb,31,31.4
+2007,Little Rock,29,38.66
+2007,Long Beach State,30,34.63
+2007,Long Island University,29,32.42
+2007,Longwood,30,30.58
+2007,Louisiana,29,37.15
+2007,Louisiana Tech,28,34.3
+2007,Louisville,32,37.61
+2007,Loyola Chicago,31,39.38
+2007,Loyola Maryland,31,33.87
+2007,Loyola Marymount,29,31.39
+2007,Maine,28,30.68
+2007,Manhattan,29,34.16
+2007,Marist,33,33.59
+2007,Marquette,32,40.33
+2007,Marshall,32,37.06
+2007,Maryland,31,36.34
+2007,Maryland-Eastern Shore,30,31.73
+2007,McNeese,30,37.61
+2007,Memphis,32,39.78
+2007,Mercer,29,31.85
+2007,Miami,32,38.48
+2007,Miami (OH),32,28.3
+2007,Michigan,34,38.2
+2007,Michigan State,31,39.37
+2007,Middle Tennessee,32,29.24
+2007,Milwaukee,30,33.45
+2007,Minnesota,31,27.56
+2007,Mississippi State,35,35.36
+2007,Mississippi Valley State,30,34.61
+2007,Missouri,29,31.91
+2007,Missouri State,32,32.82
+2007,Monmouth,30,28.12
+2007,Montana,29,34.63
+2007,Montana State,28,35.32
+2007,Morehead State,30,36.43
+2007,Morgan State,25,37.22
+2007,Mount St. Mary's,31,33.39
+2007,Murray State,29,34.04
+2007,NC State,35,28.24
+2007,NJIT,29,27.21
+2007,Navy,30,23.83
+2007,Nebraska,30,28.01
+2007,Nevada,29,37.51
+2007,New Hampshire,30,25.39
+2007,New Mexico,31,29.41
+2007,New Mexico State,31,38.6
+2007,New Orleans,29,29.23
+2007,Niagara,33,39.18
+2007,Nicholls,30,26.32
+2007,Norfolk State,28,38.02
+2007,North Carolina,31,39.76
+2007,North Carolina A&T,29,30.41
+2007,North Dakota State,27,40.19
+2007,North Florida,27,29.79
+2007,North Texas,32,38.54
+2007,Northeastern,32,26.07
+2007,Northern Arizona,29,34.26
+2007,Northern Colorado,25,33.64
+2007,Northern Illinois,30,34.76
+2007,Northern Iowa,31,29.68
+2007,Northwestern,28,23.73
+2007,Northwestern State,30,35.09
+2007,Notre Dame,30,36.28
+2007,Oakland,31,40.17
+2007,Ohio,30,33.57
+2007,Ohio State,31,34.38
+2007,Oklahoma,29,35.92
+2007,Oklahoma State,33,35.29
+2007,Old Dominion,31,34.78
+2007,Ole Miss,32,33.97
+2007,Oral Roberts,32,35.11
+2007,Oregon,33,35.92
+2007,Oregon State,30,31.06
+2007,Pacific,30,30.99
+2007,Penn State,30,36.41
+2007,Pennsylvania,30,32.68
+2007,Pepperdine,31,29.38
+2007,Pittsburgh,34,37.45
+2007,Portland,30,36.5
+2007,Portland State,30,37.48
+2007,Prairie View A&M,28,32.27
+2007,Princeton,27,26.39
+2007,Providence,29,41.31
+2007,Purdue,30,35.23
+2007,Purdue Fort Wayne,28,25.57
+2007,Quinnipiac,28,33.03
+2007,Radford,26,36.57
+2007,Rhode Island,32,39.6
+2007,Rice,32,30.04
+2007,Richmond,29,20.37
+2007,Rider,31,29.34
+2007,Robert Morris,28,34.03
+2007,Rutgers,29,33.82
+2007,SE Louisiana,28,29.95
+2007,SMU,29,35.83
+2007,Sacramento State,28,32.12
+2007,Sacred Heart,32,30.21
+2007,Saint Joseph's,30,40.22
+2007,Saint Louis,33,27.09
+2007,Saint Mary's,30,37.37
+2007,Saint Peter's,30,33.4
+2007,Sam Houston,29,34.29
+2007,Samford,30,24.79
+2007,San Diego,30,36.51
+2007,San Diego State,33,31.3
+2007,San Francisco,30,29.75
+2007,San José State,29,32.85
+2007,Santa Clara,29,36.9
+2007,Savannah State,28,31.19
+2007,Seton Hall,28,32.14
+2007,Siena,31,31.51
+2007,South Alabama,29,29.5
+2007,South Carolina,30,31.29
+2007,South Carolina State,24,36.23
+2007,South Dakota State,28,33.02
+2007,South Florida,29,34.36
+2007,Southeast Missouri State,30,33.9
+2007,Southern,28,32.81
+2007,Southern Illinois,33,32.11
+2007,Southern Miss,29,37.92
+2007,Southern Utah,28,33.61
+2007,St. Bonaventure,29,32.62
+2007,St. Francis (PA),28,35.14
+2007,St. Francis Brooklyn,30,40.36
+2007,St. John's,31,32.04
+2007,Stanford,29,37.11
+2007,Stephen F. Austin,29,32.65
+2007,Stetson,31,33.49
+2007,Stony Brook,27,35.83
+2007,Syracuse,33,35.76
+2007,TCU,29,33.07
+2007,Temple,29,29.41
+2007,Tennessee,31,34.62
+2007,Tennessee State,31,35.28
+2007,Tennessee Tech,27,36.27
+2007,Texas,33,36.78
+2007,Texas A&M,31,33.87
+2007,Texas A&M-Corpus Christi,31,38.0
+2007,Texas Southern,29,35.62
+2007,Texas State,26,36.51
+2007,Texas Tech,33,28.44
+2007,The Citadel,30,30.77
+2007,Toledo,31,29.97
+2007,Towson,32,29.97
+2007,Troy,30,31.71
+2007,Tulane,30,31.2
+2007,Tulsa,31,37.73
+2007,UAB,30,31.78
+2007,UC Davis,27,27.7
+2007,UC Irvine,32,29.22
+2007,UC Riverside,30,29.11
+2007,UC Santa Barbara,28,30.49
+2007,UCF,28,36.76
+2007,UCLA,29,34.77
+2007,UConn,31,41.54
+2007,UIC,31,34.81
+2007,UL Monroe,30,33.03
+2007,UMBC,30,31.59
+2007,UMass,32,42.08
+2007,UNC Asheville,29,32.43
+2007,UNC Greensboro,30,34.64
+2007,UNC Wilmington,29,32.16
+2007,UNLV,30,34.72
+2007,USC,33,29.44
+2007,UT Arlington,30,35.29
+2007,UT Martin,29,33.97
+2007,UT Rio Grande Valley,27,33.05
+2007,UTEP,30,34.66
+2007,UTSA,28,31.45
+2007,Utah,26,30.98
+2007,Utah State,33,33.75
+2007,Utah Valley,26,30.67
+2007,VCU,32,35.15
+2007,VMI,32,33.58
+2007,Valparaiso,30,26.52
+2007,Vanderbilt,28,30.06
+2007,Vermont,33,42.81
+2007,Villanova,31,38.61
+2007,Virginia,25,37.67
+2007,Virginia Tech,31,33.72
+2007,Wagner,29,32.19
+2007,Wake Forest,29,33.21
+2007,Washington,32,42.37
+2007,Washington State,32,26.01
+2007,Weber State,29,31.36
+2007,West Virginia,36,30.45
+2007,Western Carolina,31,32.96
+2007,Western Illinois,29,28.64
+2007,Western Kentucky,32,36.9
+2007,Western Michigan,32,33.62
+2007,Wichita State,30,32.25
+2007,William & Mary,29,31.04
+2007,Winston Salem,28,28.72
+2007,Winthrop,31,36.47
+2007,Wisconsin,33,35.91
+2007,Wofford,29,26.04
+2007,Wright State,30,32.01
+2007,Wyoming,31,31.41
+2007,Xavier,32,35.69
+2007,Yale,27,31.57
+2007,Youngstown State,29,34.8
+2008,Air Force,29,19.46
+2008,Akron,35,33.94
+2008,Alabama,32,36.64
+2008,Alabama A&M,28,34.01
+2008,Alabama State,29,35.84
+2008,Albany,29,36.64
+2008,Alcorn State,30,31.78
+2008,American University,31,32.31
+2008,Appalachian State,30,31.31
+2008,Arizona,32,28.2
+2008,Arizona State,33,28.62
+2008,Arkansas,32,37.6
+2008,Arkansas State,29,33.02
+2008,Arkansas-Pine Bluff,28,29.42
+2008,Army,30,27.59
+2008,Auburn,29,32.18
+2008,Austin Peay,34,29.91
+2008,BYU,32,30.9
+2008,Ball State,28,29.57
+2008,Baylor,30,32.58
+2008,Belmont,32,33.81
+2008,Bethune-Cookman,31,32.09
+2008,Binghamton,29,34.71
+2008,Boise State,32,30.15
+2008,Boston College,30,35.45
+2008,Boston University,30,30.84
+2008,Bowling Green,30,33.94
+2008,Bradley,37,31.44
+2008,Brown,28,24.39
+2008,Bucknell,30,29.79
+2008,Buffalo,30,37.27
+2008,Butler,31,29.65
+2008,Cal Poly,28,29.21
+2008,Cal State Bakersfield,27,34.37
+2008,Cal State Fullerton,31,32.71
+2008,Cal State Northridge,30,31.93
+2008,California,32,34.25
+2008,Campbell,30,35.32
+2008,Canisius,30,34.16
+2008,Centenary Louisiana,30,27.58
+2008,Central Arkansas,29,33.51
+2008,Central Connecticut,28,35.73
+2008,Central Michigan,30,36.3
+2008,Charleston,32,31.22
+2008,Charleston Southern,28,32.35
+2008,Charlotte,33,33.39
+2008,Chattanooga,30,34.7
+2008,Chicago State,27,32.13
+2008,Cincinnati,31,35.48
+2008,Clemson,32,40.37
+2008,Cleveland State,33,35.42
+2008,Coastal Carolina,27,31.16
+2008,Colgate,31,33.2
+2008,Colorado,31,26.17
+2008,Colorado State,29,27.05
+2008,Columbia,27,28.24
+2008,Coppin State,34,31.97
+2008,Cornell,25,29.28
+2008,Creighton,32,33.15
+2008,Dartmouth,27,31.88
+2008,Davidson,31,33.82
+2008,Dayton,34,35.27
+2008,DePaul,29,33.42
+2008,Delaware,30,27.47
+2008,Delaware State,27,31.7
+2008,Denver,30,22.75
+2008,Detroit Mercy,29,29.05
+2008,Drake,31,36.73
+2008,Drexel,31,28.15
+2008,Duke,31,34.46
+2008,Duquesne,29,37.16
+2008,East Carolina,29,32.71
+2008,East Tennessee State,31,34.07
+2008,Eastern Illinois,28,32.54
+2008,Eastern Kentucky,29,25.42
+2008,Eastern Michigan,30,34.94
+2008,Eastern Washington,30,28.1
+2008,Elon,32,30.53
+2008,Evansville,29,29.4
+2008,Fairfield,29,36.65
+2008,Fairleigh Dickinson,27,27.21
+2008,Florida,35,35.57
+2008,Florida A&M,31,29.39
+2008,Florida Atlantic,32,30.48
+2008,Florida Gulf Coast,29,35.12
+2008,Florida International,28,32.27
+2008,Florida State,34,33.51
+2008,Fordham,28,30.59
+2008,Fresno State,31,23.02
+2008,Furman,29,25.96
+2008,Gardner-Webb,32,30.99
+2008,George Mason,32,31.84
+2008,George Washington,25,35.07
+2008,Georgetown,31,33.41
+2008,Georgia,31,37.34
+2008,Georgia Southern,31,37.37
+2008,Georgia State,29,36.01
+2008,Georgia Tech,31,34.31
+2008,Gonzaga,31,34.72
+2008,Grambling,25,33.51
+2008,Green Bay,29,31.58
+2008,Hampton,29,38.46
+2008,Hartford,33,25.82
+2008,Harvard,29,31.62
+2008,Hawai'i,29,31.58
+2008,High Point,29,34.55
+2008,Hofstra,29,33.73
+2008,Holy Cross,29,41.25
+2008,Houston,33,31.47
+2008,Howard,31,30.02
+2008,IUPUI,31,35.11
+2008,Idaho,28,32.9
+2008,Idaho State,29,32.7
+2008,Illinois,34,36.65
+2008,Illinois State,34,31.29
+2008,Indiana,32,36.08
+2008,Indiana State,30,31.4
+2008,Iona,31,34.79
+2008,Iowa,31,29.51
+2008,Iowa State,31,28.41
+2008,Jackson State,33,33.82
+2008,Jacksonville,30,38.55
+2008,Jacksonville State,28,28.97
+2008,James Madison,29,36.78
+2008,Kansas,33,38.44
+2008,Kansas City,31,30.77
+2008,Kansas State,30,42.58
+2008,Kennesaw State,29,36.25
+2008,Kent State,32,35.82
+2008,Kentucky,28,32.27
+2008,LSU,30,31.85
+2008,La Salle,31,37.0
+2008,Lafayette,29,33.77
+2008,Lamar,29,34.92
+2008,Lehigh,29,29.23
+2008,Liberty,30,27.64
+2008,Lipscomb,30,32.06
+2008,Little Rock,29,35.1
+2008,Long Beach State,30,28.05
+2008,Long Island University,29,35.38
+2008,Longwood,30,35.31
+2008,Louisiana,29,34.11
+2008,Louisiana Tech,29,24.11
+2008,Louisville,31,33.18
+2008,Loyola Chicago,30,34.04
+2008,Loyola Maryland,31,35.96
+2008,Loyola Marymount,30,28.51
+2008,Maine,29,34.35
+2008,Manhattan,29,32.69
+2008,Marist,31,33.49
+2008,Marquette,33,37.52
+2008,Marshall,29,36.39
+2008,Maryland,33,35.09
+2008,Maryland-Eastern Shore,31,34.59
+2008,McNeese,28,37.65
+2008,Memphis,33,38.17
+2008,Mercer,29,35.04
+2008,Miami,31,35.66
+2008,Miami (OH),33,31.11
+2008,Michigan,31,34.14
+2008,Michigan State,33,39.82
+2008,Middle Tennessee,31,30.31
+2008,Milwaukee,29,32.3
+2008,Minnesota,34,36.05
+2008,Mississippi State,31,35.06
+2008,Mississippi Valley State,31,33.0
+2008,Missouri,31,31.71
+2008,Missouri State,33,35.09
+2008,Monmouth,30,25.1
+2008,Montana,29,28.96
+2008,Montana State,28,32.3
+2008,Morehead State,29,32.95
+2008,Morgan State,32,37.47
+2008,Mount St. Mary's,31,30.27
+2008,Murray State,29,33.75
+2008,NC State,29,30.87
+2008,NJIT,28,30.68
+2008,Navy,28,32.22
+2008,Nebraska,32,32.52
+2008,Nevada,32,33.68
+2008,New Hampshire,28,30.5
+2008,New Mexico,32,31.27
+2008,New Mexico State,34,41.37
+2008,New Orleans,31,29.94
+2008,Niagara,28,36.88
+2008,Nicholls,30,30.61
+2008,Norfolk State,30,35.68
+2008,North Carolina,33,42.33
+2008,North Carolina A&T,30,33.24
+2008,North Carolina Central,30,28.24
+2008,North Dakota State,28,34.27
+2008,North Florida,28,31.01
+2008,North Texas,30,37.57
+2008,Northeastern,30,34.59
+2008,Northern Arizona,31,30.83
+2008,Northern Colorado,28,36.32
+2008,Northern Illinois,27,34.22
+2008,Northern Iowa,32,26.28
+2008,Northwestern,28,20.8
+2008,Northwestern State,31,34.17
+2008,Notre Dame,30,36.46
+2008,Oakland,30,42.37
+2008,Ohio,31,35.1
+2008,Ohio State,36,33.36
+2008,Oklahoma,32,33.52
+2008,Oklahoma State,32,32.84
+2008,Old Dominion,33,38.47
+2008,Ole Miss,34,39.03
+2008,Oral Roberts,31,33.84
+2008,Oregon,31,32.28
+2008,Oregon State,29,33.16
+2008,Pacific,30,32.61
+2008,Penn State,31,36.26
+2008,Pennsylvania,30,32.38
+2008,Pepperdine,31,32.66
+2008,Pittsburgh,34,40.42
+2008,Portland,30,33.43
+2008,Portland State,30,34.56
+2008,Prairie View A&M,28,32.69
+2008,Presbyterian,30,28.39
+2008,Princeton,29,28.06
+2008,Providence,31,36.57
+2008,Purdue,31,32.83
+2008,Purdue Fort Wayne,30,20.77
+2008,Quinnipiac,29,35.95
+2008,Radford,29,33.53
+2008,Rhode Island,33,37.21
+2008,Rice,29,34.18
+2008,Richmond,30,25.81
+2008,Rider,32,34.86
+2008,Robert Morris,33,35.29
+2008,Rutgers,30,32.04
+2008,SE Louisiana,29,33.74
+2008,SMU,29,29.25
+2008,Sacramento State,27,30.75
+2008,Sacred Heart,31,30.87
+2008,Saint Joseph's,32,32.69
+2008,Saint Louis,31,24.16
+2008,Saint Mary's,29,35.77
+2008,Saint Peter's,28,35.31
+2008,Sam Houston,30,35.33
+2008,Samford,29,24.12
+2008,San Diego,32,32.31
+2008,San Diego State,32,32.87
+2008,San Francisco,30,33.2
+2008,San José State,32,37.8
+2008,Santa Clara,30,29.95
+2008,Savannah State,28,32.69
+2008,Seton Hall,31,34.04
+2008,Siena,31,31.82
+2008,South Alabama,31,37.85
+2008,South Carolina,32,30.7
+2008,South Carolina State,32,37.49
+2008,South Carolina Upstate,29,29.02
+2008,South Dakota State,27,36.18
+2008,South Florida,31,35.91
+2008,Southeast Missouri State,30,33.12
+2008,Southern,29,28.04
+2008,Southern Illinois,32,33.56
+2008,Southern Miss,31,36.9
+2008,Southern Utah,29,35.22
+2008,St. Bonaventure,30,31.04
+2008,St. Francis (PA),28,32.51
+2008,St. Francis Brooklyn,28,34.09
+2008,St. John's,30,32.68
+2008,Stanford,32,38.98
+2008,Stephen F. Austin,31,33.81
+2008,Stetson,30,32.92
+2008,Stony Brook,28,35.58
+2008,Syracuse,34,39.13
+2008,TCU,29,33.03
+2008,Temple,33,28.5
+2008,Tennessee,32,37.14
+2008,Tennessee State,31,31.52
+2008,Tennessee Tech,31,37.34
+2008,Texas,33,36.62
+2008,Texas A&M,33,35.84
+2008,Texas A&M-Corpus Christi,28,39.47
+2008,Texas Southern,31,26.45
+2008,Texas State,28,37.17
+2008,Texas Tech,29,26.54
+2008,The Citadel,29,24.85
+2008,Toledo,29,30.14
+2008,Towson,30,28.8
+2008,Troy,30,27.59
+2008,Tulane,31,31.74
+2008,Tulsa,38,36.44
+2008,UAB,33,32.5
+2008,UC Davis,30,24.07
+2008,UC Irvine,32,26.77
+2008,UC Riverside,28,31.98
+2008,UC Santa Barbara,31,27.53
+2008,UCF,30,34.29
+2008,UCLA,33,38.9
+2008,UConn,32,39.29
+2008,UIC,31,31.33
+2008,UL Monroe,30,31.87
+2008,UMBC,29,32.2
+2008,UMass,35,31.84
+2008,UNC Asheville,32,31.1
+2008,UNC Greensboro,30,35.39
+2008,UNC Wilmington,32,33.86
+2008,UNLV,32,29.59
+2008,USC,31,31.1
+2008,UT Arlington,31,32.21
+2008,UT Martin,32,34.72
+2008,UT Rio Grande Valley,31,27.48
+2008,UTEP,32,30.43
+2008,UTSA,29,31.29
+2008,Utah,32,27.04
+2008,Utah State,34,33.77
+2008,Utah Valley,28,32.49
+2008,VCU,31,34.75
+2008,VMI,27,33.14
+2008,Valparaiso,35,28.19
+2008,Vanderbilt,32,30.78
+2008,Vermont,31,33.46
+2008,Villanova,31,36.8
+2008,Virginia,32,36.23
+2008,Virginia Tech,34,34.57
+2008,Wagner,31,36.65
+2008,Wake Forest,29,33.93
+2008,Washington,32,40.59
+2008,Washington State,32,28.1
+2008,Weber State,30,29.31
+2008,West Virginia,34,34.36
+2008,Western Carolina,31,36.61
+2008,Western Illinois,29,32.35
+2008,Western Kentucky,32,37.09
+2008,Western Michigan,31,36.3
+2008,Wichita State,30,37.41
+2008,William & Mary,32,30.69
+2008,Winston Salem,28,33.52
+2008,Winthrop,32,34.16
+2008,Wisconsin,32,36.33
+2008,Wofford,31,34.32
+2008,Wright State,30,30.09
+2008,Wyoming,29,29.7
+2008,Xavier,32,36.48
+2008,Yale,27,31.06
+2008,Youngstown State,29,27.17
+2009,Air Force,31,25.73
+2009,Akron,35,34.59
+2009,Alabama,32,37.66
+2009,Alabama A&M,27,31.57
+2009,Alabama State,31,34.8
+2009,Albany,31,38.6
+2009,Alcorn State,30,25.55
+2009,American University,31,31.89
+2009,Appalachian State,31,37.44
+2009,Arizona,32,36.11
+2009,Arizona State,33,29.86
+2009,Arkansas,30,33.93
+2009,Arkansas State,30,32.8
+2009,Arkansas-Pine Bluff,31,37.01
+2009,Army,30,24.82
+2009,Auburn,36,31.19
+2009,Austin Peay,33,32.2
+2009,BYU,32,28.59
+2009,Ball State,31,31.18
+2009,Baylor,39,31.81
+2009,Belmont,33,32.45
+2009,Bethune-Cookman,33,36.13
+2009,Binghamton,31,32.11
+2009,Boise State,32,29.85
+2009,Boston College,33,40.76
+2009,Boston University,30,32.76
+2009,Bowling Green,33,33.6
+2009,Bradley,36,33.48
+2009,Brown,28,25.94
+2009,Bryant,29,27.14
+2009,Bucknell,30,27.41
+2009,Buffalo,31,37.93
+2009,Butler,31,32.71
+2009,Cal Poly,28,28.67
+2009,Cal State Bakersfield,29,34.25
+2009,Cal State Fullerton,32,32.35
+2009,Cal State Northridge,30,37.22
+2009,California,32,32.16
+2009,Campbell,30,34.97
+2009,Canisius,31,33.97
+2009,Centenary Louisiana,31,26.04
+2009,Central Arkansas,29,31.47
+2009,Central Connecticut,30,34.16
+2009,Central Michigan,31,34.57
+2009,Charleston,36,33.39
+2009,Charleston Southern,29,34.26
+2009,Charlotte,31,33.42
+2009,Chattanooga,34,34.18
+2009,Chicago State,31,36.93
+2009,Cincinnati,32,39.53
+2009,Clemson,31,39.55
+2009,Cleveland State,35,34.3
+2009,Coastal Carolina,31,34.65
+2009,Colgate,30,28.12
+2009,Colorado,30,22.39
+2009,Colorado State,29,31.72
+2009,Columbia,28,30.94
+2009,Coppin State,30,29.84
+2009,Cornell,30,31.9
+2009,Creighton,35,28.93
+2009,Dartmouth,28,30.75
+2009,Davidson,35,33.68
+2009,Dayton,33,37.99
+2009,DePaul,33,33.31
+2009,Delaware,32,28.56
+2009,Delaware State,31,33.94
+2009,Denver,31,18.78
+2009,Detroit Mercy,30,32.14
+2009,Drake,33,28.98
+2009,Drexel,28,39.48
+2009,Duke,34,37.72
+2009,Duquesne,34,32.11
+2009,East Carolina,30,31.07
+2009,East Tennessee State,33,32.08
+2009,Eastern Illinois,30,32.99
+2009,Eastern Kentucky,31,33.0
+2009,Eastern Michigan,32,33.27
+2009,Eastern Washington,30,30.8
+2009,Elon,31,29.32
+2009,Evansville,31,30.34
+2009,Fairfield,32,32.98
+2009,Fairleigh Dickinson,30,32.22
+2009,Florida,36,32.62
+2009,Florida A&M,31,26.06
+2009,Florida Atlantic,32,32.22
+2009,Florida Gulf Coast,31,31.17
+2009,Florida International,33,32.95
+2009,Florida State,34,35.05
+2009,Fordham,28,27.31
+2009,Fresno State,34,30.49
+2009,Furman,30,30.25
+2009,Gardner-Webb,30,34.33
+2009,George Mason,33,34.08
+2009,George Washington,28,33.97
+2009,Georgetown,31,33.37
+2009,Georgia,32,34.06
+2009,Georgia Southern,30,31.9
+2009,Georgia State,32,32.09
+2009,Georgia Tech,31,34.74
+2009,Gonzaga,31,31.71
+2009,Grambling,29,30.17
+2009,Green Bay,33,33.93
+2009,Hampton,32,36.08
+2009,Hartford,33,24.1
+2009,Harvard,28,27.32
+2009,Hawai'i,28,40.0
+2009,High Point,30,37.23
+2009,Hofstra,32,39.15
+2009,Holy Cross,32,39.89
+2009,Houston,33,32.97
+2009,Houston Christian,30,28.95
+2009,Howard,31,27.03
+2009,IUPUI,30,31.6
+2009,Idaho,33,29.45
+2009,Idaho State,32,30.99
+2009,Illinois,33,30.7
+2009,Illinois State,34,33.19
+2009,Indiana,31,32.4
+2009,Indiana State,32,29.4
+2009,Iona,31,32.14
+2009,Iowa,32,28.15
+2009,Iowa State,31,23.24
+2009,Jackson State,33,36.05
+2009,Jacksonville,32,39.51
+2009,Jacksonville State,28,35.75
+2009,James Madison,35,30.38
+2009,Kansas,32,37.03
+2009,Kansas City,31,31.69
+2009,Kansas State,34,42.27
+2009,Kennesaw State,29,33.33
+2009,Kent State,34,33.06
+2009,Kentucky,36,35.01
+2009,LSU,33,37.63
+2009,La Salle,31,36.73
+2009,Lafayette,30,29.48
+2009,Lamar,30,33.3
+2009,Lehigh,29,31.74
+2009,Liberty,35,30.58
+2009,Lipscomb,31,37.58
+2009,Little Rock,31,33.4
+2009,Long Beach State,30,31.05
+2009,Long Island University,30,35.47
+2009,Longwood,30,30.98
+2009,Louisiana,30,32.16
+2009,Louisiana Tech,32,34.66
+2009,Louisville,33,34.73
+2009,Loyola Chicago,32,35.67
+2009,Loyola Maryland,32,35.68
+2009,Loyola Marymount,31,31.23
+2009,Maine,29,31.31
+2009,Manhattan,30,34.57
+2009,Marist,33,26.11
+2009,Marquette,33,34.67
+2009,Marshall,32,34.44
+2009,Maryland,33,35.02
+2009,Maryland-Eastern Shore,30,39.12
+2009,McNeese,29,35.41
+2009,Memphis,34,38.2
+2009,Mercer,32,36.89
+2009,Miami,32,38.84
+2009,Miami (OH),30,31.22
+2009,Michigan,33,28.56
+2009,Michigan State,32,40.93
+2009,Middle Tennessee,32,34.9
+2009,Milwaukee,31,32.96
+2009,Minnesota,32,36.56
+2009,Mississippi State,35,31.47
+2009,Mississippi Valley State,31,33.0
+2009,Missouri,34,35.05
+2009,Missouri State,31,32.05
+2009,Monmouth,31,30.37
+2009,Montana,29,28.28
+2009,Montana State,31,34.06
+2009,Morehead State,33,39.82
+2009,Morgan State,34,38.82
+2009,Mount St. Mary's,33,35.51
+2009,Murray State,31,36.75
+2009,NC State,30,35.68
+2009,NJIT,31,29.25
+2009,Navy,30,27.39
+2009,Nebraska,31,22.98
+2009,Nevada,33,34.04
+2009,New Hampshire,30,32.89
+2009,New Mexico,34,30.74
+2009,New Mexico State,32,32.09
+2009,New Orleans,30,29.51
+2009,Niagara,35,38.95
+2009,Nicholls,31,29.12
+2009,Norfolk State,31,34.27
+2009,North Carolina,32,40.42
+2009,North Carolina A&T,32,35.0
+2009,North Carolina Central,31,28.36
+2009,North Dakota State,32,33.78
+2009,North Florida,30,28.1
+2009,North Texas,32,34.47
+2009,Northeastern,32,33.06
+2009,Northern Arizona,27,31.44
+2009,Northern Colorado,32,30.87
+2009,Northern Illinois,30,34.38
+2009,Northern Iowa,33,28.71
+2009,Northwestern,31,27.82
+2009,Northwestern State,31,37.56
+2009,Notre Dame,36,31.59
+2009,Oakland,36,34.81
+2009,Ohio,31,28.86
+2009,Ohio State,32,28.43
+2009,Oklahoma,32,36.64
+2009,Oklahoma State,33,28.36
+2009,Old Dominion,35,40.06
+2009,Ole Miss,31,35.62
+2009,Oral Roberts,31,35.43
+2009,Oregon,31,32.67
+2009,Oregon State,36,28.28
+2009,Pacific,34,33.27
+2009,Penn State,38,32.69
+2009,Pennsylvania,28,28.78
+2009,Pepperdine,30,32.98
+2009,Pittsburgh,31,43.63
+2009,Portland,32,33.46
+2009,Portland State,32,34.69
+2009,Prairie View A&M,30,37.52
+2009,Presbyterian,29,29.53
+2009,Princeton,27,25.98
+2009,Providence,33,36.94
+2009,Purdue,34,29.38
+2009,Purdue Fort Wayne,30,27.06
+2009,Quinnipiac,31,40.89
+2009,Radford,32,35.44
+2009,Rhode Island,34,36.87
+2009,Rice,32,27.73
+2009,Richmond,36,28.76
+2009,Rider,32,32.24
+2009,Robert Morris,34,32.89
+2009,Rutgers,32,34.54
+2009,SE Louisiana,30,33.47
+2009,SMU,30,34.73
+2009,Sacramento State,29,26.35
+2009,Sacred Heart,31,32.6
+2009,Saint Joseph's,32,31.54
+2009,Saint Louis,32,30.63
+2009,Saint Mary's,34,39.67
+2009,Saint Peter's,30,35.38
+2009,Sam Houston,30,36.85
+2009,Samford,32,22.09
+2009,San Diego,32,28.68
+2009,San Diego State,35,36.43
+2009,San Francisco,30,30.18
+2009,San José State,30,37.13
+2009,Santa Clara,32,32.92
+2009,Savannah State,29,32.96
+2009,Seton Hall,32,31.79
+2009,Siena,33,33.92
+2009,South Alabama,33,37.27
+2009,South Carolina,31,34.09
+2009,South Carolina State,30,37.97
+2009,South Carolina Upstate,30,32.13
+2009,South Dakota State,33,34.37
+2009,South Florida,31,34.41
+2009,Southeast Missouri State,30,29.01
+2009,Southern,31,35.94
+2009,Southern Illinois,31,31.46
+2009,Southern Miss,32,31.22
+2009,Southern Utah,31,32.17
+2009,St. Bonaventure,30,34.6
+2009,St. Francis (PA),29,31.28
+2009,St. Francis Brooklyn,30,28.96
+2009,St. John's,34,38.07
+2009,Stanford,34,32.02
+2009,Stephen F. Austin,31,28.18
+2009,Stetson,30,33.58
+2009,Stony Brook,30,32.78
+2009,Syracuse,35,36.45
+2009,TCU,31,28.5
+2009,Temple,33,32.68
+2009,Tennessee,33,38.07
+2009,Tennessee State,30,34.41
+2009,Tennessee Tech,30,34.19
+2009,Texas,33,39.21
+2009,Texas A&M,32,36.87
+2009,Texas A&M-Corpus Christi,33,37.95
+2009,Texas Southern,32,31.95
+2009,Texas State,30,36.29
+2009,Texas Tech,33,29.1
+2009,The Citadel,32,31.04
+2009,Toledo,32,32.96
+2009,Towson,33,33.42
+2009,Troy,32,30.93
+2009,Tulane,31,31.88
+2009,Tulsa,36,33.82
+2009,UAB,34,28.25
+2009,UC Davis,32,25.72
+2009,UC Irvine,31,27.67
+2009,UC Riverside,30,34.05
+2009,UC Santa Barbara,31,32.4
+2009,UCF,31,35.35
+2009,UCLA,33,36.98
+2009,UConn,30,40.06
+2009,UIC,31,36.02
+2009,UL Monroe,30,33.33
+2009,UMBC,32,28.75
+2009,UMass,30,29.32
+2009,UNC Asheville,31,32.55
+2009,UNC Greensboro,30,35.53
+2009,UNC Wilmington,32,26.18
+2009,UNLV,32,28.68
+2009,USC,33,37.4
+2009,UT Arlington,30,31.8
+2009,UT Martin,32,36.64
+2009,UT Rio Grande Valley,27,29.3
+2009,UTEP,37,33.03
+2009,UTSA,32,31.34
+2009,Utah,33,27.6
+2009,Utah State,34,36.23
+2009,Utah Valley,28,32.22
+2009,VCU,33,32.23
+2009,VMI,32,28.89
+2009,Valparaiso,31,31.97
+2009,Vanderbilt,31,33.67
+2009,Vermont,33,32.4
+2009,Villanova,33,35.57
+2009,Virginia,28,35.09
+2009,Virginia Tech,34,35.28
+2009,Wagner,30,30.22
+2009,Wake Forest,30,36.16
+2009,Washington,33,41.97
+2009,Washington State,33,27.35
+2009,Weber State,31,23.76
+2009,West Virginia,34,40.97
+2009,Western Carolina,30,37.34
+2009,Western Illinois,29,29.36
+2009,Western Kentucky,32,37.72
+2009,Western Michigan,31,30.65
+2009,Wichita State,34,35.87
+2009,William & Mary,30,31.98
+2009,Winston Salem,29,31.48
+2009,Winthrop,30,32.79
+2009,Wisconsin,31,32.34
+2009,Wofford,30,37.22
+2009,Wright State,33,29.55
+2009,Wyoming,33,26.69
+2009,Xavier,31,37.24
+2009,Yale,28,31.63
+2009,Youngstown State,30,35.32
+2010,Air Force,31,24.18
+2010,Akron,35,37.24
+2010,Alabama,32,34.96
+2010,Alabama A&M,26,34.33
+2010,Alabama State,31,35.56
+2010,Albany,32,35.98
+2010,Alcorn State,31,29.23
+2010,American University,31,30.16
+2010,Appalachian State,37,35.34
+2010,Arizona,31,29.64
+2010,Arizona State,33,28.33
+2010,Arkansas,32,30.74
+2010,Arkansas State,31,33.82
+2010,Arkansas-Pine Bluff,31,35.79
+2010,Army,29,30.46
+2010,Auburn,32,32.46
+2010,Austin Peay,32,31.98
+2010,BYU,34,31.41
+2010,Ball State,30,32.01
+2010,Baylor,32,38.62
+2010,Belmont,31,34.87
+2010,Bethune-Cookman,33,35.03
+2010,Binghamton,31,34.26
+2010,Boise State,32,32.74
+2010,Boston College,31,38.48
+2010,Boston University,35,30.1
+2010,Bowling Green,30,33.64
+2010,Bradley,31,28.36
+2010,Brown,30,22.13
+2010,Bryant,30,23.57
+2010,Bucknell,31,30.73
+2010,Buffalo,30,34.93
+2010,Butler,32,31.19
+2010,Cal Poly,31,34.1
+2010,Cal State Bakersfield,29,36.14
+2010,Cal State Fullerton,31,29.66
+2010,Cal State Northridge,32,35.95
+2010,California,33,35.22
+2010,Campbell,30,35.44
+2010,Canisius,32,34.98
+2010,Centenary Louisiana,29,25.95
+2010,Central Arkansas,30,32.1
+2010,Central Connecticut,30,32.1
+2010,Central Michigan,30,35.57
+2010,Charleston,34,25.62
+2010,Charleston Southern,30,35.99
+2010,Charlotte,31,35.54
+2010,Chattanooga,33,31.84
+2010,Chicago State,32,36.04
+2010,Cincinnati,35,38.26
+2010,Clemson,31,36.15
+2010,Cleveland State,33,29.44
+2010,Coastal Carolina,35,38.33
+2010,Colgate,29,32.1
+2010,Colorado,31,23.68
+2010,Colorado State,32,32.87
+2010,Columbia,28,31.4
+2010,Coppin State,29,30.71
+2010,Cornell,31,33.09
+2010,Creighton,34,30.83
+2010,Dartmouth,28,28.6
+2010,Davidson,31,33.07
+2010,Dayton,37,34.3
+2010,DePaul,31,31.55
+2010,Delaware,31,34.51
+2010,Delaware State,29,34.6
+2010,Denver,32,18.8
+2010,Detroit Mercy,34,35.49
+2010,Drake,33,21.23
+2010,Drexel,32,34.17
+2010,Duke,33,40.74
+2010,Duquesne,32,32.78
+2010,East Carolina,31,33.98
+2010,East Tennessee State,34,35.19
+2010,Eastern Illinois,31,35.22
+2010,Eastern Kentucky,33,24.13
+2010,Eastern Michigan,32,32.8
+2010,Eastern Washington,30,27.32
+2010,Elon,32,27.79
+2010,Evansville,30,29.24
+2010,Fairfield,34,36.46
+2010,Fairleigh Dickinson,32,28.87
+2010,Florida,33,36.68
+2010,Florida A&M,31,31.85
+2010,Florida Atlantic,30,31.66
+2010,Florida Gulf Coast,29,37.87
+2010,Florida International,32,31.53
+2010,Florida State,31,38.65
+2010,Fordham,28,31.5
+2010,Fresno State,33,30.38
+2010,Furman,30,31.44
+2010,Gardner-Webb,29,31.65
+2010,George Mason,32,32.82
+2010,George Washington,31,37.28
+2010,Georgetown,33,32.75
+2010,Georgia,31,38.16
+2010,Georgia Southern,32,31.43
+2010,Georgia State,32,37.87
+2010,Georgia Tech,33,37.94
+2010,Gonzaga,32,32.57
+2010,Grambling,28,28.81
+2010,Green Bay,35,33.48
+2010,Hampton,32,33.55
+2010,Hartford,30,27.0
+2010,Harvard,29,31.26
+2010,Hawai'i,30,38.77
+2010,High Point,30,34.76
+2010,Hofstra,34,37.4
+2010,Holy Cross,31,36.74
+2010,Houston,33,30.26
+2010,Houston Christian,33,35.77
+2010,Howard,32,32.12
+2010,IUPUI,36,33.46
+2010,Idaho,31,32.46
+2010,Idaho State,29,35.89
+2010,Illinois,36,32.22
+2010,Illinois State,33,34.38
+2010,Indiana,31,35.59
+2010,Indiana State,32,27.59
+2010,Iona,31,29.73
+2010,Iowa,32,30.39
+2010,Iowa State,32,33.02
+2010,Jackson State,32,35.03
+2010,Jacksonville,33,38.68
+2010,Jacksonville State,30,31.75
+2010,James Madison,33,31.74
+2010,Kansas,34,38.19
+2010,Kansas City,30,29.6
+2010,Kansas State,33,40.72
+2010,Kennesaw State,33,36.5
+2010,Kent State,34,32.98
+2010,Kentucky,33,41.36
+2010,LSU,31,35.3
+2010,La Salle,30,38.89
+2010,Lafayette,32,26.94
+2010,Lamar,32,38.12
+2010,Lehigh,32,29.69
+2010,Liberty,31,31.81
+2010,Lipscomb,30,36.01
+2010,Little Rock,30,29.05
+2010,Long Beach State,33,32.14
+2010,Long Island University,31,35.29
+2010,Longwood,31,31.99
+2010,Louisiana,30,31.07
+2010,Louisiana Tech,35,35.2
+2010,Louisville,32,39.71
+2010,Loyola Chicago,30,35.37
+2010,Loyola Maryland,30,34.68
+2010,Loyola Marymount,34,34.24
+2010,Maine,30,31.85
+2010,Manhattan,31,30.8
+2010,Marist,30,26.07
+2010,Marquette,33,31.44
+2010,Marshall,34,34.56
+2010,Maryland,31,35.59
+2010,Maryland-Eastern Shore,32,34.19
+2010,McNeese,30,37.72
+2010,Memphis,34,32.08
+2010,Mercer,33,35.08
+2010,Miami,33,35.13
+2010,Miami (OH),32,28.34
+2010,Michigan,32,29.52
+2010,Michigan State,32,40.47
+2010,Middle Tennessee,33,30.74
+2010,Milwaukee,34,31.93
+2010,Minnesota,33,33.58
+2010,Mississippi State,35,30.56
+2010,Mississippi Valley State,32,31.14
+2010,Missouri,32,34.76
+2010,Missouri State,36,33.36
+2010,Monmouth,31,30.31
+2010,Montana,31,30.43
+2010,Montana State,29,27.85
+2010,Morehead State,35,40.35
+2010,Morgan State,36,40.13
+2010,Mount St. Mary's,31,30.83
+2010,Murray State,34,39.64
+2010,NC State,36,33.01
+2010,NJIT,30,29.26
+2010,Navy,30,27.55
+2010,Nebraska,33,29.49
+2010,Nevada,34,32.24
+2010,New Hampshire,30,33.39
+2010,New Mexico,33,35.8
+2010,New Mexico State,33,29.62
+2010,New Orleans,30,28.38
+2010,Niagara,33,33.15
+2010,Nicholls,30,27.77
+2010,Norfolk State,30,33.46
+2010,North Carolina,37,38.99
+2010,North Carolina A&T,33,30.93
+2010,North Carolina Central,29,32.65
+2010,North Dakota,31,26.93
+2010,North Dakota State,29,30.65
+2010,North Florida,31,29.18
+2010,North Texas,32,32.86
+2010,Northeastern,33,30.71
+2010,Northern Arizona,28,28.81
+2010,Northern Colorado,32,30.59
+2010,Northern Illinois,30,35.79
+2010,Northern Iowa,32,30.75
+2010,Northwestern,34,30.78
+2010,Northwestern State,29,32.99
+2010,Notre Dame,34,34.46
+2010,Oakland,34,37.89
+2010,Ohio,35,32.41
+2010,Ohio State,33,29.17
+2010,Oklahoma,29,29.14
+2010,Oklahoma State,32,29.51
+2010,Old Dominion,34,42.76
+2010,Ole Miss,35,34.72
+2010,Oral Roberts,33,34.91
+2010,Oregon,32,35.36
+2010,Oregon State,32,31.97
+2010,Pacific,35,32.62
+2010,Penn State,31,30.1
+2010,Pennsylvania,28,29.09
+2010,Pepperdine,31,33.65
+2010,Pittsburgh,32,37.25
+2010,Portland,32,33.97
+2010,Portland State,32,33.12
+2010,Prairie View A&M,30,31.41
+2010,Presbyterian,31,23.48
+2010,Princeton,31,29.89
+2010,Providence,31,41.54
+2010,Purdue,32,30.72
+2010,Purdue Fort Wayne,31,29.28
+2010,Quinnipiac,33,40.78
+2010,Radford,31,36.93
+2010,Rhode Island,36,35.31
+2010,Rice,31,32.9
+2010,Richmond,33,26.86
+2010,Rider,33,28.19
+2010,Robert Morris,34,34.48
+2010,Rutgers,32,33.16
+2010,SE Louisiana,31,29.88
+2010,SIU Edwardsville,27,24.75
+2010,SMU,31,33.48
+2010,Sacramento State,29,26.1
+2010,Sacred Heart,29,36.22
+2010,Saint Joseph's,31,26.53
+2010,Saint Louis,36,28.01
+2010,Saint Mary's,31,34.01
+2010,Saint Peter's,30,38.63
+2010,Sam Houston,32,35.64
+2010,Samford,31,23.16
+2010,San Diego,30,27.98
+2010,San Diego State,33,40.32
+2010,San Francisco,30,32.32
+2010,San José State,31,34.56
+2010,Santa Clara,31,34.1
+2010,Savannah State,26,34.43
+2010,Seattle U,31,36.59
+2010,Seton Hall,32,36.05
+2010,Siena,33,35.61
+2010,South Alabama,32,34.65
+2010,South Carolina,31,33.15
+2010,South Carolina State,32,34.4
+2010,South Carolina Upstate,29,32.55
+2010,South Dakota,32,26.26
+2010,South Dakota State,30,33.21
+2010,South Florida,33,34.32
+2010,Southeast Missouri State,30,30.47
+2010,Southern,30,28.4
+2010,Southern Illinois,30,30.4
+2010,Southern Miss,34,37.79
+2010,Southern Utah,29,32.06
+2010,St. Bonaventure,31,33.33
+2010,St. Francis (PA),30,30.39
+2010,St. Francis Brooklyn,29,31.43
+2010,St. John's,33,35.47
+2010,Stanford,32,29.72
+2010,Stephen F. Austin,32,37.2
+2010,Stetson,29,27.43
+2010,Stony Brook,32,32.86
+2010,Syracuse,32,37.16
+2010,TCU,32,28.42
+2010,Temple,33,32.98
+2010,Tennessee,33,32.47
+2010,Tennessee State,32,33.05
+2010,Tennessee Tech,32,35.3
+2010,Texas,33,39.6
+2010,Texas A&M,32,33.63
+2010,Texas A&M-Corpus Christi,32,37.37
+2010,Texas Southern,33,33.36
+2010,Texas State,31,36.66
+2010,Texas Tech,35,32.14
+2010,The Citadel,32,29.46
+2010,Toledo,32,27.31
+2010,Towson,31,32.06
+2010,Troy,33,32.3
+2010,Tulane,30,29.62
+2010,Tulsa,35,33.88
+2010,UAB,34,35.68
+2010,UC Davis,32,28.0
+2010,UC Irvine,32,31.12
+2010,UC Riverside,29,35.49
+2010,UC Santa Barbara,29,27.35
+2010,UCF,32,33.3
+2010,UCLA,32,30.38
+2010,UConn,34,38.69
+2010,UIC,30,27.8
+2010,UL Monroe,31,35.89
+2010,UMBC,30,23.77
+2010,UMass,32,36.91
+2010,UNC Asheville,31,34.88
+2010,UNC Greensboro,31,36.94
+2010,UNC Wilmington,31,34.12
+2010,UNLV,33,28.96
+2010,USC,30,34.16
+2010,UT Arlington,30,32.25
+2010,UT Martin,29,33.36
+2010,UT Rio Grande Valley,33,24.07
+2010,UTEP,32,29.16
+2010,UTSA,30,33.86
+2010,Utah,31,27.9
+2010,Utah State,34,34.24
+2010,Utah Valley,30,28.6
+2010,VCU,36,36.58
+2010,VMI,29,28.44
+2010,Valparaiso,32,31.69
+2010,Vanderbilt,32,33.21
+2010,Vermont,34,36.23
+2010,Villanova,31,38.0
+2010,Virginia,31,30.06
+2010,Virginia Tech,34,35.61
+2010,Wagner,31,29.74
+2010,Wake Forest,29,38.51
+2010,Washington,33,37.42
+2010,Washington State,31,35.6
+2010,Weber State,31,33.21
+2010,West Virginia,33,42.41
+2010,Western Carolina,34,34.89
+2010,Western Illinois,30,27.85
+2010,Western Kentucky,34,34.23
+2010,Western Michigan,33,37.2
+2010,Wichita State,35,34.72
+2010,William & Mary,33,30.71
+2010,Winston Salem,29,35.44
+2010,Winthrop,32,34.14
+2010,Wisconsin,31,30.35
+2010,Wofford,34,33.5
+2010,Wright State,32,31.61
+2010,Wyoming,31,28.98
+2010,Xavier,32,35.03
+2010,Yale,31,33.12
+2010,Youngstown State,30,32.38
+2011,Air Force,32,20.44
+2011,Akron,35,28.63
+2011,Alabama,37,36.76
+2011,Alabama A&M,28,31.66
+2011,Alabama State,34,35.83
+2011,Albany,32,35.01
+2011,Alcorn State,27,25.55
+2011,American University,31,29.75
+2011,Appalachian State,31,30.36
+2011,Arizona,34,33.33
+2011,Arizona State,31,27.7
+2011,Arkansas,31,30.71
+2011,Arkansas State,32,35.88
+2011,Arkansas-Pine Bluff,31,26.94
+2011,Army,30,30.0
+2011,Auburn,30,33.79
+2011,Austin Peay,33,35.4
+2011,BYU,34,32.01
+2011,Ball State,32,32.2
+2011,Baylor,31,36.59
+2011,Belmont,34,37.94
+2011,Bethune-Cookman,34,32.44
+2011,Binghamton,31,30.01
+2011,Boise State,35,31.66
+2011,Boston College,34,30.39
+2011,Boston University,34,34.61
+2011,Bowling Green,33,30.53
+2011,Bradley,32,26.82
+2011,Brown,28,23.26
+2011,Bryant,30,29.19
+2011,Bucknell,33,25.97
+2011,Buffalo,34,37.06
+2011,Butler,32,32.46
+2011,Cal Poly,30,32.7
+2011,Cal State Bakersfield,28,31.84
+2011,Cal State Fullerton,30,31.78
+2011,Cal State Northridge,32,32.97
+2011,California,33,30.43
+2011,Campbell,31,34.47
+2011,Canisius,30,34.05
+2011,Centenary Louisiana,30,26.65
+2011,Central Arkansas,29,31.39
+2011,Central Connecticut,31,36.56
+2011,Central Michigan,30,31.93
+2011,Charleston,37,32.77
+2011,Charleston Southern,32,37.38
+2011,Charlotte,30,31.47
+2011,Chattanooga,32,31.01
+2011,Chicago State,32,28.33
+2011,Cincinnati,33,38.37
+2011,Clemson,32,34.56
+2011,Cleveland State,36,31.16
+2011,Coastal Carolina,33,36.75
+2011,Colgate,30,31.54
+2011,Colorado,38,35.25
+2011,Colorado State,32,31.92
+2011,Columbia,28,34.21
+2011,Coppin State,29,31.24
+2011,Cornell,28,29.54
+2011,Creighton,39,31.03
+2011,Dartmouth,28,26.52
+2011,Davidson,33,35.84
+2011,Dayton,36,35.72
+2011,DePaul,31,29.9
+2011,Delaware,31,28.13
+2011,Delaware State,30,27.93
+2011,Denver,30,20.03
+2011,Detroit Mercy,33,36.36
+2011,Drake,31,23.86
+2011,Drexel,31,37.63
+2011,Duke,34,35.36
+2011,Duquesne,31,33.25
+2011,East Carolina,34,31.15
+2011,East Tennessee State,36,33.92
+2011,Eastern Illinois,29,32.39
+2011,Eastern Kentucky,31,26.72
+2011,Eastern Michigan,31,28.74
+2011,Eastern Washington,30,33.98
+2011,Elon,31,28.58
+2011,Evansville,32,25.4
+2011,Fairfield,33,35.0
+2011,Fairleigh Dickinson,29,33.39
+2011,Florida,33,38.37
+2011,Florida A&M,32,35.58
+2011,Florida Atlantic,32,32.85
+2011,Florida Gulf Coast,30,35.35
+2011,Florida International,30,32.49
+2011,Florida State,30,35.07
+2011,Fordham,28,34.2
+2011,Fresno State,31,33.33
+2011,Furman,33,34.85
+2011,Gardner-Webb,32,31.84
+2011,George Mason,32,32.82
+2011,George Washington,31,36.37
+2011,Georgetown,31,33.62
+2011,Georgia,32,36.8
+2011,Georgia Southern,32,30.5
+2011,Georgia State,31,35.81
+2011,Georgia Tech,31,33.53
+2011,Gonzaga,33,35.18
+2011,Grambling,33,29.34
+2011,Green Bay,32,36.12
+2011,Hampton,32,29.91
+2011,Hartford,31,27.65
+2011,Harvard,30,31.43
+2011,Hawai'i,29,31.67
+2011,High Point,31,32.31
+2011,Hofstra,33,29.76
+2011,Holy Cross,29,33.56
+2011,Houston,30,31.49
+2011,Houston Christian,31,31.3
+2011,Howard,30,35.17
+2011,IUPUI,33,33.79
+2011,Idaho,32,30.92
+2011,Idaho State,29,33.66
+2011,Illinois,32,32.09
+2011,Illinois State,31,30.68
+2011,Indiana,32,32.56
+2011,Indiana State,33,31.03
+2011,Iona,37,33.21
+2011,Iowa,31,34.48
+2011,Iowa State,32,29.38
+2011,Jackson State,32,35.18
+2011,Jacksonville,32,36.69
+2011,Jacksonville State,30,32.39
+2011,James Madison,33,31.66
+2011,Kansas,34,36.52
+2011,Kansas City,30,31.75
+2011,Kansas State,32,41.23
+2011,Kennesaw State,30,33.82
+2011,Kent State,37,36.08
+2011,Kentucky,33,35.15
+2011,LSU,32,32.11
+2011,La Salle,33,37.33
+2011,Lafayette,32,26.95
+2011,Lamar,30,37.19
+2011,Lehigh,31,30.84
+2011,Liberty,32,38.86
+2011,Lipscomb,30,33.96
+2011,Little Rock,35,30.2
+2011,Long Beach State,34,33.39
+2011,Long Island University,32,37.86
+2011,Longwood,30,27.99
+2011,Louisiana,29,36.39
+2011,Louisiana Tech,32,31.71
+2011,Louisville,34,35.17
+2011,Loyola Chicago,31,35.97
+2011,Loyola Maryland,30,36.73
+2011,Loyola Marymount,32,35.58
+2011,Maine,30,31.1
+2011,Manhattan,31,33.73
+2011,Marist,33,27.82
+2011,Marquette,34,36.22
+2011,Marshall,34,37.26
+2011,Maryland,33,35.84
+2011,Maryland-Eastern Shore,31,32.59
+2011,McNeese,33,33.08
+2011,Memphis,34,35.37
+2011,Mercer,33,30.25
+2011,Miami,36,35.75
+2011,Miami (OH),33,28.84
+2011,Michigan,33,25.44
+2011,Michigan State,33,34.45
+2011,Middle Tennessee,32,34.97
+2011,Milwaukee,33,32.0
+2011,Minnesota,31,37.59
+2011,Mississippi State,31,28.9
+2011,Mississippi Valley State,32,31.82
+2011,Missouri,33,33.77
+2011,Missouri State,35,33.21
+2011,Monmouth,30,31.25
+2011,Montana,32,31.58
+2011,Montana State,30,32.08
+2011,Morehead State,32,41.37
+2011,Morgan State,31,36.72
+2011,Mount St. Mary's,32,29.1
+2011,Murray State,32,34.98
+2011,NC State,31,35.46
+2011,NJIT,30,30.06
+2011,Navy,31,22.76
+2011,Nebraska,32,30.03
+2011,Nevada,32,33.91
+2011,New Hampshire,29,31.67
+2011,New Mexico,35,35.38
+2011,New Mexico State,33,32.89
+2011,New Orleans,19,35.03
+2011,Niagara,32,29.68
+2011,Nicholls,28,28.46
+2011,Norfolk State,32,32.24
+2011,North Carolina,33,37.17
+2011,North Carolina A&T,32,32.19
+2011,North Carolina Central,29,30.71
+2011,North Dakota,34,28.0
+2011,North Dakota State,29,35.19
+2011,North Florida,34,31.33
+2011,North Texas,33,31.27
+2011,Northeastern,31,30.18
+2011,Northern Arizona,32,31.11
+2011,Northern Colorado,31,35.84
+2011,Northern Illinois,30,31.03
+2011,Northern Iowa,34,25.43
+2011,Northwestern,34,27.54
+2011,Northwestern State,32,35.87
+2011,Notre Dame,32,33.85
+2011,Oakland,34,37.09
+2011,Ohio,35,33.57
+2011,Ohio State,34,35.28
+2011,Oklahoma,32,27.42
+2011,Oklahoma State,34,32.93
+2011,Old Dominion,33,45.3
+2011,Ole Miss,34,35.3
+2011,Oral Roberts,35,36.28
+2011,Oregon,39,30.68
+2011,Oregon State,31,34.14
+2011,Pacific,31,30.93
+2011,Penn State,33,32.32
+2011,Pennsylvania,28,26.27
+2011,Pepperdine,33,34.15
+2011,Pittsburgh,32,42.8
+2011,Portland,32,34.15
+2011,Portland State,30,29.71
+2011,Prairie View A&M,31,32.11
+2011,Presbyterian,31,26.84
+2011,Princeton,31,31.58
+2011,Providence,32,37.17
+2011,Purdue,32,32.03
+2011,Purdue Fort Wayne,30,28.78
+2011,Quinnipiac,32,40.62
+2011,Radford,29,32.03
+2011,Rhode Island,34,31.28
+2011,Rice,32,32.5
+2011,Richmond,34,28.21
+2011,Rider,34,30.39
+2011,Robert Morris,32,34.38
+2011,Rutgers,32,32.05
+2011,SE Louisiana,29,32.6
+2011,SIU Edwardsville,28,23.66
+2011,SMU,35,24.21
+2011,Sacramento State,28,33.4
+2011,Sacred Heart,29,33.09
+2011,Saint Joseph's,33,28.48
+2011,Saint Louis,31,28.6
+2011,Saint Mary's,34,33.36
+2011,Saint Peter's,33,32.5
+2011,Sam Houston,31,34.38
+2011,Samford,31,20.43
+2011,San Diego,30,25.51
+2011,San Diego State,34,38.24
+2011,San Francisco,34,30.87
+2011,San José State,33,32.64
+2011,Santa Clara,38,37.16
+2011,Savannah State,30,30.72
+2011,Seattle U,31,35.66
+2011,Seton Hall,31,30.13
+2011,Siena,31,37.07
+2011,South Alabama,28,35.75
+2011,South Carolina,30,36.66
+2011,South Carolina State,32,36.12
+2011,South Carolina Upstate,30,32.73
+2011,South Dakota,33,29.57
+2011,South Dakota State,31,33.6
+2011,South Florida,33,36.55
+2011,Southeast Missouri State,32,30.98
+2011,Southern,30,28.65
+2011,Southern Illinois,32,30.38
+2011,Southern Miss,32,39.73
+2011,Southern Utah,30,36.32
+2011,St. Bonaventure,31,33.73
+2011,St. Francis (PA),30,29.6
+2011,St. Francis Brooklyn,30,32.18
+2011,St. John's,32,33.14
+2011,Stanford,31,32.57
+2011,Stephen F. Austin,29,38.66
+2011,Stetson,31,34.24
+2011,Stony Brook,32,31.22
+2011,Syracuse,32,36.98
+2011,TCU,33,27.34
+2011,Temple,32,32.15
+2011,Tennessee,33,38.23
+2011,Tennessee State,30,33.91
+2011,Tennessee Tech,33,35.2
+2011,Texas,34,38.22
+2011,Texas A&M,32,38.54
+2011,Texas A&M-Corpus Christi,31,34.74
+2011,Texas Southern,32,30.57
+2011,Texas State,32,32.57
+2011,Texas Tech,32,32.43
+2011,The Citadel,32,32.97
+2011,Toledo,32,28.76
+2011,Towson,30,30.3
+2011,Troy,29,30.78
+2011,Tulane,30,31.18
+2011,Tulsa,32,34.11
+2011,UAB,30,33.76
+2011,UC Davis,30,23.66
+2011,UC Irvine,32,25.88
+2011,UC Riverside,31,33.24
+2011,UC Santa Barbara,31,28.53
+2011,UCF,33,34.13
+2011,UCLA,32,35.97
+2011,UConn,35,39.45
+2011,UIC,31,36.63
+2011,UL Monroe,31,32.22
+2011,UMBC,30,29.54
+2011,UMass,30,35.07
+2011,UNC Asheville,32,33.86
+2011,UNC Greensboro,31,32.32
+2011,UNC Wilmington,31,33.59
+2011,UNLV,32,33.49
+2011,USC,33,30.18
+2011,UT Arlington,29,32.86
+2011,UT Martin,33,30.78
+2011,UT Rio Grande Valley,31,28.9
+2011,UTEP,35,24.96
+2011,UTSA,32,30.56
+2011,Utah,30,28.98
+2011,Utah State,33,34.74
+2011,Utah Valley,30,32.98
+2011,VCU,34,31.61
+2011,VMI,31,30.67
+2011,Valparaiso,35,33.45
+2011,Vanderbilt,33,32.79
+2011,Vermont,32,37.27
+2011,Villanova,32,36.03
+2011,Virginia,31,26.23
+2011,Virginia Tech,34,32.61
+2011,Wagner,30,25.05
+2011,Wake Forest,32,26.34
+2011,Washington,33,37.95
+2011,Washington State,35,28.23
+2011,Weber State,32,27.38
+2011,West Virginia,31,40.47
+2011,Western Carolina,33,34.0
+2011,Western Illinois,30,22.99
+2011,Western Kentucky,32,36.06
+2011,Western Michigan,34,37.02
+2011,Wichita State,37,35.65
+2011,William & Mary,31,24.47
+2011,Winthrop,30,32.54
+2011,Wisconsin,31,34.17
+2011,Wofford,33,34.56
+2011,Wright State,33,25.1
+2011,Wyoming,31,28.81
+2011,Xavier,31,32.38
+2011,Yale,28,27.33
+2011,Youngstown State,30,27.54
+2012,Air Force,29,20.41
+2012,Akron,34,35.19
+2012,Alabama,32,33.89
+2012,Alabama A&M,28,31.07
+2012,Alabama State,31,33.06
+2012,Albany,34,35.18
+2012,Alcorn State,31,28.09
+2012,American University,32,27.15
+2012,Appalachian State,31,31.03
+2012,Arizona,35,30.56
+2012,Arizona State,31,29.64
+2012,Arkansas,32,31.54
+2012,Arkansas State,34,34.6
+2012,Arkansas-Pine Bluff,33,31.52
+2012,Army,30,24.29
+2012,Auburn,31,31.41
+2012,Austin Peay,32,34.37
+2012,BYU,32,30.63
+2012,Ball State,30,34.36
+2012,Baylor,34,38.11
+2012,Belmont,34,34.69
+2012,Bethune-Cookman,35,34.56
+2012,Binghamton,31,26.81
+2012,Boise State,30,32.19
+2012,Boston College,31,22.38
+2012,Boston University,32,32.08
+2012,Bowling Green,32,34.12
+2012,Bradley,32,26.33
+2012,Brown,30,24.68
+2012,Bryant,30,27.62
+2012,Bucknell,35,29.96
+2012,Buffalo,31,35.65
+2012,Butler,37,35.67
+2012,Cal Poly,33,36.67
+2012,Cal State Bakersfield,31,34.85
+2012,Cal State Fullerton,31,36.91
+2012,Cal State Northridge,28,36.22
+2012,California,33,32.1
+2012,Campbell,32,31.54
+2012,Canisius,30,33.91
+2012,Central Arkansas,29,33.95
+2012,Central Connecticut,29,33.3
+2012,Central Michigan,32,31.93
+2012,Charleston,31,29.9
+2012,Charleston Southern,31,34.29
+2012,Charlotte,30,30.01
+2012,Chattanooga,32,31.5
+2012,Chicago State,30,30.1
+2012,Cincinnati,34,36.08
+2012,Clemson,31,32.98
+2012,Cleveland State,33,35.07
+2012,Coastal Carolina,31,35.59
+2012,Colgate,30,26.01
+2012,Colorado,34,30.29
+2012,Colorado State,31,28.44
+2012,Columbia,30,29.15
+2012,Coppin State,30,30.13
+2012,Cornell,28,25.2
+2012,Creighton,33,31.56
+2012,Dartmouth,30,27.5
+2012,Davidson,31,35.81
+2012,Dayton,33,36.34
+2012,DePaul,31,31.4
+2012,Delaware,32,28.88
+2012,Delaware State,29,30.35
+2012,Denver,31,23.54
+2012,Detroit Mercy,35,35.91
+2012,Drake,34,24.72
+2012,Drexel,36,34.43
+2012,Duke,33,34.72
+2012,Duquesne,31,29.63
+2012,East Carolina,31,31.47
+2012,East Tennessee State,31,36.8
+2012,Eastern Illinois,29,32.03
+2012,Eastern Kentucky,32,27.9
+2012,Eastern Michigan,31,32.13
+2012,Eastern Washington,32,31.37
+2012,Elon,31,28.15
+2012,Evansville,32,26.9
+2012,Fairfield,37,34.24
+2012,Fairleigh Dickinson,29,29.49
+2012,Florida,33,33.81
+2012,Florida A&M,33,36.26
+2012,Florida Atlantic,29,32.67
+2012,Florida Gulf Coast,32,33.98
+2012,Florida International,29,32.82
+2012,Florida State,32,36.06
+2012,Fordham,28,36.16
+2012,Fresno State,33,29.92
+2012,Furman,31,34.83
+2012,Gardner-Webb,32,34.91
+2012,George Mason,33,33.95
+2012,George Washington,31,35.78
+2012,Georgetown,31,36.25
+2012,Georgia,32,30.5
+2012,Georgia Southern,30,29.08
+2012,Georgia State,33,32.84
+2012,Georgia Tech,31,33.53
+2012,Gonzaga,31,34.8
+2012,Grambling,28,27.76
+2012,Green Bay,29,33.13
+2012,Hampton,33,32.58
+2012,Hartford,31,21.68
+2012,Harvard,30,30.49
+2012,Hawai'i,32,34.68
+2012,High Point,31,31.83
+2012,Hofstra,32,33.48
+2012,Holy Cross,29,30.04
+2012,Houston,30,35.22
+2012,Houston Christian,30,33.61
+2012,Howard,31,34.99
+2012,IUPUI,32,34.65
+2012,Idaho,33,32.54
+2012,Idaho State,30,30.83
+2012,Illinois,32,31.28
+2012,Illinois State,35,27.74
+2012,Indiana,33,35.46
+2012,Indiana State,33,26.25
+2012,Iona,32,32.58
+2012,Iowa,35,32.95
+2012,Iowa State,32,32.16
+2012,Jackson State,31,33.67
+2012,Jacksonville,30,36.3
+2012,Jacksonville State,33,33.51
+2012,James Madison,32,29.1
+2012,Kansas,32,34.96
+2012,Kansas City,31,26.01
+2012,Kansas State,31,40.76
+2012,Kennesaw State,31,28.72
+2012,Kent State,32,33.67
+2012,Kentucky,33,38.68
+2012,LSU,33,34.58
+2012,La Salle,34,27.29
+2012,Lafayette,31,23.77
+2012,Lamar,34,37.58
+2012,Lehigh,33,31.89
+2012,Liberty,32,32.71
+2012,Lipscomb,31,31.15
+2012,Little Rock,31,27.76
+2012,Long Beach State,33,34.5
+2012,Long Island University,33,34.75
+2012,Longwood,31,24.87
+2012,Louisiana,32,33.51
+2012,Louisiana Tech,34,31.33
+2012,Louisville,35,36.16
+2012,Loyola Chicago,30,32.4
+2012,Loyola Maryland,32,38.96
+2012,Loyola Marymount,34,32.89
+2012,Maine,29,30.87
+2012,Manhattan,34,36.43
+2012,Marist,32,31.09
+2012,Marquette,32,34.43
+2012,Marshall,35,41.0
+2012,Maryland,32,34.31
+2012,Maryland-Eastern Shore,30,35.64
+2012,McNeese,33,33.85
+2012,Memphis,34,31.45
+2012,Mercer,38,33.33
+2012,Miami,33,32.55
+2012,Miami (OH),30,27.61
+2012,Michigan,33,27.86
+2012,Michigan State,33,37.51
+2012,Middle Tennessee,34,35.01
+2012,Milwaukee,34,31.87
+2012,Minnesota,38,36.43
+2012,Mississippi State,33,31.57
+2012,Mississippi Valley State,33,33.64
+2012,Missouri,34,30.65
+2012,Missouri State,32,27.66
+2012,Monmouth,32,29.59
+2012,Montana,31,28.67
+2012,Montana State,29,31.92
+2012,Morehead State,33,36.35
+2012,Morgan State,29,34.92
+2012,Mount St. Mary's,29,34.66
+2012,Murray State,31,35.51
+2012,NC State,34,35.76
+2012,NJIT,32,29.61
+2012,Navy,29,31.31
+2012,Nebraska,30,27.49
+2012,Nevada,35,34.89
+2012,New Hampshire,29,28.69
+2012,New Mexico,33,34.51
+2012,New Mexico State,35,41.21
+2012,Niagara,33,33.57
+2012,Nicholls,30,27.25
+2012,Norfolk State,34,34.17
+2012,North Carolina,33,40.38
+2012,North Carolina A&T,32,31.17
+2012,North Carolina Central,32,31.37
+2012,North Dakota,32,28.43
+2012,North Dakota State,31,27.63
+2012,North Florida,32,33.18
+2012,North Texas,32,34.27
+2012,Northeastern,31,34.06
+2012,Northern Arizona,29,32.91
+2012,Northern Colorado,28,34.15
+2012,Northern Illinois,31,35.28
+2012,Northern Iowa,34,24.57
+2012,Northwestern,33,26.32
+2012,Northwestern State,32,33.06
+2012,Notre Dame,33,30.68
+2012,Oakland,36,31.38
+2012,Ohio,34,35.06
+2012,Ohio State,33,35.54
+2012,Oklahoma,31,36.24
+2012,Oklahoma State,33,24.03
+2012,Old Dominion,36,39.77
+2012,Ole Miss,34,35.84
+2012,Omaha,29,27.18
+2012,Oral Roberts,34,35.07
+2012,Oregon,34,33.06
+2012,Oregon State,36,33.82
+2012,Pacific,30,29.78
+2012,Penn State,32,34.37
+2012,Pennsylvania,33,27.02
+2012,Pepperdine,29,34.08
+2012,Pittsburgh,39,41.02
+2012,Portland,31,31.63
+2012,Portland State,32,33.04
+2012,Prairie View A&M,32,34.35
+2012,Presbyterian,29,30.42
+2012,Princeton,32,26.92
+2012,Providence,32,36.09
+2012,Purdue,33,32.01
+2012,Purdue Fort Wayne,30,31.04
+2012,Quinnipiac,32,42.35
+2012,Radford,32,32.43
+2012,Rhode Island,31,39.02
+2012,Rice,35,27.82
+2012,Richmond,32,27.87
+2012,Rider,32,28.24
+2012,Robert Morris,37,40.2
+2012,Rutgers,32,36.58
+2012,SE Louisiana,29,32.07
+2012,SIU Edwardsville,27,28.0
+2012,SMU,32,24.95
+2012,Sacramento State,28,31.0
+2012,Sacred Heart,32,31.29
+2012,Saint Joseph's,34,29.75
+2012,Saint Louis,32,31.98
+2012,Saint Mary's,32,36.02
+2012,Saint Peter's,31,30.11
+2012,Sam Houston,32,31.14
+2012,Samford,30,29.14
+2012,San Diego,31,26.65
+2012,San Diego State,33,31.91
+2012,San Francisco,34,30.44
+2012,San José State,31,29.9
+2012,Santa Clara,30,30.6
+2012,Savannah State,33,38.44
+2012,Seattle U,27,34.32
+2012,Seton Hall,34,32.21
+2012,Siena,31,33.21
+2012,South Alabama,29,42.88
+2012,South Carolina,31,36.06
+2012,South Carolina State,31,36.34
+2012,South Carolina Upstate,34,39.92
+2012,South Dakota,28,25.29
+2012,South Dakota State,34,31.42
+2012,South Florida,33,34.29
+2012,Southeast Missouri State,31,33.91
+2012,Southern,31,24.43
+2012,Southern Illinois,31,32.95
+2012,Southern Miss,33,37.3
+2012,Southern Utah,31,32.23
+2012,St. Bonaventure,30,36.03
+2012,St. Francis (PA),29,27.97
+2012,St. Francis Brooklyn,30,32.61
+2012,St. John's,32,34.39
+2012,Stanford,37,34.93
+2012,Stephen F. Austin,32,36.86
+2012,Stetson,29,33.46
+2012,Stony Brook,32,39.82
+2012,Syracuse,33,36.62
+2012,TCU,33,30.51
+2012,Temple,30,31.33
+2012,Tennessee,34,33.07
+2012,Tennessee State,33,34.39
+2012,Tennessee Tech,33,33.93
+2012,Texas,33,38.86
+2012,Texas A&M,32,31.12
+2012,Texas A&M-Corpus Christi,30,29.72
+2012,Texas Southern,33,33.57
+2012,Texas State,30,31.39
+2012,Texas Tech,31,26.8
+2012,The Citadel,30,29.49
+2012,Toledo,36,32.96
+2012,Towson,32,38.48
+2012,Troy,27,33.65
+2012,Tulane,31,31.34
+2012,Tulsa,31,33.76
+2012,UAB,31,34.83
+2012,UC Davis,31,26.99
+2012,UC Irvine,32,31.02
+2012,UC Riverside,31,29.06
+2012,UC Santa Barbara,31,36.27
+2012,UCF,33,36.47
+2012,UCLA,33,33.46
+2012,UConn,33,36.8
+2012,UIC,30,33.98
+2012,UL Monroe,29,26.39
+2012,UMBC,30,31.69
+2012,UMass,37,34.46
+2012,UNC Asheville,33,34.4
+2012,UNC Greensboro,32,35.22
+2012,UNC Wilmington,30,34.04
+2012,UNLV,34,33.17
+2012,USC,32,23.75
+2012,UT Arlington,33,36.89
+2012,UT Martin,31,33.82
+2012,UT Rio Grande Valley,32,25.65
+2012,UTEP,32,27.96
+2012,UTSA,32,28.26
+2012,Utah,31,23.13
+2012,Utah State,37,30.53
+2012,Utah Valley,33,34.48
+2012,VCU,34,33.84
+2012,VMI,33,27.5
+2012,Valparaiso,33,28.83
+2012,Vanderbilt,33,32.11
+2012,Vermont,34,34.15
+2012,Villanova,32,37.6
+2012,Virginia,31,27.86
+2012,Virginia Tech,33,33.15
+2012,Wagner,31,35.52
+2012,Wake Forest,31,25.79
+2012,Washington,35,38.61
+2012,Washington State,37,30.93
+2012,Weber State,32,26.89
+2012,West Virginia,32,41.18
+2012,Western Carolina,35,35.03
+2012,Western Illinois,33,24.7
+2012,Western Kentucky,33,33.6
+2012,Western Michigan,34,36.5
+2012,Wichita State,31,33.5
+2012,William & Mary,32,25.07
+2012,Winthrop,32,32.69
+2012,Wisconsin,33,30.45
+2012,Wofford,33,31.36
+2012,Wright State,32,25.0
+2012,Wyoming,33,23.82
+2012,Xavier,32,31.71
+2012,Yale,29,33.7
+2012,Youngstown State,31,27.95
+2013,Air Force,32,24.79
+2013,Akron,32,37.99
+2013,Alabama,36,32.02
+2013,Alabama A&M,31,32.39
+2013,Alabama State,32,33.7
+2013,Albany,34,31.69
+2013,Alcorn State,34,29.56
+2013,American University,30,28.51
+2013,Appalachian State,31,31.6
+2013,Arizona,32,35.41
+2013,Arizona State,35,28.33
+2013,Arkansas,32,31.72
+2013,Arkansas State,31,33.94
+2013,Arkansas-Pine Bluff,30,31.48
+2013,Army,31,31.66
+2013,Auburn,32,29.17
+2013,Austin Peay,31,30.03
+2013,BYU,36,32.7
+2013,Ball State,29,35.67
+2013,Baylor,37,34.29
+2013,Belmont,32,30.63
+2013,Bethune-Cookman,34,32.59
+2013,Binghamton,30,27.37
+2013,Boise State,31,31.29
+2013,Boston College,33,28.06
+2013,Boston University,30,25.92
+2013,Bowling Green,32,31.11
+2013,Bradley,35,30.42
+2013,Brown,28,31.19
+2013,Bryant,31,30.61
+2013,Bucknell,33,29.6
+2013,Buffalo,34,35.85
+2013,Butler,34,36.66
+2013,Cal Poly,32,31.88
+2013,Cal State Bakersfield,30,31.67
+2013,Cal State Fullerton,32,25.92
+2013,Cal State Northridge,31,36.6
+2013,California,31,32.82
+2013,Campbell,33,32.87
+2013,Canisius,34,34.84
+2013,Central Arkansas,30,33.82
+2013,Central Connecticut,30,27.38
+2013,Central Michigan,31,30.56
+2013,Charleston,35,33.88
+2013,Charleston Southern,32,35.0
+2013,Charlotte,33,36.54
+2013,Chattanooga,32,35.29
+2013,Chicago State,31,29.86
+2013,Cincinnati,33,38.82
+2013,Clemson,31,31.98
+2013,Cleveland State,32,31.81
+2013,Coastal Carolina,29,39.28
+2013,Colgate,32,26.2
+2013,Colorado,32,33.88
+2013,Colorado State,33,41.51
+2013,Columbia,28,29.41
+2013,Coppin State,32,29.29
+2013,Cornell,31,28.47
+2013,Creighton,34,29.24
+2013,Dartmouth,27,28.35
+2013,Davidson,33,29.17
+2013,Dayton,31,35.22
+2013,DePaul,32,31.71
+2013,Delaware,33,33.07
+2013,Delaware State,33,33.03
+2013,Denver,32,22.68
+2013,Detroit Mercy,33,32.13
+2013,Drake,32,24.52
+2013,Drexel,31,33.27
+2013,Duke,32,29.43
+2013,Duquesne,30,30.93
+2013,East Carolina,34,30.3
+2013,East Tennessee State,32,27.71
+2013,Eastern Illinois,32,30.41
+2013,Eastern Kentucky,35,28.47
+2013,Eastern Michigan,34,34.96
+2013,Eastern Washington,31,29.38
+2013,Elon,33,26.51
+2013,Evansville,36,30.19
+2013,Fairfield,35,33.59
+2013,Fairleigh Dickinson,31,26.17
+2013,Florida,32,34.11
+2013,Florida A&M,31,32.06
+2013,Florida Atlantic,31,32.87
+2013,Florida Gulf Coast,34,32.83
+2013,Florida International,32,31.29
+2013,Florida State,34,30.9
+2013,Fordham,30,36.06
+2013,Fresno State,30,30.09
+2013,Furman,31,28.63
+2013,Gardner-Webb,34,35.9
+2013,George Mason,38,35.03
+2013,George Washington,30,38.19
+2013,Georgetown,31,30.59
+2013,Georgia,32,32.11
+2013,Georgia Southern,33,31.2
+2013,Georgia State,31,29.55
+2013,Georgia Tech,31,32.59
+2013,Gonzaga,33,37.51
+2013,Grambling,28,28.53
+2013,Green Bay,34,32.48
+2013,Hampton,31,34.11
+2013,Hartford,31,25.96
+2013,Harvard,28,26.52
+2013,Hawai'i,32,36.14
+2013,High Point,31,35.42
+2013,Hofstra,32,34.17
+2013,Holy Cross,30,28.16
+2013,Houston,33,34.13
+2013,Houston Christian,31,33.27
+2013,Howard,31,35.12
+2013,IUPUI,32,23.38
+2013,Idaho,30,33.15
+2013,Idaho State,30,25.05
+2013,Illinois,34,32.95
+2013,Illinois State,33,29.51
+2013,Indiana,33,39.75
+2013,Indiana State,33,26.9
+2013,Iona,33,32.84
+2013,Iowa,37,36.62
+2013,Iowa State,33,34.56
+2013,Jackson State,29,27.42
+2013,Jacksonville,32,33.1
+2013,Jacksonville State,28,32.41
+2013,James Madison,34,29.18
+2013,Kansas,34,34.25
+2013,Kansas City,32,29.84
+2013,Kansas State,34,38.62
+2013,Kennesaw State,30,30.65
+2013,Kent State,35,34.91
+2013,Kentucky,33,34.74
+2013,LSU,31,34.39
+2013,La Salle,30,29.56
+2013,Lafayette,34,25.4
+2013,Lamar,31,32.4
+2013,Lehigh,31,27.23
+2013,Liberty,35,30.01
+2013,Lipscomb,30,36.06
+2013,Little Rock,32,32.0
+2013,Long Beach State,33,32.72
+2013,Long Island University,33,35.05
+2013,Longwood,33,29.78
+2013,Louisiana,33,29.11
+2013,Louisiana Tech,34,34.5
+2013,Louisville,34,38.42
+2013,Loyola Chicago,31,30.58
+2013,Loyola Maryland,35,36.97
+2013,Loyola Marymount,34,33.41
+2013,Maine,30,30.58
+2013,Manhattan,32,31.81
+2013,Marist,31,26.95
+2013,Marquette,31,37.82
+2013,Marshall,32,37.99
+2013,Maryland,38,36.88
+2013,Maryland-Eastern Shore,28,34.87
+2013,McNeese,31,32.2
+2013,Memphis,34,36.23
+2013,Mercer,36,30.65
+2013,Miami,32,30.53
+2013,Miami (OH),31,27.62
+2013,Michigan,33,32.77
+2013,Michigan State,33,35.82
+2013,Middle Tennessee,33,36.99
+2013,Milwaukee,32,29.05
+2013,Minnesota,32,44.13
+2013,Mississippi State,32,30.46
+2013,Mississippi Valley State,28,31.6
+2013,Missouri,33,39.53
+2013,Missouri State,33,26.52
+2013,Monmouth,31,29.79
+2013,Montana,31,25.9
+2013,Montana State,30,29.92
+2013,Morehead State,33,40.0
+2013,Morgan State,32,37.97
+2013,Mount St. Mary's,32,28.56
+2013,Murray State,31,33.71
+2013,NC State,34,34.89
+2013,NJIT,29,35.58
+2013,Navy,31,26.29
+2013,Nebraska,33,26.09
+2013,Nevada,31,29.14
+2013,New Hampshire,29,27.93
+2013,New Mexico,34,28.87
+2013,New Mexico State,34,36.92
+2013,New Orleans,26,30.87
+2013,Niagara,33,32.52
+2013,Nicholls,30,30.07
+2013,Norfolk State,33,33.72
+2013,North Carolina,33,35.46
+2013,North Carolina A&T,35,30.4
+2013,North Carolina Central,31,31.31
+2013,North Dakota,33,30.03
+2013,North Dakota State,34,30.73
+2013,North Florida,32,30.67
+2013,North Texas,32,33.85
+2013,Northeastern,33,31.39
+2013,Northern Arizona,32,27.02
+2013,Northern Colorado,31,32.26
+2013,Northern Illinois,30,33.73
+2013,Northern Iowa,35,25.25
+2013,Northern Kentucky,27,25.2
+2013,Northwestern,32,25.92
+2013,Northwestern State,30,35.59
+2013,Notre Dame,34,34.12
+2013,Oakland,33,31.33
+2013,Ohio,34,27.38
+2013,Ohio State,32,32.23
+2013,Oklahoma,31,33.61
+2013,Oklahoma State,32,31.81
+2013,Old Dominion,30,38.81
+2013,Ole Miss,33,33.85
+2013,Omaha,31,25.22
+2013,Oral Roberts,35,36.36
+2013,Oregon,34,36.11
+2013,Oregon State,32,34.4
+2013,Pacific,34,29.71
+2013,Penn State,31,30.86
+2013,Pennsylvania,31,26.77
+2013,Pepperdine,30,32.05
+2013,Pittsburgh,32,40.83
+2013,Portland,32,33.98
+2013,Portland State,28,31.01
+2013,Prairie View A&M,34,38.8
+2013,Presbyterian,32,23.19
+2013,Princeton,27,31.63
+2013,Providence,34,37.44
+2013,Purdue,34,37.11
+2013,Purdue Fort Wayne,32,31.07
+2013,Quinnipiac,31,41.27
+2013,Radford,32,33.46
+2013,Rhode Island,29,28.38
+2013,Rice,31,19.92
+2013,Richmond,34,27.14
+2013,Rider,34,30.83
+2013,Robert Morris,35,31.0
+2013,Rutgers,31,35.83
+2013,SE Louisiana,31,27.17
+2013,SIU Edwardsville,27,28.63
+2013,SMU,32,34.83
+2013,Sacramento State,29,30.49
+2013,Sacred Heart,29,33.17
+2013,Saint Joseph's,32,31.71
+2013,Saint Louis,32,28.21
+2013,Saint Mary's,33,37.43
+2013,Saint Peter's,30,30.29
+2013,Sam Houston,34,34.58
+2013,Samford,32,26.73
+2013,San Diego,34,31.27
+2013,San Diego State,32,32.05
+2013,San Francisco,31,24.68
+2013,San José State,29,33.66
+2013,Santa Clara,38,33.56
+2013,Savannah State,34,35.16
+2013,Seattle U,30,36.65
+2013,Seton Hall,33,30.96
+2013,Siena,32,32.96
+2013,South Alabama,30,36.36
+2013,South Carolina,32,38.35
+2013,South Carolina State,30,36.23
+2013,South Carolina Upstate,33,36.36
+2013,South Dakota,30,24.76
+2013,South Dakota State,34,29.88
+2013,South Florida,31,30.31
+2013,Southeast Missouri State,33,28.08
+2013,Southern,32,26.94
+2013,Southern Illinois,30,31.66
+2013,Southern Miss,37,39.41
+2013,Southern Utah,31,32.58
+2013,St. Bonaventure,29,32.28
+2013,St. Francis (PA),29,27.61
+2013,St. Francis Brooklyn,30,34.34
+2013,St. John's,33,30.53
+2013,Stanford,34,32.12
+2013,Stephen F. Austin,32,35.2
+2013,Stetson,31,31.51
+2013,Stony Brook,33,32.49
+2013,Syracuse,35,39.83
+2013,TCU,32,32.18
+2013,Temple,32,31.19
+2013,Tennessee,33,36.52
+2013,Tennessee State,33,35.72
+2013,Tennessee Tech,29,35.82
+2013,Texas,34,34.35
+2013,Texas A&M,33,34.89
+2013,Texas A&M-Corpus Christi,29,30.23
+2013,Texas Southern,31,31.43
+2013,Texas State,34,27.34
+2013,Texas Tech,31,32.11
+2013,The Citadel,30,31.27
+2013,Toledo,28,28.78
+2013,Towson,31,39.34
+2013,Troy,33,30.66
+2013,Tulane,35,36.05
+2013,Tulsa,33,30.6
+2013,UAB,33,33.72
+2013,UC Davis,31,26.39
+2013,UC Irvine,37,31.05
+2013,UC Riverside,31,32.7
+2013,UC Santa Barbara,31,32.17
+2013,UCF,29,35.08
+2013,UCLA,34,30.21
+2013,UConn,30,28.45
+2013,UIC,34,28.39
+2013,UL Monroe,27,27.34
+2013,UMBC,31,29.08
+2013,UMass,33,32.38
+2013,UNC Asheville,32,34.47
+2013,UNC Greensboro,31,29.17
+2013,UNC Wilmington,30,31.65
+2013,UNLV,34,34.03
+2013,USC,32,29.18
+2013,UT Arlington,33,36.28
+2013,UT Martin,30,33.07
+2013,UT Rio Grande Valley,32,29.39
+2013,UTEP,32,28.02
+2013,UTSA,32,30.98
+2013,Utah,33,28.61
+2013,Utah State,31,37.83
+2013,Utah Valley,32,26.08
+2013,VCU,33,37.11
+2013,VMI,31,33.17
+2013,Valparaiso,33,31.62
+2013,Vanderbilt,33,27.91
+2013,Vermont,33,34.44
+2013,Villanova,33,32.71
+2013,Virginia,35,28.33
+2013,Virginia Tech,32,30.74
+2013,Wagner,31,35.0
+2013,Wake Forest,31,27.69
+2013,Washington,34,37.3
+2013,Washington State,32,31.58
+2013,Weber State,37,30.76
+2013,West Virginia,32,37.14
+2013,Western Carolina,33,34.9
+2013,Western Illinois,31,25.55
+2013,Western Kentucky,35,35.05
+2013,Western Michigan,35,36.01
+2013,Wichita State,34,38.04
+2013,William & Mary,30,28.6
+2013,Winthrop,31,29.22
+2013,Wisconsin,33,33.1
+2013,Wofford,32,26.86
+2013,Wright State,36,27.01
+2013,Wyoming,34,24.41
+2013,Xavier,31,34.31
+2013,Yale,31,35.49
+2013,Youngstown State,34,28.33
+2014,Abilene Christian,30,30.89
+2014,Air Force,30,26.73
+2014,Akron,34,35.15
+2014,Alabama,32,30.39
+2014,Alabama A&M,29,27.85
+2014,Alabama State,31,34.34
+2014,Albany,32,32.38
+2014,Alcorn State,31,29.29
+2014,American University,32,26.95
+2014,Appalachian State,30,33.91
+2014,Arizona,34,37.25
+2014,Arizona State,32,24.19
+2014,Arkansas,33,31.89
+2014,Arkansas State,31,27.23
+2014,Arkansas-Pine Bluff,31,28.85
+2014,Army,31,32.09
+2014,Auburn,30,31.73
+2014,Austin Peay,30,30.22
+2014,BYU,34,34.88
+2014,Ball State,30,35.56
+2014,Baylor,35,41.56
+2014,Belmont,36,28.74
+2014,Bethune-Cookman,32,32.95
+2014,Binghamton,30,29.13
+2014,Boise State,33,32.69
+2014,Boston College,32,27.18
+2014,Boston University,35,28.1
+2014,Bowling Green,32,30.16
+2014,Bradley,32,32.28
+2014,Brown,29,30.41
+2014,Bryant,32,28.76
+2014,Bucknell,30,29.05
+2014,Buffalo,29,35.08
+2014,Butler,31,30.69
+2014,Cal Poly,32,31.83
+2014,Cal State Bakersfield,32,34.49
+2014,Cal State Fullerton,31,29.15
+2014,Cal State Northridge,35,33.51
+2014,California,35,29.47
+2014,Campbell,32,31.91
+2014,Canisius,34,32.63
+2014,Central Arkansas,29,28.84
+2014,Central Connecticut,30,28.94
+2014,Central Michigan,31,30.04
+2014,Charleston,32,35.15
+2014,Charleston Southern,31,32.53
+2014,Charlotte,31,33.84
+2014,Chattanooga,32,34.92
+2014,Chicago State,32,26.68
+2014,Cincinnati,33,39.06
+2014,Clemson,36,33.78
+2014,Cleveland State,33,32.92
+2014,Coastal Carolina,33,35.63
+2014,Colgate,31,23.89
+2014,Colorado,34,34.29
+2014,Colorado State,32,34.89
+2014,Columbia,34,28.26
+2014,Coppin State,32,30.38
+2014,Cornell,28,28.52
+2014,Creighton,33,28.07
+2014,Dartmouth,28,32.02
+2014,Davidson,33,29.27
+2014,Dayton,33,34.88
+2014,DePaul,33,33.81
+2014,Delaware,34,29.49
+2014,Delaware State,29,29.28
+2014,Denver,31,24.84
+2014,Detroit Mercy,32,33.96
+2014,Drake,31,27.17
+2014,Drexel,30,28.93
+2014,Duke,34,35.05
+2014,Duquesne,30,29.85
+2014,East Carolina,34,30.83
+2014,East Tennessee State,35,28.58
+2014,Eastern Illinois,29,31.66
+2014,Eastern Kentucky,33,23.71
+2014,Eastern Michigan,36,31.22
+2014,Eastern Washington,31,30.24
+2014,Elon,32,27.75
+2014,Evansville,33,26.8
+2014,Fairfield,32,30.45
+2014,Fairleigh Dickinson,30,29.75
+2014,Florida,34,35.63
+2014,Florida A&M,32,35.9
+2014,Florida Atlantic,31,33.78
+2014,Florida Gulf Coast,35,29.87
+2014,Florida International,31,33.81
+2014,Florida State,36,34.46
+2014,Fordham,31,35.36
+2014,Fresno State,39,26.63
+2014,Furman,30,27.82
+2014,Gardner-Webb,32,33.97
+2014,George Mason,31,31.75
+2014,George Washington,32,34.77
+2014,Georgetown,33,31.88
+2014,Georgia,34,35.27
+2014,Georgia Southern,34,30.33
+2014,Georgia State,34,25.39
+2014,Georgia Tech,33,32.66
+2014,Gonzaga,34,30.67
+2014,Grambling,28,31.06
+2014,Grand Canyon,30,28.43
+2014,Green Bay,31,33.89
+2014,Hampton,29,33.18
+2014,Hartford,33,23.98
+2014,Harvard,30,33.06
+2014,Hawai'i,31,37.69
+2014,High Point,31,30.57
+2014,Hofstra,33,35.51
+2014,Holy Cross,34,30.42
+2014,Houston,33,31.6
+2014,Houston Christian,31,30.89
+2014,Howard,33,32.57
+2014,IUPUI,32,24.3
+2014,Idaho,34,31.08
+2014,Idaho State,29,35.74
+2014,Illinois,35,31.17
+2014,Illinois State,34,27.52
+2014,Incarnate Word,26,32.17
+2014,Indiana,32,37.18
+2014,Indiana State,34,27.44
+2014,Iona,33,26.11
+2014,Iowa,32,38.11
+2014,Iowa State,33,28.08
+2014,Jackson State,31,33.39
+2014,Jacksonville,30,32.73
+2014,Jacksonville State,31,31.37
+2014,James Madison,31,29.65
+2014,Kansas,33,37.08
+2014,Kansas City,30,26.39
+2014,Kansas State,32,35.01
+2014,Kennesaw State,31,31.74
+2014,Kent State,32,30.53
+2014,Kentucky,34,42.24
+2014,LSU,33,34.84
+2014,La Salle,31,33.09
+2014,Lafayette,31,27.62
+2014,Lamar,30,27.63
+2014,Lehigh,32,26.1
+2014,Liberty,32,37.9
+2014,Lipscomb,30,26.53
+2014,Little Rock,32,31.87
+2014,Long Beach State,32,35.65
+2014,Long Island University,29,31.04
+2014,Longwood,32,27.59
+2014,Louisiana,34,37.56
+2014,Louisiana Tech,37,33.8
+2014,Louisville,34,37.28
+2014,Loyola Chicago,32,27.25
+2014,Loyola Maryland,29,30.95
+2014,Loyola Marymount,32,33.13
+2014,Maine,29,25.33
+2014,Manhattan,32,34.81
+2014,Marist,31,29.66
+2014,Marquette,32,34.08
+2014,Marshall,33,33.05
+2014,Maryland,32,33.48
+2014,Maryland-Eastern Shore,29,32.59
+2014,McNeese,30,32.77
+2014,Memphis,32,35.94
+2014,Mercer,34,34.64
+2014,Miami,33,33.52
+2014,Miami (OH),31,25.9
+2014,Michigan,33,28.94
+2014,Michigan State,34,33.45
+2014,Middle Tennessee,33,35.56
+2014,Milwaukee,34,28.35
+2014,Minnesota,38,31.44
+2014,Mississippi State,33,28.56
+2014,Mississippi Valley State,32,29.92
+2014,Missouri,35,34.69
+2014,Missouri State,33,27.4
+2014,Monmouth,32,33.71
+2014,Montana,30,24.57
+2014,Montana State,31,25.87
+2014,Morehead State,34,39.83
+2014,Morgan State,31,36.08
+2014,Mount St. Mary's,32,28.28
+2014,Murray State,34,34.34
+2014,NC State,34,34.71
+2014,NJIT,29,28.69
+2014,Navy,30,30.62
+2014,Nebraska,31,26.07
+2014,Nevada,32,31.1
+2014,New Hampshire,30,27.24
+2014,New Mexico,33,32.83
+2014,New Mexico State,35,37.74
+2014,New Orleans,26,35.53
+2014,Niagara,33,32.08
+2014,Nicholls,29,28.92
+2014,Norfolk State,34,37.39
+2014,North Carolina,32,37.78
+2014,North Carolina A&T,32,33.54
+2014,North Carolina Central,32,36.7
+2014,North Dakota,34,31.45
+2014,North Dakota State,31,32.45
+2014,North Florida,32,33.98
+2014,North Texas,32,29.86
+2014,Northeastern,32,32.7
+2014,Northern Arizona,32,33.66
+2014,Northern Colorado,32,34.39
+2014,Northern Illinois,32,37.21
+2014,Northern Iowa,31,26.28
+2014,Northern Kentucky,30,28.4
+2014,Northwestern,33,22.45
+2014,Northwestern State,31,32.89
+2014,Notre Dame,32,32.15
+2014,Oakland,33,25.32
+2014,Ohio,37,28.77
+2014,Ohio State,34,30.04
+2014,Oklahoma,32,32.29
+2014,Oklahoma State,33,27.68
+2014,Old Dominion,36,34.02
+2014,Ole Miss,33,33.1
+2014,Omaha,32,29.47
+2014,Oral Roberts,33,33.43
+2014,Oregon,32,32.83
+2014,Oregon State,32,31.04
+2014,Pacific,34,32.55
+2014,Penn State,34,30.18
+2014,Pennsylvania,28,28.6
+2014,Pepperdine,31,30.66
+2014,Pittsburgh,34,37.69
+2014,Portland,31,32.13
+2014,Portland State,32,27.56
+2014,Prairie View A&M,34,31.31
+2014,Presbyterian,32,22.89
+2014,Princeton,30,25.66
+2014,Providence,34,35.4
+2014,Purdue,31,36.3
+2014,Purdue Fort Wayne,36,33.13
+2014,Quinnipiac,32,42.33
+2014,Radford,35,32.86
+2014,Rhode Island,32,32.78
+2014,Rice,30,22.13
+2014,Richmond,33,25.89
+2014,Rider,31,31.15
+2014,Robert Morris,36,30.87
+2014,Rutgers,33,32.81
+2014,SE Louisiana,30,25.6
+2014,SIU Edwardsville,31,29.02
+2014,SMU,37,34.96
+2014,Sacramento State,30,29.93
+2014,Sacred Heart,31,32.37
+2014,Saint Joseph's,33,29.49
+2014,Saint Louis,32,29.86
+2014,Saint Mary's,35,36.15
+2014,Saint Peter's,31,30.89
+2014,Sam Houston,35,34.63
+2014,Samford,33,27.92
+2014,San Diego,35,29.96
+2014,San Diego State,33,36.84
+2014,San Francisco,33,33.36
+2014,San José State,31,28.64
+2014,Santa Clara,33,29.27
+2014,Savannah State,32,31.96
+2014,Seattle U,30,38.17
+2014,Seton Hall,34,26.45
+2014,Siena,38,38.41
+2014,South Alabama,31,32.67
+2014,South Carolina,34,39.36
+2014,South Carolina State,30,35.12
+2014,South Carolina Upstate,34,35.33
+2014,South Dakota,30,27.25
+2014,South Dakota State,32,30.35
+2014,South Florida,32,31.61
+2014,Southeast Missouri State,32,32.97
+2014,Southern,31,33.06
+2014,Southern Illinois,33,34.35
+2014,Southern Miss,35,39.03
+2014,Southern Utah,29,24.17
+2014,St. Bonaventure,33,36.47
+2014,St. Francis (PA),30,25.67
+2014,St. Francis Brooklyn,32,33.63
+2014,St. John's,33,31.08
+2014,Stanford,33,29.48
+2014,Stephen F. Austin,33,38.65
+2014,Stetson,30,27.45
+2014,Stony Brook,34,34.56
+2014,Syracuse,32,38.12
+2014,TCU,31,24.39
+2014,Temple,31,32.32
+2014,Tennessee,33,39.82
+2014,Tennessee State,30,32.64
+2014,Tennessee Tech,33,36.36
+2014,Texas,33,39.41
+2014,Texas A&M,34,27.52
+2014,Texas A&M-Corpus Christi,34,35.1
+2014,Texas Southern,33,33.72
+2014,Texas State,31,31.24
+2014,Texas Tech,32,37.62
+2014,The Citadel,32,25.82
+2014,Toledo,34,35.26
+2014,Towson,36,36.11
+2014,Troy,31,33.12
+2014,Tulane,34,31.01
+2014,Tulsa,33,30.07
+2014,UAB,31,40.09
+2014,UC Davis,31,24.36
+2014,UC Irvine,35,32.2
+2014,UC Riverside,31,29.55
+2014,UC Santa Barbara,30,32.35
+2014,UCF,31,37.76
+2014,UCLA,34,30.19
+2014,UConn,34,31.24
+2014,UIC,31,30.8
+2014,UL Monroe,26,30.34
+2014,UMBC,28,29.52
+2014,UMass,32,34.33
+2014,UMass Lowell,28,28.3
+2014,UNC Asheville,32,35.45
+2014,UNC Greensboro,32,29.5
+2014,UNC Wilmington,32,31.99
+2014,UNLV,33,34.24
+2014,USC,32,31.0
+2014,UT Arlington,31,31.86
+2014,UT Martin,31,29.69
+2014,UT Rio Grande Valley,32,29.38
+2014,UTEP,34,32.16
+2014,UTSA,30,34.82
+2014,Utah,33,29.57
+2014,Utah State,32,33.56
+2014,Utah Valley,32,28.74
+2014,VCU,34,35.06
+2014,VMI,35,33.99
+2014,Valparaiso,34,32.81
+2014,Vanderbilt,31,29.9
+2014,Vermont,32,32.64
+2014,Villanova,32,33.12
+2014,Virginia,34,34.77
+2014,Virginia Tech,31,31.7
+2014,Wagner,30,34.3
+2014,Wake Forest,33,30.24
+2014,Washington,32,32.15
+2014,Washington State,31,28.49
+2014,Weber State,30,28.64
+2014,West Virginia,33,32.43
+2014,Western Carolina,34,36.16
+2014,Western Illinois,30,26.33
+2014,Western Kentucky,32,34.51
+2014,Western Michigan,32,31.98
+2014,Wichita State,34,35.48
+2014,William & Mary,31,25.03
+2014,Winthrop,33,29.34
+2014,Wisconsin,33,27.88
+2014,Wofford,32,31.88
+2014,Wright State,36,24.49
+2014,Wyoming,33,18.71
+2014,Xavier,33,34.11
+2014,Yale,33,35.22
+2014,Youngstown State,32,27.53
+2015,Abilene Christian,31,25.44
+2015,Air Force,30,28.43
+2015,Akron,35,33.44
+2015,Alabama,34,29.95
+2015,Alabama A&M,29,35.8
+2015,Alabama State,29,35.92
+2015,Albany,32,32.49
+2015,Alcorn State,31,31.38
+2015,American University,33,21.35
+2015,Appalachian State,29,31.37
+2015,Arizona,34,34.14
+2015,Arizona State,34,31.85
+2015,Arkansas,34,35.59
+2015,Arkansas State,29,30.29
+2015,Arkansas-Pine Bluff,32,30.5
+2015,Army,30,30.4
+2015,Auburn,35,27.95
+2015,Austin Peay,30,32.92
+2015,BYU,34,34.5
+2015,Ball State,30,30.14
+2015,Baylor,33,42.25
+2015,Belmont,32,29.38
+2015,Bethune-Cookman,32,35.6
+2015,Binghamton,32,26.52
+2015,Boise State,33,28.18
+2015,Boston College,32,26.07
+2015,Boston University,30,28.54
+2015,Bowling Green,33,31.44
+2015,Bradley,33,32.53
+2015,Brown,31,30.62
+2015,Bryant,31,29.51
+2015,Bucknell,34,29.93
+2015,Buffalo,32,34.74
+2015,Butler,32,35.52
+2015,Cal Poly,29,32.57
+2015,Cal State Bakersfield,33,34.11
+2015,Cal State Fullerton,31,29.15
+2015,Cal State Northridge,33,29.71
+2015,California,33,26.11
+2015,Campbell,32,28.48
+2015,Canisius,33,34.01
+2015,Central Arkansas,29,28.03
+2015,Central Connecticut,31,30.86
+2015,Central Michigan,32,30.28
+2015,Charleston,33,27.59
+2015,Charleston Southern,31,34.09
+2015,Charlotte,32,33.75
+2015,Chattanooga,32,33.85
+2015,Chicago State,32,33.84
+2015,Cincinnati,32,37.34
+2015,Clemson,31,34.14
+2015,Cleveland State,34,32.59
+2015,Coastal Carolina,33,37.87
+2015,Colgate,33,24.11
+2015,Colorado,34,34.42
+2015,Colorado State,34,34.34
+2015,Columbia,28,32.46
+2015,Coppin State,31,25.79
+2015,Cornell,30,24.17
+2015,Creighton,33,31.29
+2015,Dartmouth,29,30.98
+2015,Davidson,31,30.26
+2015,Dayton,33,24.19
+2015,DePaul,32,27.42
+2015,Delaware,30,28.83
+2015,Delaware State,36,31.71
+2015,Denver,30,19.27
+2015,Detroit Mercy,33,30.06
+2015,Drake,31,23.44
+2015,Drexel,30,28.0
+2015,Duke,33,37.44
+2015,Duquesne,31,32.27
+2015,East Carolina,33,29.79
+2015,East Tennessee State,30,30.79
+2015,Eastern Illinois,33,24.24
+2015,Eastern Kentucky,33,22.7
+2015,Eastern Michigan,35,31.66
+2015,Eastern Washington,33,29.95
+2015,Elon,33,28.84
+2015,Evansville,36,26.54
+2015,Fairfield,31,27.29
+2015,Fairleigh Dickinson,29,28.02
+2015,Florida,33,31.64
+2015,Florida A&M,29,26.84
+2015,Florida Atlantic,28,26.16
+2015,Florida Gulf Coast,33,34.32
+2015,Florida International,33,29.01
+2015,Florida State,33,31.81
+2015,Fordham,31,34.22
+2015,Fresno State,32,26.96
+2015,Furman,33,29.77
+2015,Gardner-Webb,35,31.18
+2015,George Mason,31,36.04
+2015,George Washington,35,35.55
+2015,Georgetown,31,34.29
+2015,Georgia,32,32.31
+2015,Georgia Southern,31,34.21
+2015,Georgia State,33,30.43
+2015,Georgia Tech,31,38.68
+2015,Gonzaga,34,33.96
+2015,Grambling,29,29.94
+2015,Grand Canyon,32,27.23
+2015,Green Bay,33,32.92
+2015,Hampton,33,32.85
+2015,Hartford,30,25.66
+2015,Harvard,29,32.83
+2015,Hawai'i,35,33.05
+2015,High Point,33,30.79
+2015,Hofstra,34,32.68
+2015,Holy Cross,30,29.62
+2015,Houston,32,33.64
+2015,Houston Christian,28,38.36
+2015,Howard,32,34.17
+2015,IUPUI,31,31.15
+2015,Idaho,30,31.17
+2015,Idaho State,30,29.87
+2015,Illinois,33,30.21
+2015,Illinois State,35,36.46
+2015,Incarnate Word,29,27.22
+2015,Indiana,33,35.3
+2015,Indiana State,31,26.46
+2015,Iona,35,28.67
+2015,Iowa,32,35.84
+2015,Iowa State,33,28.55
+2015,Jackson State,31,38.12
+2015,Jacksonville,32,28.24
+2015,Jacksonville State,31,30.01
+2015,James Madison,33,29.0
+2015,Kansas,34,34.87
+2015,Kansas City,33,32.24
+2015,Kansas State,32,34.0
+2015,Kennesaw State,32,30.04
+2015,Kent State,35,33.89
+2015,Kentucky,34,40.42
+2015,LSU,32,34.01
+2015,La Salle,33,29.56
+2015,Lafayette,32,28.36
+2015,Lamar,30,36.07
+2015,Lehigh,30,29.61
+2015,Liberty,32,32.45
+2015,Lipscomb,31,29.95
+2015,Little Rock,31,28.81
+2015,Long Beach State,33,31.98
+2015,Long Island University,30,31.35
+2015,Longwood,34,27.43
+2015,Louisiana,36,35.45
+2015,Louisiana Tech,36,29.0
+2015,Louisville,32,35.12
+2015,Loyola Chicago,37,28.03
+2015,Loyola Maryland,30,32.13
+2015,Loyola Marymount,31,33.72
+2015,Maine,30,23.33
+2015,Manhattan,32,31.03
+2015,Marist,32,21.16
+2015,Marquette,32,29.0
+2015,Marshall,32,29.16
+2015,Maryland,33,29.18
+2015,Maryland-Eastern Shore,33,35.45
+2015,McNeese,31,34.62
+2015,Memphis,32,36.98
+2015,Mercer,35,33.36
+2015,Miami,38,29.59
+2015,Miami (OH),32,25.99
+2015,Michigan,32,25.5
+2015,Michigan State,34,34.57
+2015,Middle Tennessee,36,31.77
+2015,Milwaukee,30,26.94
+2015,Minnesota,33,30.61
+2015,Mississippi State,32,32.6
+2015,Mississippi Valley State,32,30.08
+2015,Missouri,32,29.67
+2015,Missouri State,31,31.13
+2015,Monmouth,33,29.99
+2015,Montana,33,27.84
+2015,Montana State,30,29.32
+2015,Morehead State,34,35.79
+2015,Morgan State,31,34.75
+2015,Mount St. Mary's,30,30.63
+2015,Murray State,35,35.98
+2015,NC State,33,34.19
+2015,NJIT,33,30.05
+2015,Navy,32,29.64
+2015,Nebraska,31,26.66
+2015,Nevada,31,40.21
+2015,New Hampshire,32,28.25
+2015,New Mexico,31,33.17
+2015,New Mexico State,33,40.12
+2015,New Orleans,29,35.78
+2015,Niagara,30,32.0
+2015,Nicholls,29,31.59
+2015,Norfolk State,34,34.91
+2015,North Carolina,35,39.93
+2015,North Carolina A&T,32,34.33
+2015,North Carolina Central,33,32.43
+2015,North Dakota,30,25.02
+2015,North Dakota State,32,26.01
+2015,North Florida,34,29.83
+2015,North Texas,31,31.04
+2015,Northeastern,34,29.65
+2015,Northern Arizona,38,35.59
+2015,Northern Colorado,29,33.16
+2015,Northern Illinois,30,36.75
+2015,Northern Iowa,33,26.82
+2015,Northern Kentucky,30,29.57
+2015,Northwestern,32,27.62
+2015,Northwestern State,32,30.9
+2015,Notre Dame,34,28.08
+2015,Oakland,33,30.41
+2015,Ohio,30,25.94
+2015,Ohio State,33,34.13
+2015,Oklahoma,32,30.9
+2015,Oklahoma State,31,27.8
+2015,Old Dominion,35,35.99
+2015,Ole Miss,32,34.97
+2015,Omaha,29,30.63
+2015,Oral Roberts,34,30.48
+2015,Oregon,34,31.24
+2015,Oregon State,31,29.19
+2015,Pacific,31,35.52
+2015,Penn State,34,29.75
+2015,Pennsylvania,28,29.57
+2015,Pepperdine,32,28.9
+2015,Pittsburgh,34,35.51
+2015,Portland,33,35.2
+2015,Portland State,29,28.13
+2015,Prairie View A&M,33,32.31
+2015,Presbyterian,32,29.48
+2015,Princeton,30,21.21
+2015,Providence,33,35.28
+2015,Purdue,33,36.19
+2015,Purdue Fort Wayne,31,25.21
+2015,Quinnipiac,30,42.07
+2015,Radford,34,35.19
+2015,Rhode Island,33,32.67
+2015,Rice,32,27.25
+2015,Richmond,35,22.2
+2015,Rider,33,31.07
+2015,Robert Morris,33,31.21
+2015,Rutgers,32,30.53
+2015,SE Louisiana,32,29.07
+2015,SIU Edwardsville,28,30.04
+2015,SMU,33,37.43
+2015,Sacramento State,33,27.94
+2015,Sacred Heart,32,34.01
+2015,Saint Joseph's,31,31.43
+2015,Saint Louis,32,27.26
+2015,Saint Mary's,31,33.61
+2015,Saint Peter's,34,31.41
+2015,Sam Houston,35,36.42
+2015,Samford,32,30.19
+2015,San Diego,31,30.51
+2015,San Diego State,34,35.57
+2015,San Francisco,32,31.05
+2015,San José State,30,25.0
+2015,Santa Clara,32,28.5
+2015,Savannah State,31,30.06
+2015,Seattle U,34,31.68
+2015,Seton Hall,31,34.66
+2015,Siena,31,36.27
+2015,South Alabama,33,30.74
+2015,South Carolina,33,35.18
+2015,South Carolina State,33,31.02
+2015,South Carolina Upstate,36,37.16
+2015,South Dakota,33,31.98
+2015,South Dakota State,35,28.8
+2015,South Florida,32,31.5
+2015,Southeast Missouri State,30,32.36
+2015,Southern,35,32.69
+2015,Southern Illinois,33,31.14
+2015,Southern Miss,29,26.96
+2015,Southern Utah,29,23.29
+2015,St. Bonaventure,31,34.97
+2015,St. Francis (PA),32,25.82
+2015,St. Francis Brooklyn,35,39.77
+2015,St. John's,32,28.65
+2015,Stanford,37,33.57
+2015,Stephen F. Austin,33,38.0
+2015,Stetson,31,27.2
+2015,Stony Brook,35,37.74
+2015,Syracuse,31,33.6
+2015,TCU,33,37.52
+2015,Temple,37,31.77
+2015,Tennessee,32,37.01
+2015,Tennessee State,31,27.78
+2015,Tennessee Tech,30,36.91
+2015,Texas,33,38.03
+2015,Texas A&M,33,34.16
+2015,Texas A&M-Corpus Christi,34,30.95
+2015,Texas Southern,34,34.01
+2015,Texas State,31,29.25
+2015,Texas Tech,32,34.63
+2015,The Citadel,29,31.73
+2015,Toledo,33,33.27
+2015,Towson,32,41.45
+2015,Troy,29,31.64
+2015,Tulane,31,33.18
+2015,Tulsa,34,31.07
+2015,UAB,34,34.07
+2015,UC Davis,32,28.46
+2015,UC Irvine,33,30.02
+2015,UC Riverside,31,31.32
+2015,UC Santa Barbara,33,31.63
+2015,UCF,30,30.66
+2015,UCLA,33,33.86
+2015,UConn,35,30.09
+2015,UIC,34,31.11
+2015,UL Monroe,38,33.26
+2015,UMBC,30,23.29
+2015,UMass,32,33.92
+2015,UMass Lowell,29,21.95
+2015,UNC Asheville,31,32.53
+2015,UNC Greensboro,33,31.43
+2015,UNC Wilmington,32,31.49
+2015,UNLV,33,27.02
+2015,USC,32,31.47
+2015,UT Arlington,31,32.15
+2015,UT Martin,34,30.68
+2015,UT Rio Grande Valley,31,30.64
+2015,UTEP,33,29.21
+2015,UTSA,30,35.83
+2015,Utah,32,31.62
+2015,Utah State,31,21.94
+2015,Utah Valley,30,29.25
+2015,VCU,35,31.71
+2015,VMI,30,32.66
+2015,Valparaiso,33,35.97
+2015,Vanderbilt,35,32.32
+2015,Vermont,34,26.97
+2015,Villanova,34,32.65
+2015,Virginia,32,33.92
+2015,Virginia Tech,33,25.95
+2015,Wagner,30,37.71
+2015,Wake Forest,32,31.75
+2015,Washington,31,31.18
+2015,Washington State,31,26.4
+2015,Weber State,30,29.09
+2015,West Virginia,32,40.93
+2015,Western Carolina,32,34.96
+2015,Western Illinois,28,20.87
+2015,Western Kentucky,32,31.57
+2015,Western Michigan,34,30.64
+2015,Wichita State,32,35.28
+2015,William & Mary,33,25.05
+2015,Winthrop,32,30.21
+2015,Wisconsin,34,31.94
+2015,Wofford,34,28.92
+2015,Wright State,31,23.27
+2015,Wyoming,34,22.48
+2015,Xavier,34,31.31
+2015,Yale,32,35.36
+2015,Youngstown State,32,28.14
+2016,Abilene Christian,31,26.02
+2016,Air Force,32,24.78
+2016,Akron,35,28.98
+2016,Alabama,32,28.61
+2016,Alabama A&M,28,31.81
+2016,Alabama State,31,31.61
+2016,Albany,33,35.05
+2016,Alcorn State,30,34.97
+2016,American University,31,23.54
+2016,Appalachian State,30,33.25
+2016,Arizona,33,35.07
+2016,Arizona State,32,31.49
+2016,Arkansas,31,30.72
+2016,Arkansas State,31,28.07
+2016,Arkansas-Pine Bluff,32,28.18
+2016,Army,33,31.6
+2016,Auburn,30,28.16
+2016,Austin Peay,35,32.9
+2016,BYU,36,31.12
+2016,Ball State,34,27.55
+2016,Baylor,32,40.22
+2016,Belmont,32,26.11
+2016,Bethune-Cookman,32,32.9
+2016,Binghamton,30,25.21
+2016,Boise State,32,28.61
+2016,Boston College,32,21.79
+2016,Boston University,34,27.11
+2016,Bowling Green,34,28.7
+2016,Bradley,31,24.93
+2016,Brown,28,26.51
+2016,Bryant,30,26.13
+2016,Bucknell,31,29.82
+2016,Buffalo,34,32.63
+2016,Butler,30,32.37
+2016,Cal Poly,30,30.08
+2016,Cal State Bakersfield,31,34.43
+2016,Cal State Fullerton,30,29.8
+2016,Cal State Northridge,30,27.55
+2016,California,32,31.71
+2016,Campbell,30,23.34
+2016,Canisius,33,30.99
+2016,Central Arkansas,28,31.34
+2016,Central Connecticut,29,29.8
+2016,Central Michigan,33,27.33
+2016,Charleston,31,30.02
+2016,Charleston Southern,29,26.64
+2016,Charlotte,33,29.71
+2016,Chattanooga,33,32.55
+2016,Chicago State,32,31.03
+2016,Cincinnati,32,36.8
+2016,Clemson,31,30.33
+2016,Cleveland State,32,30.07
+2016,Coastal Carolina,33,31.95
+2016,Colgate,30,27.4
+2016,Colorado,32,35.15
+2016,Colorado State,34,33.61
+2016,Columbia,34,30.37
+2016,Coppin State,31,31.47
+2016,Cornell,28,22.76
+2016,Creighton,35,27.31
+2016,Dartmouth,28,33.57
+2016,Davidson,33,25.3
+2016,Dayton,32,28.87
+2016,DePaul,30,30.85
+2016,Delaware,29,29.51
+2016,Delaware State,31,27.56
+2016,Denver,31,20.07
+2016,Detroit Mercy,30,32.61
+2016,Drake,31,25.63
+2016,Drexel,31,28.27
+2016,Duke,32,33.97
+2016,Duquesne,33,28.17
+2016,East Carolina,31,28.74
+2016,East Tennessee State,35,29.07
+2016,Eastern Illinois,30,27.28
+2016,Eastern Kentucky,30,27.41
+2016,Eastern Michigan,32,32.42
+2016,Eastern Washington,34,27.57
+2016,Elon,32,27.99
+2016,Evansville,34,24.83
+2016,Fairfield,33,24.79
+2016,Fairleigh Dickinson,32,29.18
+2016,Florida,36,32.89
+2016,Florida A&M,28,26.39
+2016,Florida Atlantic,32,23.81
+2016,Florida Gulf Coast,33,32.89
+2016,Florida International,31,30.8
+2016,Florida State,33,32.81
+2016,Fordham,31,30.3
+2016,Fresno State,34,31.42
+2016,Furman,35,33.42
+2016,Gardner-Webb,33,33.21
+2016,George Mason,31,33.47
+2016,George Washington,38,34.45
+2016,Georgetown,32,28.36
+2016,Georgia,33,32.26
+2016,Georgia Southern,30,30.72
+2016,Georgia State,30,24.72
+2016,Georgia Tech,36,37.51
+2016,Gonzaga,33,32.29
+2016,Grambling,30,25.82
+2016,Grand Canyon,34,32.41
+2016,Green Bay,35,31.25
+2016,Hampton,30,34.76
+2016,Hartford,33,19.1
+2016,Harvard,30,30.67
+2016,Hawai'i,32,31.73
+2016,High Point,32,31.79
+2016,Hofstra,33,31.9
+2016,Holy Cross,33,23.58
+2016,Houston,32,35.78
+2016,Houston Christian,34,30.44
+2016,Howard,31,32.88
+2016,IUPUI,32,27.7
+2016,Idaho,34,34.99
+2016,Idaho State,30,25.14
+2016,Illinois,34,21.5
+2016,Illinois State,31,29.8
+2016,Incarnate Word,29,22.95
+2016,Indiana,32,37.67
+2016,Indiana State,31,27.89
+2016,Iona,31,29.47
+2016,Iowa,31,32.31
+2016,Iowa State,32,27.27
+2016,Jackson State,35,33.1
+2016,Jacksonville,31,27.24
+2016,Jacksonville State,29,27.53
+2016,James Madison,31,29.22
+2016,Kansas,34,32.52
+2016,Kansas City,31,32.66
+2016,Kansas State,32,36.89
+2016,Kennesaw State,31,28.93
+2016,Kent State,32,34.56
+2016,Kentucky,33,38.09
+2016,LSU,33,29.8
+2016,La Salle,31,25.05
+2016,Lafayette,30,22.35
+2016,Lamar,30,34.79
+2016,Lehigh,32,29.52
+2016,Liberty,31,21.86
+2016,Lipscomb,32,27.08
+2016,Little Rock,33,28.07
+2016,Long Beach State,34,28.26
+2016,Long Island University,31,32.22
+2016,Longwood,32,30.25
+2016,Louisiana,33,37.61
+2016,Louisiana Tech,33,28.8
+2016,Louisville,31,38.5
+2016,Loyola Chicago,32,23.3
+2016,Loyola Maryland,30,31.39
+2016,Loyola Marymount,31,29.55
+2016,Maine,30,27.92
+2016,Manhattan,31,23.47
+2016,Marist,30,24.28
+2016,Marquette,33,28.09
+2016,Marshall,33,26.58
+2016,Maryland,32,29.99
+2016,Maryland-Eastern Shore,32,32.1
+2016,McNeese,28,28.72
+2016,Memphis,34,32.49
+2016,Mercer,34,37.14
+2016,Miami,31,30.4
+2016,Miami (OH),32,28.34
+2016,Michigan,33,24.6
+2016,Michigan State,33,36.55
+2016,Middle Tennessee,33,28.68
+2016,Milwaukee,32,27.68
+2016,Minnesota,30,26.68
+2016,Mississippi State,30,29.45
+2016,Mississippi Valley State,35,27.12
+2016,Missouri,31,26.77
+2016,Missouri State,31,28.05
+2016,Monmouth,36,28.63
+2016,Montana,33,28.15
+2016,Montana State,30,32.96
+2016,Morehead State,37,38.75
+2016,Morgan State,29,31.04
+2016,Mount St. Mary's,33,25.26
+2016,Murray State,30,30.41
+2016,NC State,33,36.3
+2016,NJIT,35,27.25
+2016,Navy,33,33.67
+2016,Nebraska,34,31.79
+2016,Nevada,38,31.52
+2016,New Hampshire,33,30.35
+2016,New Mexico,32,30.45
+2016,New Mexico State,34,35.99
+2016,New Orleans,30,35.46
+2016,Niagara,32,32.76
+2016,Nicholls,34,25.42
+2016,Norfolk State,33,31.66
+2016,North Carolina,34,39.75
+2016,North Carolina A&T,32,30.03
+2016,North Carolina Central,31,34.46
+2016,North Dakota,33,24.87
+2016,North Dakota State,33,26.94
+2016,North Florida,34,25.22
+2016,North Texas,32,30.45
+2016,Northeastern,32,25.92
+2016,Northern Arizona,29,22.66
+2016,Northern Colorado,31,30.15
+2016,Northern Illinois,34,32.94
+2016,Northern Iowa,34,17.73
+2016,Northern Kentucky,30,26.97
+2016,Northwestern,31,30.36
+2016,Northwestern State,28,28.74
+2016,Notre Dame,32,32.8
+2016,Oakland,35,31.22
+2016,Ohio,34,24.93
+2016,Ohio State,34,30.2
+2016,Oklahoma,31,30.54
+2016,Oklahoma State,31,28.76
+2016,Old Dominion,38,36.6
+2016,Ole Miss,31,34.55
+2016,Omaha,32,28.96
+2016,Oral Roberts,30,27.98
+2016,Oregon,33,34.9
+2016,Oregon State,31,29.57
+2016,Pacific,28,29.04
+2016,Penn State,31,28.62
+2016,Pennsylvania,28,28.44
+2016,Pepperdine,32,30.42
+2016,Pittsburgh,31,37.55
+2016,Portland,31,30.78
+2016,Portland State,31,29.3
+2016,Prairie View A&M,30,30.34
+2016,Presbyterian,31,27.36
+2016,Princeton,29,28.77
+2016,Providence,33,30.92
+2016,Purdue,34,35.29
+2016,Purdue Fort Wayne,34,28.67
+2016,Quinnipiac,29,38.3
+2016,Radford,30,35.19
+2016,Rhode Island,32,30.62
+2016,Rice,32,26.9
+2016,Richmond,32,23.2
+2016,Rider,31,28.64
+2016,Robert Morris,32,26.03
+2016,Rutgers,32,26.01
+2016,SE Louisiana,33,29.5
+2016,SIU Edwardsville,28,32.38
+2016,SMU,30,41.21
+2016,Sacramento State,30,26.49
+2016,Sacred Heart,30,33.36
+2016,Saint Joseph's,34,28.28
+2016,Saint Louis,32,20.72
+2016,Saint Mary's,35,30.21
+2016,Saint Peter's,29,30.6
+2016,Sam Houston,34,29.91
+2016,Samford,32,30.38
+2016,San Diego,30,26.54
+2016,San Diego State,37,34.08
+2016,San Francisco,30,33.77
+2016,San José State,30,29.26
+2016,Santa Clara,31,25.39
+2016,Savannah State,31,26.29
+2016,Seattle U,32,33.03
+2016,Seton Hall,32,35.12
+2016,Siena,33,38.55
+2016,South Alabama,33,31.2
+2016,South Carolina,33,37.47
+2016,South Carolina State,32,29.48
+2016,South Carolina Upstate,32,34.63
+2016,South Dakota,31,25.39
+2016,South Dakota State,33,32.57
+2016,South Florida,33,34.65
+2016,Southeast Missouri State,29,28.67
+2016,Southern,34,29.04
+2016,Southern Illinois,32,31.68
+2016,Southern Miss,29,23.43
+2016,Southern Utah,29,23.73
+2016,St. Bonaventure,31,31.34
+2016,St. Francis (PA),30,32.26
+2016,St. Francis Brooklyn,32,32.61
+2016,St. John's,32,27.53
+2016,Stanford,30,30.95
+2016,Stephen F. Austin,32,34.71
+2016,Stetson,33,25.64
+2016,Stony Brook,32,35.74
+2016,Syracuse,32,32.96
+2016,TCU,33,29.34
+2016,Temple,31,28.66
+2016,Tennessee,34,32.11
+2016,Tennessee State,31,32.06
+2016,Tennessee Tech,31,27.98
+2016,Texas,32,30.77
+2016,Texas A&M,34,34.99
+2016,Texas A&M-Corpus Christi,33,31.72
+2016,Texas Southern,32,35.67
+2016,Texas State,31,30.97
+2016,Texas Tech,30,31.55
+2016,The Citadel,32,28.13
+2016,Toledo,32,27.95
+2016,Towson,32,39.01
+2016,Troy,30,29.27
+2016,Tulane,34,31.68
+2016,Tulsa,30,27.72
+2016,UAB,33,32.65
+2016,UC Davis,30,25.1
+2016,UC Irvine,38,28.77
+2016,UC Riverside,33,28.67
+2016,UC Santa Barbara,33,29.14
+2016,UCF,30,31.3
+2016,UCLA,32,32.75
+2016,UConn,34,29.09
+2016,UIC,30,32.43
+2016,UL Monroe,34,32.25
+2016,UMBC,32,24.91
+2016,UMass,32,25.93
+2016,UMass Lowell,29,25.03
+2016,UNC Asheville,33,31.92
+2016,UNC Greensboro,34,26.86
+2016,UNC Wilmington,32,32.21
+2016,UNLV,33,29.26
+2016,USC,33,32.49
+2016,UT Arlington,34,36.88
+2016,UT Martin,34,30.83
+2016,UT Rio Grande Valley,29,23.33
+2016,UTEP,33,25.13
+2016,UTSA,32,26.65
+2016,Utah,33,30.51
+2016,Utah State,30,29.54
+2016,Utah Valley,29,23.81
+2016,VCU,33,33.49
+2016,VMI,30,26.03
+2016,Valparaiso,37,35.21
+2016,Vanderbilt,32,27.44
+2016,Vermont,37,28.87
+2016,Villanova,33,28.04
+2016,Virginia,32,30.49
+2016,Virginia Tech,35,30.31
+2016,Wagner,34,37.47
+2016,Wake Forest,31,32.7
+2016,Washington,34,33.36
+2016,Washington State,30,23.48
+2016,Weber State,34,26.65
+2016,West Virginia,33,41.61
+2016,Western Carolina,33,31.69
+2016,Western Illinois,27,25.16
+2016,Western Kentucky,34,34.64
+2016,Western Michigan,32,30.76
+2016,Wichita State,32,32.04
+2016,William & Mary,31,25.52
+2016,Winthrop,31,26.29
+2016,Wisconsin,31,33.4
+2016,Wofford,32,26.73
+2016,Wright State,34,20.09
+2016,Wyoming,32,17.8
+2016,Xavier,31,35.37
+2016,Yale,28,39.29
+2016,Youngstown State,32,23.14
+2017,Abilene Christian,29,23.54
+2017,Air Force,33,26.5
+2017,Akron,36,29.87
+2017,Alabama,33,34.09
+2017,Alabama A&M,29,29.55
+2017,Alabama State,31,34.5
+2017,Albany,35,33.81
+2017,Alcorn State,32,32.52
+2017,American University,30,21.66
+2017,Appalachian State,30,29.48
+2017,Arizona,34,33.37
+2017,Arizona State,33,24.36
+2017,Arkansas,33,32.53
+2017,Arkansas State,32,31.4
+2017,Arkansas-Pine Bluff,32,29.8
+2017,Army,32,27.16
+2017,Auburn,31,30.49
+2017,Austin Peay,30,24.43
+2017,BYU,34,29.18
+2017,Ball State,34,28.27
+2017,Baylor,32,40.75
+2017,Belmont,30,26.38
+2017,Bethune-Cookman,32,31.14
+2017,Binghamton,32,23.41
+2017,Boise State,31,28.37
+2017,Boston College,32,25.66
+2017,Boston University,32,28.33
+2017,Bowling Green,32,28.19
+2017,Bradley,33,26.11
+2017,Brown,30,27.09
+2017,Bryant,31,30.0
+2017,Bucknell,34,26.78
+2017,Buffalo,32,33.76
+2017,Butler,31,28.07
+2017,Cal Poly,31,26.09
+2017,Cal State Bakersfield,34,33.87
+2017,Cal State Fullerton,32,30.47
+2017,Cal State Northridge,30,28.12
+2017,California,33,32.99
+2017,Campbell,36,24.55
+2017,Canisius,33,30.44
+2017,Central Arkansas,32,28.8
+2017,Central Connecticut,29,31.5
+2017,Central Michigan,32,27.87
+2017,Charleston,34,25.48
+2017,Charleston Southern,31,29.04
+2017,Charlotte,30,20.57
+2017,Chattanooga,31,31.17
+2017,Chicago State,32,26.83
+2017,Cincinnati,34,35.77
+2017,Clemson,32,31.58
+2017,Cleveland State,31,29.05
+2017,Coastal Carolina,39,31.37
+2017,Colgate,32,25.02
+2017,Colorado,33,32.86
+2017,Colorado State,35,31.59
+2017,Columbia,27,27.86
+2017,Coppin State,32,28.43
+2017,Cornell,29,22.53
+2017,Creighton,34,24.69
+2017,Dartmouth,27,27.77
+2017,Davidson,32,25.13
+2017,Dayton,31,25.97
+2017,DePaul,32,29.97
+2017,Delaware,33,27.44
+2017,Delaware State,32,29.49
+2017,Denver,29,28.56
+2017,Detroit Mercy,31,27.56
+2017,Drake,31,26.86
+2017,Drexel,32,30.94
+2017,Duke,35,31.52
+2017,Duquesne,32,29.04
+2017,East Carolina,33,30.73
+2017,East Tennessee State,34,31.34
+2017,Eastern Illinois,29,30.33
+2017,Eastern Kentucky,31,26.19
+2017,Eastern Michigan,33,34.29
+2017,Elon,32,25.02
+2017,Evansville,33,27.26
+2017,Fairfield,31,24.33
+2017,Fairleigh Dickinson,30,27.82
+2017,Florida,32,31.87
+2017,Florida A&M,30,26.06
+2017,Florida Atlantic,30,27.03
+2017,Florida Gulf Coast,33,34.83
+2017,Florida International,31,30.58
+2017,Florida State,33,34.03
+2017,Fordham,32,23.43
+2017,Fresno State,33,27.57
+2017,Furman,35,28.08
+2017,Gardner-Webb,33,31.93
+2017,George Mason,34,32.04
+2017,George Washington,35,32.62
+2017,Georgetown,32,29.05
+2017,Georgia,34,28.7
+2017,Georgia Southern,33,26.21
+2017,Georgia State,33,30.54
+2017,Georgia Tech,36,28.19
+2017,Gonzaga,33,29.86
+2017,Grambling,33,31.56
+2017,Grand Canyon,31,29.18
+2017,Green Bay,32,30.26
+2017,Hampton,31,31.71
+2017,Hartford,32,24.81
+2017,Harvard,28,29.89
+2017,Hawai'i,30,28.3
+2017,High Point,31,29.04
+2017,Hofstra,32,31.38
+2017,Holy Cross,32,19.38
+2017,Houston,32,31.84
+2017,Houston Christian,29,36.77
+2017,Howard,34,32.56
+2017,IUPUI,31,29.76
+2017,Idaho,31,31.26
+2017,Idaho State,29,21.56
+2017,Illinois,34,28.36
+2017,Illinois State,35,30.6
+2017,Incarnate Word,29,22.63
+2017,Indiana,33,36.55
+2017,Indiana State,31,22.22
+2017,Iona,34,26.96
+2017,Iowa,34,31.8
+2017,Iowa State,33,26.06
+2017,Jackson State,32,34.36
+2017,Jacksonville,32,27.43
+2017,Jacksonville State,34,32.11
+2017,James Madison,33,29.25
+2017,Kansas,32,34.25
+2017,Kansas City,35,27.61
+2017,Kansas State,33,29.54
+2017,Kennesaw State,32,31.32
+2017,Kent State,35,38.81
+2017,Kentucky,34,34.0
+2017,LSU,31,30.98
+2017,La Salle,30,25.67
+2017,Lafayette,30,20.02
+2017,Lamar,34,31.89
+2017,Lehigh,32,23.43
+2017,Liberty,34,16.09
+2017,Lipscomb,33,29.57
+2017,Little Rock,32,28.86
+2017,Long Beach State,34,31.78
+2017,Long Island University,32,36.7
+2017,Longwood,30,21.84
+2017,Louisiana,33,36.77
+2017,Louisiana Tech,33,29.11
+2017,Louisville,32,36.29
+2017,Loyola Chicago,32,22.02
+2017,Loyola Maryland,33,33.28
+2017,Loyola Marymount,30,30.77
+2017,Maine,32,26.95
+2017,Manhattan,32,30.81
+2017,Marist,32,21.58
+2017,Marquette,31,27.26
+2017,Marshall,35,24.38
+2017,Maryland,32,31.42
+2017,Maryland-Eastern Shore,34,27.54
+2017,McNeese,29,26.17
+2017,Memphis,32,31.56
+2017,Mercer,32,34.99
+2017,Miami,32,33.65
+2017,Miami (OH),32,25.69
+2017,Michigan,35,25.26
+2017,Michigan State,33,29.31
+2017,Middle Tennessee,34,30.83
+2017,Milwaukee,35,24.85
+2017,Minnesota,33,30.06
+2017,Mississippi State,32,27.11
+2017,Mississippi Valley State,32,30.43
+2017,Missouri,32,28.2
+2017,Missouri State,33,33.25
+2017,Monmouth,33,29.85
+2017,Montana,30,28.57
+2017,Montana State,30,27.8
+2017,Morehead State,29,35.89
+2017,Morgan State,30,35.0
+2017,Mount St. Mary's,34,22.95
+2017,Murray State,33,31.82
+2017,NC State,32,29.77
+2017,NJIT,31,31.18
+2017,Navy,32,37.23
+2017,Nebraska,31,33.91
+2017,Nevada,34,30.57
+2017,New Hampshire,32,29.32
+2017,New Mexico,31,26.97
+2017,New Mexico State,33,37.16
+2017,New Orleans,31,36.79
+2017,Niagara,33,30.58
+2017,Nicholls,31,26.7
+2017,Norfolk State,33,29.9
+2017,North Carolina,34,42.18
+2017,North Carolina A&T,32,31.87
+2017,North Carolina Central,33,33.36
+2017,North Dakota,30,26.9
+2017,North Dakota State,30,25.72
+2017,North Florida,34,34.2
+2017,North Texas,30,26.83
+2017,Northeastern,31,25.66
+2017,Northern Arizona,30,31.34
+2017,Northern Colorado,28,28.67
+2017,Northern Illinois,31,33.36
+2017,Northern Iowa,30,17.97
+2017,Northern Kentucky,33,31.94
+2017,Northwestern,33,30.82
+2017,Northwestern State,29,31.41
+2017,Notre Dame,34,27.45
+2017,Oakland,33,29.0
+2017,Ohio,31,25.59
+2017,Ohio State,32,29.67
+2017,Oklahoma,31,30.78
+2017,Oklahoma State,32,37.95
+2017,Old Dominion,31,35.52
+2017,Ole Miss,35,33.66
+2017,Omaha,32,28.74
+2017,Oral Roberts,30,25.76
+2017,Oregon,34,32.39
+2017,Oregon State,32,27.08
+2017,Pacific,33,30.2
+2017,Penn State,33,26.59
+2017,Pennsylvania,28,27.42
+2017,Pepperdine,31,26.33
+2017,Pittsburgh,33,28.17
+2017,Portland,33,25.02
+2017,Portland State,30,27.75
+2017,Prairie View A&M,33,25.15
+2017,Presbyterian,30,29.15
+2017,Princeton,29,24.64
+2017,Providence,32,26.43
+2017,Purdue,32,30.91
+2017,Purdue Fort Wayne,33,29.35
+2017,Quinnipiac,31,34.07
+2017,Radford,32,34.35
+2017,Rhode Island,33,33.08
+2017,Rice,35,28.78
+2017,Richmond,34,20.77
+2017,Rider,33,33.05
+2017,Robert Morris,33,29.37
+2017,Rutgers,33,37.47
+2017,SE Louisiana,32,35.16
+2017,SIU Edwardsville,30,31.49
+2017,SMU,34,37.52
+2017,Sacramento State,29,28.2
+2017,Sacred Heart,32,30.91
+2017,Saint Joseph's,31,29.77
+2017,Saint Louis,33,24.22
+2017,Saint Mary's,32,33.41
+2017,Saint Peter's,36,25.54
+2017,Sam Houston,34,31.62
+2017,Samford,35,28.96
+2017,San Diego,31,24.14
+2017,San Diego State,33,30.04
+2017,San Francisco,32,27.14
+2017,San José State,30,26.57
+2017,Santa Clara,33,19.11
+2017,Savannah State,29,27.33
+2017,Seattle U,28,21.27
+2017,Seton Hall,32,35.36
+2017,Siena,34,35.51
+2017,South Alabama,32,28.01
+2017,South Carolina,32,33.75
+2017,South Carolina State,31,28.17
+2017,South Carolina Upstate,33,32.11
+2017,South Dakota,33,28.4
+2017,South Dakota State,34,27.66
+2017,South Florida,30,30.6
+2017,Southeast Missouri State,33,25.33
+2017,Southern,33,33.78
+2017,Southern Illinois,33,29.82
+2017,Southern Miss,31,23.02
+2017,Southern Utah,31,29.52
+2017,St. Bonaventure,32,33.01
+2017,St. Francis (PA),33,30.29
+2017,St. Francis Brooklyn,31,29.0
+2017,St. John's,33,27.35
+2017,Stanford,31,29.64
+2017,Stephen F. Austin,33,34.97
+2017,Stetson,32,21.92
+2017,Stony Brook,32,29.56
+2017,Syracuse,34,31.59
+2017,TCU,39,34.32
+2017,Temple,32,27.52
+2017,Tennessee,32,31.91
+2017,Tennessee State,30,34.53
+2017,Tennessee Tech,32,29.84
+2017,Texas,32,28.2
+2017,Texas A&M,31,37.41
+2017,Texas A&M-Corpus Christi,36,29.94
+2017,Texas Southern,34,32.14
+2017,Texas State,36,29.02
+2017,Texas Tech,32,30.11
+2017,The Citadel,33,30.15
+2017,Toledo,34,29.12
+2017,Towson,33,37.33
+2017,Troy,36,31.49
+2017,Tulane,31,29.3
+2017,Tulsa,32,29.45
+2017,UAB,33,30.29
+2017,UC Davis,34,29.76
+2017,UC Irvine,36,32.47
+2017,UC Riverside,28,26.48
+2017,UC Santa Barbara,28,31.53
+2017,UCF,36,32.63
+2017,UCLA,33,29.43
+2017,UConn,33,29.92
+2017,UIC,36,32.56
+2017,UL Monroe,33,29.83
+2017,UMBC,34,25.86
+2017,UMass,33,28.1
+2017,UMass Lowell,31,27.26
+2017,UNC Asheville,33,25.02
+2017,UNC Greensboro,35,34.82
+2017,UNC Wilmington,34,32.82
+2017,UNLV,32,28.95
+2017,USC,33,30.77
+2017,UT Arlington,36,33.0
+2017,UT Martin,35,37.69
+2017,UT Rio Grande Valley,32,29.7
+2017,UTEP,32,22.47
+2017,UTSA,33,32.44
+2017,Utah,31,30.94
+2017,Utah State,31,25.02
+2017,Utah Valley,34,24.34
+2017,VCU,34,31.43
+2017,VMI,30,27.39
+2017,Valparaiso,32,31.22
+2017,Vanderbilt,34,24.98
+2017,Vermont,34,30.64
+2017,Villanova,34,29.63
+2017,Virginia,32,28.75
+2017,Virginia Tech,32,23.45
+2017,Wagner,30,40.41
+2017,Wake Forest,32,30.89
+2017,Washington,31,34.93
+2017,Washington State,31,19.9
+2017,Weber State,31,22.49
+2017,West Virginia,34,37.69
+2017,Western Carolina,32,32.35
+2017,Western Illinois,28,19.44
+2017,Western Kentucky,32,27.23
+2017,Western Michigan,31,32.0
+2017,Wichita State,34,34.38
+2017,William & Mary,31,26.34
+2017,Winthrop,32,27.75
+2017,Wisconsin,34,35.38
+2017,Wofford,33,29.05
+2017,Wright State,32,29.8
+2017,Wyoming,37,22.84
+2017,Xavier,33,35.25
+2017,Yale,29,31.21
+2017,Youngstown State,34,26.51
+2018,Abilene Christian,32,28.0
+2018,Air Force,31,27.55
+2018,Akron,32,27.31
+2018,Alabama,34,29.05
+2018,Alabama A&M,31,29.96
+2018,Alabama State,31,31.93
+2018,Albany,32,34.91
+2018,Alcorn State,32,27.26
+2018,American University,30,23.84
+2018,Appalachian State,33,30.8
+2018,Arizona,34,33.27
+2018,Arizona State,31,28.09
+2018,Arkansas,34,29.37
+2018,Arkansas State,32,30.63
+2018,Arkansas-Pine Bluff,35,23.85
+2018,Army,30,27.18
+2018,Auburn,32,33.05
+2018,Austin Peay,34,35.69
+2018,BYU,35,22.49
+2018,Ball State,32,28.02
+2018,Baylor,34,35.68
+2018,Belmont,33,25.2
+2018,Bethune-Cookman,32,33.54
+2018,Binghamton,31,25.99
+2018,Boise State,32,29.48
+2018,Boston College,35,29.43
+2018,Boston University,31,29.0
+2018,Bowling Green,32,30.05
+2018,Bradley,33,31.88
+2018,Brown,27,30.33
+2018,Bryant,31,26.17
+2018,Bucknell,34,27.27
+2018,Buffalo,34,31.9
+2018,Butler,33,27.26
+2018,Cal Poly,31,25.71
+2018,Cal State Bakersfield,30,32.23
+2018,Cal State Fullerton,31,27.78
+2018,Cal State Northridge,30,24.03
+2018,California,32,34.75
+2018,Campbell,34,21.61
+2018,Canisius,33,29.95
+2018,Central Arkansas,35,27.57
+2018,Central Connecticut,32,31.13
+2018,Central Michigan,36,31.53
+2018,Charleston,33,25.88
+2018,Charleston Southern,31,31.56
+2018,Charlotte,29,26.39
+2018,Chattanooga,33,27.19
+2018,Chicago State,32,26.52
+2018,Cincinnati,34,38.14
+2018,Clemson,32,27.41
+2018,Cleveland State,35,22.39
+2018,Coastal Carolina,32,34.4
+2018,Colgate,33,26.26
+2018,Colorado,32,29.37
+2018,Colorado State,32,30.74
+2018,Columbia,27,27.64
+2018,Coppin State,32,22.27
+2018,Cornell,28,24.22
+2018,Creighton,32,21.95
+2018,Dartmouth,27,23.77
+2018,Davidson,32,22.69
+2018,Dayton,31,25.45
+2018,DePaul,31,32.93
+2018,Delaware,33,27.16
+2018,Delaware State,32,30.38
+2018,Denver,30,31.68
+2018,Detroit Mercy,32,27.85
+2018,Drake,34,23.61
+2018,Drexel,33,30.67
+2018,Duke,33,39.14
+2018,Duquesne,32,33.02
+2018,East Carolina,30,27.81
+2018,East Tennessee State,34,31.21
+2018,Eastern Illinois,31,30.46
+2018,Eastern Kentucky,31,27.63
+2018,Eastern Michigan,35,30.13
+2018,Eastern Washington,35,22.53
+2018,Elon,32,22.61
+2018,Evansville,32,24.85
+2018,Fairfield,33,24.53
+2018,Fairleigh Dickinson,31,30.79
+2018,Florida,32,28.97
+2018,Florida A&M,34,27.86
+2018,Florida Atlantic,31,29.26
+2018,Florida Gulf Coast,35,31.7
+2018,Florida International,32,25.46
+2018,Florida State,31,33.15
+2018,Fordham,31,18.83
+2018,Fresno State,32,28.17
+2018,Furman,33,27.64
+2018,Gardner-Webb,32,26.86
+2018,George Mason,33,27.86
+2018,George Washington,33,31.7
+2018,Georgetown,30,31.26
+2018,Georgia,33,34.82
+2018,Georgia Southern,33,31.19
+2018,Georgia State,34,26.37
+2018,Georgia Tech,32,30.78
+2018,Gonzaga,34,33.04
+2018,Grambling,31,31.95
+2018,Grand Canyon,34,31.54
+2018,Green Bay,33,26.42
+2018,Hampton,34,29.75
+2018,Hartford,33,25.23
+2018,Harvard,32,26.64
+2018,Hawai'i,30,26.66
+2018,High Point,30,31.89
+2018,Hofstra,31,31.06
+2018,Holy Cross,31,19.28
+2018,Houston,33,34.66
+2018,Houston Christian,31,35.68
+2018,Howard,33,29.57
+2018,IUPUI,30,31.92
+2018,Idaho,31,31.24
+2018,Idaho State,30,21.36
+2018,Illinois,32,34.19
+2018,Illinois State,33,26.03
+2018,Incarnate Word,28,28.43
+2018,Indiana,31,31.8
+2018,Indiana State,31,27.99
+2018,Iona,33,24.35
+2018,Iowa,33,34.15
+2018,Iowa State,31,29.47
+2018,Jackson State,32,31.04
+2018,Jacksonville,33,27.34
+2018,Jacksonville State,36,33.23
+2018,James Madison,32,29.83
+2018,Kansas,34,29.15
+2018,Kansas City,32,21.78
+2018,Kansas State,33,26.21
+2018,Kennesaw State,30,29.66
+2018,Kent State,34,31.71
+2018,Kentucky,34,35.65
+2018,LSU,33,29.22
+2018,La Salle,32,25.54
+2018,Lafayette,31,21.06
+2018,Lamar,33,32.95
+2018,Lehigh,30,25.52
+2018,Liberty,37,24.26
+2018,Lipscomb,32,28.74
+2018,Little Rock,32,28.85
+2018,Long Beach State,33,32.59
+2018,Long Island University,34,30.18
+2018,Longwood,33,23.11
+2018,Louisiana,34,36.1
+2018,Louisiana Tech,33,27.64
+2018,Louisville,36,28.62
+2018,Loyola Chicago,33,22.52
+2018,Loyola Maryland,31,29.35
+2018,Loyola Marymount,31,34.44
+2018,Maine,32,25.63
+2018,Manhattan,31,31.03
+2018,Marist,31,22.62
+2018,Marquette,35,27.63
+2018,Marshall,34,22.65
+2018,Maryland,32,31.61
+2018,Maryland-Eastern Shore,32,28.22
+2018,McNeese,28,30.7
+2018,Memphis,34,35.13
+2018,Mercer,34,31.58
+2018,Miami,31,29.01
+2018,Miami (OH),34,28.16
+2018,Michigan,35,26.0
+2018,Michigan State,33,36.17
+2018,Middle Tennessee,33,31.2
+2018,Milwaukee,33,25.8
+2018,Minnesota,32,29.97
+2018,Mississippi State,37,31.87
+2018,Mississippi Valley State,32,29.9
+2018,Missouri,32,31.72
+2018,Missouri State,33,33.28
+2018,Monmouth,31,26.59
+2018,Montana,33,33.79
+2018,Montana State,32,29.03
+2018,Morehead State,29,32.63
+2018,Morgan State,31,34.9
+2018,Mount St. Mary's,32,20.62
+2018,Murray State,31,32.83
+2018,NC State,32,33.62
+2018,NJIT,30,30.59
+2018,Navy,32,32.4
+2018,Nebraska,33,30.09
+2018,Nevada,34,27.27
+2018,New Hampshire,31,30.88
+2018,New Mexico,34,26.51
+2018,New Mexico State,33,34.66
+2018,New Orleans,33,33.24
+2018,Niagara,33,30.91
+2018,Nicholls,32,30.46
+2018,Norfolk State,33,33.09
+2018,North Carolina,35,38.44
+2018,North Carolina A&T,35,28.81
+2018,North Carolina Central,34,33.7
+2018,North Dakota,32,20.2
+2018,North Dakota State,32,22.88
+2018,North Florida,33,26.0
+2018,North Texas,38,30.67
+2018,Northeastern,33,25.47
+2018,Northern Arizona,32,27.21
+2018,Northern Colorado,38,26.08
+2018,Northern Illinois,32,28.36
+2018,Northern Iowa,32,24.7
+2018,Northern Kentucky,32,29.21
+2018,Northwestern,32,29.55
+2018,Northwestern State,29,32.23
+2018,Notre Dame,36,30.79
+2018,Oakland,33,28.03
+2018,Ohio,31,22.43
+2018,Ohio State,32,30.28
+2018,Oklahoma,31,27.89
+2018,Oklahoma State,36,34.17
+2018,Old Dominion,32,32.24
+2018,Ole Miss,32,31.27
+2018,Omaha,31,25.66
+2018,Oral Roberts,32,36.36
+2018,Oregon,36,30.97
+2018,Oregon State,32,31.77
+2018,Pacific,32,30.38
+2018,Penn State,39,31.73
+2018,Pennsylvania,32,24.03
+2018,Pepperdine,32,29.43
+2018,Pittsburgh,32,23.21
+2018,Portland,32,19.77
+2018,Portland State,34,35.01
+2018,Prairie View A&M,34,31.44
+2018,Presbyterian,32,26.46
+2018,Princeton,29,22.61
+2018,Providence,34,29.35
+2018,Purdue,34,27.68
+2018,Purdue Fort Wayne,33,26.31
+2018,Quinnipiac,33,27.8
+2018,Radford,34,33.97
+2018,Rhode Island,32,31.04
+2018,Rice,31,28.14
+2018,Richmond,32,23.41
+2018,Rider,32,33.44
+2018,Robert Morris,33,31.19
+2018,Rutgers,34,33.69
+2018,SE Louisiana,34,30.61
+2018,SIU Edwardsville,30,29.27
+2018,SMU,33,32.74
+2018,Sacramento State,32,24.34
+2018,Sacred Heart,31,33.13
+2018,Saint Joseph's,32,23.5
+2018,Saint Louis,33,33.8
+2018,Saint Mary's,36,29.19
+2018,Saint Peter's,32,27.06
+2018,Sam Houston,36,32.88
+2018,Samford,32,25.02
+2018,San Diego,34,23.49
+2018,San Diego State,32,32.1
+2018,San Francisco,39,28.11
+2018,San José State,30,28.18
+2018,Santa Clara,31,23.5
+2018,Savannah State,32,27.79
+2018,Seattle U,34,30.69
+2018,Seton Hall,32,34.15
+2018,Siena,32,31.44
+2018,South Alabama,32,26.24
+2018,South Carolina,33,33.63
+2018,South Carolina State,32,30.17
+2018,South Carolina Upstate,32,27.35
+2018,South Dakota,35,29.79
+2018,South Dakota State,34,25.0
+2018,South Florida,32,28.8
+2018,Southeast Missouri State,31,26.35
+2018,Southern,33,33.46
+2018,Southern Illinois,33,25.85
+2018,Southern Miss,34,21.8
+2018,Southern Utah,32,23.82
+2018,St. Bonaventure,32,30.09
+2018,St. Francis (PA),31,26.16
+2018,St. Francis Brooklyn,31,27.61
+2018,St. John's,33,23.68
+2018,Stanford,35,32.75
+2018,Stephen F. Austin,34,34.26
+2018,Stetson,32,24.15
+2018,Stony Brook,32,30.58
+2018,Syracuse,33,35.06
+2018,TCU,32,34.55
+2018,Temple,33,27.67
+2018,Tennessee,33,33.57
+2018,Tennessee State,30,26.26
+2018,Tennessee Tech,33,28.26
+2018,Texas,33,29.4
+2018,Texas A&M,32,34.39
+2018,Texas A&M-Corpus Christi,29,29.64
+2018,Texas Southern,34,28.52
+2018,Texas State,33,32.53
+2018,Texas Tech,33,33.39
+2018,The Citadel,32,27.55
+2018,Toledo,34,27.72
+2018,Towson,32,35.16
+2018,Troy,33,27.41
+2018,Tulane,31,27.51
+2018,Tulsa,31,32.04
+2018,UAB,33,31.23
+2018,UC Davis,33,24.93
+2018,UC Irvine,35,33.23
+2018,UC Riverside,31,27.25
+2018,UC Santa Barbara,32,29.34
+2018,UCF,32,28.53
+2018,UCLA,32,28.62
+2018,UConn,32,29.42
+2018,UIC,36,29.21
+2018,UL Monroe,32,27.17
+2018,UMBC,34,27.24
+2018,UMass,33,27.25
+2018,UMass Lowell,30,26.78
+2018,UNC Asheville,34,25.64
+2018,UNC Greensboro,34,34.27
+2018,UNC Wilmington,32,34.2
+2018,UNLV,33,34.5
+2018,USC,36,30.3
+2018,UT Arlington,34,30.76
+2018,UT Martin,31,28.95
+2018,UT Rio Grande Valley,33,28.45
+2018,UTEP,31,19.57
+2018,UTSA,35,27.84
+2018,Utah,35,24.1
+2018,Utah State,34,25.6
+2018,Utah Valley,34,32.57
+2018,VCU,33,29.01
+2018,VMI,30,25.67
+2018,Valparaiso,32,27.74
+2018,Vanderbilt,32,28.64
+2018,Vermont,35,26.3
+2018,Villanova,34,28.84
+2018,Virginia,33,27.43
+2018,Virginia Tech,32,23.53
+2018,Wagner,33,36.35
+2018,Wake Forest,31,30.5
+2018,Washington,34,28.87
+2018,Washington State,31,24.64
+2018,Weber State,31,19.1
+2018,West Virginia,34,36.62
+2018,Western Carolina,32,30.46
+2018,Western Illinois,28,21.34
+2018,Western Kentucky,38,29.81
+2018,Western Michigan,32,30.56
+2018,Wichita State,32,35.17
+2018,William & Mary,31,22.35
+2018,Winthrop,31,27.05
+2018,Wisconsin,33,28.45
+2018,Wofford,34,25.3
+2018,Wright State,34,29.08
+2018,Wyoming,33,19.19
+2018,Xavier,33,30.04
+2018,Yale,31,26.04
+2018,Youngstown State,32,35.72
+2019,Abilene Christian,33,30.23
+2019,Air Force,32,23.73
+2019,Akron,33,25.41
+2019,Alabama,34,31.5
+2019,Alabama A&M,32,28.01
+2019,Alabama State,30,32.18
+2019,Albany,32,27.87
+2019,Alcorn State,31,31.1
+2019,American University,30,26.09
+2019,Appalachian State,32,26.7
+2019,Arizona,32,28.37
+2019,Arizona State,32,32.53
+2019,Arkansas,34,28.35
+2019,Arkansas State,32,33.33
+2019,Arkansas-Pine Bluff,32,29.41
+2019,Army,32,22.2
+2019,Auburn,35,33.25
+2019,Austin Peay,33,33.39
+2019,BYU,32,23.86
+2019,Ball State,33,27.94
+2019,Baylor,32,38.17
+2019,Belmont,31,25.77
+2019,Bethune-Cookman,31,34.71
+2019,Binghamton,33,21.69
+2019,Boise State,33,23.93
+2019,Boston College,31,28.58
+2019,Boston University,33,28.86
+2019,Bowling Green,34,31.23
+2019,Bradley,34,27.74
+2019,Brown,32,24.5
+2019,Bryant,30,26.61
+2019,Bucknell,33,25.76
+2019,Buffalo,34,32.11
+2019,Butler,33,25.69
+2019,Cal Poly,29,26.37
+2019,Cal State Bakersfield,34,38.57
+2019,Cal State Fullerton,34,24.83
+2019,Cal State Northridge,34,28.46
+2019,California,31,23.29
+2019,California Baptist,31,29.01
+2019,Campbell,33,23.91
+2019,Canisius,32,27.0
+2019,Central Arkansas,33,25.27
+2019,Central Connecticut,31,30.39
+2019,Central Michigan,35,31.73
+2019,Charleston,33,25.44
+2019,Charleston Southern,34,31.2
+2019,Charlotte,29,22.26
+2019,Chattanooga,31,24.62
+2019,Chicago State,32,22.44
+2019,Cincinnati,34,37.59
+2019,Clemson,34,27.79
+2019,Cleveland State,31,27.19
+2019,Coastal Carolina,34,33.11
+2019,Colgate,34,29.99
+2019,Colorado,36,30.67
+2019,Colorado State,32,24.54
+2019,Columbia,28,25.73
+2019,Coppin State,33,25.95
+2019,Cornell,31,19.56
+2019,Creighton,35,24.96
+2019,Dartmouth,30,25.1
+2019,Davidson,34,23.94
+2019,Dayton,33,26.87
+2019,DePaul,36,32.66
+2019,Delaware,33,24.04
+2019,Delaware State,31,28.44
+2019,Denver,30,26.78
+2019,Detroit Mercy,31,29.33
+2019,Drake,34,25.04
+2019,Drexel,32,29.43
+2019,Duke,34,36.11
+2019,Duquesne,32,31.77
+2019,East Carolina,31,28.16
+2019,East Tennessee State,34,37.87
+2019,Eastern Illinois,32,29.37
+2019,Eastern Kentucky,31,28.21
+2019,Eastern Michigan,32,35.98
+2019,Eastern Washington,34,24.75
+2019,Elon,32,23.76
+2019,Evansville,32,19.09
+2019,Fairfield,31,26.11
+2019,Fairleigh Dickinson,33,29.45
+2019,Florida,34,31.15
+2019,Florida A&M,31,27.77
+2019,Florida Atlantic,33,30.24
+2019,Florida Gulf Coast,32,25.71
+2019,Florida International,34,26.39
+2019,Florida State,34,33.08
+2019,Fordham,32,25.35
+2019,Fresno State,32,27.22
+2019,Furman,33,29.45
+2019,Gardner-Webb,34,24.93
+2019,George Mason,33,29.01
+2019,George Washington,33,23.38
+2019,Georgetown,33,29.06
+2019,Georgia,32,32.69
+2019,Georgia Southern,33,28.53
+2019,Georgia State,33,23.63
+2019,Georgia Tech,32,25.27
+2019,Gonzaga,33,30.64
+2019,Grambling,33,26.82
+2019,Grand Canyon,34,29.36
+2019,Green Bay,38,26.93
+2019,Hampton,35,27.91
+2019,Hartford,33,25.57
+2019,Harvard,31,28.92
+2019,Hawai'i,31,27.11
+2019,High Point,31,34.34
+2019,Hofstra,35,27.77
+2019,Holy Cross,33,20.6
+2019,Houston,34,34.72
+2019,Houston Christian,30,35.33
+2019,Howard,34,30.08
+2019,IUPUI,33,34.38
+2019,Idaho,32,24.34
+2019,Idaho State,30,26.83
+2019,Illinois,33,28.98
+2019,Illinois State,33,25.58
+2019,Incarnate Word,31,24.02
+2019,Indiana,35,28.14
+2019,Indiana State,31,24.24
+2019,Iona,32,25.73
+2019,Iowa,33,29.86
+2019,Iowa State,34,28.61
+2019,Jackson State,32,29.08
+2019,Jacksonville,32,28.76
+2019,Jacksonville State,33,33.56
+2019,James Madison,33,31.22
+2019,Kansas,34,29.69
+2019,Kansas City,32,23.71
+2019,Kansas State,33,28.34
+2019,Kennesaw State,32,29.79
+2019,Kent State,33,33.99
+2019,Kentucky,33,36.58
+2019,LSU,32,37.34
+2019,La Salle,31,28.87
+2019,Lafayette,30,22.67
+2019,Lamar,33,37.38
+2019,Lehigh,31,23.53
+2019,Liberty,34,25.98
+2019,Lipscomb,37,26.66
+2019,Little Rock,31,24.5
+2019,Long Beach State,34,29.49
+2019,Long Island University,32,28.41
+2019,Longwood,34,25.22
+2019,Louisiana,32,29.9
+2019,Louisiana Tech,33,30.14
+2019,Louisville,33,29.19
+2019,Loyola Chicago,34,19.83
+2019,Loyola Maryland,32,27.84
+2019,Loyola Marymount,34,30.77
+2019,Maine,32,26.31
+2019,Manhattan,32,30.66
+2019,Marist,31,24.35
+2019,Marquette,33,29.08
+2019,Marshall,37,22.91
+2019,Maryland,32,33.95
+2019,Maryland-Eastern Shore,32,23.56
+2019,McNeese,31,30.7
+2019,Memphis,36,33.38
+2019,Mercer,31,29.21
+2019,Miami,32,25.98
+2019,Miami (OH),32,30.19
+2019,Michigan,34,24.41
+2019,Michigan State,34,34.14
+2019,Middle Tennessee,32,32.46
+2019,Milwaukee,31,26.5
+2019,Minnesota,34,31.89
+2019,Mississippi State,33,34.87
+2019,Mississippi Valley State,32,29.08
+2019,Missouri,32,31.89
+2019,Missouri State,32,26.13
+2019,Monmouth,35,29.25
+2019,Montana,34,27.45
+2019,Montana State,32,26.53
+2019,Morehead State,33,29.21
+2019,Morgan State,30,31.97
+2019,Mount St. Mary's,31,26.42
+2019,Murray State,31,32.21
+2019,NC State,36,35.96
+2019,NJIT,35,21.93
+2019,Navy,31,31.79
+2019,Nebraska,36,28.79
+2019,Nevada,33,26.49
+2019,New Hampshire,29,23.27
+2019,New Mexico,32,29.14
+2019,New Mexico State,34,36.89
+2019,New Orleans,33,33.47
+2019,Niagara,32,27.13
+2019,Nicholls,31,24.5
+2019,Norfolk State,36,28.31
+2019,North Alabama,32,27.82
+2019,North Carolina,33,34.7
+2019,North Carolina A&T,32,27.59
+2019,North Carolina Central,33,35.33
+2019,North Dakota,30,22.91
+2019,North Dakota State,33,20.98
+2019,North Florida,33,30.28
+2019,North Texas,33,31.74
+2019,Northeastern,33,22.75
+2019,Northern Arizona,31,25.82
+2019,Northern Colorado,32,28.82
+2019,Northern Illinois,34,27.28
+2019,Northern Iowa,34,23.48
+2019,Northern Kentucky,34,31.34
+2019,Northwestern,32,24.13
+2019,Northwestern State,31,29.96
+2019,Notre Dame,33,28.95
+2019,Oakland,33,25.69
+2019,Ohio,31,29.2
+2019,Ohio State,33,27.73
+2019,Oklahoma,32,26.18
+2019,Oklahoma State,32,26.36
+2019,Old Dominion,34,32.33
+2019,Ole Miss,32,30.41
+2019,Omaha,32,24.91
+2019,Oral Roberts,32,30.67
+2019,Oregon,35,29.67
+2019,Oregon State,31,30.78
+2019,Pacific,32,27.0
+2019,Penn State,32,31.92
+2019,Pennsylvania,31,25.05
+2019,Pepperdine,34,25.04
+2019,Pittsburgh,33,32.13
+2019,Portland,32,21.18
+2019,Portland State,32,39.51
+2019,Prairie View A&M,34,30.05
+2019,Presbyterian,36,25.94
+2019,Princeton,28,26.45
+2019,Providence,34,31.77
+2019,Purdue,32,35.0
+2019,Purdue Fort Wayne,33,24.56
+2019,Quinnipiac,31,29.76
+2019,Radford,33,29.88
+2019,Rhode Island,33,31.47
+2019,Rice,32,26.68
+2019,Richmond,33,19.09
+2019,Rider,31,30.64
+2019,Robert Morris,35,30.89
+2019,Rutgers,31,33.45
+2019,SE Louisiana,33,32.49
+2019,SIU Edwardsville,31,28.65
+2019,SMU,32,33.24
+2019,Sacramento State,31,28.17
+2019,Sacred Heart,32,31.86
+2019,Saint Joseph's,33,21.96
+2019,Saint Louis,35,36.17
+2019,Saint Mary's,33,31.12
+2019,Saint Peter's,32,29.88
+2019,Sam Houston,33,31.01
+2019,Samford,33,28.67
+2019,San Diego,36,24.7
+2019,San Diego State,34,29.4
+2019,San Francisco,31,29.49
+2019,San José State,31,28.19
+2019,Santa Clara,31,24.45
+2019,Savannah State,31,28.33
+2019,Seattle U,33,29.68
+2019,Seton Hall,33,29.35
+2019,Siena,33,23.6
+2019,South Alabama,34,25.74
+2019,South Carolina,32,32.05
+2019,South Carolina State,34,32.62
+2019,South Carolina Upstate,32,26.18
+2019,South Dakota,30,22.21
+2019,South Dakota State,33,23.7
+2019,South Florida,38,37.12
+2019,Southeast Missouri State,31,25.72
+2019,Southern,32,29.83
+2019,Southern Illinois,32,28.8
+2019,Southern Miss,33,24.93
+2019,Southern Utah,34,23.88
+2019,St. Bonaventure,34,29.19
+2019,St. Francis (PA),33,34.39
+2019,St. Francis Brooklyn,33,27.8
+2019,St. John's,33,21.36
+2019,Stanford,31,29.96
+2019,Stephen F. Austin,30,30.3
+2019,Stetson,31,29.25
+2019,Stony Brook,33,33.74
+2019,Syracuse,33,30.07
+2019,TCU,37,31.11
+2019,Temple,32,26.6
+2019,Tennessee,34,31.47
+2019,Tennessee State,30,29.54
+2019,Tennessee Tech,31,28.61
+2019,Texas,37,28.2
+2019,Texas A&M,32,32.72
+2019,Texas A&M-Corpus Christi,32,31.68
+2019,Texas Southern,38,32.36
+2019,Texas State,34,34.02
+2019,Texas Tech,32,28.67
+2019,The Citadel,30,27.17
+2019,Toledo,33,28.6
+2019,Towson,32,35.06
+2019,Troy,30,27.68
+2019,Tulane,31,26.98
+2019,Tulsa,32,23.18
+2019,UAB,35,30.72
+2019,UC Davis,31,21.85
+2019,UC Irvine,35,34.08
+2019,UC Riverside,33,27.07
+2019,UC Santa Barbara,32,34.71
+2019,UCF,31,29.63
+2019,UCLA,33,30.74
+2019,UConn,33,32.26
+2019,UIC,32,24.82
+2019,UL Monroe,35,27.38
+2019,UMBC,34,25.71
+2019,UMass,32,31.47
+2019,UMass Lowell,32,27.51
+2019,UNC Asheville,31,29.13
+2019,UNC Greensboro,35,31.55
+2019,UNC Wilmington,33,32.72
+2019,UNLV,31,35.49
+2019,USC,33,26.96
+2019,UT Arlington,33,31.22
+2019,UT Martin,31,31.85
+2019,UT Rio Grande Valley,37,26.87
+2019,UTEP,29,27.25
+2019,UTSA,32,26.1
+2019,Utah,31,31.04
+2019,Utah State,34,32.17
+2019,Utah Valley,35,28.57
+2019,VCU,32,31.07
+2019,VMI,32,23.18
+2019,Valparaiso,33,27.26
+2019,Vanderbilt,32,28.99
+2019,Vermont,33,28.45
+2019,Villanova,34,30.83
+2019,Virginia,32,30.0
+2019,Virginia Tech,32,29.78
+2019,Wagner,30,34.14
+2019,Wake Forest,31,33.87
+2019,Washington,34,29.6
+2019,Washington State,32,25.18
+2019,Weber State,33,20.45
+2019,West Virginia,36,36.92
+2019,Western Carolina,32,28.9
+2019,Western Illinois,31,22.9
+2019,Western Kentucky,34,29.59
+2019,Western Michigan,32,29.95
+2019,Wichita State,37,32.55
+2019,William & Mary,31,24.66
+2019,Winthrop,30,29.81
+2019,Wisconsin,33,24.04
+2019,Wofford,33,33.24
+2019,Wright State,35,31.76
+2019,Wyoming,32,15.88
+2019,Xavier,35,32.21
+2019,Yale,29,26.26
+2019,Youngstown State,32,34.03
+2020,Abilene Christian,31,30.58
+2020,Air Force,32,22.74
+2020,Akron,30,28.38
+2020,Alabama,31,29.9
+2020,Alabama A&M,30,24.89
+2020,Alabama State,32,26.05
+2020,Albany,32,24.07
+2020,Alcorn State,30,30.22
+2020,American University,30,26.51
+2020,Appalachian State,33,27.68
+2020,Arizona,32,30.72
+2020,Arizona State,31,26.53
+2020,Arkansas,32,21.54
+2020,Arkansas State,32,28.78
+2020,Arkansas-Pine Bluff,29,27.91
+2020,Army,30,20.04
+2020,Auburn,31,35.32
+2020,Austin Peay,33,33.05
+2020,BYU,32,20.51
+2020,Ball State,31,25.58
+2020,Baylor,30,35.73
+2020,Belmont,33,25.09
+2020,Bethune-Cookman,30,30.8
+2020,Binghamton,29,25.71
+2020,Boise State,32,25.91
+2020,Boston College,32,25.38
+2020,Boston University,33,29.41
+2020,Bowling Green,31,28.65
+2020,Bradley,34,31.69
+2020,Brown,27,32.46
+2020,Bryant,32,31.6
+2020,Bucknell,34,24.37
+2020,Buffalo,32,34.97
+2020,Butler,31,29.38
+2020,Cal Poly,30,23.0
+2020,Cal State Bakersfield,31,36.08
+2020,Cal State Fullerton,31,22.77
+2020,Cal State Northridge,32,25.87
+2020,California,32,24.88
+2020,California Baptist,31,32.37
+2020,Campbell,31,22.55
+2020,Canisius,32,28.77
+2020,Central Arkansas,31,28.39
+2020,Central Connecticut,31,23.32
+2020,Central Michigan,32,27.92
+2020,Charleston,31,22.93
+2020,Charleston Southern,32,22.91
+2020,Charlotte,29,21.44
+2020,Chattanooga,33,26.83
+2020,Chicago State,29,22.6
+2020,Cincinnati,30,31.97
+2020,Clemson,31,23.29
+2020,Cleveland State,32,32.03
+2020,Coastal Carolina,33,36.14
+2020,Colgate,34,27.97
+2020,Colorado,32,30.21
+2020,Colorado State,32,26.52
+2020,Columbia,30,20.39
+2020,Coppin State,31,23.33
+2020,Cornell,27,25.17
+2020,Creighton,31,23.59
+2020,Dartmouth,28,21.11
+2020,Davidson,30,24.25
+2020,Dayton,31,26.36
+2020,DePaul,32,30.87
+2020,Delaware,33,24.47
+2020,Delaware State,32,26.67
+2020,Denver,31,20.77
+2020,Detroit Mercy,31,30.77
+2020,Drake,34,23.52
+2020,Drexel,33,30.42
+2020,Duke,31,34.84
+2020,Duquesne,30,29.21
+2020,East Carolina,31,27.16
+2020,East Tennessee State,34,32.69
+2020,Eastern Illinois,32,29.37
+2020,Eastern Kentucky,33,25.69
+2020,Eastern Michigan,32,27.85
+2020,Eastern Washington,31,28.25
+2020,Elon,34,23.52
+2020,Evansville,32,20.25
+2020,Fairfield,32,30.17
+2020,Fairleigh Dickinson,30,26.84
+2020,Florida,31,31.11
+2020,Florida A&M,27,31.24
+2020,Florida Atlantic,32,29.04
+2020,Florida Gulf Coast,32,28.1
+2020,Florida International,32,29.83
+2020,Florida State,31,33.4
+2020,Fordham,31,21.32
+2020,Fresno State,30,30.58
+2020,Furman,32,23.65
+2020,Gardner-Webb,32,27.62
+2020,George Mason,32,33.13
+2020,George Washington,32,22.97
+2020,Georgetown,32,32.61
+2020,Georgia,32,32.22
+2020,Georgia Southern,33,26.74
+2020,Georgia State,32,31.83
+2020,Georgia Tech,31,29.3
+2020,Gonzaga,33,33.69
+2020,Grambling,31,30.48
+2020,Grand Canyon,30,22.95
+2020,Green Bay,33,26.82
+2020,Hampton,34,28.95
+2020,Hartford,33,22.94
+2020,Harvard,29,30.41
+2020,Hawai'i,30,27.92
+2020,High Point,32,32.23
+2020,Hofstra,34,30.35
+2020,Holy Cross,32,25.07
+2020,Houston,31,38.73
+2020,Houston Christian,29,32.15
+2020,Howard,33,26.39
+2020,IUPUI,32,29.63
+2020,Idaho,32,24.44
+2020,Idaho State,29,29.21
+2020,Illinois,31,35.76
+2020,Illinois State,31,25.58
+2020,Incarnate Word,31,27.57
+2020,Indiana,32,32.41
+2020,Indiana State,30,23.5
+2020,Iona,29,25.11
+2020,Iowa,31,31.92
+2020,Iowa State,32,29.25
+2020,Jackson State,32,26.76
+2020,Jacksonville,32,29.38
+2020,Jacksonville State,32,31.44
+2020,James Madison,30,26.23
+2020,Kansas,31,32.78
+2020,Kansas City,30,26.05
+2020,Kansas State,32,29.61
+2020,Kennesaw State,29,25.83
+2020,Kent State,32,30.87
+2020,Kentucky,31,30.83
+2020,LSU,31,35.08
+2020,La Salle,30,28.61
+2020,Lafayette,31,23.51
+2020,Lamar,32,30.77
+2020,Lehigh,32,26.31
+2020,Liberty,33,25.13
+2020,Lipscomb,32,27.11
+2020,Little Rock,31,30.73
+2020,Long Beach State,32,25.41
+2020,Long Island University,33,21.93
+2020,Longwood,32,23.57
+2020,Louisiana,33,29.03
+2020,Louisiana Tech,30,30.31
+2020,Louisville,31,31.97
+2020,Loyola Chicago,32,21.45
+2020,Loyola Maryland,32,26.19
+2020,Loyola Marymount,32,27.45
+2020,Maine,31,28.58
+2020,Manhattan,31,30.09
+2020,Marist,30,25.91
+2020,Marquette,30,30.01
+2020,Marshall,32,27.92
+2020,Maryland,31,31.49
+2020,Maryland-Eastern Shore,32,26.12
+2020,McNeese,32,31.63
+2020,Memphis,31,30.0
+2020,Mercer,32,31.12
+2020,Merrimack,31,23.16
+2020,Miami,31,26.0
+2020,Miami (OH),31,25.71
+2020,Michigan,31,24.95
+2020,Michigan State,31,32.76
+2020,Middle Tennessee,31,28.18
+2020,Milwaukee,31,29.55
+2020,Minnesota,31,31.3
+2020,Mississippi State,31,36.95
+2020,Mississippi Valley State,29,23.43
+2020,Missouri,31,31.38
+2020,Missouri State,33,31.88
+2020,Monmouth,31,25.47
+2020,Montana,30,20.35
+2020,Montana State,31,22.94
+2020,Morehead State,32,29.18
+2020,Morgan State,31,35.12
+2020,Mount St. Mary's,32,29.55
+2020,Murray State,32,29.64
+2020,NC State,32,28.72
+2020,NJIT,30,25.43
+2020,Navy,30,33.77
+2020,Nebraska,32,22.15
+2020,Nevada,31,25.09
+2020,New Hampshire,30,29.44
+2020,New Mexico,33,27.56
+2020,New Mexico State,31,34.95
+2020,New Orleans,30,28.79
+2020,Niagara,32,17.72
+2020,Nicholls,31,30.76
+2020,Norfolk State,31,31.17
+2020,North Alabama,30,28.41
+2020,North Carolina,33,35.19
+2020,North Carolina A&T,32,28.79
+2020,North Carolina Central,31,29.03
+2020,North Dakota,33,25.91
+2020,North Dakota State,33,23.09
+2020,North Florida,33,28.41
+2020,North Texas,31,29.72
+2020,Northeastern,33,24.37
+2020,Northern Arizona,30,27.54
+2020,Northern Colorado,31,25.56
+2020,Northern Illinois,31,31.2
+2020,Northern Iowa,31,29.76
+2020,Northern Kentucky,32,30.37
+2020,Northwestern,31,22.02
+2020,Northwestern State,30,31.17
+2020,Notre Dame,32,26.92
+2020,Oakland,33,29.12
+2020,Ohio,32,27.13
+2020,Ohio State,31,30.74
+2020,Oklahoma,31,23.38
+2020,Oklahoma State,32,29.51
+2020,Old Dominion,32,30.76
+2020,Ole Miss,32,26.23
+2020,Omaha,32,27.16
+2020,Oral Roberts,31,31.33
+2020,Oregon,31,32.75
+2020,Oregon State,31,26.46
+2020,Pacific,33,33.49
+2020,Penn State,31,29.27
+2020,Pennsylvania,27,23.61
+2020,Pepperdine,32,26.84
+2020,Pittsburgh,33,32.73
+2020,Portland,32,20.17
+2020,Portland State,32,36.82
+2020,Prairie View A&M,32,28.11
+2020,Presbyterian,32,26.57
+2020,Princeton,27,25.47
+2020,Providence,31,33.75
+2020,Purdue,31,34.9
+2020,Purdue Fort Wayne,33,28.5
+2020,Quinnipiac,30,26.95
+2020,Radford,32,31.48
+2020,Rhode Island,30,30.51
+2020,Rice,32,25.44
+2020,Richmond,31,22.63
+2020,Rider,30,30.6
+2020,Robert Morris,34,29.37
+2020,Rutgers,31,32.39
+2020,SE Louisiana,31,28.75
+2020,SIU Edwardsville,31,27.85
+2020,SMU,30,34.13
+2020,Sacramento State,30,32.71
+2020,Sacred Heart,33,36.19
+2020,Saint Joseph's,32,26.14
+2020,Saint Louis,31,34.01
+2020,Saint Mary's,34,25.22
+2020,Saint Peter's,30,35.64
+2020,Sam Houston,31,28.7
+2020,Samford,33,28.58
+2020,San Diego,32,25.43
+2020,San Diego State,32,28.89
+2020,San Francisco,34,29.64
+2020,San José State,31,24.53
+2020,Santa Clara,33,21.71
+2020,Seattle U,29,27.53
+2020,Seton Hall,30,29.23
+2020,Siena,30,31.94
+2020,South Alabama,31,26.51
+2020,South Carolina,31,32.09
+2020,South Carolina State,29,30.54
+2020,South Carolina Upstate,33,26.28
+2020,South Dakota,32,20.28
+2020,South Dakota State,32,29.27
+2020,South Florida,31,32.41
+2020,Southeast Missouri State,31,25.74
+2020,Southern,32,32.02
+2020,Southern Illinois,32,20.51
+2020,Southern Miss,31,27.9
+2020,Southern Utah,32,27.68
+2020,St. Bonaventure,31,30.71
+2020,St. Francis (PA),32,32.51
+2020,St. Francis Brooklyn,31,27.94
+2020,St. John's,32,29.92
+2020,Stanford,32,22.09
+2020,Stephen F. Austin,31,38.19
+2020,Stetson,33,30.49
+2020,Stony Brook,33,29.46
+2020,Syracuse,32,29.53
+2020,TCU,32,32.17
+2020,Temple,31,25.9
+2020,Tennessee,31,30.49
+2020,Tennessee State,33,31.94
+2020,Tennessee Tech,31,28.81
+2020,Texas,31,26.72
+2020,Texas A&M,30,31.32
+2020,Texas A&M-Corpus Christi,32,30.27
+2020,Texas Southern,32,31.46
+2020,Texas State,32,30.21
+2020,Texas Tech,31,27.77
+2020,The Citadel,30,22.92
+2020,Toledo,32,28.33
+2020,Towson,32,33.61
+2020,Troy,31,30.66
+2020,Tulane,30,22.29
+2020,Tulsa,31,26.27
+2020,UAB,32,31.88
+2020,UC Davis,32,23.38
+2020,UC Irvine,32,35.29
+2020,UC Riverside,32,27.59
+2020,UC Santa Barbara,31,32.19
+2020,UCF,30,28.8
+2020,UCLA,31,34.55
+2020,UConn,31,34.08
+2020,UIC,35,27.87
+2020,UL Monroe,29,26.97
+2020,UMBC,33,26.17
+2020,UMass,31,25.72
+2020,UMass Lowell,32,27.79
+2020,UNC Asheville,31,24.32
+2020,UNC Greensboro,32,33.5
+2020,UNC Wilmington,32,24.22
+2020,UNLV,32,33.96
+2020,USC,31,30.61
+2020,UT Arlington,32,26.72
+2020,UT Martin,29,31.1
+2020,UT Rio Grande Valley,30,28.6
+2020,UTEP,32,24.3
+2020,UTSA,32,27.58
+2020,Utah,31,28.86
+2020,Utah State,34,31.8
+2020,Utah Valley,30,24.33
+2020,VCU,31,27.47
+2020,VMI,33,27.88
+2020,Valparaiso,35,26.26
+2020,Vanderbilt,32,25.42
+2020,Vermont,33,27.97
+2020,Villanova,31,25.57
+2020,Virginia,30,26.36
+2020,Virginia Tech,32,21.03
+2020,Wagner,29,29.89
+2020,Wake Forest,31,28.61
+2020,Washington,32,27.38
+2020,Washington State,32,27.78
+2020,Weber State,32,22.2
+2020,West Virginia,31,40.12
+2020,Western Carolina,31,28.95
+2020,Western Illinois,26,21.82
+2020,Western Kentucky,30,25.28
+2020,Western Michigan,29,24.56
+2020,Wichita State,31,31.75
+2020,William & Mary,32,26.11
+2020,Winthrop,34,35.1
+2020,Wisconsin,31,24.11
+2020,Wofford,35,25.11
+2020,Wright State,31,32.51
+2020,Wyoming,33,14.56
+2020,Xavier,32,32.23
+2020,Yale,30,27.38
+2020,Youngstown State,33,35.83
+2021,Abilene Christian,27,31.72
+2021,Air Force,25,15.34
+2021,Akron,23,30.97
+2021,Alabama,30,31.47
+2021,Alabama A&M,15,28.25
+2021,Alabama State,18,29.54
+2021,Albany,16,22.31
+2021,Alcorn State,19,30.09
+2021,American University,10,24.15
+2021,Appalachian State,28,30.11
+2021,Arizona,26,34.26
+2021,Arizona State,25,21.35
+2021,Arkansas,28,31.72
+2021,Arkansas State,24,31.85
+2021,Arkansas-Pine Bluff,25,27.22
+2021,Army,22,23.45
+2021,Auburn,27,35.01
+2021,Austin Peay,27,35.97
+2021,BYU,26,28.65
+2021,Ball State,23,27.79
+2021,Baylor,24,37.5
+2021,Bellarmine,22,27.16
+2021,Belmont,30,26.11
+2021,Binghamton,18,29.22
+2021,Boise State,28,27.14
+2021,Boston College,20,25.47
+2021,Boston University,18,28.73
+2021,Bowling Green,26,30.6
+2021,Bradley,28,29.28
+2021,Bryant,22,28.63
+2021,Bucknell,12,19.85
+2021,Buffalo,25,37.19
+2021,Butler,25,26.02
+2021,Cal Poly,24,22.08
+2021,Cal State Bakersfield,26,39.32
+2021,Cal State Fullerton,16,24.96
+2021,Cal State Northridge,22,25.33
+2021,California,29,24.63
+2021,California Baptist,23,29.34
+2021,Campbell,27,20.68
+2021,Canisius,13,26.64
+2021,Central Arkansas,24,28.91
+2021,Central Connecticut,21,23.73
+2021,Central Michigan,23,28.13
+2021,Charleston,19,25.2
+2021,Charleston Southern,21,28.19
+2021,Charlotte,25,22.22
+2021,Chattanooga,26,23.87
+2021,Chicago State,9,16.56
+2021,Cincinnati,23,29.13
+2021,Clemson,23,26.58
+2021,Cleveland State,26,30.97
+2021,Coastal Carolina,26,36.94
+2021,Colgate,15,28.19
+2021,Colorado,30,30.83
+2021,Colorado State,28,24.17
+2021,Coppin State,22,18.51
+2021,Creighton,28,24.82
+2021,Davidson,22,28.18
+2021,Dayton,24,23.0
+2021,DePaul,19,31.85
+2021,Delaware,15,27.01
+2021,Delaware State,19,27.03
+2021,Denver,21,22.07
+2021,Detroit Mercy,22,27.16
+2021,Drake,29,31.58
+2021,Drexel,19,29.42
+2021,Duke,24,32.23
+2021,Duquesne,18,31.01
+2021,East Carolina,19,27.16
+2021,East Tennessee State,25,30.0
+2021,Eastern Illinois,27,28.84
+2021,Eastern Kentucky,29,26.81
+2021,Eastern Michigan,18,25.15
+2021,Eastern Washington,23,23.66
+2021,Elon,19,25.0
+2021,Evansville,25,19.03
+2021,Fairfield,27,28.1
+2021,Fairleigh Dickinson,24,28.84
+2021,Florida,23,30.88
+2021,Florida A&M,20,30.25
+2021,Florida Atlantic,23,34.05
+2021,Florida Gulf Coast,18,30.1
+2021,Florida International,26,26.27
+2021,Florida State,22,35.69
+2021,Fordham,14,19.23
+2021,Fresno State,24,31.0
+2021,Furman,25,27.2
+2021,Gardner-Webb,26,26.67
+2021,George Mason,22,30.17
+2021,George Washington,17,24.46
+2021,Georgetown,25,32.41
+2021,Georgia,26,33.09
+2021,Georgia Southern,26,32.77
+2021,Georgia State,22,31.29
+2021,Georgia Tech,25,24.79
+2021,Gonzaga,26,30.37
+2021,Grambling,24,26.17
+2021,Grand Canyon,23,33.33
+2021,Green Bay,25,25.99
+2021,Hampton,25,22.23
+2021,Hartford,23,24.83
+2021,Hawai'i,21,30.26
+2021,High Point,24,32.03
+2021,Hofstra,23,29.28
+2021,Holy Cross,16,26.63
+2021,Houston,27,39.61
+2021,Houston Christian,25,25.44
+2021,IUPUI,18,25.42
+2021,Idaho,22,21.97
+2021,Idaho State,24,32.14
+2021,Illinois,29,33.02
+2021,Illinois State,25,24.22
+2021,Incarnate Word,22,23.88
+2021,Indiana,27,25.5
+2021,Indiana State,25,25.12
+2021,Iona,17,33.39
+2021,Iowa,29,30.68
+2021,Iowa State,24,24.32
+2021,Jackson State,18,29.08
+2021,Jacksonville,24,25.15
+2021,Jacksonville State,27,32.44
+2021,James Madison,20,29.37
+2021,Kansas,28,31.58
+2021,Kansas City,24,24.41
+2021,Kansas State,29,29.75
+2021,Kennesaw State,24,25.53
+2021,Kent State,23,35.02
+2021,Kentucky,25,32.64
+2021,LSU,27,31.5
+2021,La Salle,25,26.83
+2021,Lafayette,15,23.71
+2021,Lamar,28,26.42
+2021,Lehigh,15,24.91
+2021,Liberty,28,24.12
+2021,Lipscomb,27,23.56
+2021,Little Rock,26,31.07
+2021,Long Beach State,18,23.08
+2021,Long Island University,18,32.92
+2021,Longwood,29,27.66
+2021,Louisiana,26,33.83
+2021,Louisiana Tech,32,27.74
+2021,Louisville,20,32.01
+2021,Loyola Chicago,28,25.76
+2021,Loyola Maryland,17,31.31
+2021,Loyola Marymount,22,32.59
+2021,Maine,9,23.31
+2021,Manhattan,20,31.86
+2021,Marist,21,22.97
+2021,Marquette,27,29.12
+2021,Marshall,22,23.86
+2021,Maryland,29,20.68
+2021,McNeese,24,31.37
+2021,Memphis,28,33.5
+2021,Mercer,29,26.17
+2021,Merrimack,18,20.84
+2021,Miami,27,27.03
+2021,Miami (OH),23,27.94
+2021,Michigan,24,29.36
+2021,Michigan State,27,30.4
+2021,Middle Tennessee,23,25.78
+2021,Milwaukee,22,24.27
+2021,Minnesota,29,29.18
+2021,Mississippi State,33,35.78
+2021,Mississippi Valley State,24,17.96
+2021,Missouri,25,28.6
+2021,Missouri State,24,25.17
+2021,Monmouth,20,25.71
+2021,Montana,28,24.63
+2021,Montana State,23,26.35
+2021,Morehead State,30,31.72
+2021,Morgan State,22,34.82
+2021,Mount St. Mary's,22,31.91
+2021,Murray State,26,28.84
+2021,NC State,25,29.85
+2021,NJIT,19,24.14
+2021,Navy,18,32.33
+2021,Nebraska,27,23.48
+2021,Nevada,26,24.23
+2021,New Hampshire,19,28.04
+2021,New Mexico,22,34.32
+2021,New Mexico State,20,34.59
+2021,New Orleans,25,29.24
+2021,Niagara,20,23.43
+2021,Nicholls,25,28.53
+2021,Norfolk State,23,29.07
+2021,North Alabama,24,29.4
+2021,North Carolina,28,41.32
+2021,North Carolina A&T,21,28.73
+2021,North Carolina Central,14,26.25
+2021,North Dakota,26,23.52
+2021,North Dakota State,27,28.67
+2021,North Florida,23,26.67
+2021,North Texas,26,28.19
+2021,Northeastern,19,20.32
+2021,Northern Arizona,22,23.77
+2021,Northern Colorado,22,24.72
+2021,Northern Illinois,19,32.57
+2021,Northern Iowa,25,26.29
+2021,Northern Kentucky,25,35.09
+2021,Northwestern,24,21.71
+2021,Northwestern State,29,26.73
+2021,Notre Dame,26,21.97
+2021,Oakland,30,29.96
+2021,Ohio,23,29.09
+2021,Ohio State,30,29.11
+2021,Oklahoma,25,27.32
+2021,Oklahoma State,28,31.99
+2021,Old Dominion,23,28.02
+2021,Ole Miss,28,34.73
+2021,Omaha,25,23.19
+2021,Oral Roberts,26,23.83
+2021,Oregon,26,28.42
+2021,Oregon State,29,30.2
+2021,Pacific,18,29.03
+2021,Penn State,25,31.9
+2021,Pepperdine,27,24.29
+2021,Pittsburgh,22,34.53
+2021,Portland,21,18.67
+2021,Portland State,22,32.62
+2021,Prairie View A&M,21,30.88
+2021,Presbyterian,22,32.55
+2021,Providence,26,29.13
+2021,Purdue,27,32.2
+2021,Purdue Fort Wayne,23,26.18
+2021,Quinnipiac,22,21.17
+2021,Radford,27,34.49
+2021,Rhode Island,25,29.97
+2021,Rice,28,27.11
+2021,Richmond,23,20.56
+2021,Rider,23,26.18
+2021,Robert Morris,19,29.49
+2021,Rutgers,26,27.4
+2021,SE Louisiana,26,31.15
+2021,SIU Edwardsville,26,27.1
+2021,SMU,17,30.09
+2021,Sacramento State,20,27.1
+2021,Sacred Heart,18,29.61
+2021,Saint Joseph's,20,21.79
+2021,Saint Louis,21,35.58
+2021,Saint Mary's,24,26.04
+2021,Saint Peter's,25,30.42
+2021,Sam Houston,28,30.51
+2021,Samford,19,30.41
+2021,San Diego,14,20.9
+2021,San Diego State,27,29.3
+2021,San Francisco,25,24.72
+2021,San José State,21,20.67
+2021,Santa Clara,19,23.42
+2021,Seattle U,23,27.23
+2021,Seton Hall,27,29.61
+2021,Siena,17,27.99
+2021,South Alabama,28,27.23
+2021,South Carolina,21,32.2
+2021,South Carolina State,18,26.5
+2021,South Carolina Upstate,23,23.85
+2021,South Dakota,25,22.15
+2021,South Dakota State,23,24.59
+2021,South Florida,22,33.98
+2021,Southeast Missouri State,27,27.62
+2021,Southern,19,29.77
+2021,Southern Illinois,26,16.97
+2021,Southern Miss,25,24.56
+2021,Southern Utah,24,31.77
+2021,St. Bonaventure,20,33.58
+2021,St. Francis (PA),22,28.82
+2021,St. Francis Brooklyn,19,30.21
+2021,St. John's,27,29.21
+2021,Stanford,27,25.06
+2021,Stephen F. Austin,21,36.82
+2021,Stetson,27,29.51
+2021,Stony Brook,23,30.79
+2021,Syracuse,25,30.34
+2021,TCU,26,28.94
+2021,Tarleton,20,27.22
+2021,Temple,16,25.92
+2021,Tennessee,26,31.47
+2021,Tennessee State,23,25.5
+2021,Tennessee Tech,27,26.54
+2021,Texas,26,31.33
+2021,Texas A&M,18,32.78
+2021,Texas A&M-Corpus Christi,24,24.91
+2021,Texas Southern,24,33.15
+2021,Texas State,25,30.1
+2021,Texas Tech,27,33.8
+2021,The Citadel,25,25.43
+2021,Toledo,30,29.77
+2021,Towson,18,34.14
+2021,Troy,28,28.82
+2021,Tulane,23,22.9
+2021,Tulsa,23,26.91
+2021,UAB,29,29.53
+2021,UC Davis,17,28.09
+2021,UC Irvine,27,32.72
+2021,UC Riverside,22,26.24
+2021,UC San Diego,17,17.75
+2021,UC Santa Barbara,26,30.02
+2021,UCF,23,28.24
+2021,UCLA,26,30.42
+2021,UConn,22,36.79
+2021,UIC,22,23.69
+2021,UL Monroe,26,22.7
+2021,UMBC,20,25.85
+2021,UMass,15,24.29
+2021,UMass Lowell,23,26.94
+2021,UNC Asheville,20,26.8
+2021,UNC Greensboro,29,32.42
+2021,UNC Wilmington,17,27.05
+2021,UNLV,27,30.32
+2021,USC,29,35.74
+2021,UT Arlington,26,29.55
+2021,UT Martin,24,29.25
+2021,UT Rio Grande Valley,19,32.61
+2021,UTEP,24,24.68
+2021,UTSA,26,30.13
+2021,Utah,25,23.6
+2021,Utah State,28,35.66
+2021,Utah Tech,21,25.32
+2021,Utah Valley,22,31.75
+2021,VCU,26,28.47
+2021,VMI,25,23.88
+2021,Valparaiso,28,21.27
+2021,Vanderbilt,25,28.28
+2021,Vermont,15,26.64
+2021,Villanova,22,27.98
+2021,Virginia,24,23.09
+2021,Virginia Tech,21,28.41
+2021,Wagner,20,34.79
+2021,Wake Forest,22,25.85
+2021,Washington,26,23.36
+2021,Washington State,27,30.83
+2021,Weber State,22,21.51
+2021,West Virginia,27,35.64
+2021,Western Carolina,27,22.91
+2021,Western Illinois,22,29.13
+2021,Western Kentucky,29,31.77
+2021,Western Michigan,21,23.42
+2021,Wichita State,21,30.84
+2021,William & Mary,17,28.57
+2021,Winthrop,24,35.65
+2021,Wisconsin,29,23.62
+2021,Wofford,24,27.69
+2021,Wright State,24,34.25
+2021,Wyoming,25,22.91
+2021,Xavier,21,26.81
+2021,Youngstown State,27,33.69
+2022,Abilene Christian,36,29.28
+2022,Air Force,29,19.57
+2022,Akron,33,30.84
+2022,Alabama,32,35.58
+2022,Alabama A&M,30,28.72
+2022,Alabama State,30,29.58
+2022,Albany,31,26.14
+2022,Alcorn State,34,31.93
+2022,American University,32,25.02
+2022,Appalachian State,34,27.44
+2022,Arizona,34,34.55
+2022,Arizona State,31,24.87
+2022,Arkansas,33,30.89
+2022,Arkansas State,29,29.85
+2022,Arkansas-Pine Bluff,31,24.8
+2022,Army,31,30.37
+2022,Auburn,32,33.11
+2022,Austin Peay,29,29.7
+2022,BYU,35,30.9
+2022,Ball State,31,27.12
+2022,Baylor,32,36.33
+2022,Bellarmine,33,23.89
+2022,Belmont,33,24.78
+2022,Bethune-Cookman,30,28.36
+2022,Binghamton,29,27.36
+2022,Boise State,34,30.62
+2022,Boston College,33,30.03
+2022,Boston University,35,31.41
+2022,Bowling Green,31,30.93
+2022,Bradley,31,32.47
+2022,Brown,29,29.37
+2022,Bryant,31,33.31
+2022,Bucknell,32,21.82
+2022,Buffalo,30,37.28
+2022,Butler,33,26.68
+2022,Cal Poly,28,27.88
+2022,Cal State Bakersfield,27,33.23
+2022,Cal State Fullerton,31,29.7
+2022,Cal State Northridge,30,26.97
+2022,California,32,25.32
+2022,California Baptist,34,28.89
+2022,Campbell,29,22.73
+2022,Canisius,32,28.67
+2022,Central Arkansas,31,27.36
+2022,Central Connecticut,32,26.26
+2022,Central Michigan,30,25.34
+2022,Charleston,32,35.86
+2022,Charleston Southern,31,27.89
+2022,Charlotte,31,22.68
+2022,Chattanooga,34,32.73
+2022,Chicago State,32,31.46
+2022,Cincinnati,33,29.97
+2022,Clemson,33,25.8
+2022,Cleveland State,31,33.96
+2022,Coastal Carolina,33,34.36
+2022,Colgate,33,26.59
+2022,Colorado,33,29.99
+2022,Colorado State,30,22.01
+2022,Columbia,26,27.3
+2022,Coppin State,32,20.08
+2022,Cornell,26,28.04
+2022,Creighton,33,28.6
+2022,Dartmouth,25,23.92
+2022,Davidson,33,23.8
+2022,Dayton,35,30.09
+2022,DePaul,31,31.69
+2022,Delaware,34,27.36
+2022,Delaware State,28,27.57
+2022,Denver,32,23.62
+2022,Detroit Mercy,30,27.91
+2022,Drake,36,29.93
+2022,Drexel,29,25.56
+2022,Duke,34,31.81
+2022,Duquesne,30,29.33
+2022,East Carolina,30,27.62
+2022,East Tennessee State,32,31.25
+2022,Eastern Illinois,31,21.7
+2022,Eastern Kentucky,31,29.98
+2022,Eastern Michigan,31,23.4
+2022,Eastern Washington,34,26.66
+2022,Elon,32,25.79
+2022,Evansville,30,14.54
+2022,Fairfield,33,27.77
+2022,Fairleigh Dickinson,26,27.69
+2022,Florida,34,31.5
+2022,Florida A&M,30,26.19
+2022,Florida Atlantic,34,31.7
+2022,Florida Gulf Coast,34,31.12
+2022,Florida International,32,27.25
+2022,Florida State,31,31.6
+2022,Fordham,32,27.07
+2022,Fresno State,36,27.86
+2022,Furman,34,27.74
+2022,Gardner-Webb,31,28.4
+2022,George Mason,30,25.18
+2022,George Washington,30,23.21
+2022,Georgetown,31,32.27
+2022,Georgia,32,25.83
+2022,Georgia Southern,29,29.68
+2022,Georgia State,28,34.29
+2022,Georgia Tech,32,25.77
+2022,Gonzaga,29,29.0
+2022,Grambling,32,27.89
+2022,Grand Canyon,31,35.22
+2022,Green Bay,30,27.51
+2022,Hampton,28,23.37
+2022,Hartford,32,23.75
+2022,Harvard,26,25.42
+2022,Hawai'i,28,29.43
+2022,High Point,32,28.53
+2022,Hofstra,32,23.65
+2022,Holy Cross,31,28.18
+2022,Houston,34,37.8
+2022,Houston Christian,29,32.15
+2022,Howard,29,29.23
+2022,IUPUI,29,31.06
+2022,Idaho,31,23.63
+2022,Idaho State,30,29.13
+2022,Illinois,31,33.4
+2022,Illinois State,33,28.93
+2022,Incarnate Word,32,23.63
+2022,Indiana,33,26.93
+2022,Indiana State,31,18.97
+2022,Iona,33,31.84
+2022,Iowa,35,32.25
+2022,Iowa State,32,28.22
+2022,Jackson State,30,31.4
+2022,Jacksonville,31,33.63
+2022,Jacksonville State,31,29.81
+2022,James Madison,29,26.93
+2022,Kansas,34,33.39
+2022,Kansas City,31,23.34
+2022,Kansas State,31,25.25
+2022,Kennesaw State,31,30.91
+2022,Kent State,34,31.18
+2022,Kentucky,33,37.8
+2022,LSU,33,33.78
+2022,La Salle,30,28.91
+2022,Lafayette,30,23.24
+2022,Lamar,29,30.41
+2022,Lehigh,32,21.84
+2022,Liberty,33,22.96
+2022,Lipscomb,33,23.12
+2022,Little Rock,28,25.21
+2022,Long Beach State,33,27.93
+2022,Long Island University,30,30.43
+2022,Longwood,32,34.98
+2022,Louisiana,31,33.48
+2022,Louisiana Tech,34,26.49
+2022,Louisville,32,27.29
+2022,Loyola Chicago,32,25.33
+2022,Loyola Maryland,30,25.18
+2022,Loyola Marymount,29,24.65
+2022,Maine,29,25.34
+2022,Manhattan,30,30.22
+2022,Marist,30,26.45
+2022,Marquette,31,22.37
+2022,Marshall,33,27.83
+2022,Maryland,32,27.3
+2022,Maryland-Eastern Shore,27,29.41
+2022,McNeese,33,36.09
+2022,Memphis,31,37.46
+2022,Mercer,33,25.51
+2022,Merrimack,30,22.24
+2022,Miami,33,23.42
+2022,Miami (OH),32,27.25
+2022,Michigan,31,31.16
+2022,Michigan State,34,30.67
+2022,Middle Tennessee,37,30.33
+2022,Milwaukee,32,26.11
+2022,Minnesota,30,17.72
+2022,Mississippi State,34,34.07
+2022,Mississippi Valley State,28,23.49
+2022,Missouri,33,32.04
+2022,Missouri State,34,25.73
+2022,Monmouth,34,29.39
+2022,Montana,32,19.53
+2022,Montana State,34,27.34
+2022,Morehead State,34,31.44
+2022,Morgan State,28,31.53
+2022,Mount St. Mary's,30,31.57
+2022,Murray State,32,36.13
+2022,NC State,32,30.14
+2022,NJIT,29,23.19
+2022,Navy,32,34.07
+2022,Nebraska,32,20.6
+2022,Nevada,31,24.67
+2022,New Hampshire,28,28.85
+2022,New Mexico,32,24.14
+2022,New Mexico State,32,33.96
+2022,New Orleans,32,26.81
+2022,Niagara,30,23.37
+2022,Nicholls,33,31.5
+2022,Norfolk State,30,30.6
+2022,North Alabama,30,27.68
+2022,North Carolina,33,30.42
+2022,North Carolina A&T,32,30.06
+2022,North Carolina Central,31,34.04
+2022,North Dakota,31,26.95
+2022,North Dakota State,33,25.83
+2022,North Florida,31,26.21
+2022,North Texas,32,32.59
+2022,Northeastern,31,26.34
+2022,Northern Arizona,32,28.78
+2022,Northern Colorado,38,23.27
+2022,Northern Illinois,30,24.28
+2022,Northern Iowa,32,21.23
+2022,Northern Kentucky,32,35.5
+2022,Northwestern,31,25.43
+2022,Northwestern State,32,29.37
+2022,Notre Dame,32,22.47
+2022,Oakland,32,31.6
+2022,Ohio,35,27.4
+2022,Ohio State,30,28.84
+2022,Oklahoma,35,25.77
+2022,Oklahoma State,30,32.28
+2022,Old Dominion,32,32.22
+2022,Ole Miss,32,26.67
+2022,Omaha,30,24.42
+2022,Oral Roberts,31,29.15
+2022,Oregon,35,29.98
+2022,Oregon State,31,26.22
+2022,Pacific,30,22.74
+2022,Penn State,31,28.61
+2022,Pennsylvania,28,25.2
+2022,Pepperdine,32,26.71
+2022,Pittsburgh,32,30.45
+2022,Portland,34,24.47
+2022,Portland State,31,27.41
+2022,Prairie View A&M,27,31.7
+2022,Presbyterian,32,34.11
+2022,Princeton,30,25.84
+2022,Providence,30,30.5
+2022,Purdue,34,35.21
+2022,Purdue Fort Wayne,33,23.18
+2022,Quinnipiac,31,28.73
+2022,Radford,29,28.98
+2022,Rhode Island,31,28.8
+2022,Rice,33,26.64
+2022,Richmond,35,22.41
+2022,Rider,33,29.29
+2022,Robert Morris,32,28.6
+2022,Rutgers,31,29.35
+2022,SE Louisiana,34,27.02
+2022,SIU Edwardsville,32,34.58
+2022,SMU,33,27.65
+2022,Sacramento State,29,22.37
+2022,Sacred Heart,30,31.79
+2022,Saint Joseph's,30,27.01
+2022,Saint Louis,35,34.44
+2022,Saint Mary's,32,27.78
+2022,Saint Peter's,30,32.1
+2022,Sam Houston,33,31.48
+2022,Samford,32,30.55
+2022,San Diego,31,27.0
+2022,San Diego State,31,29.57
+2022,San Francisco,33,30.72
+2022,San José State,31,22.43
+2022,Santa Clara,33,23.38
+2022,Seattle U,32,26.41
+2022,Seton Hall,31,33.07
+2022,Siena,29,24.49
+2022,South Alabama,33,28.91
+2022,South Carolina,31,34.44
+2022,South Carolina State,31,35.73
+2022,South Carolina Upstate,32,23.01
+2022,South Dakota,31,27.49
+2022,South Dakota State,34,24.93
+2022,South Florida,31,29.84
+2022,Southeast Missouri State,32,25.98
+2022,Southern,31,27.69
+2022,Southern Illinois,31,22.95
+2022,Southern Miss,33,23.82
+2022,Southern Utah,35,28.78
+2022,St. Bonaventure,33,26.93
+2022,St. Francis (PA),30,31.21
+2022,St. Francis Brooklyn,30,30.2
+2022,St. John's,32,30.69
+2022,St. Thomas - Minnesota,30,21.05
+2022,Stanford,32,33.76
+2022,Stephen F. Austin,32,35.12
+2022,Stetson,30,29.59
+2022,Stony Brook,31,27.26
+2022,Syracuse,33,29.24
+2022,TCU,32,37.93
+2022,Tarleton,31,28.15
+2022,Temple,29,32.72
+2022,Tennessee,33,32.83
+2022,Tennessee State,32,30.35
+2022,Tennessee Tech,32,31.55
+2022,Texas,32,31.94
+2022,Texas A&M,40,34.26
+2022,Texas A&M-Corpus Christi,34,35.26
+2022,Texas Southern,30,33.8
+2022,Texas State,29,31.6
+2022,Texas Tech,34,33.27
+2022,The Citadel,31,25.55
+2022,Toledo,34,30.43
+2022,Towson,34,35.67
+2022,Troy,32,31.77
+2022,Tulane,29,20.14
+2022,Tulsa,31,26.71
+2022,UAB,34,33.88
+2022,UC Davis,24,26.25
+2022,UC Irvine,25,30.92
+2022,UC Riverside,28,24.13
+2022,UC San Diego,29,18.59
+2022,UC Santa Barbara,28,29.7
+2022,UCF,30,30.83
+2022,UCLA,32,31.96
+2022,UConn,32,37.88
+2022,UIC,30,24.67
+2022,UL Monroe,31,25.89
+2022,UMBC,32,22.03
+2022,UMass,32,29.33
+2022,UMass Lowell,31,29.88
+2022,UNC Asheville,32,27.84
+2022,UNC Greensboro,32,33.33
+2022,UNC Wilmington,36,28.36
+2022,UNLV,32,27.18
+2022,USC,33,33.79
+2022,UT Arlington,29,31.63
+2022,UT Martin,30,30.88
+2022,UT Rio Grande Valley,31,25.46
+2022,UTEP,34,23.54
+2022,UTSA,32,31.09
+2022,Utah,31,29.29
+2022,Utah State,34,26.4
+2022,Utah Tech,31,28.52
+2022,Utah Valley,32,33.02
+2022,VCU,32,26.64
+2022,VMI,32,24.51
+2022,Valparaiso,32,21.18
+2022,Vanderbilt,36,27.45
+2022,Vermont,33,24.62
+2022,Villanova,33,30.95
+2022,Virginia,35,27.8
+2022,Virginia Tech,35,28.1
+2022,Wagner,27,34.08
+2022,Wake Forest,35,26.78
+2022,Washington,32,29.31
+2022,Washington State,37,33.41
+2022,Weber State,33,20.71
+2022,West Virginia,33,29.93
+2022,Western Carolina,32,29.71
+2022,Western Illinois,32,28.95
+2022,Western Kentucky,32,24.79
+2022,Western Michigan,31,26.87
+2022,Wichita State,28,32.3
+2022,William & Mary,32,27.35
+2022,Winthrop,32,27.15
+2022,Wisconsin,31,25.92
+2022,Wofford,32,28.42
+2022,Wright State,34,31.32
+2022,Wyoming,33,25.63
+2022,Xavier,36,29.31
+2022,Yale,30,25.67
+2022,Youngstown State,34,30.54
+2023,Abilene Christian,30,28.56
+2023,Air Force,32,22.28
+2023,Akron,33,30.02
+2023,Alabama,34,33.77
+2023,Alabama A&M,33,29.98
+2023,Alabama State,31,32.36
+2023,Alcorn State,32,33.71
+2023,American University,32,28.31
+2023,Appalachian State,32,25.76
+2023,Arizona,34,31.08
+2023,Arizona State,34,29.62
+2023,Arkansas,33,30.45
+2023,Arkansas State,33,29.02
+2023,Arkansas-Pine Bluff,31,27.21
+2023,Army,33,27.45
+2023,Auburn,32,33.27
+2023,Austin Peay,31,28.03
+2023,BYU,34,31.89
+2023,Ball State,32,31.2
+2023,Baylor,32,34.7
+2023,Bellarmine,33,22.14
+2023,Belmont,32,25.02
+2023,Bethune-Cookman,32,27.62
+2023,Binghamton,31,28.75
+2023,Boise State,33,26.72
+2023,Boston College,33,27.56
+2023,Boston University,31,28.74
+2023,Bowling Green,31,29.58
+2023,Bradley,35,28.95
+2023,Brown,27,25.24
+2023,Bryant,30,30.14
+2023,Bucknell,32,25.72
+2023,Buffalo,32,31.95
+2023,Butler,32,19.9
+2023,Cal Poly,33,25.83
+2023,Cal State Bakersfield,33,28.4
+2023,Cal State Fullerton,33,26.86
+2023,Cal State Northridge,32,28.02
+2023,California,32,25.34
+2023,California Baptist,33,30.42
+2023,Campbell,34,25.33
+2023,Canisius,30,28.77
+2023,Central Arkansas,31,28.44
+2023,Central Connecticut,32,28.47
+2023,Central Michigan,31,31.21
+2023,Charleston,34,35.64
+2023,Charleston Southern,31,32.61
+2023,Charlotte,36,22.3
+2023,Chattanooga,35,28.01
+2023,Chicago State,31,34.21
+2023,Cincinnati,36,30.9
+2023,Clemson,34,23.4
+2023,Cleveland State,35,35.04
+2023,Coastal Carolina,31,31.61
+2023,Colgate,34,25.4
+2023,Colorado,35,30.84
+2023,Colorado State,33,19.94
+2023,Columbia,29,26.98
+2023,Coppin State,32,18.7
+2023,Cornell,28,29.5
+2023,Creighton,33,25.5
+2023,Dartmouth,28,24.18
+2023,Davidson,32,24.55
+2023,Dayton,34,30.56
+2023,DePaul,33,25.8
+2023,Delaware,33,25.27
+2023,Delaware State,30,30.74
+2023,Denver,32,29.72
+2023,Detroit Mercy,33,35.93
+2023,Drake,34,24.82
+2023,Drexel,32,30.25
+2023,Duke,34,36.23
+2023,Duquesne,33,33.36
+2023,East Carolina,33,32.95
+2023,East Tennessee State,32,31.47
+2023,Eastern Illinois,31,25.83
+2023,Eastern Kentucky,37,34.08
+2023,Eastern Michigan,31,24.98
+2023,Eastern Washington,34,29.19
+2023,Elon,32,25.69
+2023,Evansville,32,20.72
+2023,Fairfield,31,28.8
+2023,Fairleigh Dickinson,34,32.25
+2023,Florida,33,23.78
+2023,Florida A&M,29,29.32
+2023,Florida Atlantic,34,30.68
+2023,Florida Gulf Coast,32,27.22
+2023,Florida International,32,25.51
+2023,Florida State,32,25.93
+2023,Fordham,33,29.85
+2023,Fresno State,31,24.95
+2023,Furman,34,29.56
+2023,Gardner-Webb,31,29.65
+2023,George Mason,33,27.86
+2023,George Washington,32,26.87
+2023,Georgetown,32,28.87
+2023,Georgia,32,30.54
+2023,Georgia Southern,33,27.71
+2023,Georgia State,31,31.88
+2023,Georgia Tech,33,28.89
+2023,Gonzaga,33,31.23
+2023,Grambling,33,32.76
+2023,Grand Canyon,35,31.21
+2023,Green Bay,32,21.7
+2023,Hampton,32,26.78
+2023,Hartford,28,26.9
+2023,Harvard,28,31.05
+2023,Hawai'i,33,29.55
+2023,High Point,31,31.36
+2023,Hofstra,35,23.83
+2023,Holy Cross,32,22.37
+2023,Houston,34,37.08
+2023,Houston Christian,32,29.52
+2023,Howard,34,34.26
+2023,IUPUI,32,29.2
+2023,Idaho,32,22.02
+2023,Idaho State,32,24.53
+2023,Illinois,32,32.3
+2023,Illinois State,32,28.17
+2023,Incarnate Word,31,26.83
+2023,Indiana,33,28.0
+2023,Indiana State,36,21.82
+2023,Iona,34,31.99
+2023,Iowa,32,32.16
+2023,Iowa State,32,33.92
+2023,Jackson State,33,33.13
+2023,Jacksonville,29,25.26
+2023,Jacksonville State,31,30.37
+2023,James Madison,33,32.78
+2023,Kansas,34,28.44
+2023,Kansas City,32,36.46
+2023,Kansas State,32,31.12
+2023,Kennesaw State,34,28.0
+2023,Kent State,34,30.77
+2023,Kentucky,32,38.74
+2023,LSU,33,31.73
+2023,La Salle,34,30.29
+2023,Lafayette,34,23.83
+2023,Lamar,31,33.15
+2023,Lehigh,30,19.98
+2023,Liberty,36,25.72
+2023,Lindenwood,32,25.04
+2023,Lipscomb,33,26.39
+2023,Little Rock,31,29.71
+2023,Long Beach State,33,34.96
+2023,Long Island University,29,26.07
+2023,Longwood,32,32.63
+2023,Louisiana,33,34.39
+2023,Louisiana Tech,33,31.63
+2023,Louisville,32,28.21
+2023,Loyola Chicago,31,24.53
+2023,Loyola Maryland,33,27.41
+2023,Loyola Marymount,31,30.94
+2023,Maine,30,23.63
+2023,Manhattan,30,26.89
+2023,Marist,33,25.81
+2023,Marquette,34,26.51
+2023,Marshall,32,32.29
+2023,Maryland,33,30.17
+2023,Maryland-Eastern Shore,31,28.58
+2023,Massachusetts,31,34.47
+2023,McNeese,34,33.95
+2023,Memphis,34,31.01
+2023,Mercer,33,31.01
+2023,Merrimack,34,20.76
+2023,Miami,32,31.98
+2023,Miami (OH),32,27.57
+2023,Michigan,34,25.68
+2023,Michigan State,31,27.38
+2023,Middle Tennessee,33,33.03
+2023,Milwaukee,34,33.58
+2023,Minnesota,31,25.0
+2023,Mississippi State,33,35.23
+2023,Mississippi Valley State,32,28.66
+2023,Missouri,33,26.84
+2023,Missouri State,32,33.49
+2023,Monmouth,33,30.06
+2023,Montana,31,24.54
+2023,Montana State,34,26.67
+2023,Morehead State,34,28.29
+2023,Morgan State,31,31.73
+2023,Mount St. Mary's,33,27.82
+2023,Murray State,32,27.51
+2023,NC State,33,30.67
+2023,NJIT,30,24.32
+2023,Navy,31,30.1
+2023,Nebraska,32,24.7
+2023,Nevada,32,22.86
+2023,New Hampshire,30,26.88
+2023,New Mexico,34,28.11
+2023,New Mexico State,24,28.98
+2023,New Orleans,32,29.6
+2023,Niagara,31,26.94
+2023,Nicholls,31,31.04
+2023,Norfolk State,33,34.51
+2023,North Alabama,33,24.74
+2023,North Carolina,33,30.45
+2023,North Carolina A&T,32,25.0
+2023,North Carolina Central,30,32.93
+2023,North Dakota,33,25.94
+2023,North Dakota State,33,25.34
+2023,North Florida,31,26.1
+2023,North Texas,38,34.4
+2023,Northeastern,30,31.8
+2023,Northern Arizona,35,28.01
+2023,Northern Colorado,32,24.12
+2023,Northern Illinois,32,25.23
+2023,Northern Iowa,32,22.93
+2023,Northern Kentucky,34,32.03
+2023,Northwestern,32,28.24
+2023,Northwestern State,33,32.89
+2023,Notre Dame,32,19.57
+2023,Oakland,32,24.43
+2023,Ohio,33,33.28
+2023,Ohio State,35,31.52
+2023,Oklahoma,32,23.75
+2023,Oklahoma State,36,32.64
+2023,Old Dominion,31,32.84
+2023,Ole Miss,33,33.31
+2023,Omaha,32,24.25
+2023,Oral Roberts,34,25.49
+2023,Oregon,36,32.54
+2023,Oregon State,32,25.17
+2023,Pacific,33,23.26
+2023,Penn State,35,18.77
+2023,Pennsylvania,30,30.31
+2023,Pepperdine,31,26.14
+2023,Pittsburgh,33,30.39
+2023,Portland,33,24.63
+2023,Portland State,31,26.04
+2023,Prairie View A&M,32,32.23
+2023,Presbyterian,32,30.74
+2023,Princeton,29,29.41
+2023,Providence,32,35.28
+2023,Purdue,34,38.28
+2023,Purdue Fort Wayne,32,27.63
+2023,Queens University,33,31.14
+2023,Quinnipiac,32,31.98
+2023,Radford,36,31.3
+2023,Rhode Island,31,31.57
+2023,Rice,35,24.77
+2023,Richmond,33,20.91
+2023,Rider,30,33.84
+2023,Robert Morris,33,29.64
+2023,Rutgers,34,32.11
+2023,SE Louisiana,32,28.94
+2023,SIU Edwardsville,33,31.37
+2023,SMU,32,28.08
+2023,Sacramento State,32,33.14
+2023,Sacred Heart,33,28.77
+2023,Saint Joseph's,33,28.93
+2023,Saint Louis,33,29.96
+2023,Saint Mary's,33,33.27
+2023,Saint Peter's,32,36.62
+2023,Sam Houston,34,33.68
+2023,Samford,32,29.29
+2023,San Diego,31,28.41
+2023,San Diego State,33,32.09
+2023,San Francisco,34,28.83
+2023,San José State,35,35.37
+2023,Santa Clara,33,30.0
+2023,Seattle U,32,29.92
+2023,Seton Hall,33,30.94
+2023,Siena,32,30.46
+2023,South Alabama,35,21.06
+2023,South Carolina,32,32.73
+2023,South Carolina State,31,34.65
+2023,South Carolina Upstate,32,25.33
+2023,South Dakota,31,25.62
+2023,South Dakota State,32,21.46
+2023,South Florida,32,33.02
+2023,Southeast Missouri State,34,26.68
+2023,Southern,32,25.04
+2023,Southern Illinois,33,22.94
+2023,Southern Indiana,33,32.63
+2023,Southern Miss,33,32.05
+2023,Southern Utah,37,29.41
+2023,St. Bonaventure,32,27.52
+2023,St. Francis (PA),31,25.9
+2023,St. Francis Brooklyn,30,31.52
+2023,St. John's,33,34.04
+2023,St. Thomas-Minnesota,33,24.7
+2023,Stanford,33,31.15
+2023,Stephen F. Austin,32,31.79
+2023,Stetson,31,30.14
+2023,Stonehill,31,19.86
+2023,Stony Brook,33,22.99
+2023,Syracuse,32,29.92
+2023,TCU,33,32.42
+2023,Tarleton State,33,27.71
+2023,Temple,32,28.64
+2023,Tennessee,33,36.76
+2023,Tennessee State,32,28.43
+2023,Tennessee Tech,33,25.97
+2023,Texas,34,28.26
+2023,Texas A&M,34,36.57
+2023,Texas A&M-Commerce,33,27.45
+2023,Texas A&M-Corpus Christi,33,33.53
+2023,Texas Southern,34,31.12
+2023,Texas State,35,31.49
+2023,Texas Tech,32,32.08
+2023,The Citadel,32,21.77
+2023,Toledo,35,30.2
+2023,Towson,33,35.7
+2023,Troy,33,30.83
+2023,Tulane,31,19.32
+2023,Tulsa,30,24.82
+2023,UAB,39,35.83
+2023,UAlbany,31,28.79
+2023,UC Davis,32,33.72
+2023,UC Irvine,35,28.63
+2023,UC Riverside,34,32.15
+2023,UC San Diego,30,23.67
+2023,UC Santa Barbara,34,26.96
+2023,UCF,34,33.59
+2023,UCLA,34,33.67
+2023,UConn,33,39.22
+2023,UIC,32,23.02
+2023,UL Monroe,32,29.69
+2023,UMBC,32,26.47
+2023,UMass Lowell,34,36.41
+2023,UNC Asheville,34,26.38
+2023,UNC Greensboro,32,30.25
+2023,UNC Wilmington,34,29.01
+2023,UNLV,32,28.29
+2023,USC,32,28.98
+2023,UT Arlington,32,34.46
+2023,UT Martin,33,28.57
+2023,UT Rio Grande Valley,32,30.91
+2023,UTEP,32,33.12
+2023,UTSA,32,29.3
+2023,Utah,32,31.32
+2023,Utah State,34,27.27
+2023,Utah Tech,33,29.34
+2023,Utah Valley,37,29.36
+2023,VCU,34,28.95
+2023,VMI,32,30.4
+2023,Valparaiso,32,22.94
+2023,Vanderbilt,37,30.82
+2023,Vermont,33,20.46
+2023,Villanova,34,22.61
+2023,Virginia,32,25.53
+2023,Virginia Tech,34,25.88
+2023,Wagner,28,35.19
+2023,Wake Forest,33,24.84
+2023,Washington,32,26.43
+2023,Washington State,34,31.54
+2023,Weber State,33,21.27
+2023,West Virginia,33,33.7
+2023,Western Carolina,34,27.15
+2023,Western Illinois,30,26.88
+2023,Western Kentucky,33,26.02
+2023,Western Michigan,31,34.27
+2023,Wichita State,32,29.1
+2023,William & Mary,33,29.18
+2023,Winthrop,32,26.48
+2023,Wisconsin,35,22.6
+2023,Wofford,33,29.77
+2023,Wright State,33,27.34
+2023,Wyoming,31,24.14
+2023,Xavier,34,31.8
+2023,Yale,30,29.68
+2023,Youngstown State,34,30.94
+2024,Abilene Christian,34,26.58
+2024,Air Force,31,23.83
+2024,Akron,34,30.97
+2024,Alabama,32,34.97
+2024,Alabama A&M,35,31.79
+2024,Alabama State,32,32.38
+2024,Alcorn State,32,33.58
+2024,American University,32,28.39
+2024,Appalachian State,34,30.67
+2024,Arizona,33,36.33
+2024,Arizona State,32,21.89
+2024,Arkansas,33,25.2
+2024,Arkansas State,37,34.53
+2024,Arkansas-Pine Bluff,31,24.23
+2024,Army,32,27.34
+2024,Auburn,34,32.93
+2024,Austin Peay,35,30.05
+2024,BYU,33,32.81
+2024,Ball State,31,28.06
+2024,Baylor,33,35.97
+2024,Bellarmine,31,22.59
+2024,Belmont,33,21.66
+2024,Bethune-Cookman,34,29.87
+2024,Binghamton,30,30.05
+2024,Boise State,32,33.73
+2024,Boston College,36,27.26
+2024,Boston University,33,26.56
+2024,Bowling Green,34,30.47
+2024,Bradley,35,28.56
+2024,Brown,31,31.73
+2024,Bryant,33,20.92
+2024,Bucknell,33,25.87
+2024,Buffalo,31,28.51
+2024,Butler,33,26.9
+2024,Cal Poly,32,24.5
+2024,Cal State Bakersfield,32,33.87
+2024,Cal State Fullerton,32,24.79
+2024,Cal State Northridge,34,32.42
+2024,California,32,28.61
+2024,California Baptist,33,32.95
+2024,Campbell,32,24.38
+2024,Canisius,32,33.36
+2024,Central Arkansas,32,29.72
+2024,Central Connecticut,31,28.49
+2024,Central Michigan,32,28.75
+2024,Charleston,34,33.46
+2024,Charleston Southern,30,27.73
+2024,Charlotte,31,26.67
+2024,Chattanooga,33,28.24
+2024,Chicago State,32,33.81
+2024,Cincinnati,37,36.28
+2024,Clemson,32,27.73
+2024,Cleveland State,36,33.65
+2024,Coastal Carolina,31,30.88
+2024,Colgate,34,25.3
+2024,Colorado,34,32.24
+2024,Colorado State,34,24.76
+2024,Columbia,27,29.51
+2024,Coppin State,28,26.79
+2024,Cornell,30,28.44
+2024,Creighton,32,25.9
+2024,Dartmouth,27,21.79
+2024,Davidson,32,26.5
+2024,Dayton,31,26.85
+2024,DePaul,32,22.0
+2024,Delaware,33,27.59
+2024,Delaware State,34,33.39
+2024,Denver,34,27.68
+2024,Detroit Mercy,32,25.9
+2024,Drake,34,24.35
+2024,Drexel,32,33.92
+2024,Duke,32,31.91
+2024,Duquesne,35,30.65
+2024,East Carolina,33,32.89
+2024,East Tennessee State,35,35.12
+2024,Eastern Illinois,31,28.96
+2024,Eastern Kentucky,31,34.98
+2024,Eastern Michigan,31,28.74
+2024,Eastern Washington,32,26.79
+2024,Elon,32,30.17
+2024,Evansville,35,22.54
+2024,Fairfield,37,28.08
+2024,Fairleigh Dickinson,32,28.48
+2024,Florida,35,37.49
+2024,Florida A&M,29,27.59
+2024,Florida Atlantic,33,33.71
+2024,Florida Gulf Coast,32,30.04
+2024,Florida International,33,27.9
+2024,Florida State,33,28.52
+2024,Fordham,33,32.6
+2024,Fresno State,33,24.2
+2024,Furman,33,29.94
+2024,Gardner-Webb,33,29.41
+2024,George Mason,32,31.73
+2024,George Washington,32,25.88
+2024,Georgetown,32,33.42
+2024,Georgia,37,27.05
+2024,Georgia Southern,33,28.8
+2024,Georgia State,31,27.83
+2024,Georgia Tech,32,31.61
+2024,Gonzaga,32,33.98
+2024,Grambling,34,29.88
+2024,Grand Canyon,33,34.94
+2024,Green Bay,32,27.66
+2024,Hampton,33,30.15
+2024,Harvard,27,26.82
+2024,Hawai'i,34,26.4
+2024,High Point,36,37.25
+2024,Hofstra,33,23.63
+2024,Holy Cross,33,24.11
+2024,Houston,34,36.88
+2024,Houston Christian,29,31.06
+2024,Howard,34,34.07
+2024,IUPUI,32,30.3
+2024,Idaho,32,24.08
+2024,Idaho State,34,30.44
+2024,Illinois,34,36.15
+2024,Illinois State,32,28.99
+2024,Incarnate Word,31,30.33
+2024,Indiana,33,26.72
+2024,Indiana State,39,23.59
+2024,Iona,32,28.41
+2024,Iowa,34,27.43
+2024,Iowa State,34,31.58
+2024,Jackson State,32,34.87
+2024,Jacksonville,33,36.21
+2024,Jacksonville State,32,33.91
+2024,James Madison,34,32.56
+2024,Kansas,32,25.2
+2024,Kansas City,32,32.59
+2024,Kansas State,34,32.3
+2024,Kennesaw State,31,30.76
+2024,Kent State,34,31.79
+2024,Kentucky,32,28.87
+2024,LSU,33,30.72
+2024,La Salle,33,27.42
+2024,Lafayette,32,24.47
+2024,Lamar,33,34.48
+2024,Le Moyne,32,22.95
+2024,Lehigh,32,22.82
+2024,Liberty,32,26.1
+2024,Lindenwood,31,24.34
+2024,Lipscomb,32,23.57
+2024,Little Rock,34,31.89
+2024,Long Beach State,35,33.38
+2024,Long Island University,29,25.49
+2024,Longwood,34,38.57
+2024,Louisiana,33,31.49
+2024,Louisiana Tech,32,34.43
+2024,Louisville,32,28.14
+2024,Loyola Chicago,33,28.08
+2024,Loyola Maryland,32,29.28
+2024,Loyola Marymount,31,29.69
+2024,Maine,32,23.3
+2024,Manhattan,30,24.82
+2024,Marist,31,23.01
+2024,Marquette,34,26.03
+2024,Marshall,33,30.14
+2024,Maryland,33,31.69
+2024,Maryland-Eastern Shore,29,29.35
+2024,Massachusetts,31,36.62
+2024,McNeese,33,33.7
+2024,Memphis,32,33.42
+2024,Mercer,33,31.21
+2024,Merrimack,33,23.32
+2024,Miami,32,28.75
+2024,Miami (OH),32,23.62
+2024,Michigan,32,30.63
+2024,Michigan State,33,29.87
+2024,Middle Tennessee,33,29.05
+2024,Milwaukee,35,35.89
+2024,Minnesota,34,30.71
+2024,Mississippi State,34,35.43
+2024,Mississippi Valley State,31,27.88
+2024,Missouri,32,26.81
+2024,Missouri State,33,29.05
+2024,Monmouth,33,30.63
+2024,Montana,36,26.21
+2024,Montana State,34,20.76
+2024,Morehead State,34,35.49
+2024,Morgan State,31,31.03
+2024,Mount St. Mary's,32,30.22
+2024,Murray State,32,26.96
+2024,NC State,36,28.6
+2024,NJIT,28,29.89
+2024,Navy,31,32.36
+2024,Nebraska,33,27.77
+2024,Nevada,33,27.74
+2024,New Hampshire,31,23.67
+2024,New Mexico,34,33.51
+2024,New Mexico State,32,25.8
+2024,New Orleans,33,29.27
+2024,Niagara,32,23.69
+2024,Nicholls,34,27.67
+2024,Norfolk State,35,32.59
+2024,North Alabama,32,27.76
+2024,North Carolina,34,32.78
+2024,North Carolina A&T,32,24.29
+2024,North Carolina Central,31,32.13
+2024,North Dakota,32,31.27
+2024,North Dakota State,32,26.01
+2024,North Florida,32,25.47
+2024,North Texas,34,34.06
+2024,Northeastern,32,31.8
+2024,Northern Arizona,33,24.08
+2024,Northern Colorado,33,24.09
+2024,Northern Illinois,31,29.04
+2024,Northern Iowa,33,23.85
+2024,Northern Kentucky,33,29.67
+2024,Northwestern,32,25.64
+2024,Northwestern State,32,30.6
+2024,Notre Dame,33,28.42
+2024,Oakland,34,30.36
+2024,Ohio,33,28.78
+2024,Ohio State,36,31.44
+2024,Oklahoma,32,30.13
+2024,Oklahoma State,32,27.5
+2024,Old Dominion,32,25.54
+2024,Ole Miss,32,30.27
+2024,Omaha,33,24.93
+2024,Oral Roberts,31,21.79
+2024,Oregon,34,28.67
+2024,Oregon State,32,26.8
+2024,Pacific,32,19.11
+2024,Penn State,33,26.8
+2024,Pennsylvania,29,30.0
+2024,Pepperdine,32,29.37
+2024,Pittsburgh,33,31.02
+2024,Portland,33,24.08
+2024,Portland State,32,30.17
+2024,Prairie View A&M,31,26.97
+2024,Presbyterian,33,27.43
+2024,Princeton,29,25.71
+2024,Providence,35,26.95
+2024,Purdue,33,37.37
+2024,Purdue Fort Wayne,36,23.58
+2024,Queens University,33,29.17
+2024,Quinnipiac,34,31.59
+2024,Radford,33,30.76
+2024,Rhode Island,32,30.02
+2024,Rice,32,29.1
+2024,Richmond,33,17.28
+2024,Rider,31,32.28
+2024,Robert Morris,32,33.79
+2024,Rutgers,32,30.25
+2024,SE Louisiana,32,31.76
+2024,SIU Edwardsville,33,31.05
+2024,SMU,33,38.46
+2024,Sacramento State,34,35.44
+2024,Sacred Heart,32,26.66
+2024,Saint Joseph's,35,28.9
+2024,Saint Louis,33,25.88
+2024,Saint Mary's,33,39.67
+2024,Saint Peter's,32,35.23
+2024,Sam Houston,33,32.51
+2024,Samford,34,30.72
+2024,San Diego,33,27.51
+2024,San Diego State,34,33.28
+2024,San Francisco,34,29.49
+2024,San José State,32,23.08
+2024,Santa Clara,33,34.58
+2024,Seattle U,37,29.84
+2024,Seton Hall,37,35.15
+2024,Siena,32,33.19
+2024,South Alabama,32,22.62
+2024,South Carolina,33,33.1
+2024,South Carolina State,32,38.65
+2024,South Carolina Upstate,30,24.37
+2024,South Dakota,32,29.86
+2024,South Dakota State,34,25.13
+2024,South Florida,33,28.2
+2024,Southeast Missouri State,31,24.78
+2024,Southern,32,28.76
+2024,Southern Illinois,32,26.15
+2024,Southern Indiana,32,27.63
+2024,Southern Miss,32,29.42
+2024,Southern Utah,31,28.47
+2024,St. Bonaventure,33,29.66
+2024,St. Francis (PA),30,33.27
+2024,St. John's,33,38.64
+2024,St. Thomas-Minnesota,33,24.93
+2024,Stanford,32,23.2
+2024,Stephen F. Austin,33,34.19
+2024,Stetson,34,29.17
+2024,Stonehill,31,22.9
+2024,Stony Brook,35,26.86
+2024,Syracuse,32,24.73
+2024,TCU,33,35.49
+2024,Tarleton State,35,31.05
+2024,Temple,36,28.4
+2024,Tennessee,32,32.41
+2024,Tennessee State,33,28.83
+2024,Tennessee Tech,31,18.8
+2024,Texas,32,30.48
+2024,Texas A&M,34,41.93
+2024,Texas A&M-Commerce,33,25.51
+2024,Texas A&M-Corpus Christi,33,34.57
+2024,Texas Southern,33,30.12
+2024,Texas State,35,31.91
+2024,Texas Tech,33,30.16
+2024,The Citadel,32,28.49
+2024,Toledo,32,29.29
+2024,Towson,34,39.92
+2024,Troy,32,36.0
+2024,Tulane,31,20.63
+2024,Tulsa,31,24.82
+2024,UAB,34,35.41
+2024,UAlbany,32,30.52
+2024,UC Davis,33,29.47
+2024,UC Irvine,34,31.48
+2024,UC Riverside,34,31.11
+2024,UC San Diego,33,28.1
+2024,UC Santa Barbara,31,26.44
+2024,UCF,33,32.9
+2024,UCLA,33,30.43
+2024,UConn,34,36.51
+2024,UIC,33,23.42
+2024,UL Monroe,30,34.83
+2024,UMBC,32,25.72
+2024,UMass Lowell,32,33.42
+2024,UNC Asheville,34,28.08
+2024,UNC Greensboro,32,29.76
+2024,UNC Wilmington,31,30.41
+2024,UNLV,34,30.57
+2024,USC,33,28.96
+2024,UT Arlington,34,33.98
+2024,UT Martin,32,27.11
+2024,UT Rio Grande Valley,31,24.94
+2024,UTEP,34,30.21
+2024,UTSA,32,32.43
+2024,Utah,37,27.57
+2024,Utah State,33,29.33
+2024,Utah Tech,31,28.37
+2024,Utah Valley,32,28.38
+2024,VCU,38,27.75
+2024,VMI,32,25.17
+2024,Valparaiso,32,26.02
+2024,Vanderbilt,32,28.2
+2024,Vermont,34,23.08
+2024,Villanova,34,24.87
+2024,Virginia,33,26.01
+2024,Virginia Tech,34,25.0
+2024,Wagner,31,30.44
+2024,Wake Forest,35,26.36
+2024,Washington,32,27.07
+2024,Washington State,33,32.92
+2024,Weber State,32,23.8
+2024,West Virginia,32,26.71
+2024,Western Carolina,32,29.37
+2024,Western Illinois,33,38.38
+2024,Western Kentucky,33,28.84
+2024,Western Michigan,32,33.84
+2024,Wichita State,34,32.17
+2024,William & Mary,33,28.14
+2024,Winthrop,32,31.77
+2024,Wisconsin,35,30.49
+2024,Wofford,32,30.2
+2024,Wright State,32,28.42
+2024,Wyoming,32,29.06
+2024,Xavier,34,31.85
+2024,Yale,31,29.31
+2024,Youngstown State,32,34.96
+2025,Abilene Christian,32,31.75
+2025,Air Force,32,22.74
+2025,Akron,34,33.52
+2025,Alabama,33,34.72
+2025,Alabama A&M,32,35.06
+2025,Alabama State,34,28.91
+2025,Alcorn State,32,33.54
+2025,American University,34,24.44
+2025,App State,31,28.2
+2025,Arizona,34,35.89
+2025,Arizona State,33,25.07
+2025,Arkansas,33,27.56
+2025,Arkansas State,36,33.99
+2025,Arkansas-Pine Bluff,31,26.91
+2025,Army,33,27.27
+2025,Auburn,33,34.34
+2025,Austin Peay,33,26.72
+2025,BYU,32,32.96
+2025,Ball State,31,27.65
+2025,Baylor,33,36.21
+2025,Bellarmine,31,21.18
+2025,Belmont,33,27.21
+2025,Bethune-Cookman,33,28.84
+2025,Binghamton,32,27.6
+2025,Boise State,37,32.99
+2025,Boston College,31,28.83
+2025,Boston University,32,32.8
+2025,Bowling Green,31,26.69
+2025,Bradley,37,26.52
+2025,Brown,27,30.8
+2025,Bryant,33,34.67
+2025,Bucknell,33,25.99
+2025,Buffalo,31,25.07
+2025,Butler,35,26.1
+2025,Cal Poly,35,28.05
+2025,Cal State Bakersfield,33,36.74
+2025,Cal State Fullerton,32,27.25
+2025,Cal State Northridge,33,35.58
+2025,California,33,34.75
+2025,California Baptist,32,33.3
+2025,Campbell,32,24.58
+2025,Canisius,31,18.33
+2025,Central Arkansas,33,29.37
+2025,Central Connecticut,32,27.03
+2025,Central Michigan,31,32.1
+2025,Charleston,33,26.65
+2025,Charleston Southern,32,32.03
+2025,Charlotte,33,25.71
+2025,Chattanooga,38,25.95
+2025,Chicago State,32,22.58
+2025,Cincinnati,35,32.19
+2025,Clemson,33,33.73
+2025,Cleveland State,36,35.28
+2025,Coastal Carolina,32,29.4
+2025,Colgate,33,23.99
+2025,Colorado,35,29.22
+2025,Colorado State,34,26.41
+2025,Columbia,27,27.47
+2025,Coppin State,30,26.56
+2025,Cornell,29,27.51
+2025,Creighton,34,26.93
+2025,Dartmouth,28,24.68
+2025,Davidson,33,24.56
+2025,Dayton,34,29.65
+2025,DePaul,34,26.9
+2025,Delaware,36,22.98
+2025,Delaware State,30,36.21
+2025,Denver,32,26.28
+2025,Detroit Mercy,32,32.46
+2025,Drake,32,35.89
+2025,Drexel,33,33.49
+2025,Duke,34,35.18
+2025,Duquesne,32,33.27
+2025,East Carolina,33,34.86
+2025,East Tennessee State,32,35.22
+2025,East Texas A&M,31,28.1
+2025,Eastern Illinois,31,30.92
+2025,Eastern Kentucky,32,34.13
+2025,Eastern Michigan,32,30.08
+2025,Eastern Washington,32,26.98
+2025,Elon,33,37.64
+2025,Evansville,32,22.83
+2025,Fairfield,32,29.2
+2025,Fairleigh Dickinson,33,27.23
+2025,Florida,34,38.15
+2025,Florida A&M,30,28.79
+2025,Florida Atlantic,34,31.11
+2025,Florida Gulf Coast,34,30.28
+2025,Florida International,33,31.58
+2025,Florida State,32,29.69
+2025,Fordham,33,31.92
+2025,Fresno State,32,26.67
+2025,Furman,35,30.9
+2025,Gardner-Webb,31,33.43
+2025,George Mason,36,32.01
+2025,George Washington,34,31.67
+2025,Georgetown,34,31.57
+2025,Georgia,32,36.1
+2025,Georgia Southern,33,32.97
+2025,Georgia State,33,33.22
+2025,Georgia Tech,34,30.26
+2025,Gonzaga,33,32.68
+2025,Grambling,34,26.71
+2025,Grand Canyon,33,32.74
+2025,Green Bay,32,19.07
+2025,Hampton,33,35.25
+2025,Harvard,27,25.11
+2025,Hawai'i,31,31.33
+2025,High Point,34,35.46
+2025,Hofstra,33,25.66
+2025,Holy Cross,32,23.36
+2025,Houston,34,36.14
+2025,Houston Christian,32,26.74
+2025,Howard,32,30.08
+2025,IU Indianapolis,32,31.79
+2025,Idaho,33,29.93
+2025,Idaho State,30,39.74
+2025,Illinois,33,36.01
+2025,Illinois State,36,24.91
+2025,Incarnate Word,36,35.68
+2025,Indiana,32,31.5
+2025,Indiana State,32,26.73
+2025,Iona,34,39.13
+2025,Iowa,33,25.13
+2025,Iowa State,33,32.17
+2025,Jackson State,34,30.07
+2025,Jacksonville,33,35.78
+2025,Jacksonville State,36,31.8
+2025,James Madison,31,32.23
+2025,Kansas,33,30.42
+2025,Kansas City,33,35.57
+2025,Kansas State,32,29.23
+2025,Kennesaw State,33,34.41
+2025,Kent State,36,35.83
+2025,Kentucky,33,28.68
+2025,LSU,32,29.46
+2025,La Salle,33,30.96
+2025,Lafayette,33,25.02
+2025,Lamar,33,35.97
+2025,Le Moyne,32,26.93
+2025,Lehigh,30,22.22
+2025,Liberty,34,20.72
+2025,Lindenwood,33,30.35
+2025,Lipscomb,34,25.73
+2025,Little Rock,33,30.56
+2025,Long Beach State,32,29.69
+2025,Long Island University,33,33.6
+2025,Longwood,32,33.06
+2025,Louisiana,33,26.25
+2025,Louisiana Tech,32,30.31
+2025,Louisville,34,32.23
+2025,Loyola Chicago,37,29.62
+2025,Loyola Maryland,31,29.3
+2025,Loyola Marymount,32,22.86
+2025,Maine,34,23.06
+2025,Manhattan,31,33.12
+2025,Marist,30,30.57
+2025,Marquette,33,30.12
+2025,Marshall,33,33.47
+2025,Maryland,33,30.93
+2025,Maryland Eastern Shore,31,27.78
+2025,Massachusetts,32,34.81
+2025,McNeese,33,35.06
+2025,Memphis,34,35.07
+2025,Mercer,33,29.67
+2025,Mercyhurst,31,23.76
+2025,Merrimack,33,20.75
+2025,Miami,31,28.23
+2025,Miami (OH),34,28.38
+2025,Michigan,34,33.15
+2025,Michigan State,33,35.33
+2025,Middle Tennessee,34,31.41
+2025,Milwaukee,32,40.53
+2025,Minnesota,32,30.2
+2025,Mississippi State,33,34.08
+2025,Mississippi Valley State,31,23.45
+2025,Missouri,33,33.73
+2025,Missouri State,32,31.96
+2025,Monmouth,33,29.75
+2025,Montana,34,23.78
+2025,Montana State,33,21.62
+2025,Morehead State,32,31.92
+2025,Morgan State,32,34.68
+2025,Mount St. Mary's,34,31.54
+2025,Murray State,33,29.42
+2025,NC State,31,28.8
+2025,NJIT,31,29.08
+2025,Navy,34,31.39
+2025,Nebraska,35,27.05
+2025,Nevada,33,27.42
+2025,New Hampshire,32,27.89
+2025,New Mexico,33,31.94
+2025,New Mexico State,32,33.25
+2025,New Orleans,31,31.65
+2025,Niagara,31,23.75
+2025,Nicholls,33,31.38
+2025,Norfolk State,34,32.61
+2025,North Alabama,35,33.98
+2025,North Carolina,35,29.22
+2025,North Carolina A&T,32,27.35
+2025,North Carolina Central,33,37.16
+2025,North Dakota,33,34.11
+2025,North Dakota State,32,28.18
+2025,North Florida,32,28.74
+2025,North Texas,36,33.03
+2025,Northeastern,32,31.42
+2025,Northern Arizona,34,32.98
+2025,Northern Colorado,35,26.73
+2025,Northern Illinois,31,19.49
+2025,Northern Iowa,33,25.7
+2025,Northern Kentucky,33,31.99
+2025,Northwestern,33,31.17
+2025,Northwestern State,32,33.58
+2025,Notre Dame,33,29.64
+2025,Oakland,34,34.77
+2025,Ohio,32,24.08
+2025,Ohio State,32,28.91
+2025,Oklahoma,33,26.47
+2025,Oklahoma State,35,31.11
+2025,Old Dominion,35,36.52
+2025,Ole Miss,33,25.35
+2025,Omaha,34,29.09
+2025,Oral Roberts,30,24.51
+2025,Oregon,33,30.55
+2025,Oregon State,33,32.24
+2025,Pacific,33,29.26
+2025,Penn State,31,28.64
+2025,Pennsylvania,27,26.82
+2025,Pepperdine,35,28.22
+2025,Pittsburgh,32,29.05
+2025,Portland,32,24.12
+2025,Portland State,32,34.19
+2025,Prairie View A&M,32,24.76
+2025,Presbyterian,33,29.95
+2025,Princeton,30,27.12
+2025,Providence,32,33.18
+2025,Purdue,33,30.97
+2025,Purdue Fort Wayne,32,22.44
+2025,Queens University,34,31.82
+2025,Quinnipiac,33,33.33
+2025,Radford,33,34.56
+2025,Rhode Island,31,28.93
+2025,Rice,32,33.7
+2025,Richmond,32,19.64
+2025,Rider,33,32.23
+2025,Robert Morris,34,35.47
+2025,Rutgers,32,30.78
+2025,SE Louisiana,32,31.5
+2025,SIU Edwardsville,33,32.27
+2025,SMU,35,36.3
+2025,Sacramento State,32,27.68
+2025,Sacred Heart,33,31.83
+2025,Saint Francis,33,26.4
+2025,Saint Joseph's,35,30.29
+2025,Saint Louis,34,23.74
+2025,Saint Mary's,33,40.42
+2025,Saint Peter's,28,37.74
+2025,Sam Houston,32,31.05
+2025,Samford,33,35.39
+2025,San Diego,33,30.07
+2025,San Diego State,30,29.79
+2025,San Francisco,35,29.32
+2025,San José State,35,28.0
+2025,Santa Clara,34,32.68
+2025,Seattle U,32,30.28
+2025,Seton Hall,32,31.22
+2025,Siena,32,28.79
+2025,South Alabama,32,29.04
+2025,South Carolina,32,30.36
+2025,South Carolina State,33,36.56
+2025,South Carolina Upstate,32,25.84
+2025,South Dakota,33,30.78
+2025,South Dakota State,32,33.85
+2025,South Florida,32,28.26
+2025,Southeast Missouri State,33,25.16
+2025,Southern,32,35.96
+2025,Southern Illinois,33,30.26
+2025,Southern Indiana,30,28.95
+2025,Southern Miss,31,28.76
+2025,Southern Utah,31,31.03
+2025,St. Bonaventure,34,28.01
+2025,St. John's,34,37.33
+2025,St. Thomas-Minnesota,34,22.79
+2025,Stanford,35,30.86
+2025,Stephen F. Austin,31,35.76
+2025,Stetson,31,25.31
+2025,Stonehill,32,27.45
+2025,Stony Brook,32,29.78
+2025,Syracuse,33,31.38
+2025,TCU,31,32.54
+2025,Tarleton State,32,30.7
+2025,Temple,32,31.91
+2025,Tennessee,34,35.42
+2025,Tennessee State,33,36.33
+2025,Tennessee Tech,32,24.19
+2025,Texas,34,29.79
+2025,Texas A&M,32,42.05
+2025,Texas A&M-Corpus Christi,34,33.66
+2025,Texas Southern,32,30.77
+2025,Texas State,32,35.75
+2025,Texas Tech,33,34.26
+2025,The Citadel,30,28.8
+2025,Toledo,33,30.36
+2025,Towson,33,35.35
+2025,Troy,33,39.52
+2025,Tulane,34,27.26
+2025,Tulsa,33,27.32
+2025,UAB,37,37.91
+2025,UAlbany,33,32.86
+2025,UC Davis,32,28.88
+2025,UC Irvine,39,27.83
+2025,UC Riverside,34,33.2
+2025,UC San Diego,34,26.75
+2025,UC Santa Barbara,34,27.7
+2025,UCF,37,31.95
+2025,UCLA,32,32.83
+2025,UConn,33,35.58
+2025,UIC,31,30.45
+2025,UL Monroe,32,30.15
+2025,UMBC,32,22.0
+2025,UMass Lowell,32,27.48
+2025,UNC Asheville,32,31.31
+2025,UNC Greensboro,32,31.82
+2025,UNC Wilmington,34,36.73
+2025,UNLV,33,27.27
+2025,USC,35,27.86
+2025,UT Arlington,31,33.06
+2025,UT Martin,33,35.92
+2025,UT Rio Grande Valley,31,31.71
+2025,UTEP,33,25.63
+2025,UTSA,31,28.76
+2025,Utah,33,34.43
+2025,Utah State,33,34.9
+2025,Utah Tech,33,27.99
+2025,Utah Valley,34,31.51
+2025,VCU,34,37.09
+2025,VMI,34,28.3
+2025,Valparaiso,34,27.42
+2025,Vanderbilt,32,32.16
+2025,Vermont,33,26.8
+2025,Villanova,36,30.31
+2025,Virginia,32,22.36
+2025,Virginia Tech,32,31.01
+2025,Wagner,30,32.6
+2025,Wake Forest,32,26.79
+2025,Washington,31,27.56
+2025,Washington State,34,31.08
+2025,Weber State,34,25.53
+2025,West Georgia,31,26.25
+2025,West Virginia,32,25.88
+2025,Western Carolina,30,26.96
+2025,Western Illinois,31,30.22
+2025,Western Kentucky,32,23.87
+2025,Western Michigan,32,34.28
+2025,Wichita State,34,32.36
+2025,William & Mary,32,26.92
+2025,Winthrop,34,33.36
+2025,Wisconsin,35,27.96
+2025,Wofford,34,36.99
+2025,Wright State,33,29.02
+2025,Wyoming,32,30.72
+2025,Xavier,32,25.2
+2025,Yale,29,33.51
+2025,Youngstown State,34,30.93
+2026,Abilene Christian,33,32.6
+2026,Air Force,32,21.43
+2026,Akron,34,34.01
+2026,Alabama,32,31.84
+2026,Alabama A&M,33,27.99
+2026,Alabama State,32,32.71
+2026,Alcorn State,32,26.95
+2026,American University,32,28.3
+2026,App State,32,34.33
+2026,Arizona,34,38.07
+2026,Arizona State,33,29.85
+2026,Arkansas,34,32.22
+2026,Arkansas State,32,38.1
+2026,Arkansas-Pine Bluff,32,29.27
+2026,Army,32,31.07
+2026,Auburn,38,37.04
+2026,Austin Peay,31,30.48
+2026,BYU,34,34.56
+2026,Ball State,31,27.0
+2026,Baylor,34,37.15
+2026,Bellarmine,32,23.15
+2026,Belmont,32,29.2
+2026,Bethune-Cookman,32,30.41
+2026,Binghamton,31,21.81
+2026,Boise State,32,33.73
+2026,Boston College,31,28.3
+2026,Boston University,34,28.12
+2026,Bowling Green,32,29.26
+2026,Bradley,34,27.74
+2026,Brown,27,30.31
+2026,Bryant,31,28.48
+2026,Bucknell,33,26.96
+2026,Buffalo,32,27.82
+2026,Butler,32,34.55
+2026,Cal Poly,33,30.2
+2026,Cal State Bakersfield,32,30.73
+2026,Cal State Fullerton,34,25.39
+2026,Cal State Northridge,34,33.33
+2026,California,34,26.46
+2026,California Baptist,33,37.82
+2026,Campbell,34,35.39
+2026,Canisius,31,29.68
+2026,Central Arkansas,34,29.68
+2026,Central Connecticut,30,28.48
+2026,Central Michigan,31,29.76
+2026,Charleston,32,30.17
+2026,Charleston Southern,32,30.55
+2026,Charlotte,34,34.18
+2026,Chattanooga,32,24.08
+2026,Chicago State,32,29.43
+2026,Cincinnati,33,30.63
+2026,Clemson,34,28.09
+2026,Cleveland State,33,29.14
+2026,Coastal Carolina,32,27.72
+2026,Colgate,33,27.09
+2026,Colorado,33,29.02
+2026,Colorado State,34,30.03
+2026,Columbia,28,37.47
+2026,Coppin State,31,31.35
+2026,Cornell,28,31.22
+2026,Creighton,34,26.86
+2026,Dartmouth,27,25.79
+2026,Davidson,34,28.66
+2026,Dayton,37,26.94
+2026,DePaul,32,30.05
+2026,Delaware,31,21.02
+2026,Delaware State,31,28.0
+2026,Denver,32,30.83
+2026,Detroit Mercy,32,34.06
+2026,Drake,34,27.05
+2026,Drexel,33,31.74
+2026,Duke,34,38.1
+2026,Duquesne,33,31.07
+2026,East Carolina,31,33.8
+2026,East Tennessee State,34,29.35
+2026,East Texas A&M,32,26.64
+2026,Eastern Illinois,33,29.41
+2026,Eastern Kentucky,32,33.66
+2026,Eastern Michigan,31,28.37
+2026,Eastern Washington,33,31.46
+2026,Elon,32,33.33
+2026,Evansville,32,23.03
+2026,Fairfield,34,36.05
+2026,Fairleigh Dickinson,32,33.57
+2026,Florida,33,43.18
+2026,Florida A&M,31,30.88
+2026,Florida Atlantic,33,32.94
+2026,Florida Gulf Coast,34,32.61
+2026,Florida International,32,35.32
+2026,Florida State,33,30.77
+2026,Fordham,32,34.82
+2026,Fresno State,32,28.27
+2026,Furman,34,32.69
+2026,Gardner-Webb,33,23.84
+2026,George Mason,33,31.64
+2026,George Washington,35,35.88
+2026,Georgetown,34,32.48
+2026,Georgia,32,35.16
+2026,Georgia Southern,37,28.88
+2026,Georgia State,32,28.44
+2026,Georgia Tech,31,29.95
+2026,Gonzaga,33,34.8
+2026,Grambling,33,30.8
+2026,Grand Canyon,32,31.34
+2026,Green Bay,33,25.67
+2026,Hampton,32,33.59
+2026,Harvard,29,26.87
+2026,Hawai'i,32,32.27
+2026,High Point,34,33.14
+2026,Hofstra,34,35.46
+2026,Holy Cross,33,23.01
+2026,Houston,34,35.89
+2026,Houston Christian,32,30.5
+2026,Howard,33,37.18
+2026,IU Indianapolis,32,29.41
+2026,Idaho,35,30.01
+2026,Idaho State,33,34.21
+2026,Illinois,32,38.68
+2026,Illinois State,36,28.69
+2026,Incarnate Word,31,34.08
+2026,Indiana,32,26.86
+2026,Indiana State,32,27.36
+2026,Iona,32,27.78
+2026,Iowa,33,30.09
+2026,Iowa State,34,35.32
+2026,Jackson State,33,29.71
+2026,Jacksonville,32,33.59
+2026,Jacksonville State,32,31.5
+2026,James Madison,33,30.86
+2026,Kansas,33,29.48
+2026,Kansas City,31,27.53
+2026,Kansas State,32,29.21
+2026,Kennesaw State,34,36.55
+2026,Kent State,34,35.3
+2026,Kentucky,34,33.78
+2026,LSU,32,33.09
+2026,La Salle,32,33.76
+2026,Lafayette,32,26.08
+2026,Lamar,31,36.01
+2026,Le Moyne,32,25.45
+2026,Lehigh,34,23.56
+2026,Liberty,34,19.72
+2026,Lindenwood,33,33.9
+2026,Lipscomb,32,27.02
+2026,Little Rock,32,32.18
+2026,Long Beach State,32,26.97
+2026,Long Island University,34,34.28
+2026,Longwood,32,35.33
+2026,Louisiana,33,28.35
+2026,Louisiana Tech,34,37.26
+2026,Louisville,33,32.86
+2026,Loyola Chicago,33,30.47
+2026,Loyola Maryland,32,29.27
+2026,Loyola Marymount,32,27.12
+2026,Maine,32,19.69
+2026,Manhattan,32,29.55
+2026,Marist,31,29.42
+2026,Marquette,32,29.71
+2026,Marshall,32,32.44
+2026,Maryland,33,33.81
+2026,Maryland Eastern Shore,32,32.88
+2026,Massachusetts,33,34.13
+2026,McNeese,33,36.44
+2026,Memphis,32,35.27
+2026,Mercer,32,33.7
+2026,Mercyhurst,34,26.74
+2026,Merrimack,34,24.84
+2026,Miami,33,36.96
+2026,Miami (OH),32,26.39
+2026,Michigan,34,35.38
+2026,Michigan State,32,38.47
+2026,Middle Tennessee,32,31.42
+2026,Milwaukee,32,33.56
+2026,Minnesota,33,26.76
+2026,Mississippi State,32,29.83
+2026,Mississippi Valley State,33,26.6
+2026,Missouri,32,35.5
+2026,Missouri State,34,33.16
+2026,Monmouth,34,31.61
+2026,Montana,34,22.04
+2026,Montana State,32,28.17
+2026,Morehead State,33,36.36
+2026,Morgan State,30,31.29
+2026,Mount St. Mary's,32,32.55
+2026,Murray State,33,32.65
+2026,NC State,33,28.46
+2026,NJIT,33,27.08
+2026,Navy,34,33.12
+2026,Nebraska,32,26.26
+2026,Nevada,37,32.22
+2026,New Hampshire,30,26.98
+2026,New Haven,31,23.99
+2026,New Mexico,37,30.77
+2026,New Mexico State,32,33.25
+2026,New Orleans,33,35.62
+2026,Niagara,30,25.4
+2026,Nicholls,33,29.12
+2026,Norfolk State,32,33.82
+2026,North Alabama,30,31.52
+2026,North Carolina,32,31.39
+2026,North Carolina A&T,30,31.94
+2026,North Carolina Central,32,31.17
+2026,North Dakota,35,29.12
+2026,North Dakota State,34,33.28
+2026,North Florida,32,26.79
+2026,North Texas,33,33.44
+2026,Northeastern,31,27.28
+2026,Northern Arizona,32,24.19
+2026,Northern Colorado,32,28.58
+2026,Northern Illinois,30,32.36
+2026,Northern Iowa,35,22.1
+2026,Northern Kentucky,34,33.09
+2026,Northwestern,34,28.12
+2026,Northwestern State,32,27.2
+2026,Notre Dame,31,31.24
+2026,Oakland,32,31.55
+2026,Ohio,32,28.72
+2026,Ohio State,33,30.76
+2026,Oklahoma,37,32.81
+2026,Oklahoma State,35,30.78
+2026,Old Dominion,33,26.48
+2026,Ole Miss,35,28.31
+2026,Omaha,33,26.94
+2026,Oral Roberts,33,29.64
+2026,Oregon,32,32.34
+2026,Oregon State,33,26.77
+2026,Pacific,33,35.77
+2026,Penn State,32,25.93
+2026,Pennsylvania,29,31.21
+2026,Pepperdine,32,31.28
+2026,Pittsburgh,33,33.88
+2026,Portland,34,29.27
+2026,Portland State,31,31.92
+2026,Prairie View A&M,35,28.03
+2026,Presbyterian,33,33.86
+2026,Princeton,29,28.05
+2026,Providence,33,31.73
+2026,Purdue,35,36.34
+2026,Purdue Fort Wayne,32,23.64
+2026,Queens University,34,30.21
+2026,Quinnipiac,32,34.41
+2026,Radford,32,31.25
+2026,Rhode Island,32,31.04
+2026,Rice,31,35.98
+2026,Richmond,32,25.3
+2026,Rider,29,32.94
+2026,Robert Morris,33,38.58
+2026,Rutgers,34,29.69
+2026,SE Louisiana,31,29.09
+2026,SIU Edwardsville,32,31.53
+2026,SMU,33,35.4
+2026,Sacramento State,31,25.4
+2026,Sacred Heart,33,29.52
+2026,Saint Francis,31,28.67
+2026,Saint Joseph's,36,32.54
+2026,Saint Louis,33,32.04
+2026,Saint Mary's,32,37.83
+2026,Saint Peter's,29,37.24
+2026,Sam Houston,34,37.52
+2026,Samford,32,25.68
+2026,San Diego,33,29.14
+2026,San Diego State,33,30.7
+2026,San Francisco,33,31.69
+2026,San José State,33,29.98
+2026,Santa Clara,34,36.66
+2026,Seattle U,35,25.48
+2026,Seton Hall,33,35.64
+2026,Siena,34,31.92
+2026,South Alabama,33,25.38
+2026,South Carolina,32,27.16
+2026,South Carolina State,32,31.98
+2026,South Carolina Upstate,32,29.92
+2026,South Dakota,32,30.27
+2026,South Dakota State,32,31.36
+2026,South Florida,33,38.05
+2026,Southeast Missouri State,33,29.66
+2026,Southern,34,32.05
+2026,Southern Illinois,32,31.16
+2026,Southern Indiana,30,32.17
+2026,Southern Miss,35,32.59
+2026,Southern Utah,32,29.98
+2026,St. Bonaventure,34,34.75
+2026,St. John's,34,35.95
+2026,St. Thomas-Minnesota,34,22.82
+2026,Stanford,33,32.47
+2026,Stephen F. Austin,34,34.75
+2026,Stetson,33,28.2
+2026,Stonehill,33,28.24
+2026,Stony Brook,32,28.33
+2026,Syracuse,32,29.24
+2026,TCU,33,34.4
+2026,Tarleton State,32,32.04
+2026,Temple,32,29.86
+2026,Tennessee,33,45.1
+2026,Tennessee State,32,35.43
+2026,Tennessee Tech,31,32.1
+2026,Texas,32,36.29
+2026,Texas A&M,32,32.26
+2026,Texas A&M-Corpus Christi,33,33.39
+2026,Texas Southern,30,29.42
+2026,Texas State,32,34.57
+2026,Texas Tech,32,33.27
+2026,The Citadel,33,28.75
+2026,Toledo,34,30.57
+2026,Towson,34,36.57
+2026,Troy,33,35.32
+2026,Tulane,33,23.18
+2026,Tulsa,38,34.11
+2026,UAB,32,33.01
+2026,UAlbany,32,33.83
+2026,UC Davis,33,26.6
+2026,UC Irvine,35,32.53
+2026,UC Riverside,32,28.95
+2026,UC San Diego,34,27.31
+2026,UC Santa Barbara,32,32.22
+2026,UCF,32,34.4
+2026,UCLA,34,31.1
+2026,UConn,34,35.71
+2026,UIC,35,36.81
+2026,UL Monroe,32,25.32
+2026,UMBC,32,25.61
+2026,UMass Lowell,33,34.79
+2026,UNC Asheville,32,31.28
+2026,UNC Greensboro,34,28.64
+2026,UNC Wilmington,34,35.99
+2026,UNLV,35,30.88
+2026,USC,32,33.27
+2026,UT Arlington,32,36.13
+2026,UT Martin,33,38.55
+2026,UT Rio Grande Valley,33,29.57
+2026,UTEP,31,27.82
+2026,UTSA,30,30.96
+2026,Utah,32,29.34
+2026,Utah State,34,33.3
+2026,Utah Tech,34,28.6
+2026,Utah Valley,34,36.52
+2026,VCU,34,32.31
+2026,VMI,32,26.51
+2026,Valparaiso,33,32.73
+2026,Vanderbilt,34,31.19
+2026,Vermont,34,27.06
+2026,Villanova,32,32.43
+2026,Virginia,34,37.92
+2026,Virginia Tech,32,31.89
+2026,Wagner,31,33.82
+2026,Wake Forest,35,30.08
+2026,Washington,33,34.57
+2026,Washington State,32,30.13
+2026,Weber State,32,32.69
+2026,West Georgia,32,31.9
+2026,West Virginia,35,30.5
+2026,Western Carolina,31,36.68
+2026,Western Illinois,31,28.89
+2026,Western Kentucky,32,32.46
+2026,Western Michigan,31,31.2
+2026,Wichita State,36,38.51
+2026,William & Mary,32,26.87
+2026,Winthrop,34,35.51
+2026,Wisconsin,34,29.42
+2026,Wofford,32,30.96
+2026,Wright State,34,34.17
+2026,Wyoming,33,34.52
+2026,Xavier,33,26.53
+2026,Yale,31,33.97
+2026,Youngstown State,31,31.54

@@ -1,0 +1,6004 @@
+season,team,transfer_minutes_pct
+2010,Air Force,0.0
+2010,Akron,0.0
+2010,Alabama,0.0
+2010,Alabama A&M,0.0
+2010,Alabama State,9.67
+2010,Albany,21.91
+2010,Alcorn State,0.0
+2010,American University,11.25
+2010,Appalachian State,0.0
+2010,Arizona,0.0
+2010,Arizona State,13.55
+2010,Arkansas,6.56
+2010,Arkansas State,19.63
+2010,Arkansas-Pine Bluff,0.0
+2010,Army,0.0
+2010,Auburn,2.2
+2010,Austin Peay,0.0
+2010,BYU,0.0
+2010,Ball State,12.56
+2010,Baylor,17.43
+2010,Belmont,7.15
+2010,Bethune-Cookman,0.0
+2010,Binghamton,0.0
+2010,Boise State,13.58
+2010,Boston College,14.32
+2010,Boston University,0.0
+2010,Bowling Green,1.51
+2010,Bradley,0.72
+2010,Brown,0.0
+2010,Bryant,6.6
+2010,Bucknell,0.0
+2010,Buffalo,18.67
+2010,Butler,5.17
+2010,Cal Poly,0.0
+2010,Cal State Bakersfield,0.0
+2010,Cal State Fullerton,34.72
+2010,Cal State Northridge,37.37
+2010,California,13.98
+2010,Campbell,0.0
+2010,Canisius,0.0
+2010,Centenary Louisiana,0.0
+2010,Central Arkansas,0.0
+2010,Central Connecticut,0.0
+2010,Central Michigan,0.0
+2010,Charleston,11.4
+2010,Charleston Southern,4.2
+2010,Charlotte,13.8
+2010,Chattanooga,15.71
+2010,Chicago State,11.34
+2010,Cincinnati,7.2
+2010,Clemson,0.0
+2010,Cleveland State,0.0
+2010,Coastal Carolina,11.63
+2010,Colgate,0.0
+2010,Colorado,18.76
+2010,Colorado State,23.04
+2010,Columbia,13.38
+2010,Coppin State,0.0
+2010,Cornell,7.7
+2010,Creighton,2.03
+2010,Dartmouth,0.0
+2010,Davidson,0.0
+2010,Dayton,8.13
+2010,DePaul,8.4
+2010,Delaware,28.5
+2010,Delaware State,18.62
+2010,Denver,0.0
+2010,Detroit Mercy,34.36
+2010,Drake,30.07
+2010,Drexel,8.98
+2010,Duke,0.0
+2010,Duquesne,3.5
+2010,East Carolina,0.0
+2010,East Tennessee State,13.33
+2010,Eastern Illinois,0.0
+2010,Eastern Kentucky,0.0
+2010,Eastern Michigan,0.0
+2010,Eastern Washington,8.89
+2010,Elon,0.0
+2010,Evansville,3.11
+2010,Fairfield,9.65
+2010,Fairleigh Dickinson,45.54
+2010,Florida,12.47
+2010,Florida A&M,0.0
+2010,Florida Atlantic,2.81
+2010,Florida Gulf Coast,21.37
+2010,Florida International,3.03
+2010,Florida State,13.8
+2010,Fordham,6.69
+2010,Fresno State,14.69
+2010,Furman,16.3
+2010,Gardner-Webb,0.0
+2010,George Mason,0.0
+2010,George Washington,0.0
+2010,Georgetown,11.52
+2010,Georgia,16.06
+2010,Georgia Southern,34.62
+2010,Georgia State,52.02
+2010,Georgia Tech,0.0
+2010,Gonzaga,0.0
+2010,Grambling,0.0
+2010,Green Bay,6.79
+2010,Hampton,0.0
+2010,Hartford,0.0
+2010,Harvard,0.24
+2010,Hawai'i,33.9
+2010,High Point,4.28
+2010,Hofstra,0.0
+2010,Holy Cross,14.32
+2010,Houston,23.98
+2010,Houston Christian,16.24
+2010,Howard,3.53
+2010,IUPUI,0.0
+2010,Idaho,33.93
+2010,Idaho State,16.33
+2010,Illinois,1.49
+2010,Illinois State,0.89
+2010,Indiana,22.62
+2010,Indiana State,19.03
+2010,Iona,9.82
+2010,Iowa,7.5
+2010,Iowa State,12.66
+2010,Jackson State,13.77
+2010,Jacksonville,0.0
+2010,Jacksonville State,5.29
+2010,James Madison,15.18
+2010,Kansas,0.0
+2010,Kansas City,27.62
+2010,Kansas State,29.18
+2010,Kennesaw State,9.41
+2010,Kent State,9.78
+2010,Kentucky,0.0
+2010,LSU,0.0
+2010,La Salle,0.0
+2010,Lafayette,0.0
+2010,Lamar,0.86
+2010,Lehigh,0.0
+2010,Liberty,5.5
+2010,Lipscomb,7.51
+2010,Little Rock,21.45
+2010,Long Beach State,17.51
+2010,Long Island University,0.0
+2010,Longwood,0.0
+2010,Louisiana,9.14
+2010,Louisiana Tech,14.54
+2010,Louisville,10.8
+2010,Loyola Chicago,0.0
+2010,Loyola Maryland,23.98
+2010,Loyola Marymount,23.5
+2010,Maine,0.13
+2010,Manhattan,14.64
+2010,Marist,18.64
+2010,Marquette,14.28
+2010,Marshall,15.29
+2010,Maryland,0.0
+2010,Maryland-Eastern Shore,30.29
+2010,McNeese,0.0
+2010,Memphis,16.66
+2010,Mercer,40.63
+2010,Miami,18.56
+2010,Miami (OH),0.0
+2010,Michigan,15.53
+2010,Michigan State,0.0
+2010,Middle Tennessee,16.92
+2010,Milwaukee,0.0
+2010,Minnesota,0.0
+2010,Mississippi State,0.0
+2010,Mississippi Valley State,7.62
+2010,Missouri,13.36
+2010,Missouri State,34.03
+2010,Monmouth,11.44
+2010,Montana,16.9
+2010,Montana State,0.0
+2010,Morehead State,4.89
+2010,Morgan State,7.01
+2010,Mount St. Mary's,0.0
+2010,Murray State,26.07
+2010,NC State,0.0
+2010,NJIT,0.0
+2010,Navy,16.23
+2010,Nebraska,0.0
+2010,Nevada,14.14
+2010,New Hampshire,5.55
+2010,New Mexico,0.0
+2010,New Mexico State,0.0
+2010,New Orleans,6.99
+2010,Niagara,31.99
+2010,Nicholls,0.0
+2010,Norfolk State,24.64
+2010,North Carolina,0.42
+2010,North Carolina A&T,0.0
+2010,North Carolina Central,0.0
+2010,North Dakota,0.0
+2010,North Dakota State,5.52
+2010,North Florida,21.5
+2010,North Texas,31.76
+2010,Northeastern,16.39
+2010,Northern Arizona,12.67
+2010,Northern Colorado,0.0
+2010,Northern Illinois,25.66
+2010,Northern Iowa,0.8
+2010,Northwestern,0.0
+2010,Northwestern State,0.0
+2010,Notre Dame,17.47
+2010,Oakland,12.71
+2010,Ohio,14.97
+2010,Ohio State,1.23
+2010,Oklahoma,8.99
+2010,Oklahoma State,8.17
+2010,Old Dominion,0.0
+2010,Ole Miss,0.2
+2010,Oral Roberts,14.79
+2010,Oregon,9.97
+2010,Oregon State,5.94
+2010,Pacific,0.0
+2010,Penn State,4.92
+2010,Pennsylvania,0.0
+2010,Pepperdine,0.0
+2010,Pittsburgh,4.35
+2010,Portland,0.0
+2010,Portland State,54.32
+2010,Prairie View A&M,13.66
+2010,Presbyterian,0.0
+2010,Princeton,0.0
+2010,Providence,5.72
+2010,Purdue,0.0
+2010,Purdue Fort Wayne,12.95
+2010,Quinnipiac,19.29
+2010,Radford,13.22
+2010,Rhode Island,3.42
+2010,Rice,11.56
+2010,Richmond,0.0
+2010,Rider,10.28
+2010,Robert Morris,0.0
+2010,Rutgers,16.42
+2010,SE Louisiana,14.94
+2010,SIU Edwardsville,21.74
+2010,SMU,11.67
+2010,Sacramento State,12.0
+2010,Sacred Heart,16.52
+2010,Saint Joseph's,11.28
+2010,Saint Louis,0.0
+2010,Saint Mary's,14.26
+2010,Saint Peter's,0.0
+2010,Sam Houston,2.14
+2010,Samford,0.11
+2010,San Diego,0.0
+2010,San Diego State,30.58
+2010,San Francisco,27.13
+2010,San José State,45.54
+2010,Santa Clara,0.0
+2010,Savannah State,0.0
+2010,Seattle U,0.0
+2010,Seton Hall,41.92
+2010,Siena,2.78
+2010,South Alabama,26.55
+2010,South Carolina,17.02
+2010,South Carolina State,19.07
+2010,South Carolina Upstate,0.0
+2010,South Dakota,26.7
+2010,South Dakota State,0.0
+2010,South Florida,20.96
+2010,Southeast Missouri State,15.13
+2010,Southern,7.62
+2010,Southern Illinois,14.41
+2010,Southern Miss,24.39
+2010,Southern Utah,0.0
+2010,St. Bonaventure,16.77
+2010,St. Francis (PA),11.35
+2010,St. Francis Brooklyn,0.0
+2010,St. John's,0.0
+2010,Stanford,21.13
+2010,Stephen F. Austin,8.9
+2010,Stetson,0.0
+2010,Stony Brook,1.41
+2010,Syracuse,17.36
+2010,TCU,0.0
+2010,Temple,0.0
+2010,Tennessee,37.72
+2010,Tennessee State,8.33
+2010,Tennessee Tech,0.0
+2010,Texas,3.53
+2010,Texas A&M,0.0
+2010,Texas A&M-Corpus Christi,0.0
+2010,Texas Southern,15.07
+2010,Texas State,33.17
+2010,Texas Tech,0.0
+2010,The Citadel,7.83
+2010,Toledo,0.0
+2010,Towson,32.08
+2010,Troy,34.31
+2010,Tulane,24.91
+2010,Tulsa,0.0
+2010,UAB,55.52
+2010,UC Davis,30.12
+2010,UC Irvine,15.85
+2010,UC Riverside,40.86
+2010,UC Santa Barbara,20.39
+2010,UCF,13.67
+2010,UCLA,0.0
+2010,UConn,0.0
+2010,UIC,24.12
+2010,UL Monroe,18.63
+2010,UMBC,26.5
+2010,UMass,29.76
+2010,UNC Asheville,0.0
+2010,UNC Greensboro,9.29
+2010,UNC Wilmington,23.39
+2010,UNLV,40.27
+2010,USC,39.85
+2010,UT Arlington,16.38
+2010,UT Martin,0.0
+2010,UT Rio Grande Valley,11.05
+2010,UTEP,45.54
+2010,UTSA,7.97
+2010,Utah,10.22
+2010,Utah State,0.0
+2010,Utah Valley,6.58
+2010,VCU,11.3
+2010,VMI,0.0
+2010,Valparaiso,30.73
+2010,Vanderbilt,0.0
+2010,Vermont,14.53
+2010,Villanova,9.4
+2010,Virginia,6.51
+2010,Virginia Tech,0.0
+2010,Wagner,0.0
+2010,Wake Forest,0.0
+2010,Washington,0.0
+2010,Washington State,0.0
+2010,Weber State,0.0
+2010,West Virginia,0.0
+2010,Western Carolina,0.0
+2010,Western Illinois,4.36
+2010,Western Kentucky,3.01
+2010,Western Michigan,0.0
+2010,Wichita State,9.27
+2010,William & Mary,17.48
+2010,Winston Salem,13.62
+2010,Winthrop,12.12
+2010,Wisconsin,0.0
+2010,Wofford,10.19
+2010,Wright State,19.25
+2010,Wyoming,31.7
+2010,Xavier,27.31
+2010,Yale,0.0
+2010,Youngstown State,13.43
+2011,Air Force,0.0
+2011,Akron,8.07
+2011,Alabama,0.0
+2011,Alabama A&M,0.0
+2011,Alabama State,0.0
+2011,Albany,4.09
+2011,Alcorn State,0.0
+2011,American University,37.58
+2011,Appalachian State,20.11
+2011,Arizona,0.0
+2011,Arizona State,0.0
+2011,Arkansas,23.98
+2011,Arkansas State,20.35
+2011,Arkansas-Pine Bluff,0.0
+2011,Army,0.0
+2011,Auburn,7.23
+2011,Austin Peay,15.37
+2011,BYU,0.0
+2011,Ball State,0.0
+2011,Baylor,6.25
+2011,Belmont,8.61
+2011,Bethune-Cookman,0.0
+2011,Binghamton,0.0
+2011,Boise State,7.31
+2011,Boston College,14.96
+2011,Boston University,40.13
+2011,Bowling Green,0.0
+2011,Bradley,16.08
+2011,Brown,0.0
+2011,Bryant,19.46
+2011,Bucknell,0.0
+2011,Buffalo,16.79
+2011,Butler,0.0
+2011,Cal Poly,16.54
+2011,Cal State Bakersfield,0.0
+2011,Cal State Fullerton,37.56
+2011,Cal State Northridge,25.93
+2011,California,0.0
+2011,Campbell,4.0
+2011,Canisius,15.32
+2011,Centenary Louisiana,0.0
+2011,Central Arkansas,15.04
+2011,Central Connecticut,0.0
+2011,Central Michigan,0.0
+2011,Charleston,0.0
+2011,Charleston Southern,0.0
+2011,Charlotte,18.13
+2011,Chattanooga,44.37
+2011,Chicago State,12.56
+2011,Cincinnati,9.45
+2011,Clemson,0.0
+2011,Cleveland State,0.0
+2011,Coastal Carolina,38.98
+2011,Colgate,4.61
+2011,Colorado,13.92
+2011,Colorado State,26.55
+2011,Columbia,9.14
+2011,Coppin State,0.0
+2011,Cornell,33.51
+2011,Creighton,8.74
+2011,Dartmouth,0.0
+2011,Davidson,9.91
+2011,Dayton,8.7
+2011,DePaul,11.87
+2011,Delaware,22.88
+2011,Delaware State,17.66
+2011,Denver,6.85
+2011,Detroit Mercy,37.14
+2011,Drake,29.16
+2011,Drexel,0.0
+2011,Duke,12.81
+2011,Duquesne,0.0
+2011,East Carolina,0.0
+2011,East Tennessee State,13.59
+2011,Eastern Illinois,3.74
+2011,Eastern Kentucky,4.56
+2011,Eastern Michigan,21.24
+2011,Eastern Washington,0.0
+2011,Elon,0.0
+2011,Evansville,0.0
+2011,Fairfield,0.0
+2011,Fairleigh Dickinson,28.87
+2011,Florida,11.99
+2011,Florida A&M,0.0
+2011,Florida Atlantic,13.06
+2011,Florida Gulf Coast,14.34
+2011,Florida International,21.56
+2011,Florida State,15.0
+2011,Fordham,3.8
+2011,Fresno State,11.78
+2011,Furman,15.64
+2011,Gardner-Webb,0.0
+2011,George Mason,0.0
+2011,George Washington,0.0
+2011,Georgetown,11.54
+2011,Georgia,19.28
+2011,Georgia Southern,10.35
+2011,Georgia State,26.14
+2011,Georgia Tech,0.0
+2011,Gonzaga,0.0
+2011,Grambling,22.94
+2011,Green Bay,0.0
+2011,Hampton,0.0
+2011,Hartford,0.0
+2011,Harvard,0.0
+2011,Hawai'i,16.53
+2011,High Point,0.0
+2011,Hofstra,16.77
+2011,Holy Cross,14.73
+2011,Houston,2.61
+2011,Houston Christian,24.79
+2011,Howard,0.0
+2011,IUPUI,16.83
+2011,Idaho,13.55
+2011,Idaho State,17.42
+2011,Illinois,0.0
+2011,Illinois State,13.36
+2011,Indiana,11.14
+2011,Indiana State,18.85
+2011,Iona,0.0
+2011,Iowa,15.42
+2011,Iowa State,33.59
+2011,Jackson State,14.91
+2011,Jacksonville,11.62
+2011,Jacksonville State,3.88
+2011,James Madison,31.22
+2011,Kansas,0.0
+2011,Kansas City,43.63
+2011,Kansas State,12.81
+2011,Kennesaw State,6.71
+2011,Kent State,15.83
+2011,Kentucky,4.17
+2011,LSU,11.77
+2011,La Salle,12.91
+2011,Lafayette,0.0
+2011,Lamar,0.0
+2011,Lehigh,0.0
+2011,Liberty,29.26
+2011,Lipscomb,5.4
+2011,Little Rock,15.13
+2011,Long Beach State,0.0
+2011,Long Island University,12.28
+2011,Longwood,0.0
+2011,Louisiana,8.38
+2011,Louisiana Tech,5.47
+2011,Louisville,12.73
+2011,Loyola Chicago,0.0
+2011,Loyola Maryland,34.61
+2011,Loyola Marymount,23.18
+2011,Maine,0.19
+2011,Manhattan,11.95
+2011,Marist,0.0
+2011,Marquette,0.0
+2011,Marshall,17.42
+2011,Maryland,0.0
+2011,Maryland-Eastern Shore,20.17
+2011,McNeese,0.0
+2011,Memphis,11.29
+2011,Mercer,14.87
+2011,Miami,16.07
+2011,Miami (OH),8.35
+2011,Michigan,0.0
+2011,Michigan State,0.0
+2011,Middle Tennessee,39.4
+2011,Milwaukee,18.23
+2011,Minnesota,15.45
+2011,Mississippi State,0.0
+2011,Mississippi Valley State,24.76
+2011,Missouri,0.0
+2011,Missouri State,35.26
+2011,Monmouth,16.49
+2011,Montana,8.35
+2011,Montana State,0.0
+2011,Morehead State,24.83
+2011,Morgan State,29.5
+2011,Mount St. Mary's,0.0
+2011,Murray State,29.26
+2011,NC State,0.0
+2011,NJIT,0.0
+2011,Navy,14.02
+2011,Nebraska,0.68
+2011,Nevada,26.47
+2011,New Hampshire,0.0
+2011,New Mexico,12.3
+2011,New Mexico State,0.0
+2011,New Orleans,17.5
+2011,Niagara,11.22
+2011,Nicholls,0.0
+2011,Norfolk State,37.89
+2011,North Carolina,7.4
+2011,North Carolina A&T,0.0
+2011,North Carolina Central,29.95
+2011,North Dakota,0.0
+2011,North Dakota State,12.07
+2011,North Florida,25.41
+2011,North Texas,44.36
+2011,Northeastern,0.0
+2011,Northern Arizona,23.28
+2011,Northern Colorado,0.0
+2011,Northern Illinois,17.36
+2011,Northern Iowa,0.0
+2011,Northwestern,0.0
+2011,Northwestern State,0.0
+2011,Notre Dame,32.12
+2011,Oakland,26.7
+2011,Ohio,0.0
+2011,Ohio State,0.0
+2011,Oklahoma,14.88
+2011,Oklahoma State,9.84
+2011,Old Dominion,0.0
+2011,Ole Miss,20.66
+2011,Oral Roberts,11.08
+2011,Oregon,15.96
+2011,Oregon State,0.63
+2011,Pacific,0.0
+2011,Penn State,0.0
+2011,Pennsylvania,0.0
+2011,Pepperdine,0.0
+2011,Pittsburgh,0.0
+2011,Portland,0.0
+2011,Portland State,31.32
+2011,Prairie View A&M,24.57
+2011,Presbyterian,0.0
+2011,Princeton,0.0
+2011,Providence,0.0
+2011,Purdue,0.0
+2011,Purdue Fort Wayne,13.06
+2011,Quinnipiac,21.67
+2011,Radford,0.0
+2011,Rhode Island,5.61
+2011,Rice,9.37
+2011,Richmond,0.0
+2011,Rider,2.01
+2011,Robert Morris,6.7
+2011,Rutgers,19.86
+2011,SE Louisiana,4.38
+2011,SIU Edwardsville,12.72
+2011,SMU,11.61
+2011,Sacramento State,0.0
+2011,Sacred Heart,6.37
+2011,Saint Joseph's,2.48
+2011,Saint Louis,0.0
+2011,Saint Mary's,24.34
+2011,Saint Peter's,3.92
+2011,Sam Houston,0.0
+2011,Samford,0.0
+2011,San Diego,24.14
+2011,San Diego State,31.84
+2011,San Francisco,13.01
+2011,San José State,28.69
+2011,Santa Clara,0.0
+2011,Savannah State,0.0
+2011,Seattle U,0.0
+2011,Seton Hall,46.67
+2011,Siena,3.04
+2011,South Alabama,29.08
+2011,South Carolina,12.67
+2011,South Carolina State,20.56
+2011,South Carolina Upstate,0.0
+2011,South Dakota,0.0
+2011,South Dakota State,0.0
+2011,South Florida,26.13
+2011,Southeast Missouri State,17.73
+2011,Southern,0.0
+2011,Southern Illinois,0.0
+2011,Southern Miss,19.15
+2011,Southern Utah,0.0
+2011,St. Bonaventure,0.0
+2011,St. Francis (PA),0.0
+2011,St. Francis Brooklyn,0.0
+2011,St. John's,0.03
+2011,Stanford,4.72
+2011,Stephen F. Austin,0.0
+2011,Stetson,4.06
+2011,Stony Brook,0.0
+2011,Syracuse,0.0
+2011,TCU,24.95
+2011,Temple,0.37
+2011,Tennessee,26.93
+2011,Tennessee State,0.0
+2011,Tennessee Tech,20.61
+2011,Texas,6.01
+2011,Texas A&M,0.0
+2011,Texas A&M-Corpus Christi,10.12
+2011,Texas Southern,34.38
+2011,Texas State,26.51
+2011,Texas Tech,0.0
+2011,The Citadel,3.42
+2011,Toledo,11.06
+2011,Towson,29.17
+2011,Troy,42.73
+2011,Tulane,21.16
+2011,Tulsa,23.18
+2011,UAB,18.1
+2011,UC Davis,38.38
+2011,UC Irvine,27.51
+2011,UC Riverside,18.33
+2011,UC Santa Barbara,26.95
+2011,UCF,19.67
+2011,UCLA,0.0
+2011,UConn,0.0
+2011,UIC,23.09
+2011,UL Monroe,30.95
+2011,UMBC,38.1
+2011,UMass,30.7
+2011,UNC Asheville,0.0
+2011,UNC Greensboro,11.7
+2011,UNC Wilmington,2.04
+2011,UNLV,45.62
+2011,USC,27.23
+2011,UT Arlington,0.0
+2011,UT Martin,0.0
+2011,UT Rio Grande Valley,32.66
+2011,UTEP,34.06
+2011,UTSA,17.0
+2011,Utah,16.57
+2011,Utah State,18.02
+2011,Utah Valley,14.23
+2011,VCU,18.9
+2011,VMI,0.0
+2011,Valparaiso,27.33
+2011,Vanderbilt,0.0
+2011,Vermont,10.9
+2011,Villanova,0.0
+2011,Virginia,0.0
+2011,Virginia Tech,0.0
+2011,Wagner,0.0
+2011,Wake Forest,5.08
+2011,Washington,0.0
+2011,Washington State,0.0
+2011,Weber State,2.77
+2011,West Virginia,0.0
+2011,Western Carolina,0.0
+2011,Western Illinois,5.97
+2011,Western Kentucky,17.07
+2011,Western Michigan,0.0
+2011,Wichita State,9.65
+2011,William & Mary,6.97
+2011,Winthrop,11.61
+2011,Wisconsin,0.0
+2011,Wofford,16.15
+2011,Wright State,8.8
+2011,Wyoming,25.42
+2011,Xavier,14.49
+2011,Yale,0.0
+2011,Youngstown State,12.54
+2012,Air Force,0.0
+2012,Akron,33.44
+2012,Alabama,0.0
+2012,Alabama A&M,0.0
+2012,Alabama State,0.0
+2012,Albany,14.65
+2012,Alcorn State,0.0
+2012,American University,30.78
+2012,Appalachian State,34.43
+2012,Arizona,0.0
+2012,Arizona State,11.44
+2012,Arkansas,0.0
+2012,Arkansas State,16.96
+2012,Arkansas-Pine Bluff,0.0
+2012,Army,0.0
+2012,Auburn,16.69
+2012,Austin Peay,27.47
+2012,BYU,0.0
+2012,Ball State,10.74
+2012,Baylor,3.76
+2012,Belmont,8.51
+2012,Bethune-Cookman,25.24
+2012,Binghamton,0.0
+2012,Boise State,13.56
+2012,Boston College,15.6
+2012,Boston University,41.08
+2012,Bowling Green,0.0
+2012,Bradley,0.0
+2012,Brown,12.8
+2012,Bryant,18.92
+2012,Bucknell,5.87
+2012,Buffalo,15.49
+2012,Butler,0.0
+2012,Cal Poly,18.05
+2012,Cal State Bakersfield,34.81
+2012,Cal State Fullerton,67.05
+2012,Cal State Northridge,18.72
+2012,California,16.18
+2012,Campbell,15.91
+2012,Canisius,12.88
+2012,Central Arkansas,22.89
+2012,Central Connecticut,0.0
+2012,Central Michigan,0.0
+2012,Charleston,0.0
+2012,Charleston Southern,13.76
+2012,Charlotte,24.81
+2012,Chattanooga,52.45
+2012,Chicago State,46.68
+2012,Cincinnati,0.0
+2012,Clemson,0.0
+2012,Cleveland State,0.0
+2012,Coastal Carolina,30.81
+2012,Colgate,7.55
+2012,Colorado,19.15
+2012,Colorado State,16.11
+2012,Columbia,0.0
+2012,Coppin State,0.0
+2012,Cornell,18.05
+2012,Creighton,26.42
+2012,Dartmouth,0.0
+2012,Davidson,7.37
+2012,Dayton,27.44
+2012,DePaul,6.66
+2012,Delaware,4.03
+2012,Delaware State,15.91
+2012,Denver,0.0
+2012,Detroit Mercy,36.28
+2012,Drake,19.45
+2012,Drexel,0.0
+2012,Duke,15.05
+2012,Duquesne,0.37
+2012,East Carolina,39.82
+2012,East Tennessee State,0.0
+2012,Eastern Illinois,3.56
+2012,Eastern Kentucky,14.06
+2012,Eastern Michigan,29.66
+2012,Eastern Washington,0.0
+2012,Elon,4.97
+2012,Evansville,0.0
+2012,Fairfield,28.37
+2012,Fairleigh Dickinson,34.74
+2012,Florida,5.99
+2012,Florida A&M,0.0
+2012,Florida Atlantic,11.58
+2012,Florida Gulf Coast,7.23
+2012,Florida International,23.64
+2012,Florida State,7.67
+2012,Fordham,0.0
+2012,Fresno State,24.13
+2012,Furman,11.09
+2012,Gardner-Webb,21.02
+2012,George Mason,0.0
+2012,George Washington,0.0
+2012,Georgetown,0.0
+2012,Georgia,17.31
+2012,Georgia Southern,0.0
+2012,Georgia State,4.97
+2012,Georgia Tech,17.98
+2012,Gonzaga,0.0
+2012,Grambling,14.91
+2012,Green Bay,21.0
+2012,Hampton,12.0
+2012,Hartford,0.0
+2012,Harvard,0.0
+2012,Hawai'i,29.75
+2012,High Point,0.0
+2012,Hofstra,26.43
+2012,Holy Cross,5.53
+2012,Houston,0.0
+2012,Houston Christian,36.76
+2012,Howard,12.63
+2012,IUPUI,17.56
+2012,Idaho,15.67
+2012,Idaho State,3.34
+2012,Illinois,10.46
+2012,Illinois State,8.76
+2012,Indiana,0.0
+2012,Indiana State,13.5
+2012,Iona,16.86
+2012,Iowa,10.81
+2012,Iowa State,52.58
+2012,Jackson State,0.0
+2012,Jacksonville,11.79
+2012,Jacksonville State,0.08
+2012,James Madison,33.07
+2012,Kansas,9.96
+2012,Kansas City,38.89
+2012,Kansas State,0.37
+2012,Kennesaw State,0.0
+2012,Kent State,31.11
+2012,Kentucky,3.46
+2012,LSU,19.03
+2012,La Salle,33.71
+2012,Lafayette,0.0
+2012,Lamar,3.44
+2012,Lehigh,3.03
+2012,Liberty,14.19
+2012,Lipscomb,12.39
+2012,Little Rock,0.0
+2012,Long Beach State,0.0
+2012,Long Island University,23.58
+2012,Longwood,15.76
+2012,Louisiana,17.17
+2012,Louisiana Tech,22.1
+2012,Louisville,13.65
+2012,Loyola Chicago,0.0
+2012,Loyola Maryland,34.42
+2012,Loyola Marymount,10.93
+2012,Maine,1.58
+2012,Manhattan,0.0
+2012,Marist,0.0
+2012,Marquette,11.55
+2012,Marshall,3.02
+2012,Maryland,0.0
+2012,Maryland-Eastern Shore,27.7
+2012,McNeese,11.17
+2012,Memphis,11.0
+2012,Mercer,21.32
+2012,Miami,37.99
+2012,Miami (OH),2.68
+2012,Michigan,0.0
+2012,Michigan State,13.2
+2012,Middle Tennessee,25.21
+2012,Milwaukee,30.89
+2012,Minnesota,14.23
+2012,Mississippi State,15.9
+2012,Mississippi Valley State,17.33
+2012,Missouri,0.0
+2012,Missouri State,24.92
+2012,Monmouth,24.9
+2012,Montana,3.42
+2012,Montana State,0.0
+2012,Morehead State,27.76
+2012,Morgan State,24.65
+2012,Mount St. Mary's,0.0
+2012,Murray State,9.9
+2012,NC State,9.89
+2012,NJIT,0.0
+2012,Navy,0.0
+2012,Nebraska,25.95
+2012,Nevada,29.31
+2012,New Hampshire,15.2
+2012,New Mexico,23.6
+2012,New Mexico State,0.0
+2012,Niagara,0.0
+2012,Nicholls,0.0
+2012,Norfolk State,49.84
+2012,North Carolina,0.0
+2012,North Carolina A&T,0.0
+2012,North Carolina Central,53.03
+2012,North Dakota,0.0
+2012,North Dakota State,12.93
+2012,North Florida,33.95
+2012,North Texas,20.32
+2012,Northeastern,8.16
+2012,Northern Arizona,0.0
+2012,Northern Colorado,0.0
+2012,Northern Illinois,0.0
+2012,Northern Iowa,0.0
+2012,Northwestern,0.0
+2012,Northwestern State,0.0
+2012,Notre Dame,16.51
+2012,Oakland,29.03
+2012,Ohio,24.36
+2012,Ohio State,5.22
+2012,Oklahoma,24.08
+2012,Oklahoma State,0.0
+2012,Old Dominion,10.4
+2012,Ole Miss,16.83
+2012,Omaha,0.0
+2012,Oral Roberts,15.29
+2012,Oregon,40.76
+2012,Oregon State,0.0
+2012,Pacific,6.35
+2012,Penn State,0.0
+2012,Pennsylvania,0.0
+2012,Pepperdine,0.0
+2012,Pittsburgh,0.0
+2012,Portland,0.0
+2012,Portland State,40.47
+2012,Prairie View A&M,0.0
+2012,Presbyterian,0.0
+2012,Princeton,0.0
+2012,Providence,0.0
+2012,Purdue,0.0
+2012,Purdue Fort Wayne,19.9
+2012,Quinnipiac,10.28
+2012,Radford,0.0
+2012,Rhode Island,13.86
+2012,Rice,0.0
+2012,Richmond,0.0
+2012,Rider,13.07
+2012,Robert Morris,19.16
+2012,Rutgers,0.0
+2012,SE Louisiana,24.63
+2012,SIU Edwardsville,16.53
+2012,SMU,22.71
+2012,Sacramento State,27.46
+2012,Sacred Heart,3.86
+2012,Saint Joseph's,13.7
+2012,Saint Louis,1.4
+2012,Saint Mary's,23.24
+2012,Saint Peter's,24.26
+2012,Sam Houston,25.68
+2012,Samford,0.0
+2012,San Diego,13.04
+2012,San Diego State,38.7
+2012,San Francisco,14.16
+2012,San José State,29.2
+2012,Santa Clara,0.0
+2012,Savannah State,0.0
+2012,Seattle U,27.21
+2012,Seton Hall,15.07
+2012,Siena,12.76
+2012,South Alabama,11.17
+2012,South Carolina,15.37
+2012,South Carolina State,0.0
+2012,South Carolina Upstate,10.78
+2012,South Dakota,8.42
+2012,South Dakota State,0.0
+2012,South Florida,26.54
+2012,Southeast Missouri State,38.44
+2012,Southern,0.0
+2012,Southern Illinois,0.0
+2012,Southern Miss,30.08
+2012,Southern Utah,0.0
+2012,St. Bonaventure,8.16
+2012,St. Francis (PA),0.0
+2012,St. Francis Brooklyn,15.29
+2012,St. John's,0.22
+2012,Stanford,5.91
+2012,Stephen F. Austin,0.0
+2012,Stetson,36.39
+2012,Stony Brook,0.0
+2012,Syracuse,0.0
+2012,TCU,24.97
+2012,Temple,0.0
+2012,Tennessee,15.83
+2012,Tennessee State,20.72
+2012,Tennessee Tech,17.84
+2012,Texas,0.0
+2012,Texas A&M,20.22
+2012,Texas A&M-Corpus Christi,0.0
+2012,Texas Southern,13.44
+2012,Texas State,33.96
+2012,Texas Tech,0.0
+2012,The Citadel,0.0
+2012,Toledo,54.01
+2012,Towson,0.0
+2012,Troy,27.13
+2012,Tulane,24.08
+2012,Tulsa,25.8
+2012,UAB,14.73
+2012,UC Davis,21.09
+2012,UC Irvine,15.91
+2012,UC Riverside,28.16
+2012,UC Santa Barbara,30.44
+2012,UCF,27.2
+2012,UCLA,25.67
+2012,UConn,0.0
+2012,UIC,31.2
+2012,UL Monroe,26.97
+2012,UMBC,0.54
+2012,UMass,31.27
+2012,UNC Asheville,0.0
+2012,UNC Greensboro,0.0
+2012,UNC Wilmington,0.0
+2012,UNLV,36.1
+2012,USC,17.66
+2012,UT Arlington,13.53
+2012,UT Martin,0.0
+2012,UT Rio Grande Valley,15.47
+2012,UTEP,16.23
+2012,UTSA,19.71
+2012,Utah,0.03
+2012,Utah State,29.97
+2012,Utah Valley,15.47
+2012,VCU,0.0
+2012,VMI,0.0
+2012,Valparaiso,21.64
+2012,Vanderbilt,0.0
+2012,Vermont,12.86
+2012,Villanova,0.0
+2012,Virginia,0.0
+2012,Virginia Tech,0.0
+2012,Wagner,13.9
+2012,Wake Forest,12.74
+2012,Washington,0.0
+2012,Washington State,6.92
+2012,Weber State,2.85
+2012,West Virginia,0.0
+2012,Western Carolina,2.03
+2012,Western Illinois,0.0
+2012,Western Kentucky,7.47
+2012,Western Michigan,0.0
+2012,Wichita State,0.0
+2012,William & Mary,0.93
+2012,Winthrop,11.25
+2012,Wisconsin,0.0
+2012,Wofford,0.0
+2012,Wright State,24.97
+2012,Wyoming,27.79
+2012,Xavier,21.9
+2012,Yale,0.0
+2012,Youngstown State,15.57
+2013,Air Force,0.0
+2013,Akron,23.69
+2013,Alabama,0.0
+2013,Alabama A&M,13.29
+2013,Alabama State,25.02
+2013,Albany,22.88
+2013,Alcorn State,0.0
+2013,American University,5.46
+2013,Appalachian State,39.31
+2013,Arizona,14.93
+2013,Arizona State,27.11
+2013,Arkansas,4.22
+2013,Arkansas State,9.74
+2013,Arkansas-Pine Bluff,0.0
+2013,Army,0.0
+2013,Auburn,9.71
+2013,Austin Peay,3.53
+2013,BYU,0.0
+2013,Ball State,3.76
+2013,Baylor,9.58
+2013,Belmont,0.0
+2013,Bethune-Cookman,17.86
+2013,Binghamton,16.2
+2013,Boise State,0.0
+2013,Boston College,4.11
+2013,Boston University,0.0
+2013,Bowling Green,0.0
+2013,Bradley,0.0
+2013,Brown,4.66
+2013,Bryant,46.31
+2013,Bucknell,4.23
+2013,Buffalo,13.56
+2013,Butler,15.09
+2013,Cal Poly,36.08
+2013,Cal State Bakersfield,55.68
+2013,Cal State Fullerton,67.33
+2013,Cal State Northridge,0.0
+2013,California,19.66
+2013,Campbell,25.93
+2013,Canisius,34.67
+2013,Central Arkansas,18.18
+2013,Central Connecticut,0.0
+2013,Central Michigan,17.09
+2013,Charleston,14.53
+2013,Charleston Southern,12.93
+2013,Charlotte,11.58
+2013,Chattanooga,11.73
+2013,Chicago State,18.97
+2013,Cincinnati,0.0
+2013,Clemson,10.77
+2013,Cleveland State,0.0
+2013,Coastal Carolina,16.22
+2013,Colgate,24.88
+2013,Colorado,11.8
+2013,Colorado State,41.39
+2013,Columbia,0.0
+2013,Coppin State,5.29
+2013,Cornell,0.0
+2013,Creighton,26.65
+2013,Dartmouth,0.0
+2013,Davidson,5.03
+2013,Dayton,37.34
+2013,DePaul,12.39
+2013,Delaware,9.19
+2013,Delaware State,0.0
+2013,Denver,0.0
+2013,Detroit Mercy,12.18
+2013,Drake,25.93
+2013,Drexel,0.0
+2013,Duke,15.34
+2013,Duquesne,3.68
+2013,East Carolina,59.27
+2013,East Tennessee State,0.0
+2013,Eastern Illinois,0.0
+2013,Eastern Kentucky,35.56
+2013,Eastern Michigan,51.15
+2013,Eastern Washington,18.14
+2013,Elon,2.16
+2013,Evansville,0.0
+2013,Fairfield,11.8
+2013,Fairleigh Dickinson,32.59
+2013,Florida,14.41
+2013,Florida A&M,0.0
+2013,Florida Atlantic,7.86
+2013,Florida Gulf Coast,10.34
+2013,Florida International,11.83
+2013,Florida State,0.0
+2013,Fordham,0.0
+2013,Fresno State,24.21
+2013,Furman,11.24
+2013,Gardner-Webb,16.19
+2013,George Mason,5.33
+2013,George Washington,15.59
+2013,Georgetown,0.0
+2013,Georgia,0.0
+2013,Georgia Southern,24.79
+2013,Georgia State,20.73
+2013,Georgia Tech,12.56
+2013,Gonzaga,3.3
+2013,Grambling,4.28
+2013,Green Bay,13.74
+2013,Hampton,28.64
+2013,Hartford,8.92
+2013,Harvard,0.0
+2013,Hawai'i,54.46
+2013,High Point,12.63
+2013,Hofstra,35.05
+2013,Holy Cross,0.0
+2013,Houston,2.64
+2013,Houston Christian,13.55
+2013,Howard,12.24
+2013,IUPUI,9.58
+2013,Idaho,0.0
+2013,Idaho State,1.79
+2013,Illinois,10.29
+2013,Illinois State,14.39
+2013,Indiana,0.0
+2013,Indiana State,13.45
+2013,Iona,51.97
+2013,Iowa,0.0
+2013,Iowa State,51.19
+2013,Jackson State,5.65
+2013,Jacksonville,8.71
+2013,Jacksonville State,3.11
+2013,James Madison,11.16
+2013,Kansas,11.59
+2013,Kansas City,22.39
+2013,Kansas State,3.85
+2013,Kennesaw State,0.0
+2013,Kent State,32.04
+2013,Kentucky,28.48
+2013,LSU,12.7
+2013,La Salle,28.36
+2013,Lafayette,0.0
+2013,Lamar,6.11
+2013,Lehigh,7.92
+2013,Liberty,0.0
+2013,Lipscomb,0.0
+2013,Little Rock,0.0
+2013,Long Beach State,32.42
+2013,Long Island University,32.35
+2013,Longwood,16.98
+2013,Louisiana,14.56
+2013,Louisiana Tech,5.19
+2013,Louisville,10.93
+2013,Loyola Chicago,11.74
+2013,Loyola Maryland,21.83
+2013,Loyola Marymount,0.0
+2013,Maine,0.0
+2013,Manhattan,1.33
+2013,Marist,0.0
+2013,Marquette,28.1
+2013,Marshall,1.13
+2013,Maryland,21.34
+2013,Maryland-Eastern Shore,28.55
+2013,McNeese,2.68
+2013,Memphis,3.46
+2013,Mercer,14.91
+2013,Miami,29.72
+2013,Miami (OH),15.31
+2013,Michigan,0.0
+2013,Michigan State,0.0
+2013,Middle Tennessee,7.17
+2013,Milwaukee,10.86
+2013,Minnesota,18.8
+2013,Mississippi State,0.0
+2013,Mississippi Valley State,7.94
+2013,Missouri,58.02
+2013,Missouri State,0.0
+2013,Monmouth,28.04
+2013,Montana,0.0
+2013,Montana State,2.51
+2013,Morehead State,4.76
+2013,Morgan State,0.0
+2013,Mount St. Mary's,27.98
+2013,Murray State,18.78
+2013,NC State,0.0
+2013,NJIT,0.0
+2013,Navy,0.0
+2013,Nebraska,17.77
+2013,Nevada,16.43
+2013,New Hampshire,29.48
+2013,New Mexico,5.17
+2013,New Mexico State,0.0
+2013,New Orleans,18.85
+2013,Niagara,6.95
+2013,Nicholls,5.9
+2013,Norfolk State,31.34
+2013,North Carolina,1.16
+2013,North Carolina A&T,0.0
+2013,North Carolina Central,26.96
+2013,North Dakota,0.0
+2013,North Dakota State,0.0
+2013,North Florida,28.08
+2013,North Texas,24.16
+2013,Northeastern,0.0
+2013,Northern Arizona,0.0
+2013,Northern Colorado,0.0
+2013,Northern Illinois,0.0
+2013,Northern Iowa,0.0
+2013,Northern Kentucky,30.87
+2013,Northwestern,13.52
+2013,Northwestern State,0.0
+2013,Notre Dame,14.16
+2013,Oakland,15.66
+2013,Ohio,24.57
+2013,Ohio State,8.82
+2013,Oklahoma,26.52
+2013,Oklahoma State,0.0
+2013,Old Dominion,29.74
+2013,Ole Miss,27.37
+2013,Omaha,1.68
+2013,Oral Roberts,15.32
+2013,Oregon,23.86
+2013,Oregon State,0.0
+2013,Pacific,2.67
+2013,Penn State,18.13
+2013,Pennsylvania,0.0
+2013,Pepperdine,0.0
+2013,Pittsburgh,7.31
+2013,Portland,0.0
+2013,Portland State,42.65
+2013,Prairie View A&M,18.02
+2013,Presbyterian,15.43
+2013,Princeton,0.0
+2013,Providence,2.4
+2013,Purdue,0.0
+2013,Purdue Fort Wayne,14.25
+2013,Quinnipiac,4.95
+2013,Radford,0.0
+2013,Rhode Island,20.42
+2013,Rice,0.0
+2013,Richmond,0.0
+2013,Rider,10.72
+2013,Robert Morris,11.91
+2013,Rutgers,11.08
+2013,SE Louisiana,15.52
+2013,SIU Edwardsville,33.54
+2013,SMU,40.47
+2013,Sacramento State,27.38
+2013,Sacred Heart,3.52
+2013,Saint Joseph's,11.77
+2013,Saint Louis,7.7
+2013,Saint Mary's,17.09
+2013,Saint Peter's,42.2
+2013,Sam Houston,8.52
+2013,Samford,0.0
+2013,San Diego,5.93
+2013,San Diego State,41.15
+2013,San Francisco,12.71
+2013,San José State,32.34
+2013,Santa Clara,0.0
+2013,Savannah State,0.0
+2013,Seattle U,19.24
+2013,Seton Hall,36.06
+2013,Siena,0.0
+2013,South Alabama,31.95
+2013,South Carolina,3.39
+2013,South Carolina State,0.0
+2013,South Carolina Upstate,12.13
+2013,South Dakota,16.25
+2013,South Dakota State,0.0
+2013,South Florida,34.02
+2013,Southeast Missouri State,16.48
+2013,Southern,33.0
+2013,Southern Illinois,15.02
+2013,Southern Miss,9.9
+2013,Southern Utah,0.0
+2013,St. Bonaventure,11.3
+2013,St. Francis (PA),0.0
+2013,St. Francis Brooklyn,14.24
+2013,St. John's,6.02
+2013,Stanford,0.0
+2013,Stephen F. Austin,0.0
+2013,Stetson,39.93
+2013,Stony Brook,0.0
+2013,Syracuse,0.0
+2013,TCU,10.64
+2013,Temple,15.19
+2013,Tennessee,0.04
+2013,Tennessee State,37.72
+2013,Tennessee Tech,22.8
+2013,Texas,0.0
+2013,Texas A&M,16.87
+2013,Texas A&M-Corpus Christi,6.33
+2013,Texas Southern,24.15
+2013,Texas State,38.62
+2013,Texas Tech,0.0
+2013,The Citadel,0.0
+2013,Toledo,45.04
+2013,Towson,42.96
+2013,Troy,5.55
+2013,Tulane,27.35
+2013,Tulsa,36.91
+2013,UAB,41.11
+2013,UC Davis,15.28
+2013,UC Irvine,17.07
+2013,UC Riverside,35.74
+2013,UC Santa Barbara,9.22
+2013,UCF,27.78
+2013,UCLA,41.68
+2013,UConn,6.57
+2013,UIC,51.4
+2013,UL Monroe,29.38
+2013,UMBC,7.76
+2013,UMass,17.58
+2013,UNC Asheville,0.0
+2013,UNC Greensboro,10.68
+2013,UNC Wilmington,3.68
+2013,UNLV,35.11
+2013,USC,65.92
+2013,UT Arlington,22.1
+2013,UT Martin,0.0
+2013,UT Rio Grande Valley,16.11
+2013,UTEP,28.63
+2013,UTSA,0.0
+2013,Utah,34.79
+2013,Utah State,17.23
+2013,Utah Valley,23.37
+2013,VCU,0.0
+2013,VMI,0.0
+2013,Valparaiso,44.12
+2013,Vanderbilt,0.0
+2013,Vermont,19.86
+2013,Villanova,8.93
+2013,Virginia,0.0
+2013,Virginia Tech,0.0
+2013,Wagner,16.56
+2013,Wake Forest,0.0
+2013,Washington,0.0
+2013,Washington State,28.51
+2013,Weber State,11.76
+2013,West Virginia,26.21
+2013,Western Carolina,12.63
+2013,Western Illinois,0.0
+2013,Western Kentucky,6.06
+2013,Western Michigan,0.0
+2013,Wichita State,14.03
+2013,William & Mary,0.0
+2013,Winthrop,0.0
+2013,Wisconsin,1.16
+2013,Wofford,0.0
+2013,Wright State,11.39
+2013,Wyoming,14.19
+2013,Xavier,26.91
+2013,Yale,0.0
+2013,Youngstown State,13.68
+2014,Abilene Christian,8.98
+2014,Air Force,0.0
+2014,Akron,23.21
+2014,Alabama,0.0
+2014,Alabama A&M,0.0
+2014,Alabama State,0.0
+2014,Albany,2.42
+2014,Alcorn State,3.76
+2014,American University,21.03
+2014,Appalachian State,24.58
+2014,Arizona,15.69
+2014,Arizona State,23.54
+2014,Arkansas,18.22
+2014,Arkansas State,55.8
+2014,Arkansas-Pine Bluff,0.0
+2014,Army,0.0
+2014,Auburn,18.25
+2014,Austin Peay,9.75
+2014,BYU,0.0
+2014,Ball State,4.73
+2014,Baylor,24.49
+2014,Belmont,11.58
+2014,Bethune-Cookman,18.08
+2014,Binghamton,17.22
+2014,Boise State,0.0
+2014,Boston College,6.28
+2014,Boston University,0.0
+2014,Bowling Green,2.28
+2014,Bradley,15.22
+2014,Brown,0.0
+2014,Bryant,32.84
+2014,Bucknell,12.25
+2014,Buffalo,29.49
+2014,Butler,0.0
+2014,Cal Poly,15.57
+2014,Cal State Bakersfield,68.11
+2014,Cal State Fullerton,58.57
+2014,Cal State Northridge,10.24
+2014,California,24.83
+2014,Campbell,33.51
+2014,Canisius,36.22
+2014,Central Arkansas,14.58
+2014,Central Connecticut,0.0
+2014,Central Michigan,2.3
+2014,Charleston,18.03
+2014,Charleston Southern,0.0
+2014,Charlotte,10.77
+2014,Chattanooga,0.0
+2014,Chicago State,20.87
+2014,Cincinnati,0.0
+2014,Clemson,10.69
+2014,Cleveland State,28.37
+2014,Coastal Carolina,5.38
+2014,Colgate,42.7
+2014,Colorado,0.2
+2014,Colorado State,33.64
+2014,Columbia,0.0
+2014,Coppin State,0.0
+2014,Cornell,0.23
+2014,Creighton,10.7
+2014,Dartmouth,0.0
+2014,Davidson,15.3
+2014,Dayton,23.65
+2014,DePaul,13.19
+2014,Delaware,32.01
+2014,Delaware State,0.0
+2014,Denver,0.4
+2014,Detroit Mercy,35.05
+2014,Drake,10.44
+2014,Drexel,3.37
+2014,Duke,16.34
+2014,Duquesne,42.12
+2014,East Carolina,17.64
+2014,East Tennessee State,0.33
+2014,Eastern Illinois,29.4
+2014,Eastern Kentucky,25.92
+2014,Eastern Michigan,52.12
+2014,Eastern Washington,10.71
+2014,Elon,0.0
+2014,Evansville,0.0
+2014,Fairfield,10.97
+2014,Fairleigh Dickinson,25.26
+2014,Florida,12.78
+2014,Florida A&M,3.52
+2014,Florida Atlantic,21.11
+2014,Florida Gulf Coast,29.36
+2014,Florida International,49.42
+2014,Florida State,0.0
+2014,Fordham,0.0
+2014,Fresno State,24.98
+2014,Furman,0.0
+2014,Gardner-Webb,27.22
+2014,George Mason,2.15
+2014,George Washington,30.05
+2014,Georgetown,3.89
+2014,Georgia,0.0
+2014,Georgia Southern,13.09
+2014,Georgia State,44.03
+2014,Georgia Tech,17.26
+2014,Gonzaga,16.82
+2014,Grambling,26.16
+2014,Grand Canyon,36.48
+2014,Green Bay,12.85
+2014,Hampton,37.55
+2014,Hartford,1.66
+2014,Harvard,0.0
+2014,Hawai'i,50.42
+2014,High Point,1.88
+2014,Hofstra,33.89
+2014,Holy Cross,0.0
+2014,Houston,16.86
+2014,Houston Christian,7.87
+2014,Howard,0.0
+2014,IUPUI,5.26
+2014,Idaho,12.5
+2014,Idaho State,0.0
+2014,Illinois,29.34
+2014,Illinois State,0.0
+2014,Incarnate Word,22.17
+2014,Indiana,10.85
+2014,Indiana State,14.15
+2014,Iona,33.74
+2014,Iowa,0.0
+2014,Iowa State,16.73
+2014,Jackson State,17.47
+2014,Jacksonville,41.2
+2014,Jacksonville State,9.79
+2014,James Madison,0.0
+2014,Kansas,6.45
+2014,Kansas City,0.0
+2014,Kansas State,6.49
+2014,Kennesaw State,13.9
+2014,Kent State,24.16
+2014,Kentucky,0.0
+2014,LSU,0.0
+2014,La Salle,22.59
+2014,Lafayette,0.0
+2014,Lamar,15.11
+2014,Lehigh,0.0
+2014,Liberty,0.0
+2014,Lipscomb,0.0
+2014,Little Rock,1.5
+2014,Long Beach State,36.99
+2014,Long Island University,0.0
+2014,Longwood,15.83
+2014,Louisiana,33.21
+2014,Louisiana Tech,0.0
+2014,Louisville,11.34
+2014,Loyola Chicago,2.62
+2014,Loyola Maryland,20.76
+2014,Loyola Marymount,6.4
+2014,Maine,0.0
+2014,Manhattan,8.64
+2014,Marist,0.0
+2014,Marquette,28.54
+2014,Marshall,13.98
+2014,Maryland,28.48
+2014,Maryland-Eastern Shore,28.79
+2014,McNeese,17.51
+2014,Memphis,17.27
+2014,Mercer,8.58
+2014,Miami,12.04
+2014,Miami (OH),30.3
+2014,Michigan,0.0
+2014,Michigan State,0.0
+2014,Middle Tennessee,11.44
+2014,Milwaukee,23.13
+2014,Minnesota,34.39
+2014,Mississippi State,0.0
+2014,Mississippi Valley State,6.97
+2014,Missouri,57.64
+2014,Missouri State,4.31
+2014,Monmouth,15.01
+2014,Montana,0.0
+2014,Montana State,6.85
+2014,Morehead State,28.68
+2014,Morgan State,0.0
+2014,Mount St. Mary's,31.75
+2014,Murray State,24.44
+2014,NC State,12.68
+2014,NJIT,0.0
+2014,Navy,0.0
+2014,Nebraska,24.31
+2014,Nevada,17.0
+2014,New Hampshire,17.44
+2014,New Mexico,1.79
+2014,New Mexico State,0.0
+2014,New Orleans,19.06
+2014,Niagara,20.23
+2014,Nicholls,4.03
+2014,Norfolk State,22.83
+2014,North Carolina,2.02
+2014,North Carolina A&T,15.32
+2014,North Carolina Central,27.15
+2014,North Dakota,23.91
+2014,North Dakota State,0.0
+2014,North Florida,13.13
+2014,North Texas,32.53
+2014,Northeastern,15.35
+2014,Northern Arizona,14.6
+2014,Northern Colorado,0.0
+2014,Northern Illinois,21.61
+2014,Northern Iowa,14.58
+2014,Northern Kentucky,7.93
+2014,Northwestern,4.21
+2014,Northwestern State,0.0
+2014,Notre Dame,13.62
+2014,Oakland,24.04
+2014,Ohio,28.28
+2014,Ohio State,0.0
+2014,Oklahoma,14.4
+2014,Oklahoma State,0.0
+2014,Old Dominion,0.0
+2014,Ole Miss,13.99
+2014,Omaha,0.0
+2014,Oral Roberts,24.68
+2014,Oregon,42.15
+2014,Oregon State,0.0
+2014,Pacific,14.02
+2014,Penn State,32.26
+2014,Pennsylvania,0.0
+2014,Pepperdine,14.14
+2014,Pittsburgh,4.32
+2014,Portland,5.46
+2014,Portland State,43.33
+2014,Prairie View A&M,26.45
+2014,Presbyterian,28.88
+2014,Princeton,0.0
+2014,Providence,24.6
+2014,Purdue,15.25
+2014,Purdue Fort Wayne,23.97
+2014,Quinnipiac,13.29
+2014,Radford,0.0
+2014,Rhode Island,29.35
+2014,Rice,0.0
+2014,Richmond,0.0
+2014,Rider,0.0
+2014,Robert Morris,12.17
+2014,Rutgers,31.8
+2014,SE Louisiana,14.48
+2014,SIU Edwardsville,57.32
+2014,SMU,56.19
+2014,Sacramento State,7.4
+2014,Sacred Heart,0.0
+2014,Saint Joseph's,16.07
+2014,Saint Louis,22.71
+2014,Saint Mary's,28.09
+2014,Saint Peter's,39.85
+2014,Sam Houston,15.69
+2014,Samford,2.48
+2014,San Diego,6.66
+2014,San Diego State,57.69
+2014,San Francisco,15.4
+2014,San José State,13.05
+2014,Santa Clara,10.43
+2014,Savannah State,0.0
+2014,Seattle U,32.4
+2014,Seton Hall,37.33
+2014,Siena,0.0
+2014,South Alabama,19.24
+2014,South Carolina,6.32
+2014,South Carolina State,5.11
+2014,South Carolina Upstate,12.68
+2014,South Dakota,23.22
+2014,South Dakota State,14.5
+2014,South Florida,36.48
+2014,Southeast Missouri State,21.85
+2014,Southern,51.28
+2014,Southern Illinois,16.41
+2014,Southern Miss,19.9
+2014,Southern Utah,0.0
+2014,St. Bonaventure,0.0
+2014,St. Francis (PA),0.0
+2014,St. Francis Brooklyn,13.67
+2014,St. John's,10.02
+2014,Stanford,0.0
+2014,Stephen F. Austin,0.0
+2014,Stetson,45.42
+2014,Stony Brook,0.0
+2014,Syracuse,7.15
+2014,TCU,8.89
+2014,Temple,18.51
+2014,Tennessee,26.52
+2014,Tennessee State,5.15
+2014,Tennessee Tech,27.18
+2014,Texas,0.0
+2014,Texas A&M,25.13
+2014,Texas A&M-Corpus Christi,12.06
+2014,Texas Southern,33.62
+2014,Texas State,19.21
+2014,Texas Tech,0.0
+2014,The Citadel,0.0
+2014,Toledo,48.53
+2014,Towson,45.61
+2014,Troy,0.0
+2014,Tulane,5.77
+2014,Tulsa,6.8
+2014,UAB,22.98
+2014,UC Davis,36.38
+2014,UC Irvine,11.89
+2014,UC Riverside,18.1
+2014,UC Santa Barbara,0.0
+2014,UCF,14.02
+2014,UCLA,22.32
+2014,UConn,11.65
+2014,UIC,38.35
+2014,UL Monroe,22.36
+2014,UMBC,11.8
+2014,UMass,31.84
+2014,UMass Lowell,0.0
+2014,UNC Asheville,0.0
+2014,UNC Greensboro,15.44
+2014,UNC Wilmington,10.52
+2014,UNLV,79.29
+2014,USC,42.38
+2014,UT Arlington,27.75
+2014,UT Martin,0.0
+2014,UT Rio Grande Valley,30.25
+2014,UTEP,4.29
+2014,UTSA,3.93
+2014,Utah,8.09
+2014,Utah State,22.65
+2014,Utah Valley,15.91
+2014,VCU,3.07
+2014,VMI,0.0
+2014,Valparaiso,48.6
+2014,Vanderbilt,5.92
+2014,Vermont,21.74
+2014,Villanova,14.38
+2014,Virginia,9.76
+2014,Virginia Tech,5.75
+2014,Wagner,25.87
+2014,Wake Forest,12.59
+2014,Washington,14.31
+2014,Washington State,22.03
+2014,Weber State,0.0
+2014,West Virginia,18.51
+2014,Western Carolina,9.57
+2014,Western Illinois,0.0
+2014,Western Kentucky,16.74
+2014,Western Michigan,0.0
+2014,Wichita State,6.43
+2014,William & Mary,0.0
+2014,Winthrop,0.77
+2014,Wisconsin,0.35
+2014,Wofford,0.0
+2014,Wright State,18.85
+2014,Wyoming,19.18
+2014,Xavier,23.55
+2014,Yale,0.0
+2014,Youngstown State,0.0
+2015,Abilene Christian,0.0
+2015,Air Force,0.0
+2015,Akron,10.42
+2015,Alabama,17.04
+2015,Alabama A&M,0.0
+2015,Alabama State,11.24
+2015,Albany,0.0
+2015,Alcorn State,0.0
+2015,American University,25.98
+2015,Appalachian State,29.41
+2015,Arizona,14.92
+2015,Arizona State,18.6
+2015,Arkansas,11.11
+2015,Arkansas State,13.27
+2015,Arkansas-Pine Bluff,0.0
+2015,Army,0.0
+2015,Auburn,39.39
+2015,Austin Peay,6.22
+2015,BYU,12.75
+2015,Ball State,9.38
+2015,Baylor,19.89
+2015,Belmont,14.34
+2015,Bethune-Cookman,18.31
+2015,Binghamton,0.0
+2015,Boise State,0.0
+2015,Boston College,30.71
+2015,Boston University,10.68
+2015,Bowling Green,2.61
+2015,Bradley,18.66
+2015,Brown,0.0
+2015,Bryant,37.07
+2015,Bucknell,0.0
+2015,Buffalo,11.66
+2015,Butler,6.07
+2015,Cal Poly,3.54
+2015,Cal State Bakersfield,44.8
+2015,Cal State Fullerton,65.93
+2015,Cal State Northridge,13.26
+2015,California,9.32
+2015,Campbell,23.52
+2015,Canisius,0.0
+2015,Central Arkansas,15.12
+2015,Central Connecticut,0.14
+2015,Central Michigan,0.0
+2015,Charleston,1.25
+2015,Charleston Southern,0.0
+2015,Charlotte,16.27
+2015,Chattanooga,14.15
+2015,Chicago State,0.0
+2015,Cincinnati,11.72
+2015,Clemson,12.05
+2015,Cleveland State,45.3
+2015,Coastal Carolina,16.17
+2015,Colgate,30.05
+2015,Colorado,0.0
+2015,Colorado State,68.67
+2015,Columbia,0.0
+2015,Coppin State,0.0
+2015,Cornell,0.0
+2015,Creighton,11.68
+2015,Dartmouth,0.0
+2015,Davidson,16.48
+2015,Dayton,18.04
+2015,DePaul,23.86
+2015,Delaware,0.0
+2015,Delaware State,4.75
+2015,Denver,0.0
+2015,Detroit Mercy,36.06
+2015,Drake,9.41
+2015,Drexel,11.42
+2015,Duke,0.0
+2015,Duquesne,27.7
+2015,East Carolina,16.15
+2015,East Tennessee State,6.55
+2015,Eastern Illinois,27.57
+2015,Eastern Kentucky,16.66
+2015,Eastern Michigan,35.98
+2015,Eastern Washington,0.0
+2015,Elon,0.0
+2015,Evansville,10.85
+2015,Fairfield,4.08
+2015,Fairleigh Dickinson,25.2
+2015,Florida,36.33
+2015,Florida A&M,10.02
+2015,Florida Atlantic,21.99
+2015,Florida Gulf Coast,56.21
+2015,Florida International,58.71
+2015,Florida State,0.0
+2015,Fordham,0.0
+2015,Fresno State,20.57
+2015,Furman,0.0
+2015,Gardner-Webb,32.01
+2015,George Mason,3.55
+2015,George Washington,1.4
+2015,Georgetown,10.37
+2015,Georgia,0.0
+2015,Georgia Southern,14.38
+2015,Georgia State,35.96
+2015,Georgia Tech,44.11
+2015,Gonzaga,31.18
+2015,Grambling,0.0
+2015,Grand Canyon,47.56
+2015,Green Bay,10.76
+2015,Hampton,46.18
+2015,Hartford,0.0
+2015,Harvard,0.0
+2015,Hawai'i,18.78
+2015,High Point,11.53
+2015,Hofstra,65.2
+2015,Holy Cross,0.0
+2015,Houston,40.74
+2015,Houston Christian,27.38
+2015,Howard,15.08
+2015,IUPUI,33.33
+2015,Idaho,0.0
+2015,Idaho State,5.13
+2015,Illinois,30.0
+2015,Illinois State,0.0
+2015,Incarnate Word,0.0
+2015,Indiana,9.71
+2015,Indiana State,0.0
+2015,Iona,15.57
+2015,Iowa,0.0
+2015,Iowa State,19.06
+2015,Jackson State,18.51
+2015,Jacksonville,16.62
+2015,Jacksonville State,12.75
+2015,James Madison,0.0
+2015,Kansas,1.92
+2015,Kansas City,20.65
+2015,Kansas State,17.65
+2015,Kennesaw State,19.75
+2015,Kent State,33.99
+2015,Kentucky,0.0
+2015,LSU,28.9
+2015,La Salle,43.31
+2015,Lafayette,0.0
+2015,Lamar,11.78
+2015,Lehigh,1.19
+2015,Liberty,34.31
+2015,Lipscomb,5.95
+2015,Little Rock,25.33
+2015,Long Beach State,17.73
+2015,Long Island University,0.0
+2015,Longwood,41.19
+2015,Louisiana,15.38
+2015,Louisiana Tech,12.11
+2015,Louisville,0.0
+2015,Loyola Chicago,0.0
+2015,Loyola Maryland,12.55
+2015,Loyola Marymount,0.0
+2015,Maine,0.0
+2015,Manhattan,17.97
+2015,Marist,0.0
+2015,Marquette,25.24
+2015,Marshall,0.0
+2015,Maryland,32.27
+2015,Maryland-Eastern Shore,5.15
+2015,McNeese,6.8
+2015,Memphis,16.62
+2015,Mercer,16.27
+2015,Miami,32.52
+2015,Miami (OH),40.58
+2015,Michigan,0.0
+2015,Michigan State,12.7
+2015,Middle Tennessee,14.75
+2015,Milwaukee,31.98
+2015,Minnesota,28.51
+2015,Mississippi State,0.0
+2015,Mississippi Valley State,0.0
+2015,Missouri,20.81
+2015,Missouri State,0.0
+2015,Monmouth,26.26
+2015,Montana,14.06
+2015,Montana State,13.85
+2015,Morehead State,53.66
+2015,Morgan State,17.53
+2015,Mount St. Mary's,13.99
+2015,Murray State,25.23
+2015,NC State,32.77
+2015,NJIT,0.0
+2015,Navy,0.0
+2015,Nebraska,20.63
+2015,Nevada,12.9
+2015,New Hampshire,9.66
+2015,New Mexico,0.0
+2015,New Mexico State,0.0
+2015,New Orleans,10.88
+2015,Niagara,7.04
+2015,Nicholls,9.23
+2015,Norfolk State,29.09
+2015,North Carolina,0.07
+2015,North Carolina A&T,0.0
+2015,North Carolina Central,57.31
+2015,North Dakota,49.27
+2015,North Dakota State,0.0
+2015,North Florida,12.93
+2015,North Texas,28.35
+2015,Northeastern,14.98
+2015,Northern Arizona,14.73
+2015,Northern Colorado,16.9
+2015,Northern Illinois,45.27
+2015,Northern Iowa,19.57
+2015,Northern Kentucky,19.98
+2015,Northwestern,2.38
+2015,Northwestern State,0.0
+2015,Notre Dame,0.0
+2015,Oakland,22.45
+2015,Ohio,24.54
+2015,Ohio State,3.47
+2015,Oklahoma,30.03
+2015,Oklahoma State,14.72
+2015,Old Dominion,26.03
+2015,Ole Miss,33.26
+2015,Omaha,6.96
+2015,Oral Roberts,18.15
+2015,Oregon,18.1
+2015,Oregon State,0.0
+2015,Pacific,0.0
+2015,Penn State,31.49
+2015,Pennsylvania,0.0
+2015,Pepperdine,3.2
+2015,Pittsburgh,9.73
+2015,Portland,11.97
+2015,Portland State,12.22
+2015,Prairie View A&M,30.2
+2015,Presbyterian,20.38
+2015,Princeton,0.0
+2015,Providence,30.39
+2015,Purdue,14.11
+2015,Purdue Fort Wayne,25.63
+2015,Quinnipiac,0.0
+2015,Radford,0.0
+2015,Rhode Island,24.6
+2015,Rice,6.87
+2015,Richmond,11.37
+2015,Rider,39.24
+2015,Robert Morris,3.9
+2015,Rutgers,12.62
+2015,SE Louisiana,44.96
+2015,SIU Edwardsville,28.08
+2015,SMU,34.61
+2015,Sacramento State,7.85
+2015,Sacred Heart,10.13
+2015,Saint Joseph's,12.03
+2015,Saint Louis,22.95
+2015,Saint Mary's,39.79
+2015,Saint Peter's,35.74
+2015,Sam Houston,14.37
+2015,Samford,0.0
+2015,San Diego,16.78
+2015,San Diego State,40.41
+2015,San Francisco,23.57
+2015,San José State,8.43
+2015,Santa Clara,0.0
+2015,Savannah State,0.0
+2015,Seattle U,32.84
+2015,Seton Hall,16.22
+2015,Siena,1.96
+2015,South Alabama,13.89
+2015,South Carolina,14.86
+2015,South Carolina State,0.0
+2015,South Carolina Upstate,3.44
+2015,South Dakota,25.17
+2015,South Dakota State,26.88
+2015,South Florida,0.0
+2015,Southeast Missouri State,37.74
+2015,Southern,44.46
+2015,Southern Illinois,4.35
+2015,Southern Miss,19.16
+2015,Southern Utah,0.0
+2015,St. Bonaventure,17.82
+2015,St. Francis (PA),0.0
+2015,St. Francis Brooklyn,0.0
+2015,St. John's,11.13
+2015,Stanford,0.0
+2015,Stephen F. Austin,11.37
+2015,Stetson,31.83
+2015,Stony Brook,0.0
+2015,Syracuse,16.98
+2015,TCU,29.72
+2015,Temple,27.39
+2015,Tennessee,0.96
+2015,Tennessee State,2.63
+2015,Tennessee Tech,11.2
+2015,Texas,0.0
+2015,Texas A&M,30.05
+2015,Texas A&M-Corpus Christi,15.49
+2015,Texas Southern,38.91
+2015,Texas State,25.83
+2015,Texas Tech,0.0
+2015,The Citadel,0.0
+2015,Toledo,30.18
+2015,Towson,32.88
+2015,Troy,29.66
+2015,Tulane,0.71
+2015,Tulsa,0.0
+2015,UAB,28.36
+2015,UC Davis,39.83
+2015,UC Irvine,13.1
+2015,UC Riverside,23.0
+2015,UC Santa Barbara,0.0
+2015,UCF,0.0
+2015,UCLA,0.36
+2015,UConn,13.77
+2015,UIC,14.27
+2015,UL Monroe,9.55
+2015,UMBC,27.49
+2015,UMass,24.82
+2015,UMass Lowell,12.72
+2015,UNC Asheville,0.0
+2015,UNC Greensboro,3.52
+2015,UNC Wilmington,1.14
+2015,UNLV,28.13
+2015,USC,24.49
+2015,UT Arlington,20.87
+2015,UT Martin,52.2
+2015,UT Rio Grande Valley,34.68
+2015,UTEP,11.58
+2015,UTSA,0.55
+2015,Utah,6.1
+2015,Utah State,0.0
+2015,Utah Valley,40.78
+2015,VCU,0.0
+2015,VMI,0.0
+2015,Valparaiso,20.35
+2015,Vanderbilt,0.0
+2015,Vermont,14.03
+2015,Villanova,13.93
+2015,Virginia,12.39
+2015,Virginia Tech,14.83
+2015,Wagner,6.46
+2015,Wake Forest,8.6
+2015,Washington,14.62
+2015,Washington State,8.1
+2015,Weber State,0.0
+2015,West Virginia,24.02
+2015,Western Carolina,0.0
+2015,Western Illinois,0.0
+2015,Western Kentucky,15.0
+2015,Western Michigan,0.0
+2015,Wichita State,0.0
+2015,William & Mary,0.0
+2015,Winthrop,0.0
+2015,Wisconsin,0.0
+2015,Wofford,0.0
+2015,Wright State,13.07
+2015,Wyoming,13.51
+2015,Xavier,26.3
+2015,Yale,0.0
+2015,Youngstown State,8.56
+2016,Abilene Christian,0.0
+2016,Air Force,0.0
+2016,Akron,6.16
+2016,Alabama,22.6
+2016,Alabama A&M,0.0
+2016,Alabama State,24.3
+2016,Albany,0.0
+2016,Alcorn State,11.87
+2016,American University,10.92
+2016,Appalachian State,9.3
+2016,Arizona,24.73
+2016,Arizona State,9.12
+2016,Arkansas,24.54
+2016,Arkansas State,19.86
+2016,Arkansas-Pine Bluff,0.0
+2016,Army,0.0
+2016,Auburn,25.24
+2016,Austin Peay,0.0
+2016,BYU,33.27
+2016,Ball State,30.9
+2016,Baylor,0.53
+2016,Belmont,14.57
+2016,Bethune-Cookman,44.94
+2016,Binghamton,0.0
+2016,Boise State,10.59
+2016,Boston College,16.09
+2016,Boston University,10.72
+2016,Bowling Green,13.93
+2016,Bradley,0.0
+2016,Brown,3.47
+2016,Bryant,0.81
+2016,Bucknell,0.0
+2016,Buffalo,32.06
+2016,Butler,20.41
+2016,Cal Poly,15.31
+2016,Cal State Bakersfield,18.1
+2016,Cal State Fullerton,33.56
+2016,Cal State Northridge,22.42
+2016,California,4.59
+2016,Campbell,23.32
+2016,Canisius,16.71
+2016,Central Arkansas,39.68
+2016,Central Connecticut,0.02
+2016,Central Michigan,0.0
+2016,Charleston,19.31
+2016,Charleston Southern,37.86
+2016,Charlotte,38.16
+2016,Chattanooga,28.77
+2016,Chicago State,8.28
+2016,Cincinnati,12.12
+2016,Clemson,15.34
+2016,Cleveland State,25.12
+2016,Coastal Carolina,30.49
+2016,Colgate,41.52
+2016,Colorado,11.36
+2016,Colorado State,48.69
+2016,Columbia,0.0
+2016,Coppin State,0.0
+2016,Cornell,0.0
+2016,Creighton,26.81
+2016,Dartmouth,1.04
+2016,Davidson,16.8
+2016,Dayton,15.34
+2016,DePaul,14.54
+2016,Delaware,0.0
+2016,Delaware State,5.63
+2016,Denver,0.0
+2016,Detroit Mercy,10.19
+2016,Drake,28.0
+2016,Drexel,0.76
+2016,Duke,0.42
+2016,Duquesne,19.1
+2016,East Carolina,0.0
+2016,East Tennessee State,32.55
+2016,Eastern Illinois,9.38
+2016,Eastern Kentucky,32.18
+2016,Eastern Michigan,20.96
+2016,Eastern Washington,25.09
+2016,Elon,0.0
+2016,Evansville,12.53
+2016,Fairfield,3.84
+2016,Fairleigh Dickinson,5.61
+2016,Florida,30.24
+2016,Florida A&M,15.39
+2016,Florida Atlantic,22.09
+2016,Florida Gulf Coast,43.7
+2016,Florida International,19.16
+2016,Florida State,0.0
+2016,Fordham,0.0
+2016,Fresno State,35.04
+2016,Furman,0.0
+2016,Gardner-Webb,23.72
+2016,George Mason,0.51
+2016,George Washington,22.86
+2016,Georgetown,0.0
+2016,Georgia,0.0
+2016,Georgia Southern,7.27
+2016,Georgia State,45.41
+2016,Georgia Tech,54.51
+2016,Gonzaga,30.1
+2016,Grambling,6.74
+2016,Grand Canyon,39.24
+2016,Green Bay,0.0
+2016,Hampton,55.8
+2016,Hartford,28.1
+2016,Harvard,0.0
+2016,Hawai'i,20.79
+2016,High Point,3.41
+2016,Hofstra,70.43
+2016,Holy Cross,0.0
+2016,Houston,49.58
+2016,Houston Christian,24.91
+2016,Howard,0.0
+2016,IUPUI,61.01
+2016,Idaho,18.04
+2016,Idaho State,3.2
+2016,Illinois,17.43
+2016,Illinois State,17.46
+2016,Incarnate Word,13.62
+2016,Indiana,18.55
+2016,Indiana State,10.82
+2016,Iona,30.94
+2016,Iowa,0.0
+2016,Iowa State,27.2
+2016,Jackson State,15.09
+2016,Jacksonville,17.87
+2016,Jacksonville State,14.11
+2016,James Madison,2.67
+2016,Kansas,2.84
+2016,Kansas City,24.88
+2016,Kansas State,24.78
+2016,Kennesaw State,28.08
+2016,Kent State,43.55
+2016,Kentucky,0.0
+2016,LSU,26.72
+2016,La Salle,37.21
+2016,Lafayette,0.0
+2016,Lamar,9.78
+2016,Lehigh,3.55
+2016,Liberty,22.85
+2016,Lipscomb,3.75
+2016,Little Rock,29.77
+2016,Long Beach State,48.61
+2016,Long Island University,30.74
+2016,Longwood,50.81
+2016,Louisiana,0.0
+2016,Louisiana Tech,18.84
+2016,Louisville,30.09
+2016,Loyola Chicago,0.0
+2016,Loyola Maryland,0.0
+2016,Loyola Marymount,13.6
+2016,Maine,0.0
+2016,Manhattan,0.0
+2016,Marist,0.0
+2016,Marquette,17.7
+2016,Marshall,15.17
+2016,Maryland,29.37
+2016,Maryland-Eastern Shore,20.12
+2016,McNeese,3.2
+2016,Memphis,16.01
+2016,Mercer,8.26
+2016,Miami,42.09
+2016,Miami (OH),47.55
+2016,Michigan,0.0
+2016,Michigan State,24.32
+2016,Middle Tennessee,11.46
+2016,Milwaukee,15.98
+2016,Minnesota,13.71
+2016,Mississippi State,5.74
+2016,Mississippi Valley State,10.18
+2016,Missouri,0.76
+2016,Missouri State,0.0
+2016,Monmouth,20.15
+2016,Montana,15.11
+2016,Montana State,0.0
+2016,Morehead State,40.11
+2016,Morgan State,0.0
+2016,Mount St. Mary's,0.0
+2016,Murray State,39.39
+2016,NC State,0.11
+2016,NJIT,6.84
+2016,Navy,0.0
+2016,Nebraska,15.02
+2016,Nevada,0.0
+2016,New Hampshire,13.43
+2016,New Mexico,33.56
+2016,New Mexico State,0.0
+2016,New Orleans,0.0
+2016,Niagara,5.82
+2016,Nicholls,14.12
+2016,Norfolk State,25.95
+2016,North Carolina,0.0
+2016,North Carolina A&T,30.51
+2016,North Carolina Central,67.76
+2016,North Dakota,17.44
+2016,North Dakota State,0.0
+2016,North Florida,18.06
+2016,North Texas,24.87
+2016,Northeastern,0.0
+2016,Northern Arizona,0.0
+2016,Northern Colorado,11.13
+2016,Northern Illinois,10.45
+2016,Northern Iowa,32.22
+2016,Northern Kentucky,3.57
+2016,Northwestern,4.44
+2016,Northwestern State,0.0
+2016,Notre Dame,0.0
+2016,Oakland,44.19
+2016,Ohio,46.31
+2016,Ohio State,8.87
+2016,Oklahoma,16.57
+2016,Oklahoma State,7.82
+2016,Old Dominion,28.78
+2016,Ole Miss,33.82
+2016,Omaha,12.8
+2016,Oral Roberts,39.73
+2016,Oregon,0.62
+2016,Oregon State,0.0
+2016,Pacific,0.0
+2016,Penn State,9.04
+2016,Pennsylvania,0.0
+2016,Pepperdine,2.63
+2016,Pittsburgh,27.4
+2016,Portland,6.92
+2016,Portland State,43.47
+2016,Prairie View A&M,0.0
+2016,Presbyterian,6.01
+2016,Princeton,0.0
+2016,Providence,12.33
+2016,Purdue,8.86
+2016,Purdue Fort Wayne,28.93
+2016,Quinnipiac,3.69
+2016,Radford,0.0
+2016,Rhode Island,28.31
+2016,Rice,17.14
+2016,Richmond,25.67
+2016,Rider,17.38
+2016,Robert Morris,0.0
+2016,Rutgers,23.49
+2016,SE Louisiana,34.58
+2016,SIU Edwardsville,18.23
+2016,SMU,40.7
+2016,Sacramento State,0.0
+2016,Sacred Heart,23.9
+2016,Saint Joseph's,13.14
+2016,Saint Louis,14.91
+2016,Saint Mary's,18.47
+2016,Saint Peter's,0.0
+2016,Sam Houston,0.0
+2016,Samford,10.23
+2016,San Diego,2.95
+2016,San Diego State,6.87
+2016,San Francisco,19.31
+2016,San José State,26.95
+2016,Santa Clara,5.53
+2016,Savannah State,13.54
+2016,Seattle U,10.37
+2016,Seton Hall,13.29
+2016,Siena,0.0
+2016,South Alabama,26.48
+2016,South Carolina,0.0
+2016,South Carolina State,0.0
+2016,South Carolina Upstate,0.91
+2016,South Dakota,15.7
+2016,South Dakota State,13.94
+2016,South Florida,18.55
+2016,Southeast Missouri State,25.08
+2016,Southern,16.21
+2016,Southern Illinois,14.9
+2016,Southern Miss,36.05
+2016,Southern Utah,0.0
+2016,St. Bonaventure,18.46
+2016,St. Francis (PA),0.0
+2016,St. Francis Brooklyn,0.0
+2016,St. John's,27.2
+2016,Stanford,0.0
+2016,Stephen F. Austin,12.0
+2016,Stetson,21.9
+2016,Stony Brook,12.31
+2016,Syracuse,18.72
+2016,TCU,12.92
+2016,Temple,25.51
+2016,Tennessee,0.0
+2016,Tennessee State,49.78
+2016,Tennessee Tech,1.01
+2016,Texas,6.19
+2016,Texas A&M,39.49
+2016,Texas A&M-Corpus Christi,14.44
+2016,Texas Southern,20.95
+2016,Texas State,11.94
+2016,Texas Tech,6.14
+2016,The Citadel,25.28
+2016,Toledo,0.0
+2016,Towson,17.74
+2016,Troy,14.54
+2016,Tulane,21.25
+2016,Tulsa,13.45
+2016,UAB,26.9
+2016,UC Davis,17.32
+2016,UC Irvine,7.48
+2016,UC Riverside,16.97
+2016,UC Santa Barbara,0.0
+2016,UCF,15.59
+2016,UCLA,0.0
+2016,UConn,43.14
+2016,UIC,0.0
+2016,UL Monroe,12.45
+2016,UMBC,21.19
+2016,UMass,22.83
+2016,UMass Lowell,0.0
+2016,UNC Asheville,1.63
+2016,UNC Greensboro,0.0
+2016,UNC Wilmington,23.85
+2016,UNLV,33.64
+2016,USC,17.6
+2016,UT Arlington,15.08
+2016,UT Martin,32.61
+2016,UT Rio Grande Valley,35.55
+2016,UTEP,28.25
+2016,UTSA,1.78
+2016,Utah,0.0
+2016,Utah State,22.28
+2016,Utah Valley,40.43
+2016,VCU,14.11
+2016,VMI,0.0
+2016,Valparaiso,31.32
+2016,Vanderbilt,5.82
+2016,Vermont,9.38
+2016,Villanova,0.0
+2016,Virginia,23.21
+2016,Virginia Tech,28.95
+2016,Wagner,18.08
+2016,Wake Forest,0.0
+2016,Washington,0.0
+2016,Washington State,12.31
+2016,Weber State,0.0
+2016,West Virginia,10.32
+2016,Western Carolina,0.0
+2016,Western Illinois,0.0
+2016,Western Kentucky,15.49
+2016,Western Michigan,0.0
+2016,Wichita State,14.34
+2016,William & Mary,14.77
+2016,Winthrop,26.2
+2016,Wisconsin,0.0
+2016,Wofford,7.03
+2016,Wright State,22.96
+2016,Wyoming,0.0
+2016,Xavier,11.82
+2016,Yale,0.0
+2016,Youngstown State,24.51
+2017,Abilene Christian,0.0
+2017,Air Force,0.0
+2017,Akron,0.0
+2017,Alabama,28.37
+2017,Alabama A&M,0.0
+2017,Alabama State,35.62
+2017,Albany,0.0
+2017,Alcorn State,22.02
+2017,American University,9.66
+2017,Appalachian State,6.76
+2017,Arizona,0.0
+2017,Arizona State,17.81
+2017,Arkansas,21.32
+2017,Arkansas State,16.42
+2017,Arkansas-Pine Bluff,0.0
+2017,Army,0.0
+2017,Auburn,12.8
+2017,Austin Peay,7.44
+2017,BYU,29.36
+2017,Ball State,28.62
+2017,Baylor,14.05
+2017,Belmont,16.51
+2017,Bethune-Cookman,0.0
+2017,Binghamton,5.39
+2017,Boise State,11.4
+2017,Boston College,35.2
+2017,Boston University,13.8
+2017,Bowling Green,13.47
+2017,Bradley,12.42
+2017,Brown,0.47
+2017,Bryant,0.0
+2017,Bucknell,0.0
+2017,Buffalo,38.49
+2017,Butler,30.27
+2017,Cal Poly,27.62
+2017,Cal State Bakersfield,19.39
+2017,Cal State Fullerton,24.58
+2017,Cal State Northridge,51.33
+2017,California,20.31
+2017,Campbell,14.17
+2017,Canisius,0.0
+2017,Central Arkansas,11.24
+2017,Central Connecticut,6.99
+2017,Central Michigan,18.21
+2017,Charleston,1.95
+2017,Charleston Southern,20.7
+2017,Charlotte,37.84
+2017,Chattanooga,33.88
+2017,Chicago State,17.38
+2017,Cincinnati,12.25
+2017,Clemson,42.06
+2017,Cleveland State,15.21
+2017,Coastal Carolina,22.04
+2017,Colgate,22.42
+2017,Colorado,9.94
+2017,Colorado State,0.0
+2017,Columbia,0.0
+2017,Coppin State,0.0
+2017,Cornell,0.0
+2017,Creighton,35.21
+2017,Dartmouth,0.0
+2017,Davidson,10.96
+2017,Dayton,16.71
+2017,DePaul,7.91
+2017,Delaware,13.28
+2017,Delaware State,0.0
+2017,Denver,0.0
+2017,Detroit Mercy,0.0
+2017,Drake,10.9
+2017,Drexel,8.07
+2017,Duke,0.0
+2017,Duquesne,42.11
+2017,East Carolina,12.44
+2017,East Tennessee State,23.11
+2017,Eastern Illinois,2.88
+2017,Eastern Kentucky,12.81
+2017,Eastern Michigan,18.99
+2017,Elon,0.0
+2017,Evansville,19.46
+2017,Fairfield,0.0
+2017,Fairleigh Dickinson,2.61
+2017,Florida,20.48
+2017,Florida A&M,0.0
+2017,Florida Atlantic,43.06
+2017,Florida Gulf Coast,43.16
+2017,Florida International,26.33
+2017,Florida State,0.0
+2017,Fordham,14.91
+2017,Fresno State,44.58
+2017,Furman,0.0
+2017,Gardner-Webb,0.0
+2017,George Mason,0.0
+2017,George Washington,38.93
+2017,Georgetown,23.61
+2017,Georgia,0.0
+2017,Georgia Southern,9.96
+2017,Georgia State,29.06
+2017,Georgia Tech,15.67
+2017,Gonzaga,40.98
+2017,Grambling,0.0
+2017,Grand Canyon,23.42
+2017,Green Bay,12.63
+2017,Hampton,8.23
+2017,Hartford,18.18
+2017,Harvard,0.0
+2017,Hawai'i,29.87
+2017,High Point,12.73
+2017,Hofstra,32.7
+2017,Holy Cross,0.0
+2017,Houston,31.77
+2017,Houston Christian,9.05
+2017,Howard,0.0
+2017,IUPUI,56.17
+2017,Idaho,7.15
+2017,Idaho State,3.26
+2017,Illinois,4.63
+2017,Illinois State,12.26
+2017,Incarnate Word,7.18
+2017,Indiana,18.86
+2017,Indiana State,11.83
+2017,Iona,44.32
+2017,Iowa,0.0
+2017,Iowa State,34.94
+2017,Jackson State,12.99
+2017,Jacksonville,10.68
+2017,Jacksonville State,15.05
+2017,James Madison,13.56
+2017,Kansas,1.56
+2017,Kansas City,23.92
+2017,Kansas State,0.0
+2017,Kennesaw State,32.47
+2017,Kent State,48.04
+2017,Kentucky,0.0
+2017,LSU,3.26
+2017,La Salle,64.23
+2017,Lafayette,0.0
+2017,Lamar,39.52
+2017,Lehigh,0.0
+2017,Liberty,14.11
+2017,Lipscomb,12.04
+2017,Little Rock,21.46
+2017,Long Beach State,31.57
+2017,Long Island University,15.63
+2017,Longwood,19.27
+2017,Louisiana,16.12
+2017,Louisiana Tech,26.09
+2017,Louisville,3.3
+2017,Loyola Chicago,15.55
+2017,Loyola Maryland,0.0
+2017,Loyola Marymount,36.19
+2017,Maine,13.19
+2017,Manhattan,14.01
+2017,Marist,0.0
+2017,Marquette,33.91
+2017,Marshall,0.3
+2017,Maryland,6.45
+2017,Maryland-Eastern Shore,25.64
+2017,McNeese,0.0
+2017,Memphis,3.38
+2017,Mercer,30.98
+2017,Miami,14.71
+2017,Miami (OH),19.86
+2017,Michigan,0.0
+2017,Michigan State,9.33
+2017,Middle Tennessee,14.77
+2017,Milwaukee,7.89
+2017,Minnesota,22.33
+2017,Mississippi State,5.99
+2017,Mississippi Valley State,12.51
+2017,Missouri,9.97
+2017,Missouri State,0.0
+2017,Monmouth,12.57
+2017,Montana,16.08
+2017,Montana State,0.0
+2017,Morehead State,29.49
+2017,Morgan State,0.0
+2017,Mount St. Mary's,12.63
+2017,Murray State,40.56
+2017,NC State,33.78
+2017,NJIT,8.48
+2017,Navy,0.0
+2017,Nebraska,15.46
+2017,Nevada,39.6
+2017,New Hampshire,13.74
+2017,New Mexico,32.21
+2017,New Mexico State,0.0
+2017,New Orleans,5.94
+2017,Niagara,23.43
+2017,Nicholls,18.58
+2017,Norfolk State,17.9
+2017,North Carolina,0.0
+2017,North Carolina A&T,41.49
+2017,North Carolina Central,72.83
+2017,North Dakota,13.87
+2017,North Dakota State,0.0
+2017,North Florida,0.0
+2017,North Texas,28.5
+2017,Northeastern,15.03
+2017,Northern Arizona,0.0
+2017,Northern Colorado,13.08
+2017,Northern Illinois,0.0
+2017,Northern Iowa,16.31
+2017,Northern Kentucky,0.0
+2017,Northwestern,0.0
+2017,Northwestern State,12.8
+2017,Notre Dame,0.0
+2017,Oakland,40.36
+2017,Ohio,31.7
+2017,Ohio State,11.63
+2017,Oklahoma,0.0
+2017,Oklahoma State,0.0
+2017,Old Dominion,30.62
+2017,Ole Miss,25.4
+2017,Omaha,19.75
+2017,Oral Roberts,29.97
+2017,Oregon,15.4
+2017,Oregon State,1.09
+2017,Pacific,11.61
+2017,Penn State,6.96
+2017,Pennsylvania,8.02
+2017,Pepperdine,14.37
+2017,Pittsburgh,14.25
+2017,Portland,5.53
+2017,Portland State,38.86
+2017,Prairie View A&M,6.72
+2017,Presbyterian,0.0
+2017,Princeton,0.0
+2017,Providence,21.57
+2017,Purdue,4.91
+2017,Purdue Fort Wayne,29.18
+2017,Quinnipiac,0.0
+2017,Radford,0.0
+2017,Rhode Island,21.71
+2017,Rice,16.96
+2017,Richmond,25.41
+2017,Rider,11.85
+2017,Robert Morris,0.0
+2017,Rutgers,23.59
+2017,SE Louisiana,34.41
+2017,SIU Edwardsville,14.1
+2017,SMU,27.4
+2017,Sacramento State,0.0
+2017,Sacred Heart,15.28
+2017,Saint Joseph's,0.0
+2017,Saint Louis,0.0
+2017,Saint Mary's,18.11
+2017,Saint Peter's,29.68
+2017,Sam Houston,5.13
+2017,Samford,16.41
+2017,San Diego,0.0
+2017,San Diego State,20.89
+2017,San Francisco,0.0
+2017,San José State,0.0
+2017,Santa Clara,0.0
+2017,Savannah State,0.0
+2017,Seattle U,0.37
+2017,Seton Hall,15.88
+2017,Siena,6.99
+2017,South Alabama,34.35
+2017,South Carolina,0.0
+2017,South Carolina State,0.0
+2017,South Carolina Upstate,0.0
+2017,South Dakota,40.91
+2017,South Dakota State,20.83
+2017,South Florida,15.84
+2017,Southeast Missouri State,10.41
+2017,Southern,8.21
+2017,Southern Illinois,15.81
+2017,Southern Miss,13.33
+2017,Southern Utah,17.32
+2017,St. Bonaventure,29.3
+2017,St. Francis (PA),0.0
+2017,St. Francis Brooklyn,0.0
+2017,St. John's,9.1
+2017,Stanford,0.0
+2017,Stephen F. Austin,12.06
+2017,Stetson,21.14
+2017,Stony Brook,15.5
+2017,Syracuse,34.88
+2017,TCU,19.48
+2017,Temple,0.0
+2017,Tennessee,7.39
+2017,Tennessee State,42.92
+2017,Tennessee Tech,22.64
+2017,Texas,12.58
+2017,Texas A&M,12.52
+2017,Texas A&M-Corpus Christi,0.0
+2017,Texas Southern,44.96
+2017,Texas State,0.0
+2017,Texas Tech,32.75
+2017,The Citadel,0.0
+2017,Toledo,15.01
+2017,Towson,26.16
+2017,Troy,13.84
+2017,Tulane,15.72
+2017,Tulsa,41.32
+2017,UAB,23.65
+2017,UC Davis,0.0
+2017,UC Irvine,0.0
+2017,UC Riverside,12.78
+2017,UC Santa Barbara,0.0
+2017,UCF,32.93
+2017,UCLA,0.0
+2017,UConn,19.97
+2017,UIC,0.0
+2017,UL Monroe,0.0
+2017,UMBC,31.35
+2017,UMass,11.64
+2017,UMass Lowell,0.0
+2017,UNC Asheville,0.0
+2017,UNC Greensboro,0.5
+2017,UNC Wilmington,38.4
+2017,UNLV,23.72
+2017,USC,14.44
+2017,UT Arlington,9.39
+2017,UT Martin,20.68
+2017,UT Rio Grande Valley,25.82
+2017,UTEP,17.97
+2017,UTSA,1.39
+2017,Utah,26.99
+2017,Utah State,10.18
+2017,Utah Valley,35.45
+2017,VCU,0.0
+2017,VMI,0.0
+2017,Valparaiso,16.11
+2017,Vanderbilt,11.74
+2017,Vermont,21.03
+2017,Villanova,10.78
+2017,Virginia,9.74
+2017,Virginia Tech,36.99
+2017,Wagner,16.66
+2017,Wake Forest,26.68
+2017,Washington,2.65
+2017,Washington State,9.8
+2017,Weber State,0.0
+2017,West Virginia,1.04
+2017,Western Carolina,0.0
+2017,Western Illinois,0.0
+2017,Western Kentucky,52.52
+2017,Western Michigan,0.0
+2017,Wichita State,11.94
+2017,William & Mary,14.42
+2017,Winthrop,10.96
+2017,Wisconsin,0.0
+2017,Wofford,14.52
+2017,Wright State,27.92
+2017,Wyoming,0.0
+2017,Xavier,23.85
+2017,Yale,0.0
+2017,Youngstown State,22.95
+2018,Abilene Christian,0.0
+2018,Air Force,0.0
+2018,Akron,16.08
+2018,Alabama,13.38
+2018,Alabama A&M,10.8
+2018,Alabama State,16.22
+2018,Albany,7.53
+2018,Alcorn State,7.94
+2018,American University,3.15
+2018,Appalachian State,12.82
+2018,Arizona,7.25
+2018,Arizona State,25.59
+2018,Arkansas,7.27
+2018,Arkansas State,14.81
+2018,Arkansas-Pine Bluff,0.64
+2018,Army,0.0
+2018,Auburn,11.83
+2018,Austin Peay,16.18
+2018,BYU,25.3
+2018,Ball State,19.63
+2018,Baylor,16.35
+2018,Belmont,0.0
+2018,Bethune-Cookman,29.36
+2018,Binghamton,16.14
+2018,Boise State,26.86
+2018,Boston College,20.85
+2018,Boston University,0.0
+2018,Bowling Green,0.0
+2018,Bradley,2.8
+2018,Brown,0.0
+2018,Bryant,1.27
+2018,Bucknell,0.0
+2018,Buffalo,10.3
+2018,Butler,13.75
+2018,Cal Poly,20.28
+2018,Cal State Bakersfield,6.35
+2018,Cal State Fullerton,0.61
+2018,Cal State Northridge,29.22
+2018,California,13.9
+2018,Campbell,14.5
+2018,Canisius,7.53
+2018,Central Arkansas,0.0
+2018,Central Connecticut,0.0
+2018,Central Michigan,16.2
+2018,Charleston,0.0
+2018,Charleston Southern,0.0
+2018,Charlotte,18.15
+2018,Chattanooga,20.54
+2018,Chicago State,0.0
+2018,Cincinnati,21.24
+2018,Clemson,58.03
+2018,Cleveland State,20.74
+2018,Coastal Carolina,15.33
+2018,Colgate,14.26
+2018,Colorado,10.63
+2018,Colorado State,22.02
+2018,Columbia,0.0
+2018,Coppin State,21.56
+2018,Cornell,0.0
+2018,Creighton,20.23
+2018,Dartmouth,0.0
+2018,Davidson,9.53
+2018,Dayton,15.57
+2018,DePaul,14.63
+2018,Delaware,15.85
+2018,Delaware State,0.0
+2018,Denver,0.0
+2018,Detroit Mercy,25.44
+2018,Drake,11.47
+2018,Drexel,25.16
+2018,Duke,0.0
+2018,Duquesne,36.4
+2018,East Carolina,21.65
+2018,East Tennessee State,25.26
+2018,Eastern Illinois,0.0
+2018,Eastern Kentucky,13.62
+2018,Eastern Michigan,35.11
+2018,Eastern Washington,6.43
+2018,Elon,0.0
+2018,Evansville,13.68
+2018,Fairfield,0.0
+2018,Fairleigh Dickinson,5.27
+2018,Florida,28.15
+2018,Florida A&M,0.0
+2018,Florida Atlantic,41.91
+2018,Florida Gulf Coast,51.51
+2018,Florida International,18.09
+2018,Florida State,0.0
+2018,Fordham,0.0
+2018,Fresno State,57.31
+2018,Furman,0.0
+2018,Gardner-Webb,0.0
+2018,George Mason,0.0
+2018,George Washington,23.53
+2018,Georgetown,5.88
+2018,Georgia,0.04
+2018,Georgia Southern,6.99
+2018,Georgia State,14.53
+2018,Georgia Tech,11.8
+2018,Gonzaga,14.38
+2018,Grambling,13.52
+2018,Grand Canyon,14.51
+2018,Green Bay,23.22
+2018,Hampton,14.57
+2018,Hartford,2.63
+2018,Harvard,0.0
+2018,Hawai'i,12.48
+2018,High Point,25.83
+2018,Hofstra,12.92
+2018,Holy Cross,0.0
+2018,Houston,20.02
+2018,Houston Christian,13.07
+2018,Howard,0.0
+2018,IUPUI,31.92
+2018,Idaho,0.0
+2018,Idaho State,15.54
+2018,Illinois,11.18
+2018,Illinois State,14.89
+2018,Incarnate Word,18.55
+2018,Indiana,21.26
+2018,Indiana State,12.05
+2018,Iona,48.82
+2018,Iowa,0.0
+2018,Iowa State,35.44
+2018,Jackson State,23.31
+2018,Jacksonville,26.49
+2018,Jacksonville State,40.81
+2018,James Madison,44.79
+2018,Kansas,16.44
+2018,Kansas City,3.95
+2018,Kansas State,2.4
+2018,Kennesaw State,0.0
+2018,Kent State,23.77
+2018,Kentucky,0.0
+2018,LSU,8.3
+2018,La Salle,31.22
+2018,Lafayette,0.0
+2018,Lamar,38.72
+2018,Lehigh,12.94
+2018,Liberty,12.49
+2018,Lipscomb,27.94
+2018,Little Rock,19.4
+2018,Long Beach State,25.19
+2018,Long Island University,18.84
+2018,Longwood,30.3
+2018,Louisiana,53.76
+2018,Louisiana Tech,0.0
+2018,Louisville,7.51
+2018,Loyola Chicago,28.12
+2018,Loyola Maryland,0.0
+2018,Loyola Marymount,11.68
+2018,Maine,8.65
+2018,Manhattan,14.48
+2018,Marist,10.63
+2018,Marquette,19.66
+2018,Marshall,10.05
+2018,Maryland,1.96
+2018,Maryland-Eastern Shore,0.0
+2018,McNeese,0.0
+2018,Memphis,0.0
+2018,Mercer,20.38
+2018,Miami,0.0
+2018,Miami (OH),7.14
+2018,Michigan,17.74
+2018,Michigan State,2.19
+2018,Middle Tennessee,16.33
+2018,Milwaukee,0.0
+2018,Minnesota,12.9
+2018,Mississippi State,8.46
+2018,Mississippi Valley State,0.0
+2018,Missouri,34.73
+2018,Missouri State,12.97
+2018,Monmouth,0.0
+2018,Montana,30.42
+2018,Montana State,20.43
+2018,Morehead State,0.0
+2018,Morgan State,3.17
+2018,Mount St. Mary's,13.75
+2018,Murray State,27.02
+2018,NC State,51.25
+2018,NJIT,1.83
+2018,Navy,0.0
+2018,Nebraska,58.26
+2018,Nevada,74.44
+2018,New Hampshire,12.23
+2018,New Mexico,11.36
+2018,New Mexico State,28.71
+2018,New Orleans,5.9
+2018,Niagara,25.22
+2018,Nicholls,46.0
+2018,Norfolk State,29.4
+2018,North Carolina,10.05
+2018,North Carolina A&T,45.09
+2018,North Carolina Central,29.26
+2018,North Dakota,25.78
+2018,North Dakota State,0.0
+2018,North Florida,13.42
+2018,North Texas,0.31
+2018,Northeastern,16.96
+2018,Northern Arizona,14.85
+2018,Northern Colorado,22.64
+2018,Northern Illinois,10.68
+2018,Northern Iowa,1.21
+2018,Northern Kentucky,7.16
+2018,Northwestern,0.0
+2018,Northwestern State,11.78
+2018,Notre Dame,0.0
+2018,Oakland,31.59
+2018,Ohio,9.12
+2018,Ohio State,9.22
+2018,Oklahoma,0.0
+2018,Oklahoma State,18.45
+2018,Old Dominion,42.7
+2018,Ole Miss,35.63
+2018,Omaha,33.5
+2018,Oral Roberts,10.66
+2018,Oregon,38.81
+2018,Oregon State,6.28
+2018,Pacific,48.65
+2018,Penn State,2.2
+2018,Pennsylvania,1.58
+2018,Pepperdine,17.01
+2018,Pittsburgh,1.75
+2018,Portland,12.79
+2018,Portland State,21.76
+2018,Prairie View A&M,9.9
+2018,Presbyterian,5.39
+2018,Princeton,0.0
+2018,Providence,10.05
+2018,Purdue,0.0
+2018,Purdue Fort Wayne,26.05
+2018,Quinnipiac,16.15
+2018,Radford,9.56
+2018,Rhode Island,13.37
+2018,Rice,6.34
+2018,Richmond,0.66
+2018,Rider,16.4
+2018,Robert Morris,5.46
+2018,Rutgers,0.0
+2018,SE Louisiana,36.26
+2018,SIU Edwardsville,1.22
+2018,SMU,49.59
+2018,Sacramento State,0.0
+2018,Sacred Heart,27.53
+2018,Saint Joseph's,0.0
+2018,Saint Louis,31.12
+2018,Saint Mary's,6.65
+2018,Saint Peter's,28.98
+2018,Sam Houston,19.25
+2018,Samford,27.83
+2018,San Diego,31.09
+2018,San Diego State,27.98
+2018,San Francisco,0.0
+2018,San José State,10.03
+2018,Santa Clara,17.93
+2018,Savannah State,0.0
+2018,Seattle U,44.51
+2018,Seton Hall,0.0
+2018,Siena,9.65
+2018,South Alabama,28.78
+2018,South Carolina,26.6
+2018,South Carolina State,0.0
+2018,South Carolina Upstate,0.0
+2018,South Dakota,30.16
+2018,South Dakota State,0.0
+2018,South Florida,71.72
+2018,Southeast Missouri State,0.0
+2018,Southern,9.49
+2018,Southern Illinois,19.72
+2018,Southern Miss,29.97
+2018,Southern Utah,35.16
+2018,St. Bonaventure,18.51
+2018,St. Francis (PA),0.0
+2018,St. Francis Brooklyn,0.0
+2018,St. John's,47.78
+2018,Stanford,0.0
+2018,Stephen F. Austin,11.54
+2018,Stetson,20.99
+2018,Stony Brook,0.0
+2018,Syracuse,14.66
+2018,TCU,25.98
+2018,Temple,0.0
+2018,Tennessee,9.97
+2018,Tennessee State,9.48
+2018,Tennessee Tech,44.12
+2018,Texas,16.89
+2018,Texas A&M,8.25
+2018,Texas A&M-Corpus Christi,0.0
+2018,Texas Southern,52.93
+2018,Texas State,3.76
+2018,Texas Tech,15.23
+2018,The Citadel,0.0
+2018,Toledo,21.56
+2018,Towson,7.71
+2018,Troy,0.0
+2018,Tulane,42.96
+2018,Tulsa,45.04
+2018,UAB,3.19
+2018,UC Davis,14.0
+2018,UC Irvine,7.56
+2018,UC Riverside,21.78
+2018,UC Santa Barbara,15.83
+2018,UCF,49.62
+2018,UCLA,0.0
+2018,UConn,37.2
+2018,UIC,0.0
+2018,UL Monroe,0.0
+2018,UMBC,31.69
+2018,UMass,0.0
+2018,UMass Lowell,0.0
+2018,UNC Asheville,4.1
+2018,UNC Greensboro,2.4
+2018,UNC Wilmington,29.92
+2018,UNLV,16.83
+2018,USC,12.75
+2018,UT Arlington,29.29
+2018,UT Martin,41.4
+2018,UT Rio Grande Valley,25.66
+2018,UTEP,7.56
+2018,UTSA,6.83
+2018,Utah,56.55
+2018,Utah State,0.0
+2018,Utah Valley,67.44
+2018,VCU,16.91
+2018,VMI,0.0
+2018,Valparaiso,19.59
+2018,Vanderbilt,3.94
+2018,Vermont,16.99
+2018,Villanova,13.86
+2018,Virginia,7.37
+2018,Virginia Tech,0.0
+2018,Wagner,11.18
+2018,Wake Forest,19.76
+2018,Washington,0.0
+2018,Washington State,14.77
+2018,Weber State,11.7
+2018,West Virginia,0.0
+2018,Western Carolina,0.0
+2018,Western Illinois,0.0
+2018,Western Kentucky,45.34
+2018,Western Michigan,0.0
+2018,Wichita State,10.96
+2018,William & Mary,35.52
+2018,Winthrop,25.58
+2018,Wisconsin,0.0
+2018,Wofford,0.0
+2018,Wright State,10.83
+2018,Wyoming,7.53
+2018,Xavier,7.96
+2018,Yale,0.0
+2018,Youngstown State,7.77
+2019,Abilene Christian,0.0
+2019,Air Force,0.0
+2019,Akron,26.48
+2019,Alabama,16.49
+2019,Alabama A&M,20.34
+2019,Alabama State,4.31
+2019,Albany,7.69
+2019,Alcorn State,7.39
+2019,American University,0.1
+2019,Appalachian State,17.46
+2019,Arizona,51.29
+2019,Arizona State,28.4
+2019,Arkansas,15.27
+2019,Arkansas State,17.11
+2019,Arkansas-Pine Bluff,0.77
+2019,Army,0.0
+2019,Auburn,12.0
+2019,Austin Peay,9.36
+2019,BYU,9.85
+2019,Ball State,38.61
+2019,Baylor,24.31
+2019,Belmont,0.0
+2019,Bethune-Cookman,36.37
+2019,Binghamton,31.79
+2019,Boise State,0.0
+2019,Boston College,23.06
+2019,Boston University,0.0
+2019,Bowling Green,0.0
+2019,Bradley,0.0
+2019,Brown,0.0
+2019,Bryant,14.8
+2019,Bucknell,0.0
+2019,Buffalo,0.0
+2019,Butler,21.13
+2019,Cal Poly,0.0
+2019,Cal State Bakersfield,12.0
+2019,Cal State Fullerton,0.0
+2019,Cal State Northridge,13.13
+2019,California,16.24
+2019,California Baptist,33.84
+2019,Campbell,0.0
+2019,Canisius,10.92
+2019,Central Arkansas,0.0
+2019,Central Connecticut,0.0
+2019,Central Michigan,45.77
+2019,Charleston,0.0
+2019,Charleston Southern,0.0
+2019,Charlotte,0.0
+2019,Chattanooga,33.38
+2019,Chicago State,0.0
+2019,Cincinnati,10.55
+2019,Clemson,63.66
+2019,Cleveland State,14.53
+2019,Coastal Carolina,0.0
+2019,Colgate,15.14
+2019,Colorado,16.22
+2019,Colorado State,17.26
+2019,Columbia,0.0
+2019,Coppin State,9.86
+2019,Cornell,0.0
+2019,Creighton,19.49
+2019,Dartmouth,0.0
+2019,Davidson,0.0
+2019,Dayton,13.62
+2019,DePaul,23.43
+2019,Delaware,28.82
+2019,Delaware State,14.07
+2019,Denver,12.9
+2019,Detroit Mercy,21.42
+2019,Drake,22.51
+2019,Drexel,42.83
+2019,Duke,0.0
+2019,Duquesne,46.41
+2019,East Carolina,13.47
+2019,East Tennessee State,18.03
+2019,Eastern Illinois,0.0
+2019,Eastern Kentucky,11.26
+2019,Eastern Michigan,48.51
+2019,Eastern Washington,0.29
+2019,Elon,0.0
+2019,Evansville,0.0
+2019,Fairfield,0.0
+2019,Fairleigh Dickinson,14.55
+2019,Florida,10.78
+2019,Florida A&M,30.4
+2019,Florida Atlantic,16.91
+2019,Florida Gulf Coast,54.67
+2019,Florida International,0.0
+2019,Florida State,8.61
+2019,Fordham,16.32
+2019,Fresno State,56.47
+2019,Furman,0.0
+2019,Gardner-Webb,0.0
+2019,George Mason,9.17
+2019,George Washington,24.25
+2019,Georgetown,7.68
+2019,Georgia,2.55
+2019,Georgia Southern,7.76
+2019,Georgia State,6.08
+2019,Georgia Tech,25.29
+2019,Gonzaga,20.82
+2019,Grambling,23.16
+2019,Grand Canyon,23.84
+2019,Green Bay,39.3
+2019,Hampton,5.45
+2019,Hartford,8.61
+2019,Harvard,0.0
+2019,Hawai'i,15.17
+2019,High Point,28.46
+2019,Hofstra,31.93
+2019,Holy Cross,0.0
+2019,Houston,15.8
+2019,Houston Christian,0.0
+2019,Howard,13.3
+2019,IUPUI,32.92
+2019,Idaho,10.02
+2019,Idaho State,46.58
+2019,Illinois,4.48
+2019,Illinois State,14.61
+2019,Incarnate Word,10.2
+2019,Indiana,10.03
+2019,Indiana State,21.95
+2019,Iona,31.66
+2019,Iowa,0.0
+2019,Iowa State,47.96
+2019,Jackson State,24.42
+2019,Jacksonville,13.68
+2019,Jacksonville State,70.16
+2019,James Madison,21.75
+2019,Kansas,27.0
+2019,Kansas City,15.62
+2019,Kansas State,0.11
+2019,Kennesaw State,0.0
+2019,Kent State,23.2
+2019,Kentucky,11.64
+2019,LSU,10.3
+2019,La Salle,41.87
+2019,Lafayette,0.0
+2019,Lamar,35.27
+2019,Lehigh,15.01
+2019,Liberty,12.43
+2019,Lipscomb,22.5
+2019,Little Rock,23.03
+2019,Long Beach State,14.44
+2019,Long Island University,16.2
+2019,Longwood,4.14
+2019,Louisiana,38.03
+2019,Louisiana Tech,0.0
+2019,Louisville,51.03
+2019,Loyola Chicago,46.07
+2019,Loyola Maryland,0.0
+2019,Loyola Marymount,4.15
+2019,Maine,13.69
+2019,Manhattan,2.57
+2019,Marist,8.29
+2019,Marquette,14.7
+2019,Marshall,10.8
+2019,Maryland,0.0
+2019,Maryland-Eastern Shore,0.0
+2019,McNeese,31.82
+2019,Memphis,6.72
+2019,Mercer,0.0
+2019,Miami,15.42
+2019,Miami (OH),4.56
+2019,Michigan,14.22
+2019,Michigan State,0.19
+2019,Middle Tennessee,30.88
+2019,Milwaukee,47.62
+2019,Minnesota,8.79
+2019,Mississippi State,0.0
+2019,Mississippi Valley State,0.0
+2019,Missouri,15.94
+2019,Missouri State,29.48
+2019,Monmouth,13.11
+2019,Montana,40.35
+2019,Montana State,15.2
+2019,Morehead State,0.0
+2019,Morgan State,0.0
+2019,Mount St. Mary's,16.66
+2019,Murray State,4.63
+2019,NC State,57.48
+2019,NJIT,0.0
+2019,Navy,0.0
+2019,Nebraska,26.01
+2019,Nevada,94.71
+2019,New Hampshire,23.03
+2019,New Mexico,30.94
+2019,New Mexico State,15.19
+2019,New Orleans,15.63
+2019,Niagara,7.6
+2019,Nicholls,29.47
+2019,Norfolk State,32.03
+2019,North Alabama,0.0
+2019,North Carolina,14.84
+2019,North Carolina A&T,45.33
+2019,North Carolina Central,49.99
+2019,North Dakota,10.08
+2019,North Dakota State,4.17
+2019,North Florida,18.52
+2019,North Texas,7.22
+2019,Northeastern,30.38
+2019,Northern Arizona,0.0
+2019,Northern Colorado,0.0
+2019,Northern Illinois,11.47
+2019,Northern Iowa,17.28
+2019,Northern Kentucky,27.62
+2019,Northwestern,27.83
+2019,Northwestern State,0.0
+2019,Notre Dame,6.26
+2019,Oakland,14.8
+2019,Ohio,0.0
+2019,Ohio State,13.71
+2019,Oklahoma,20.77
+2019,Oklahoma State,14.94
+2019,Old Dominion,35.9
+2019,Ole Miss,9.14
+2019,Omaha,21.02
+2019,Oral Roberts,22.09
+2019,Oregon,21.74
+2019,Oregon State,0.0
+2019,Pacific,21.72
+2019,Penn State,0.0
+2019,Pennsylvania,0.0
+2019,Pepperdine,13.97
+2019,Pittsburgh,18.57
+2019,Portland,13.61
+2019,Portland State,0.0
+2019,Prairie View A&M,18.29
+2019,Presbyterian,13.44
+2019,Princeton,0.0
+2019,Providence,13.42
+2019,Purdue,4.62
+2019,Purdue Fort Wayne,23.82
+2019,Quinnipiac,16.2
+2019,Radford,23.76
+2019,Rhode Island,0.0
+2019,Rice,22.33
+2019,Richmond,8.0
+2019,Rider,31.29
+2019,Robert Morris,15.93
+2019,Rutgers,8.67
+2019,SE Louisiana,32.97
+2019,SIU Edwardsville,0.0
+2019,SMU,59.86
+2019,Sacramento State,0.0
+2019,Sacred Heart,11.28
+2019,Saint Joseph's,3.55
+2019,Saint Louis,50.03
+2019,Saint Mary's,15.37
+2019,Saint Peter's,4.15
+2019,Sam Houston,29.85
+2019,Samford,29.82
+2019,San Diego,33.14
+2019,San Diego State,16.99
+2019,San Francisco,0.0
+2019,San José State,15.78
+2019,Santa Clara,32.18
+2019,Savannah State,11.26
+2019,Seattle U,26.45
+2019,Seton Hall,18.04
+2019,Siena,26.77
+2019,South Alabama,27.97
+2019,South Carolina,27.2
+2019,South Carolina State,8.47
+2019,South Carolina Upstate,0.0
+2019,South Dakota,14.47
+2019,South Dakota State,0.0
+2019,South Florida,30.19
+2019,Southeast Missouri State,0.0
+2019,Southern,36.7
+2019,Southern Illinois,26.34
+2019,Southern Miss,23.01
+2019,Southern Utah,30.96
+2019,St. Bonaventure,9.86
+2019,St. Francis (PA),0.0
+2019,St. Francis Brooklyn,21.62
+2019,St. John's,53.27
+2019,Stanford,0.0
+2019,Stephen F. Austin,16.68
+2019,Stetson,0.0
+2019,Stony Brook,0.0
+2019,Syracuse,25.83
+2019,TCU,17.19
+2019,Temple,0.38
+2019,Tennessee,0.0
+2019,Tennessee State,23.69
+2019,Tennessee Tech,10.5
+2019,Texas,22.48
+2019,Texas A&M,33.83
+2019,Texas A&M-Corpus Christi,16.57
+2019,Texas Southern,84.14
+2019,Texas State,17.07
+2019,Texas Tech,39.14
+2019,The Citadel,11.65
+2019,Toledo,28.99
+2019,Towson,10.93
+2019,Troy,1.74
+2019,Tulane,28.82
+2019,Tulsa,43.38
+2019,UAB,13.63
+2019,UC Davis,27.03
+2019,UC Irvine,20.31
+2019,UC Riverside,0.79
+2019,UC Santa Barbara,46.87
+2019,UCF,38.6
+2019,UCLA,0.0
+2019,UConn,21.83
+2019,UIC,0.0
+2019,UL Monroe,20.95
+2019,UMBC,7.33
+2019,UMass,38.81
+2019,UMass Lowell,16.82
+2019,UNC Asheville,13.78
+2019,UNC Greensboro,8.04
+2019,UNC Wilmington,29.12
+2019,UNLV,22.74
+2019,USC,26.99
+2019,UT Arlington,12.65
+2019,UT Martin,45.49
+2019,UT Rio Grande Valley,51.77
+2019,UTEP,11.74
+2019,UTSA,0.56
+2019,Utah,22.2
+2019,Utah State,0.0
+2019,Utah Valley,31.33
+2019,VCU,30.43
+2019,VMI,0.0
+2019,Valparaiso,36.15
+2019,Vanderbilt,17.77
+2019,Vermont,6.47
+2019,Villanova,26.36
+2019,Virginia,10.46
+2019,Virginia Tech,14.51
+2019,Wagner,15.73
+2019,Wake Forest,15.5
+2019,Washington,0.0
+2019,Washington State,1.8
+2019,Weber State,14.66
+2019,West Virginia,0.0
+2019,Western Carolina,0.0
+2019,Western Illinois,0.0
+2019,Western Kentucky,29.62
+2019,Western Michigan,0.0
+2019,Wichita State,0.0
+2019,William & Mary,14.26
+2019,Winthrop,20.06
+2019,Wisconsin,0.83
+2019,Wofford,6.77
+2019,Wright State,30.26
+2019,Wyoming,4.02
+2019,Xavier,20.05
+2019,Yale,0.0
+2019,Youngstown State,17.32
+2020,Abilene Christian,0.0
+2020,Air Force,0.0
+2020,Akron,43.51
+2020,Alabama,9.37
+2020,Alabama A&M,13.25
+2020,Alabama State,23.31
+2020,Albany,11.0
+2020,Alcorn State,21.6
+2020,American University,15.78
+2020,Appalachian State,24.83
+2020,Arizona,43.29
+2020,Arizona State,20.05
+2020,Arkansas,33.23
+2020,Arkansas State,17.19
+2020,Arkansas-Pine Bluff,0.0
+2020,Army,0.0
+2020,Auburn,21.7
+2020,Austin Peay,9.8
+2020,BYU,31.5
+2020,Ball State,13.19
+2020,Baylor,31.31
+2020,Belmont,15.45
+2020,Bethune-Cookman,11.19
+2020,Binghamton,12.22
+2020,Boise State,7.91
+2020,Boston College,23.89
+2020,Boston University,0.0
+2020,Bowling Green,0.0
+2020,Bradley,0.0
+2020,Brown,0.0
+2020,Bryant,5.29
+2020,Bucknell,0.0
+2020,Buffalo,34.33
+2020,Butler,27.87
+2020,Cal Poly,33.26
+2020,Cal State Bakersfield,38.6
+2020,Cal State Fullerton,14.91
+2020,Cal State Northridge,0.12
+2020,California,28.71
+2020,California Baptist,53.37
+2020,Campbell,6.09
+2020,Canisius,7.95
+2020,Central Arkansas,16.39
+2020,Central Connecticut,0.0
+2020,Central Michigan,24.42
+2020,Charleston,0.0
+2020,Charleston Southern,0.0
+2020,Charlotte,40.8
+2020,Chattanooga,48.86
+2020,Chicago State,0.0
+2020,Cincinnati,34.55
+2020,Clemson,28.42
+2020,Cleveland State,24.34
+2020,Coastal Carolina,0.0
+2020,Colgate,28.07
+2020,Colorado,10.67
+2020,Colorado State,12.2
+2020,Columbia,5.05
+2020,Coppin State,49.71
+2020,Cornell,0.0
+2020,Creighton,25.65
+2020,Dartmouth,8.72
+2020,Davidson,0.0
+2020,Dayton,30.01
+2020,DePaul,43.29
+2020,Delaware,50.67
+2020,Delaware State,19.42
+2020,Denver,1.41
+2020,Detroit Mercy,27.06
+2020,Drake,16.31
+2020,Drexel,16.21
+2020,Duke,0.0
+2020,Duquesne,49.89
+2020,East Carolina,18.99
+2020,East Tennessee State,25.84
+2020,Eastern Illinois,2.99
+2020,Eastern Kentucky,22.32
+2020,Eastern Michigan,32.62
+2020,Eastern Washington,0.37
+2020,Elon,16.59
+2020,Evansville,23.09
+2020,Fairfield,12.23
+2020,Fairleigh Dickinson,12.81
+2020,Florida,13.47
+2020,Florida A&M,13.27
+2020,Florida Atlantic,14.55
+2020,Florida Gulf Coast,9.72
+2020,Florida International,9.7
+2020,Florida State,14.53
+2020,Fordham,20.51
+2020,Fresno State,32.63
+2020,Furman,0.0
+2020,Gardner-Webb,0.0
+2020,George Mason,0.0
+2020,George Washington,21.52
+2020,Georgetown,27.76
+2020,Georgia,9.74
+2020,Georgia Southern,9.79
+2020,Georgia State,13.86
+2020,Georgia Tech,38.83
+2020,Gonzaga,29.0
+2020,Grambling,8.36
+2020,Grand Canyon,51.95
+2020,Green Bay,28.25
+2020,Hampton,13.07
+2020,Hartford,28.65
+2020,Harvard,0.0
+2020,Hawai'i,0.0
+2020,High Point,0.0
+2020,Hofstra,34.54
+2020,Holy Cross,0.0
+2020,Houston,38.32
+2020,Houston Christian,7.64
+2020,Howard,0.0
+2020,IUPUI,34.03
+2020,Idaho,31.45
+2020,Idaho State,30.58
+2020,Illinois,0.77
+2020,Illinois State,40.26
+2020,Incarnate Word,0.0
+2020,Indiana,9.76
+2020,Indiana State,16.85
+2020,Iona,51.02
+2020,Iowa,9.15
+2020,Iowa State,41.39
+2020,Jackson State,45.23
+2020,Jacksonville,26.41
+2020,Jacksonville State,35.06
+2020,James Madison,0.0
+2020,Kansas,11.86
+2020,Kansas City,11.67
+2020,Kansas State,0.0
+2020,Kennesaw State,1.02
+2020,Kent State,41.73
+2020,Kentucky,8.91
+2020,LSU,0.0
+2020,La Salle,25.79
+2020,Lafayette,0.0
+2020,Lamar,14.61
+2020,Lehigh,0.0
+2020,Liberty,10.74
+2020,Lipscomb,22.38
+2020,Little Rock,16.69
+2020,Long Beach State,13.86
+2020,Long Island University,48.18
+2020,Longwood,11.57
+2020,Louisiana,24.36
+2020,Louisiana Tech,15.64
+2020,Louisville,36.7
+2020,Loyola Chicago,17.92
+2020,Loyola Maryland,0.0
+2020,Loyola Marymount,10.69
+2020,Maine,28.7
+2020,Manhattan,0.43
+2020,Marist,8.9
+2020,Marquette,23.23
+2020,Marshall,0.0
+2020,Maryland,0.0
+2020,Maryland-Eastern Shore,4.84
+2020,McNeese,34.94
+2020,Memphis,10.38
+2020,Mercer,20.94
+2020,Merrimack,0.0
+2020,Miami,19.61
+2020,Miami (OH),0.0
+2020,Michigan,0.14
+2020,Michigan State,0.19
+2020,Middle Tennessee,45.26
+2020,Milwaukee,48.38
+2020,Minnesota,43.71
+2020,Mississippi State,1.37
+2020,Mississippi Valley State,9.83
+2020,Missouri,26.54
+2020,Missouri State,41.33
+2020,Monmouth,0.0
+2020,Montana,18.78
+2020,Montana State,0.0
+2020,Morehead State,14.67
+2020,Morgan State,16.83
+2020,Mount St. Mary's,15.98
+2020,Murray State,14.71
+2020,NC State,37.68
+2020,NJIT,0.0
+2020,Navy,0.0
+2020,Nebraska,48.08
+2020,Nevada,53.59
+2020,New Hampshire,7.64
+2020,New Mexico,69.48
+2020,New Mexico State,23.13
+2020,New Orleans,9.57
+2020,Niagara,28.83
+2020,Nicholls,36.82
+2020,Norfolk State,35.98
+2020,North Alabama,0.0
+2020,North Carolina,18.41
+2020,North Carolina A&T,26.27
+2020,North Carolina Central,54.14
+2020,North Dakota,16.98
+2020,North Dakota State,0.0
+2020,North Florida,16.35
+2020,North Texas,27.07
+2020,Northeastern,43.06
+2020,Northern Arizona,11.75
+2020,Northern Colorado,0.0
+2020,Northern Illinois,25.04
+2020,Northern Iowa,16.35
+2020,Northern Kentucky,21.84
+2020,Northwestern,11.7
+2020,Northwestern State,0.0
+2020,Notre Dame,8.68
+2020,Oakland,8.54
+2020,Ohio,12.48
+2020,Ohio State,15.16
+2020,Oklahoma,16.6
+2020,Oklahoma State,7.88
+2020,Old Dominion,3.29
+2020,Ole Miss,11.3
+2020,Omaha,0.0
+2020,Oral Roberts,20.25
+2020,Oregon,22.86
+2020,Oregon State,1.53
+2020,Pacific,31.99
+2020,Penn State,19.18
+2020,Pennsylvania,0.0
+2020,Pepperdine,2.91
+2020,Pittsburgh,7.78
+2020,Portland,15.59
+2020,Portland State,47.16
+2020,Prairie View A&M,20.86
+2020,Presbyterian,0.0
+2020,Princeton,0.0
+2020,Providence,19.79
+2020,Purdue,20.54
+2020,Purdue Fort Wayne,36.35
+2020,Quinnipiac,26.05
+2020,Radford,36.23
+2020,Rhode Island,5.8
+2020,Rice,10.97
+2020,Richmond,13.09
+2020,Rider,32.15
+2020,Robert Morris,16.07
+2020,Rutgers,22.24
+2020,SE Louisiana,21.61
+2020,SIU Edwardsville,29.42
+2020,SMU,51.31
+2020,Sacramento State,13.16
+2020,Sacred Heart,15.87
+2020,Saint Joseph's,32.37
+2020,Saint Louis,8.05
+2020,Saint Mary's,20.57
+2020,Saint Peter's,8.22
+2020,Sam Houston,17.59
+2020,Samford,27.63
+2020,San Diego,24.92
+2020,San Diego State,45.83
+2020,San Francisco,0.0
+2020,San José State,7.04
+2020,Santa Clara,23.95
+2020,Seattle U,26.47
+2020,Seton Hall,20.68
+2020,Siena,21.02
+2020,South Alabama,34.89
+2020,South Carolina,25.38
+2020,South Carolina State,21.41
+2020,South Carolina Upstate,0.0
+2020,South Dakota,15.99
+2020,South Dakota State,15.34
+2020,South Florida,16.12
+2020,Southeast Missouri State,10.23
+2020,Southern,46.35
+2020,Southern Illinois,39.3
+2020,Southern Miss,0.7
+2020,Southern Utah,59.29
+2020,St. Bonaventure,10.24
+2020,St. Francis (PA),9.45
+2020,St. Francis Brooklyn,33.0
+2020,St. John's,43.55
+2020,Stanford,0.0
+2020,Stephen F. Austin,19.47
+2020,Stetson,0.0
+2020,Stony Brook,17.35
+2020,Syracuse,18.22
+2020,TCU,27.65
+2020,Temple,16.36
+2020,Tennessee,0.0
+2020,Tennessee State,33.51
+2020,Tennessee Tech,10.66
+2020,Texas,0.0
+2020,Texas A&M,27.63
+2020,Texas A&M-Corpus Christi,17.4
+2020,Texas Southern,54.09
+2020,Texas State,0.0
+2020,Texas Tech,23.56
+2020,The Citadel,21.01
+2020,Toledo,34.02
+2020,Towson,18.71
+2020,Troy,7.26
+2020,Tulane,60.59
+2020,Tulsa,33.56
+2020,UAB,0.0
+2020,UC Davis,19.27
+2020,UC Irvine,0.0
+2020,UC Riverside,28.69
+2020,UC Santa Barbara,57.26
+2020,UCF,43.75
+2020,UCLA,0.0
+2020,UConn,0.0
+2020,UIC,0.0
+2020,UL Monroe,11.55
+2020,UMBC,33.33
+2020,UMass,20.44
+2020,UMass Lowell,16.66
+2020,UNC Asheville,20.89
+2020,UNC Greensboro,6.38
+2020,UNC Wilmington,25.47
+2020,UNLV,41.93
+2020,USC,17.67
+2020,UT Arlington,10.97
+2020,UT Martin,24.23
+2020,UT Rio Grande Valley,22.87
+2020,UTEP,71.72
+2020,UTSA,7.65
+2020,Utah,0.0
+2020,Utah State,0.0
+2020,Utah Valley,64.47
+2020,VCU,21.32
+2020,VMI,0.0
+2020,Valparaiso,27.89
+2020,Vanderbilt,4.72
+2020,Vermont,9.67
+2020,Villanova,0.0
+2020,Virginia,14.91
+2020,Virginia Tech,0.7
+2020,Wagner,23.68
+2020,Wake Forest,23.02
+2020,Washington,7.07
+2020,Washington State,20.11
+2020,Weber State,12.73
+2020,West Virginia,8.27
+2020,Western Carolina,16.67
+2020,Western Illinois,0.0
+2020,Western Kentucky,45.88
+2020,Western Michigan,0.0
+2020,Wichita State,11.71
+2020,William & Mary,38.53
+2020,Winthrop,12.32
+2020,Wisconsin,12.02
+2020,Wofford,10.76
+2020,Wright State,38.45
+2020,Wyoming,0.0
+2020,Xavier,21.3
+2020,Yale,0.0
+2020,Youngstown State,15.31
+2021,Abilene Christian,0.0
+2021,Air Force,0.0
+2021,Akron,47.2
+2021,Alabama,17.91
+2021,Alabama A&M,0.0
+2021,Alabama State,25.01
+2021,Albany,52.0
+2021,Alcorn State,38.21
+2021,American University,18.43
+2021,Appalachian State,31.58
+2021,Arizona,46.43
+2021,Arizona State,12.99
+2021,Arkansas,52.79
+2021,Arkansas State,0.0
+2021,Arkansas-Pine Bluff,0.0
+2021,Army,0.0
+2021,Auburn,12.65
+2021,Austin Peay,28.53
+2021,BYU,48.94
+2021,Ball State,34.84
+2021,Baylor,51.71
+2021,Bellarmine,34.86
+2021,Belmont,0.0
+2021,Binghamton,25.8
+2021,Boise State,56.03
+2021,Boston College,30.14
+2021,Boston University,0.0
+2021,Bowling Green,0.0
+2021,Bradley,28.57
+2021,Bryant,28.85
+2021,Bucknell,9.38
+2021,Buffalo,24.31
+2021,Butler,35.51
+2021,Cal Poly,21.18
+2021,Cal State Bakersfield,37.76
+2021,Cal State Fullerton,30.19
+2021,Cal State Northridge,22.38
+2021,California,29.83
+2021,California Baptist,39.52
+2021,Campbell,7.29
+2021,Canisius,11.85
+2021,Central Arkansas,22.18
+2021,Central Connecticut,0.0
+2021,Central Michigan,11.93
+2021,Charleston,33.69
+2021,Charleston Southern,0.0
+2021,Charlotte,37.57
+2021,Chattanooga,71.55
+2021,Chicago State,4.17
+2021,Cincinnati,25.37
+2021,Clemson,19.98
+2021,Cleveland State,21.11
+2021,Coastal Carolina,9.75
+2021,Colgate,19.87
+2021,Colorado,12.35
+2021,Colorado State,6.55
+2021,Coppin State,52.64
+2021,Creighton,39.4
+2021,Davidson,0.0
+2021,Dayton,47.92
+2021,DePaul,56.91
+2021,Delaware,18.84
+2021,Delaware State,23.32
+2021,Denver,5.04
+2021,Detroit Mercy,54.8
+2021,Drake,31.53
+2021,Drexel,14.58
+2021,Duke,0.93
+2021,Duquesne,46.71
+2021,East Carolina,16.05
+2021,East Tennessee State,63.9
+2021,Eastern Illinois,16.6
+2021,Eastern Kentucky,14.92
+2021,Eastern Michigan,19.68
+2021,Eastern Washington,0.0
+2021,Elon,17.32
+2021,Evansville,23.15
+2021,Fairfield,42.3
+2021,Fairleigh Dickinson,0.0
+2021,Florida,37.02
+2021,Florida A&M,12.82
+2021,Florida Atlantic,35.61
+2021,Florida Gulf Coast,20.42
+2021,Florida International,15.56
+2021,Florida State,9.46
+2021,Fordham,0.0
+2021,Fresno State,50.22
+2021,Furman,0.0
+2021,Gardner-Webb,0.0
+2021,George Mason,0.0
+2021,George Washington,46.69
+2021,Georgetown,27.11
+2021,Georgia,37.44
+2021,Georgia Southern,32.34
+2021,Georgia State,39.17
+2021,Georgia Tech,35.21
+2021,Gonzaga,20.66
+2021,Grambling,16.96
+2021,Grand Canyon,42.68
+2021,Green Bay,11.3
+2021,Hampton,33.28
+2021,Hartford,32.09
+2021,Hawai'i,32.96
+2021,High Point,0.0
+2021,Hofstra,35.23
+2021,Holy Cross,14.26
+2021,Houston,60.91
+2021,Houston Christian,30.87
+2021,IUPUI,25.58
+2021,Idaho,9.94
+2021,Idaho State,10.68
+2021,Illinois,7.46
+2021,Illinois State,21.55
+2021,Incarnate Word,0.0
+2021,Indiana,0.0
+2021,Indiana State,21.12
+2021,Iona,31.03
+2021,Iowa,0.0
+2021,Iowa State,54.62
+2021,Jackson State,39.18
+2021,Jacksonville,24.46
+2021,Jacksonville State,33.26
+2021,James Madison,22.84
+2021,Kansas,0.0
+2021,Kansas City,4.4
+2021,Kansas State,5.53
+2021,Kennesaw State,19.37
+2021,Kent State,31.59
+2021,Kentucky,35.88
+2021,LSU,10.36
+2021,La Salle,27.6
+2021,Lafayette,2.97
+2021,Lamar,0.0
+2021,Lehigh,0.0
+2021,Liberty,0.0
+2021,Lipscomb,10.75
+2021,Little Rock,25.41
+2021,Long Beach State,19.84
+2021,Long Island University,58.78
+2021,Longwood,21.27
+2021,Louisiana,25.89
+2021,Louisiana Tech,16.16
+2021,Louisville,19.11
+2021,Loyola Chicago,27.56
+2021,Loyola Maryland,0.0
+2021,Loyola Marymount,5.49
+2021,Maine,0.0
+2021,Manhattan,37.82
+2021,Marist,17.62
+2021,Marquette,32.48
+2021,Marshall,0.0
+2021,Maryland,17.3
+2021,McNeese,40.43
+2021,Memphis,25.21
+2021,Mercer,49.4
+2021,Merrimack,0.0
+2021,Miami,38.51
+2021,Miami (OH),9.34
+2021,Michigan,26.24
+2021,Michigan State,10.83
+2021,Middle Tennessee,62.93
+2021,Milwaukee,15.64
+2021,Minnesota,50.81
+2021,Mississippi State,24.77
+2021,Mississippi Valley State,0.0
+2021,Missouri,38.0
+2021,Missouri State,13.67
+2021,Monmouth,6.55
+2021,Montana,21.22
+2021,Montana State,26.1
+2021,Morehead State,18.99
+2021,Morgan State,43.27
+2021,Mount St. Mary's,18.73
+2021,Murray State,0.0
+2021,NC State,16.9
+2021,NJIT,11.66
+2021,Navy,0.0
+2021,Nebraska,75.94
+2021,Nevada,43.77
+2021,New Hampshire,14.27
+2021,New Mexico,22.62
+2021,New Mexico State,25.65
+2021,New Orleans,19.37
+2021,Niagara,36.28
+2021,Nicholls,57.07
+2021,Norfolk State,31.11
+2021,North Alabama,7.4
+2021,North Carolina,0.27
+2021,North Carolina A&T,31.54
+2021,North Carolina Central,40.96
+2021,North Dakota,11.3
+2021,North Dakota State,0.0
+2021,North Florida,18.8
+2021,North Texas,15.33
+2021,Northeastern,28.0
+2021,Northern Arizona,6.42
+2021,Northern Colorado,19.66
+2021,Northern Illinois,23.26
+2021,Northern Iowa,17.45
+2021,Northern Kentucky,0.77
+2021,Northwestern,13.96
+2021,Northwestern State,0.0
+2021,Notre Dame,36.79
+2021,Oakland,22.08
+2021,Ohio,13.11
+2021,Ohio State,32.88
+2021,Oklahoma,40.58
+2021,Oklahoma State,16.12
+2021,Old Dominion,16.97
+2021,Ole Miss,41.84
+2021,Omaha,6.14
+2021,Oral Roberts,0.0
+2021,Oregon,54.95
+2021,Oregon State,23.91
+2021,Pacific,25.2
+2021,Penn State,24.55
+2021,Pepperdine,8.16
+2021,Pittsburgh,19.68
+2021,Portland,24.85
+2021,Portland State,68.25
+2021,Prairie View A&M,45.95
+2021,Presbyterian,26.15
+2021,Providence,25.04
+2021,Purdue,0.0
+2021,Purdue Fort Wayne,35.85
+2021,Quinnipiac,0.0
+2021,Radford,37.43
+2021,Rhode Island,62.31
+2021,Rice,40.24
+2021,Richmond,15.39
+2021,Rider,28.6
+2021,Robert Morris,0.0
+2021,Rutgers,14.87
+2021,SE Louisiana,48.23
+2021,SIU Edwardsville,31.52
+2021,SMU,46.06
+2021,Sacramento State,30.67
+2021,Sacred Heart,9.14
+2021,Saint Joseph's,13.05
+2021,Saint Louis,5.95
+2021,Saint Mary's,14.0
+2021,Saint Peter's,4.32
+2021,Sam Houston,0.0
+2021,Samford,46.39
+2021,San Diego,56.12
+2021,San Diego State,19.94
+2021,San Francisco,18.74
+2021,San José State,0.0
+2021,Santa Clara,24.02
+2021,Seattle U,7.52
+2021,Seton Hall,24.64
+2021,Siena,24.53
+2021,South Alabama,28.65
+2021,South Carolina,23.86
+2021,South Carolina State,10.35
+2021,South Carolina Upstate,0.0
+2021,South Dakota,3.0
+2021,South Dakota State,18.48
+2021,South Florida,9.6
+2021,Southeast Missouri State,24.13
+2021,Southern,23.79
+2021,Southern Illinois,12.91
+2021,Southern Miss,16.68
+2021,Southern Utah,42.37
+2021,St. Bonaventure,16.5
+2021,St. Francis (PA),9.28
+2021,St. Francis Brooklyn,30.93
+2021,St. John's,23.51
+2021,Stanford,0.0
+2021,Stephen F. Austin,37.94
+2021,Stetson,0.0
+2021,Stony Brook,46.39
+2021,Syracuse,15.52
+2021,TCU,25.01
+2021,Tarleton,37.17
+2021,Temple,37.71
+2021,Tennessee,15.88
+2021,Tennessee State,14.69
+2021,Tennessee Tech,15.58
+2021,Texas,0.0
+2021,Texas A&M,6.03
+2021,Texas A&M-Corpus Christi,13.79
+2021,Texas Southern,86.2
+2021,Texas State,0.0
+2021,Texas Tech,35.05
+2021,The Citadel,0.0
+2021,Toledo,17.22
+2021,Towson,39.4
+2021,Troy,0.0
+2021,Tulane,42.2
+2021,Tulsa,47.77
+2021,UAB,39.55
+2021,UC Davis,8.95
+2021,UC Irvine,0.0
+2021,UC Riverside,43.75
+2021,UC San Diego,40.35
+2021,UC Santa Barbara,74.25
+2021,UCF,52.89
+2021,UCLA,12.19
+2021,UConn,29.81
+2021,UIC,43.52
+2021,UL Monroe,26.93
+2021,UMBC,44.59
+2021,UMass,22.21
+2021,UMass Lowell,15.45
+2021,UNC Asheville,21.96
+2021,UNC Greensboro,9.84
+2021,UNC Wilmington,30.54
+2021,UNLV,42.3
+2021,USC,53.02
+2021,UT Arlington,16.19
+2021,UT Martin,17.96
+2021,UT Rio Grande Valley,35.79
+2021,UTEP,91.98
+2021,UTSA,9.58
+2021,Utah,0.0
+2021,Utah State,15.32
+2021,Utah Tech,0.79
+2021,Utah Valley,66.4
+2021,VCU,17.95
+2021,VMI,0.0
+2021,Valparaiso,22.37
+2021,Vanderbilt,14.12
+2021,Vermont,20.0
+2021,Villanova,12.7
+2021,Virginia,31.56
+2021,Virginia Tech,34.11
+2021,Wagner,4.61
+2021,Wake Forest,44.46
+2021,Washington,38.17
+2021,Washington State,16.85
+2021,Weber State,43.85
+2021,West Virginia,8.73
+2021,Western Carolina,23.84
+2021,Western Illinois,23.07
+2021,Western Kentucky,27.74
+2021,Western Michigan,13.5
+2021,Wichita State,26.39
+2021,William & Mary,0.0
+2021,Winthrop,0.0
+2021,Wisconsin,17.69
+2021,Wofford,7.77
+2021,Wright State,15.44
+2021,Wyoming,1.03
+2021,Xavier,32.94
+2021,Youngstown State,1.75
+2022,Abilene Christian,0.0
+2022,Air Force,0.0
+2022,Akron,30.78
+2022,Alabama,24.39
+2022,Alabama A&M,0.26
+2022,Alabama State,29.21
+2022,Albany,41.35
+2022,Alcorn State,65.97
+2022,American University,9.18
+2022,Appalachian State,27.75
+2022,Arizona,29.2
+2022,Arizona State,60.39
+2022,Arkansas,69.29
+2022,Arkansas State,14.27
+2022,Arkansas-Pine Bluff,13.04
+2022,Army,0.0
+2022,Auburn,49.97
+2022,Austin Peay,43.24
+2022,BYU,39.13
+2022,Ball State,48.92
+2022,Baylor,37.4
+2022,Bellarmine,15.29
+2022,Belmont,0.0
+2022,Bethune-Cookman,66.94
+2022,Binghamton,66.18
+2022,Boise State,61.21
+2022,Boston College,58.41
+2022,Boston University,1.16
+2022,Bowling Green,39.72
+2022,Bradley,10.12
+2022,Brown,12.85
+2022,Bryant,60.57
+2022,Bucknell,0.0
+2022,Buffalo,34.82
+2022,Butler,29.44
+2022,Cal Poly,29.81
+2022,Cal State Bakersfield,19.38
+2022,Cal State Fullerton,47.85
+2022,Cal State Northridge,51.75
+2022,California,25.53
+2022,California Baptist,31.69
+2022,Campbell,12.92
+2022,Canisius,8.1
+2022,Central Arkansas,11.17
+2022,Central Connecticut,0.0
+2022,Central Michigan,69.65
+2022,Charleston,20.51
+2022,Charleston Southern,26.26
+2022,Charlotte,49.9
+2022,Chattanooga,72.45
+2022,Chicago State,12.64
+2022,Cincinnati,52.58
+2022,Clemson,36.99
+2022,Cleveland State,37.64
+2022,Coastal Carolina,41.78
+2022,Colgate,24.95
+2022,Colorado,0.0
+2022,Colorado State,0.58
+2022,Columbia,0.0
+2022,Coppin State,42.05
+2022,Cornell,11.14
+2022,Creighton,20.75
+2022,Dartmouth,17.58
+2022,Davidson,12.76
+2022,Dayton,31.56
+2022,DePaul,54.99
+2022,Delaware,30.09
+2022,Delaware State,27.5
+2022,Denver,34.25
+2022,Detroit Mercy,53.51
+2022,Drake,38.32
+2022,Drexel,22.26
+2022,Duke,7.58
+2022,Duquesne,40.61
+2022,East Carolina,22.64
+2022,East Tennessee State,75.05
+2022,Eastern Illinois,13.62
+2022,Eastern Kentucky,29.27
+2022,Eastern Michigan,52.8
+2022,Eastern Washington,32.28
+2022,Elon,12.5
+2022,Evansville,0.0
+2022,Fairfield,32.8
+2022,Fairleigh Dickinson,0.0
+2022,Florida,81.31
+2022,Florida A&M,20.48
+2022,Florida Atlantic,40.18
+2022,Florida Gulf Coast,52.01
+2022,Florida International,25.67
+2022,Florida State,26.02
+2022,Fordham,33.08
+2022,Fresno State,45.03
+2022,Furman,0.0
+2022,Gardner-Webb,12.31
+2022,George Mason,51.84
+2022,George Washington,81.3
+2022,Georgetown,27.58
+2022,Georgia,54.02
+2022,Georgia Southern,42.77
+2022,Georgia State,24.32
+2022,Georgia Tech,46.2
+2022,Gonzaga,29.19
+2022,Grambling,53.62
+2022,Grand Canyon,67.98
+2022,Green Bay,16.49
+2022,Hampton,62.16
+2022,Hartford,34.15
+2022,Harvard,0.0
+2022,Hawai'i,40.16
+2022,High Point,0.14
+2022,Hofstra,70.11
+2022,Holy Cross,21.47
+2022,Houston,46.49
+2022,Houston Christian,36.51
+2022,Howard,32.29
+2022,IUPUI,21.62
+2022,Idaho,57.25
+2022,Idaho State,19.62
+2022,Illinois,30.5
+2022,Illinois State,56.09
+2022,Incarnate Word,15.94
+2022,Indiana,40.4
+2022,Indiana State,2.29
+2022,Iona,39.91
+2022,Iowa,10.54
+2022,Iowa State,67.77
+2022,Jackson State,29.87
+2022,Jacksonville,47.0
+2022,Jacksonville State,41.62
+2022,James Madison,56.71
+2022,Kansas,15.74
+2022,Kansas City,34.93
+2022,Kansas State,46.03
+2022,Kennesaw State,34.17
+2022,Kent State,53.79
+2022,Kentucky,64.25
+2022,LSU,25.56
+2022,La Salle,32.36
+2022,Lafayette,5.75
+2022,Lamar,20.38
+2022,Lehigh,0.0
+2022,Liberty,0.0
+2022,Lipscomb,22.7
+2022,Little Rock,34.82
+2022,Long Beach State,23.22
+2022,Long Island University,40.17
+2022,Longwood,55.36
+2022,Louisiana,40.99
+2022,Louisiana Tech,30.65
+2022,Louisville,44.05
+2022,Loyola Chicago,47.88
+2022,Loyola Maryland,0.0
+2022,Loyola Marymount,35.62
+2022,Maine,13.55
+2022,Manhattan,50.5
+2022,Marist,28.93
+2022,Marquette,48.46
+2022,Marshall,0.0
+2022,Maryland,42.43
+2022,Maryland-Eastern Shore,11.41
+2022,McNeese,71.57
+2022,Memphis,40.44
+2022,Mercer,36.98
+2022,Merrimack,0.0
+2022,Miami,47.73
+2022,Miami (OH),11.01
+2022,Michigan,15.45
+2022,Michigan State,21.79
+2022,Middle Tennessee,26.98
+2022,Milwaukee,18.98
+2022,Minnesota,83.24
+2022,Mississippi State,60.51
+2022,Mississippi Valley State,18.9
+2022,Missouri,50.93
+2022,Missouri State,31.98
+2022,Monmouth,28.93
+2022,Montana,15.68
+2022,Montana State,38.5
+2022,Morehead State,56.66
+2022,Morgan State,39.41
+2022,Mount St. Mary's,29.49
+2022,Murray State,38.96
+2022,NC State,16.84
+2022,NJIT,21.87
+2022,Navy,0.42
+2022,Nebraska,67.6
+2022,Nevada,66.77
+2022,New Hampshire,16.21
+2022,New Mexico,44.29
+2022,New Mexico State,41.23
+2022,New Orleans,59.24
+2022,Niagara,56.26
+2022,Nicholls,49.91
+2022,Norfolk State,46.53
+2022,North Alabama,10.3
+2022,North Carolina,22.69
+2022,North Carolina A&T,46.81
+2022,North Carolina Central,65.45
+2022,North Dakota,5.94
+2022,North Dakota State,0.0
+2022,North Florida,16.35
+2022,North Texas,2.85
+2022,Northeastern,52.66
+2022,Northern Arizona,30.11
+2022,Northern Colorado,30.91
+2022,Northern Illinois,38.01
+2022,Northern Iowa,15.71
+2022,Northern Kentucky,11.29
+2022,Northwestern,16.14
+2022,Northwestern State,0.0
+2022,Notre Dame,37.3
+2022,Oakland,17.59
+2022,Ohio,14.09
+2022,Ohio State,26.64
+2022,Oklahoma,70.78
+2022,Oklahoma State,38.5
+2022,Old Dominion,52.5
+2022,Ole Miss,50.38
+2022,Omaha,38.63
+2022,Oral Roberts,21.26
+2022,Oregon,56.39
+2022,Oregon State,42.68
+2022,Pacific,53.15
+2022,Penn State,48.65
+2022,Pennsylvania,0.0
+2022,Pepperdine,7.84
+2022,Pittsburgh,39.42
+2022,Portland,76.13
+2022,Portland State,60.88
+2022,Prairie View A&M,44.11
+2022,Presbyterian,31.37
+2022,Princeton,0.0
+2022,Providence,68.65
+2022,Purdue,0.0
+2022,Purdue Fort Wayne,55.64
+2022,Quinnipiac,13.36
+2022,Radford,45.19
+2022,Rhode Island,78.71
+2022,Rice,46.49
+2022,Richmond,3.6
+2022,Rider,51.54
+2022,Robert Morris,45.75
+2022,Rutgers,8.27
+2022,SE Louisiana,63.87
+2022,SIU Edwardsville,15.74
+2022,SMU,66.72
+2022,Sacramento State,50.4
+2022,Sacred Heart,17.45
+2022,Saint Joseph's,18.33
+2022,Saint Louis,40.38
+2022,Saint Mary's,15.7
+2022,Saint Peter's,9.01
+2022,Sam Houston,20.75
+2022,Samford,55.95
+2022,San Diego,74.21
+2022,San Diego State,24.66
+2022,San Francisco,53.02
+2022,San José State,40.92
+2022,Santa Clara,28.98
+2022,Seattle U,20.71
+2022,Seton Hall,60.35
+2022,Siena,73.55
+2022,South Alabama,63.76
+2022,South Carolina,46.6
+2022,South Carolina State,23.41
+2022,South Carolina Upstate,7.99
+2022,South Dakota,0.05
+2022,South Dakota State,14.11
+2022,South Florida,54.84
+2022,Southeast Missouri State,30.8
+2022,Southern,50.35
+2022,Southern Illinois,15.86
+2022,Southern Miss,25.49
+2022,Southern Utah,44.2
+2022,St. Bonaventure,26.9
+2022,St. Francis (PA),9.6
+2022,St. Francis Brooklyn,42.78
+2022,St. John's,44.79
+2022,St. Thomas - Minnesota,3.93
+2022,Stanford,0.0
+2022,Stephen F. Austin,63.35
+2022,Stetson,0.0
+2022,Stony Brook,71.34
+2022,Syracuse,39.82
+2022,TCU,62.93
+2022,Tarleton,24.9
+2022,Temple,25.47
+2022,Tennessee,10.86
+2022,Tennessee State,54.12
+2022,Tennessee Tech,44.78
+2022,Texas,59.01
+2022,Texas A&M,45.15
+2022,Texas A&M-Corpus Christi,17.3
+2022,Texas Southern,69.36
+2022,Texas State,8.76
+2022,Texas Tech,64.85
+2022,The Citadel,8.35
+2022,Toledo,16.87
+2022,Towson,50.86
+2022,Troy,19.16
+2022,Tulane,58.72
+2022,Tulsa,52.81
+2022,UAB,76.07
+2022,UC Davis,24.98
+2022,UC Irvine,0.0
+2022,UC Riverside,21.45
+2022,UC San Diego,20.58
+2022,UC Santa Barbara,48.59
+2022,UCF,51.0
+2022,UCLA,22.23
+2022,UConn,30.04
+2022,UIC,57.32
+2022,UL Monroe,31.36
+2022,UMBC,59.36
+2022,UMass,73.36
+2022,UMass Lowell,42.85
+2022,UNC Asheville,14.58
+2022,UNC Greensboro,41.53
+2022,UNC Wilmington,48.88
+2022,UNLV,65.05
+2022,USC,52.59
+2022,UT Arlington,29.6
+2022,UT Martin,61.78
+2022,UT Rio Grande Valley,75.21
+2022,UTEP,75.82
+2022,UTSA,17.23
+2022,Utah,57.57
+2022,Utah State,38.2
+2022,Utah Tech,0.0
+2022,Utah Valley,64.83
+2022,VCU,14.4
+2022,VMI,0.0
+2022,Valparaiso,38.14
+2022,Vanderbilt,31.38
+2022,Vermont,28.97
+2022,Villanova,11.97
+2022,Virginia,31.02
+2022,Virginia Tech,43.96
+2022,Wagner,9.51
+2022,Wake Forest,72.79
+2022,Washington,65.41
+2022,Washington State,17.0
+2022,Weber State,62.97
+2022,West Virginia,28.59
+2022,Western Carolina,41.33
+2022,Western Illinois,51.48
+2022,Western Kentucky,47.48
+2022,Western Michigan,51.35
+2022,Wichita State,8.0
+2022,William & Mary,10.92
+2022,Winthrop,42.75
+2022,Wisconsin,9.5
+2022,Wofford,14.22
+2022,Wright State,22.48
+2022,Wyoming,11.02
+2022,Xavier,44.3
+2022,Yale,0.0
+2022,Youngstown State,19.66
+2023,Abilene Christian,30.55
+2023,Air Force,0.0
+2023,Akron,42.24
+2023,Alabama,42.3
+2023,Alabama A&M,17.04
+2023,Alabama State,32.16
+2023,Alcorn State,50.17
+2023,American University,15.15
+2023,Appalachian State,15.89
+2023,Arizona,53.48
+2023,Arizona State,79.85
+2023,Arkansas,44.62
+2023,Arkansas State,14.66
+2023,Arkansas-Pine Bluff,53.69
+2023,Army,0.0
+2023,Auburn,46.19
+2023,Austin Peay,37.73
+2023,BYU,33.45
+2023,Ball State,51.32
+2023,Baylor,38.4
+2023,Bellarmine,8.12
+2023,Belmont,26.72
+2023,Bethune-Cookman,38.26
+2023,Binghamton,64.46
+2023,Boise State,29.8
+2023,Boston College,41.44
+2023,Boston University,8.83
+2023,Bowling Green,60.51
+2023,Bradley,12.98
+2023,Brown,17.19
+2023,Bryant,79.2
+2023,Bucknell,9.48
+2023,Buffalo,23.85
+2023,Butler,42.34
+2023,Cal Poly,50.15
+2023,Cal State Bakersfield,19.66
+2023,Cal State Fullerton,10.97
+2023,Cal State Northridge,52.03
+2023,California,10.84
+2023,California Baptist,50.61
+2023,Campbell,27.77
+2023,Canisius,16.25
+2023,Central Arkansas,1.98
+2023,Central Connecticut,25.9
+2023,Central Michigan,37.75
+2023,Charleston,13.94
+2023,Charleston Southern,25.33
+2023,Charlotte,45.28
+2023,Chattanooga,62.75
+2023,Chicago State,45.88
+2023,Cincinnati,50.8
+2023,Clemson,13.62
+2023,Cleveland State,43.15
+2023,Coastal Carolina,60.33
+2023,Colgate,14.43
+2023,Colorado,22.58
+2023,Colorado State,8.45
+2023,Columbia,0.0
+2023,Coppin State,51.88
+2023,Cornell,0.0
+2023,Creighton,23.15
+2023,Dartmouth,0.0
+2023,Davidson,39.5
+2023,Dayton,23.4
+2023,DePaul,65.77
+2023,Delaware,45.69
+2023,Delaware State,18.96
+2023,Denver,48.95
+2023,Detroit Mercy,53.56
+2023,Drake,34.84
+2023,Drexel,11.23
+2023,Duke,17.88
+2023,Duquesne,47.58
+2023,East Carolina,28.18
+2023,East Tennessee State,65.85
+2023,Eastern Illinois,4.06
+2023,Eastern Kentucky,31.45
+2023,Eastern Michigan,69.09
+2023,Eastern Washington,38.78
+2023,Elon,28.46
+2023,Evansville,61.56
+2023,Fairfield,32.95
+2023,Fairleigh Dickinson,7.64
+2023,Florida,69.98
+2023,Florida A&M,37.51
+2023,Florida Atlantic,33.64
+2023,Florida Gulf Coast,44.84
+2023,Florida International,16.71
+2023,Florida State,36.38
+2023,Fordham,43.04
+2023,Fresno State,65.42
+2023,Furman,5.03
+2023,Gardner-Webb,26.56
+2023,George Mason,44.95
+2023,George Washington,77.71
+2023,Georgetown,89.83
+2023,Georgia,82.74
+2023,Georgia Southern,52.73
+2023,Georgia State,43.61
+2023,Georgia Tech,53.51
+2023,Gonzaga,25.45
+2023,Grambling,62.64
+2023,Grand Canyon,71.65
+2023,Green Bay,31.75
+2023,Hampton,44.72
+2023,Hartford,11.09
+2023,Harvard,0.0
+2023,Hawai'i,33.45
+2023,High Point,25.01
+2023,Hofstra,68.27
+2023,Holy Cross,51.98
+2023,Houston,6.56
+2023,Houston Christian,41.98
+2023,Howard,30.83
+2023,IUPUI,20.73
+2023,Idaho,29.15
+2023,Idaho State,45.87
+2023,Illinois,38.16
+2023,Illinois State,89.8
+2023,Incarnate Word,0.0
+2023,Indiana,19.06
+2023,Indiana State,21.92
+2023,Iona,7.05
+2023,Iowa,15.57
+2023,Iowa State,79.57
+2023,Jackson State,32.67
+2023,Jacksonville,69.16
+2023,Jacksonville State,40.97
+2023,James Madison,61.18
+2023,Kansas,20.5
+2023,Kansas City,28.53
+2023,Kansas State,85.78
+2023,Kennesaw State,31.48
+2023,Kent State,40.3
+2023,Kentucky,62.5
+2023,LSU,77.21
+2023,La Salle,41.8
+2023,Lafayette,21.97
+2023,Lamar,0.0
+2023,Lehigh,0.0
+2023,Liberty,0.0
+2023,Lindenwood,45.02
+2023,Lipscomb,23.37
+2023,Little Rock,42.66
+2023,Long Beach State,31.68
+2023,Long Island University,27.07
+2023,Longwood,70.12
+2023,Louisiana,63.88
+2023,Louisiana Tech,28.4
+2023,Louisville,13.98
+2023,Loyola Chicago,33.12
+2023,Loyola Maryland,0.0
+2023,Loyola Marymount,57.37
+2023,Maine,34.3
+2023,Manhattan,30.21
+2023,Marist,19.7
+2023,Marquette,30.26
+2023,Marshall,17.48
+2023,Maryland,50.1
+2023,Maryland-Eastern Shore,10.7
+2023,Massachusetts,50.71
+2023,McNeese,50.74
+2023,Memphis,73.1
+2023,Mercer,25.06
+2023,Merrimack,19.93
+2023,Miami,46.08
+2023,Miami (OH),43.7
+2023,Michigan,11.05
+2023,Michigan State,34.63
+2023,Middle Tennessee,24.48
+2023,Milwaukee,28.77
+2023,Minnesota,54.34
+2023,Mississippi State,77.16
+2023,Mississippi Valley State,22.62
+2023,Missouri,75.49
+2023,Missouri State,71.71
+2023,Monmouth,0.0
+2023,Montana,28.4
+2023,Montana State,50.95
+2023,Morehead State,43.12
+2023,Morgan State,21.59
+2023,Mount St. Mary's,39.69
+2023,Murray State,59.54
+2023,NC State,64.44
+2023,NJIT,27.69
+2023,Navy,0.29
+2023,Nebraska,58.97
+2023,Nevada,50.66
+2023,New Hampshire,46.78
+2023,New Mexico,62.77
+2023,New Mexico State,68.45
+2023,New Orleans,57.5
+2023,Niagara,51.28
+2023,Nicholls,59.26
+2023,Norfolk State,31.7
+2023,North Alabama,17.03
+2023,North Carolina,14.33
+2023,North Carolina A&T,43.52
+2023,North Carolina Central,76.0
+2023,North Dakota,3.22
+2023,North Dakota State,0.0
+2023,North Florida,25.63
+2023,North Texas,22.1
+2023,Northeastern,27.24
+2023,Northern Arizona,52.03
+2023,Northern Colorado,26.79
+2023,Northern Illinois,35.84
+2023,Northern Iowa,0.0
+2023,Northern Kentucky,14.08
+2023,Northwestern,24.85
+2023,Northwestern State,55.91
+2023,Notre Dame,41.6
+2023,Oakland,29.29
+2023,Ohio,42.7
+2023,Ohio State,44.85
+2023,Oklahoma,49.65
+2023,Oklahoma State,67.96
+2023,Old Dominion,66.88
+2023,Ole Miss,42.35
+2023,Omaha,4.67
+2023,Oral Roberts,43.54
+2023,Oregon,20.35
+2023,Oregon State,29.03
+2023,Pacific,82.74
+2023,Penn State,51.85
+2023,Pennsylvania,0.0
+2023,Pepperdine,3.43
+2023,Pittsburgh,73.17
+2023,Portland,73.16
+2023,Portland State,92.32
+2023,Prairie View A&M,88.01
+2023,Presbyterian,26.28
+2023,Princeton,0.0
+2023,Providence,78.63
+2023,Purdue,7.19
+2023,Purdue Fort Wayne,51.46
+2023,Queens University,18.53
+2023,Quinnipiac,16.77
+2023,Radford,50.74
+2023,Rhode Island,47.63
+2023,Rice,25.93
+2023,Richmond,30.45
+2023,Rider,51.53
+2023,Robert Morris,34.95
+2023,Rutgers,27.14
+2023,SE Louisiana,47.46
+2023,SIU Edwardsville,17.34
+2023,SMU,63.69
+2023,Sacramento State,97.33
+2023,Sacred Heart,35.47
+2023,Saint Joseph's,28.93
+2023,Saint Louis,29.74
+2023,Saint Mary's,17.02
+2023,Saint Peter's,42.01
+2023,Sam Houston,24.98
+2023,Samford,49.06
+2023,San Diego,75.01
+2023,San Diego State,45.86
+2023,San Francisco,55.32
+2023,San José State,54.5
+2023,Santa Clara,32.59
+2023,Seattle U,34.78
+2023,Seton Hall,77.82
+2023,Siena,52.42
+2023,South Alabama,53.08
+2023,South Carolina,59.0
+2023,South Carolina State,21.6
+2023,South Carolina Upstate,34.31
+2023,South Dakota,13.19
+2023,South Dakota State,6.82
+2023,South Florida,69.88
+2023,Southeast Missouri State,51.83
+2023,Southern,61.98
+2023,Southern Illinois,32.95
+2023,Southern Indiana,39.52
+2023,Southern Miss,68.2
+2023,Southern Utah,35.74
+2023,St. Bonaventure,67.95
+2023,St. Francis (PA),7.33
+2023,St. Francis Brooklyn,10.51
+2023,St. John's,43.16
+2023,St. Thomas-Minnesota,6.32
+2023,Stanford,12.94
+2023,Stephen F. Austin,41.12
+2023,Stetson,34.0
+2023,Stonehill,34.33
+2023,Stony Brook,42.03
+2023,Syracuse,8.5
+2023,TCU,77.43
+2023,Tarleton State,25.53
+2023,Temple,29.93
+2023,Tennessee,10.85
+2023,Tennessee State,52.42
+2023,Tennessee Tech,71.11
+2023,Texas,74.21
+2023,Texas A&M,63.0
+2023,Texas A&M-Commerce,22.2
+2023,Texas A&M-Corpus Christi,12.78
+2023,Texas Southern,53.45
+2023,Texas State,14.73
+2023,Texas Tech,59.21
+2023,The Citadel,45.5
+2023,Toledo,38.5
+2023,Towson,29.56
+2023,Troy,19.97
+2023,Tulane,57.54
+2023,Tulsa,33.23
+2023,UAB,80.44
+2023,UAlbany,38.56
+2023,UC Davis,53.82
+2023,UC Irvine,22.53
+2023,UC Riverside,42.05
+2023,UC San Diego,16.23
+2023,UC Santa Barbara,62.33
+2023,UCF,54.1
+2023,UCLA,0.0
+2023,UConn,36.74
+2023,UIC,30.46
+2023,UL Monroe,55.17
+2023,UMBC,49.12
+2023,UMass Lowell,58.87
+2023,UNC Asheville,62.01
+2023,UNC Greensboro,29.94
+2023,UNC Wilmington,50.17
+2023,UNLV,76.28
+2023,USC,44.76
+2023,UT Arlington,31.75
+2023,UT Martin,78.91
+2023,UT Rio Grande Valley,73.6
+2023,UTEP,73.44
+2023,UTSA,15.51
+2023,Utah,53.26
+2023,Utah State,37.82
+2023,Utah Tech,12.09
+2023,Utah Valley,66.08
+2023,VCU,31.66
+2023,VMI,0.0
+2023,Valparaiso,18.34
+2023,Vanderbilt,35.01
+2023,Vermont,54.32
+2023,Villanova,16.72
+2023,Virginia,39.02
+2023,Virginia Tech,43.36
+2023,Wagner,37.93
+2023,Wake Forest,60.65
+2023,Washington,60.95
+2023,Washington State,26.95
+2023,Weber State,42.16
+2023,West Virginia,63.22
+2023,Western Carolina,50.04
+2023,Western Illinois,49.0
+2023,Western Kentucky,59.2
+2023,Western Michigan,43.71
+2023,Wichita State,58.61
+2023,William & Mary,59.53
+2023,Winthrop,50.13
+2023,Wisconsin,18.31
+2023,Wofford,39.82
+2023,Wright State,28.8
+2023,Wyoming,27.29
+2023,Xavier,56.09
+2023,Yale,0.0
+2023,Youngstown State,73.88
+2024,Abilene Christian,35.0
+2024,Air Force,0.0
+2024,Akron,42.62
+2024,Alabama,66.6
+2024,Alabama A&M,1.05
+2024,Alabama State,16.2
+2024,Alcorn State,35.42
+2024,American University,16.05
+2024,Appalachian State,11.61
+2024,Arizona,66.21
+2024,Arizona State,78.61
+2024,Arkansas,79.97
+2024,Arkansas State,57.25
+2024,Arkansas-Pine Bluff,72.65
+2024,Army,0.0
+2024,Auburn,43.26
+2024,Austin Peay,65.8
+2024,BYU,33.5
+2024,Ball State,33.96
+2024,Baylor,51.9
+2024,Bellarmine,30.93
+2024,Belmont,26.54
+2024,Bethune-Cookman,20.03
+2024,Binghamton,72.21
+2024,Boise State,50.11
+2024,Boston College,41.88
+2024,Boston University,0.0
+2024,Bowling Green,76.39
+2024,Bradley,19.46
+2024,Brown,0.0
+2024,Bryant,81.83
+2024,Bucknell,22.25
+2024,Buffalo,44.76
+2024,Butler,87.73
+2024,Cal Poly,23.92
+2024,Cal State Bakersfield,29.95
+2024,Cal State Fullerton,37.01
+2024,Cal State Northridge,69.01
+2024,California,66.52
+2024,California Baptist,63.79
+2024,Campbell,13.84
+2024,Canisius,22.99
+2024,Central Arkansas,11.25
+2024,Central Connecticut,18.83
+2024,Central Michigan,49.06
+2024,Charleston,22.62
+2024,Charleston Southern,35.7
+2024,Charlotte,60.78
+2024,Chattanooga,51.88
+2024,Chicago State,58.5
+2024,Cincinnati,50.49
+2024,Clemson,24.78
+2024,Cleveland State,44.61
+2024,Coastal Carolina,46.8
+2024,Colgate,1.62
+2024,Colorado,29.91
+2024,Colorado State,27.23
+2024,Columbia,0.0
+2024,Coppin State,32.79
+2024,Cornell,0.0
+2024,Creighton,45.09
+2024,Dartmouth,0.0
+2024,Davidson,31.71
+2024,Dayton,64.06
+2024,DePaul,72.94
+2024,Delaware,67.0
+2024,Delaware State,21.69
+2024,Denver,50.79
+2024,Detroit Mercy,38.88
+2024,Drake,38.9
+2024,Drexel,24.36
+2024,Duke,6.06
+2024,Duquesne,41.4
+2024,East Carolina,38.03
+2024,East Tennessee State,66.96
+2024,Eastern Illinois,49.94
+2024,Eastern Kentucky,29.03
+2024,Eastern Michigan,54.92
+2024,Eastern Washington,14.75
+2024,Elon,10.88
+2024,Evansville,48.16
+2024,Fairfield,42.53
+2024,Fairleigh Dickinson,8.78
+2024,Florida,67.64
+2024,Florida A&M,30.19
+2024,Florida Atlantic,36.7
+2024,Florida Gulf Coast,53.87
+2024,Florida International,17.82
+2024,Florida State,47.43
+2024,Fordham,31.52
+2024,Fresno State,82.96
+2024,Furman,11.61
+2024,Gardner-Webb,37.86
+2024,George Mason,67.56
+2024,George Washington,38.19
+2024,Georgetown,80.76
+2024,Georgia,69.14
+2024,Georgia Southern,24.72
+2024,Georgia State,91.84
+2024,Georgia Tech,47.02
+2024,Gonzaga,29.91
+2024,Grambling,54.68
+2024,Grand Canyon,88.47
+2024,Green Bay,38.47
+2024,Hampton,60.71
+2024,Harvard,0.0
+2024,Hawai'i,53.92
+2024,High Point,74.13
+2024,Hofstra,63.28
+2024,Holy Cross,14.49
+2024,Houston,32.01
+2024,Houston Christian,30.06
+2024,Howard,58.84
+2024,IUPUI,47.83
+2024,Idaho,25.03
+2024,Idaho State,15.39
+2024,Illinois,58.28
+2024,Illinois State,81.06
+2024,Incarnate Word,28.38
+2024,Indiana,31.91
+2024,Indiana State,52.81
+2024,Iona,43.14
+2024,Iowa,15.19
+2024,Iowa State,62.78
+2024,Jackson State,16.95
+2024,Jacksonville,55.47
+2024,Jacksonville State,45.63
+2024,James Madison,53.03
+2024,Kansas,40.37
+2024,Kansas City,36.38
+2024,Kansas State,80.59
+2024,Kennesaw State,53.62
+2024,Kent State,32.07
+2024,Kentucky,27.63
+2024,LSU,65.37
+2024,La Salle,0.0
+2024,Lafayette,19.23
+2024,Lamar,20.58
+2024,Le Moyne,63.1
+2024,Lehigh,0.0
+2024,Liberty,18.26
+2024,Lindenwood,43.89
+2024,Lipscomb,41.78
+2024,Little Rock,53.07
+2024,Long Beach State,42.26
+2024,Long Island University,20.53
+2024,Longwood,71.36
+2024,Louisiana,26.14
+2024,Louisiana Tech,50.26
+2024,Louisville,50.02
+2024,Loyola Chicago,59.14
+2024,Loyola Maryland,10.15
+2024,Loyola Marymount,83.06
+2024,Maine,41.59
+2024,Manhattan,34.2
+2024,Marist,25.94
+2024,Marquette,13.27
+2024,Marshall,53.55
+2024,Maryland,37.6
+2024,Maryland-Eastern Shore,15.57
+2024,Massachusetts,52.34
+2024,McNeese,85.62
+2024,Memphis,78.59
+2024,Mercer,52.14
+2024,Merrimack,45.11
+2024,Miami,42.4
+2024,Miami (OH),22.54
+2024,Michigan,41.07
+2024,Michigan State,15.85
+2024,Middle Tennessee,42.17
+2024,Milwaukee,35.02
+2024,Minnesota,45.79
+2024,Mississippi State,56.59
+2024,Mississippi Valley State,3.84
+2024,Missouri,78.26
+2024,Missouri State,66.12
+2024,Monmouth,30.12
+2024,Montana,47.77
+2024,Montana State,51.84
+2024,Morehead State,43.53
+2024,Morgan State,13.39
+2024,Mount St. Mary's,17.64
+2024,Murray State,58.61
+2024,NC State,89.46
+2024,NJIT,16.07
+2024,Navy,6.46
+2024,Nebraska,61.65
+2024,Nevada,42.63
+2024,New Hampshire,39.56
+2024,New Mexico,57.89
+2024,New Mexico State,66.3
+2024,New Orleans,56.58
+2024,Niagara,54.59
+2024,Nicholls,70.45
+2024,Norfolk State,66.7
+2024,North Alabama,26.6
+2024,North Carolina,41.01
+2024,North Carolina A&T,9.52
+2024,North Carolina Central,65.48
+2024,North Dakota,22.94
+2024,North Dakota State,0.0
+2024,North Florida,31.4
+2024,North Texas,50.64
+2024,Northeastern,37.11
+2024,Northern Arizona,43.1
+2024,Northern Colorado,43.56
+2024,Northern Illinois,17.9
+2024,Northern Iowa,11.12
+2024,Northern Kentucky,15.3
+2024,Northwestern,20.66
+2024,Northwestern State,47.95
+2024,Notre Dame,33.68
+2024,Oakland,21.35
+2024,Ohio,42.01
+2024,Ohio State,35.55
+2024,Oklahoma,67.24
+2024,Oklahoma State,48.65
+2024,Old Dominion,51.88
+2024,Ole Miss,71.05
+2024,Omaha,0.0
+2024,Oral Roberts,34.3
+2024,Oregon,45.96
+2024,Oregon State,26.84
+2024,Pacific,59.47
+2024,Penn State,82.47
+2024,Pennsylvania,3.78
+2024,Pepperdine,16.0
+2024,Pittsburgh,42.59
+2024,Portland,54.94
+2024,Portland State,83.35
+2024,Prairie View A&M,49.03
+2024,Presbyterian,31.64
+2024,Princeton,0.0
+2024,Providence,53.85
+2024,Purdue,14.11
+2024,Purdue Fort Wayne,40.95
+2024,Queens University,18.0
+2024,Quinnipiac,32.28
+2024,Radford,54.66
+2024,Rhode Island,42.67
+2024,Rice,48.31
+2024,Richmond,66.97
+2024,Rider,42.25
+2024,Robert Morris,52.62
+2024,Rutgers,34.15
+2024,SE Louisiana,40.08
+2024,SIU Edwardsville,15.47
+2024,SMU,74.51
+2024,Sacramento State,72.03
+2024,Sacred Heart,45.59
+2024,Saint Joseph's,13.99
+2024,Saint Louis,20.48
+2024,Saint Mary's,7.68
+2024,Saint Peter's,27.16
+2024,Sam Houston,25.55
+2024,Samford,41.97
+2024,San Diego,17.95
+2024,San Diego State,63.28
+2024,San Francisco,61.64
+2024,San José State,37.41
+2024,Santa Clara,56.5
+2024,Seattle U,48.16
+2024,Seton Hall,84.09
+2024,Siena,19.7
+2024,South Alabama,37.97
+2024,South Carolina,63.43
+2024,South Carolina State,14.33
+2024,South Carolina Upstate,49.53
+2024,South Dakota,54.55
+2024,South Dakota State,22.88
+2024,South Florida,80.36
+2024,Southeast Missouri State,47.1
+2024,Southern,48.71
+2024,Southern Illinois,40.38
+2024,Southern Indiana,35.53
+2024,Southern Miss,79.48
+2024,Southern Utah,48.92
+2024,St. Bonaventure,77.14
+2024,St. Francis (PA),4.8
+2024,St. John's,88.7
+2024,St. Thomas-Minnesota,18.4
+2024,Stanford,21.54
+2024,Stephen F. Austin,33.22
+2024,Stetson,41.86
+2024,Stonehill,29.4
+2024,Stony Brook,66.25
+2024,Syracuse,25.92
+2024,TCU,99.07
+2024,Tarleton State,2.09
+2024,Temple,50.84
+2024,Tennessee,24.33
+2024,Tennessee State,64.41
+2024,Tennessee Tech,68.91
+2024,Texas,72.34
+2024,Texas A&M,57.73
+2024,Texas A&M-Commerce,34.4
+2024,Texas A&M-Corpus Christi,42.23
+2024,Texas Southern,47.59
+2024,Texas State,35.39
+2024,Texas Tech,71.63
+2024,The Citadel,38.21
+2024,Toledo,42.39
+2024,Towson,23.61
+2024,Troy,8.49
+2024,Tulane,78.4
+2024,Tulsa,61.48
+2024,UAB,52.22
+2024,UAlbany,50.17
+2024,UC Davis,47.15
+2024,UC Irvine,24.19
+2024,UC Riverside,22.99
+2024,UC San Diego,24.49
+2024,UC Santa Barbara,33.36
+2024,UCF,69.63
+2024,UCLA,17.29
+2024,UConn,42.66
+2024,UIC,41.23
+2024,UL Monroe,50.61
+2024,UMBC,36.03
+2024,UMass Lowell,47.47
+2024,UNC Asheville,71.85
+2024,UNC Greensboro,41.44
+2024,UNC Wilmington,48.16
+2024,UNLV,65.8
+2024,USC,37.22
+2024,UT Arlington,48.5
+2024,UT Martin,92.59
+2024,UT Rio Grande Valley,54.06
+2024,UTEP,58.6
+2024,UTSA,59.44
+2024,Utah,73.97
+2024,Utah State,73.46
+2024,Utah Tech,27.02
+2024,Utah Valley,65.5
+2024,VCU,67.97
+2024,VMI,0.0
+2024,Valparaiso,18.83
+2024,Vanderbilt,44.62
+2024,Vermont,56.66
+2024,Villanova,41.32
+2024,Virginia,33.87
+2024,Virginia Tech,47.24
+2024,Wagner,17.88
+2024,Wake Forest,62.71
+2024,Washington,88.26
+2024,Washington State,21.37
+2024,Weber State,33.47
+2024,West Virginia,64.84
+2024,Western Carolina,51.55
+2024,Western Illinois,29.92
+2024,Western Kentucky,54.86
+2024,Western Michigan,17.1
+2024,Wichita State,82.95
+2024,William & Mary,64.15
+2024,Winthrop,46.7
+2024,Wisconsin,31.21
+2024,Wofford,34.14
+2024,Wright State,16.42
+2024,Wyoming,38.22
+2024,Xavier,44.28
+2024,Yale,6.56
+2024,Youngstown State,84.88
+2025,Abilene Christian,34.34
+2025,Air Force,0.0
+2025,Akron,51.78
+2025,Alabama,61.65
+2025,Alabama A&M,24.07
+2025,Alabama State,31.0
+2025,Alcorn State,37.07
+2025,American University,14.29
+2025,App State,49.35
+2025,Arizona,63.08
+2025,Arizona State,65.72
+2025,Arkansas,70.11
+2025,Arkansas State,66.03
+2025,Arkansas-Pine Bluff,40.93
+2025,Army,0.0
+2025,Auburn,58.72
+2025,Austin Peay,46.76
+2025,BYU,26.65
+2025,Ball State,67.41
+2025,Baylor,51.61
+2025,Bellarmine,32.43
+2025,Belmont,57.22
+2025,Bethune-Cookman,62.81
+2025,Binghamton,72.85
+2025,Boise State,29.14
+2025,Boston College,44.62
+2025,Boston University,0.28
+2025,Bowling Green,55.67
+2025,Bradley,29.22
+2025,Brown,0.0
+2025,Bryant,86.43
+2025,Bucknell,0.0
+2025,Buffalo,14.26
+2025,Butler,76.11
+2025,Cal Poly,51.18
+2025,Cal State Bakersfield,23.89
+2025,Cal State Fullerton,52.45
+2025,Cal State Northridge,62.16
+2025,California,83.96
+2025,California Baptist,70.81
+2025,Campbell,56.82
+2025,Canisius,77.9
+2025,Central Arkansas,23.96
+2025,Central Connecticut,4.19
+2025,Central Michigan,69.52
+2025,Charleston,72.43
+2025,Charleston Southern,48.93
+2025,Charlotte,52.12
+2025,Chattanooga,50.56
+2025,Chicago State,68.28
+2025,Cincinnati,49.64
+2025,Clemson,39.64
+2025,Cleveland State,47.07
+2025,Coastal Carolina,68.47
+2025,Colgate,6.84
+2025,Colorado,13.66
+2025,Colorado State,55.82
+2025,Columbia,0.0
+2025,Coppin State,64.37
+2025,Cornell,0.0
+2025,Creighton,37.9
+2025,Dartmouth,0.0
+2025,Davidson,18.8
+2025,Dayton,72.16
+2025,DePaul,96.94
+2025,Delaware,43.65
+2025,Delaware State,48.36
+2025,Denver,14.44
+2025,Detroit Mercy,36.22
+2025,Drake,14.41
+2025,Drexel,46.11
+2025,Duke,26.19
+2025,Duquesne,52.5
+2025,East Carolina,57.27
+2025,East Tennessee State,60.63
+2025,East Texas A&M,26.14
+2025,Eastern Illinois,41.17
+2025,Eastern Kentucky,43.22
+2025,Eastern Michigan,60.27
+2025,Eastern Washington,10.16
+2025,Elon,24.33
+2025,Evansville,27.44
+2025,Fairfield,78.44
+2025,Fairleigh Dickinson,0.19
+2025,Florida,61.53
+2025,Florida A&M,45.4
+2025,Florida Atlantic,75.77
+2025,Florida Gulf Coast,79.46
+2025,Florida International,13.16
+2025,Florida State,52.19
+2025,Fordham,61.27
+2025,Fresno State,51.12
+2025,Furman,8.89
+2025,Gardner-Webb,40.89
+2025,George Mason,94.56
+2025,George Washington,43.99
+2025,Georgetown,62.76
+2025,Georgia,37.72
+2025,Georgia Southern,52.66
+2025,Georgia State,74.39
+2025,Georgia Tech,44.94
+2025,Gonzaga,55.91
+2025,Grambling,37.62
+2025,Grand Canyon,95.8
+2025,Green Bay,39.1
+2025,Hampton,61.49
+2025,Harvard,0.0
+2025,Hawai'i,49.57
+2025,High Point,72.44
+2025,Hofstra,67.12
+2025,Holy Cross,5.52
+2025,Houston,39.81
+2025,Houston Christian,63.44
+2025,Howard,57.72
+2025,IU Indianapolis,15.98
+2025,Idaho,42.85
+2025,Idaho State,18.62
+2025,Illinois,45.12
+2025,Illinois State,51.88
+2025,Incarnate Word,46.17
+2025,Indiana,49.09
+2025,Indiana State,59.41
+2025,Iona,44.36
+2025,Iowa,21.28
+2025,Iowa State,69.6
+2025,Jackson State,59.39
+2025,Jacksonville,57.88
+2025,Jacksonville State,63.63
+2025,James Madison,84.21
+2025,Kansas,59.78
+2025,Kansas City,29.45
+2025,Kansas State,89.4
+2025,Kennesaw State,31.25
+2025,Kent State,37.55
+2025,Kentucky,87.82
+2025,LSU,59.86
+2025,La Salle,50.16
+2025,Lafayette,23.6
+2025,Lamar,18.32
+2025,Le Moyne,47.74
+2025,Lehigh,0.0
+2025,Liberty,33.32
+2025,Lindenwood,24.9
+2025,Lipscomb,61.5
+2025,Little Rock,48.14
+2025,Long Beach State,63.41
+2025,Long Island University,41.78
+2025,Longwood,72.23
+2025,Louisiana,28.12
+2025,Louisiana Tech,51.65
+2025,Louisville,93.22
+2025,Loyola Chicago,59.92
+2025,Loyola Maryland,15.5
+2025,Loyola Marymount,87.83
+2025,Maine,68.53
+2025,Manhattan,15.13
+2025,Marist,12.43
+2025,Marquette,0.0
+2025,Marshall,44.59
+2025,Maryland,59.64
+2025,Maryland Eastern Shore,23.48
+2025,Massachusetts,55.72
+2025,McNeese,92.53
+2025,Memphis,98.62
+2025,Mercer,56.04
+2025,Mercyhurst,25.58
+2025,Merrimack,39.58
+2025,Miami,64.82
+2025,Miami (OH),39.9
+2025,Michigan,67.93
+2025,Michigan State,15.41
+2025,Middle Tennessee,35.27
+2025,Milwaukee,57.05
+2025,Minnesota,76.8
+2025,Mississippi State,43.04
+2025,Mississippi Valley State,22.65
+2025,Missouri,68.57
+2025,Missouri State,51.92
+2025,Monmouth,33.59
+2025,Montana,51.82
+2025,Montana State,47.5
+2025,Morehead State,58.79
+2025,Morgan State,5.22
+2025,Mount St. Mary's,25.42
+2025,Murray State,93.27
+2025,NC State,74.57
+2025,NJIT,0.0
+2025,Navy,6.49
+2025,Nebraska,85.79
+2025,Nevada,50.11
+2025,New Hampshire,45.03
+2025,New Mexico,54.72
+2025,New Mexico State,53.0
+2025,New Orleans,10.83
+2025,Niagara,78.82
+2025,Nicholls,78.51
+2025,Norfolk State,81.12
+2025,North Alabama,13.46
+2025,North Carolina,22.91
+2025,North Carolina A&T,28.78
+2025,North Carolina Central,52.02
+2025,North Dakota,29.3
+2025,North Dakota State,35.29
+2025,North Florida,38.1
+2025,North Texas,97.57
+2025,Northeastern,22.77
+2025,Northern Arizona,27.5
+2025,Northern Colorado,54.76
+2025,Northern Illinois,62.34
+2025,Northern Iowa,35.79
+2025,Northern Kentucky,13.27
+2025,Northwestern,24.37
+2025,Northwestern State,49.35
+2025,Notre Dame,52.92
+2025,Oakland,44.63
+2025,Ohio,27.13
+2025,Ohio State,48.35
+2025,Oklahoma,73.32
+2025,Oklahoma State,85.61
+2025,Old Dominion,68.53
+2025,Ole Miss,79.98
+2025,Omaha,28.29
+2025,Oral Roberts,57.48
+2025,Oregon,59.12
+2025,Oregon State,30.76
+2025,Pacific,74.65
+2025,Penn State,91.68
+2025,Pennsylvania,23.65
+2025,Pepperdine,61.67
+2025,Pittsburgh,53.12
+2025,Portland,45.72
+2025,Portland State,67.85
+2025,Prairie View A&M,63.62
+2025,Presbyterian,24.91
+2025,Princeton,0.0
+2025,Providence,38.97
+2025,Purdue,0.0
+2025,Purdue Fort Wayne,56.0
+2025,Queens University,36.48
+2025,Quinnipiac,37.78
+2025,Radford,62.05
+2025,Rhode Island,64.76
+2025,Rice,77.35
+2025,Richmond,60.56
+2025,Rider,62.62
+2025,Robert Morris,51.39
+2025,Rutgers,39.16
+2025,SE Louisiana,49.69
+2025,SIU Edwardsville,20.56
+2025,SMU,88.64
+2025,Sacramento State,38.75
+2025,Sacred Heart,36.91
+2025,Saint Francis,34.22
+2025,Saint Joseph's,25.38
+2025,Saint Louis,63.14
+2025,Saint Mary's,18.3
+2025,Saint Peter's,36.96
+2025,Sam Houston,32.65
+2025,Samford,56.75
+2025,San Diego,12.03
+2025,San Diego State,37.86
+2025,San Francisco,50.42
+2025,San José State,75.51
+2025,Santa Clara,50.75
+2025,Seattle U,52.09
+2025,Seton Hall,63.17
+2025,Siena,23.62
+2025,South Alabama,33.73
+2025,South Carolina,37.21
+2025,South Carolina State,6.42
+2025,South Carolina Upstate,8.72
+2025,South Dakota,60.67
+2025,South Dakota State,21.59
+2025,South Florida,63.63
+2025,Southeast Missouri State,40.26
+2025,Southern,37.07
+2025,Southern Illinois,50.57
+2025,Southern Indiana,36.82
+2025,Southern Miss,68.36
+2025,Southern Utah,52.63
+2025,St. Bonaventure,72.56
+2025,St. John's,78.1
+2025,St. Thomas-Minnesota,21.76
+2025,Stanford,39.19
+2025,Stephen F. Austin,32.86
+2025,Stetson,42.54
+2025,Stonehill,21.27
+2025,Stony Brook,46.65
+2025,Syracuse,72.04
+2025,TCU,68.9
+2025,Tarleton State,23.53
+2025,Temple,50.81
+2025,Tennessee,59.29
+2025,Tennessee State,56.65
+2025,Tennessee Tech,32.71
+2025,Texas,77.3
+2025,Texas A&M,59.8
+2025,Texas A&M-Corpus Christi,29.32
+2025,Texas Southern,59.09
+2025,Texas State,55.63
+2025,Texas Tech,84.34
+2025,The Citadel,25.12
+2025,Toledo,31.99
+2025,Towson,25.53
+2025,Troy,6.32
+2025,Tulane,61.06
+2025,Tulsa,63.91
+2025,UAB,29.75
+2025,UAlbany,69.67
+2025,UC Davis,60.43
+2025,UC Irvine,33.79
+2025,UC Riverside,20.1
+2025,UC San Diego,39.25
+2025,UC Santa Barbara,58.12
+2025,UCF,53.46
+2025,UCLA,66.12
+2025,UConn,29.4
+2025,UIC,76.69
+2025,UL Monroe,49.1
+2025,UMBC,52.85
+2025,UMass Lowell,41.43
+2025,UNC Asheville,67.74
+2025,UNC Greensboro,71.05
+2025,UNC Wilmington,68.0
+2025,UNLV,55.2
+2025,USC,81.43
+2025,UT Arlington,58.39
+2025,UT Martin,17.63
+2025,UT Rio Grande Valley,74.45
+2025,UTEP,40.24
+2025,UTSA,87.09
+2025,Utah,87.12
+2025,Utah State,67.85
+2025,Utah Tech,51.0
+2025,Utah Valley,35.78
+2025,VCU,64.67
+2025,VMI,59.58
+2025,Valparaiso,25.95
+2025,Vanderbilt,86.93
+2025,Vermont,42.83
+2025,Villanova,55.0
+2025,Virginia,42.67
+2025,Virginia Tech,51.35
+2025,Wagner,27.9
+2025,Wake Forest,67.34
+2025,Washington,81.5
+2025,Washington State,71.31
+2025,Weber State,37.47
+2025,West Georgia,7.32
+2025,West Virginia,77.57
+2025,Western Carolina,43.57
+2025,Western Illinois,66.74
+2025,Western Kentucky,49.12
+2025,Western Michigan,29.97
+2025,Wichita State,90.45
+2025,William & Mary,58.94
+2025,Winthrop,49.8
+2025,Wisconsin,43.87
+2025,Wofford,36.72
+2025,Wright State,19.5
+2025,Wyoming,65.67
+2025,Xavier,70.39
+2025,Yale,11.95
+2025,Youngstown State,58.85
+2026,Abilene Christian,32.14
+2026,Air Force,0.0
+2026,Akron,38.28
+2026,Alabama,50.76
+2026,Alabama A&M,82.1
+2026,Alabama State,40.28
+2026,Alcorn State,50.29
+2026,American University,0.0
+2026,App State,50.09
+2026,Arizona,37.96
+2026,Arizona State,48.83
+2026,Arkansas,45.19
+2026,Arkansas State,77.96
+2026,Arkansas-Pine Bluff,43.8
+2026,Army,0.0
+2026,Auburn,41.2
+2026,Austin Peay,28.16
+2026,BYU,46.78
+2026,Ball State,59.73
+2026,Baylor,81.03
+2026,Bellarmine,35.18
+2026,Belmont,34.51
+2026,Bethune-Cookman,87.53
+2026,Binghamton,66.61
+2026,Boise State,34.15
+2026,Boston College,39.76
+2026,Boston University,3.74
+2026,Bowling Green,49.32
+2026,Bradley,30.99
+2026,Brown,0.0
+2026,Bryant,26.92
+2026,Bucknell,22.28
+2026,Buffalo,41.91
+2026,Butler,57.76
+2026,Cal Poly,17.89
+2026,Cal State Bakersfield,58.22
+2026,Cal State Fullerton,20.28
+2026,Cal State Northridge,60.07
+2026,California,91.96
+2026,California Baptist,37.55
+2026,Campbell,96.71
+2026,Canisius,71.58
+2026,Central Arkansas,16.19
+2026,Central Connecticut,45.24
+2026,Central Michigan,40.58
+2026,Charleston,48.79
+2026,Charleston Southern,44.21
+2026,Charlotte,71.39
+2026,Chattanooga,43.73
+2026,Chicago State,36.96
+2026,Cincinnati,53.24
+2026,Clemson,66.99
+2026,Cleveland State,75.98
+2026,Coastal Carolina,53.18
+2026,Colgate,26.34
+2026,Colorado,16.07
+2026,Colorado State,74.76
+2026,Columbia,10.58
+2026,Coppin State,23.74
+2026,Cornell,9.29
+2026,Creighton,53.04
+2026,Dartmouth,0.0
+2026,Davidson,42.01
+2026,Dayton,74.45
+2026,DePaul,78.01
+2026,Delaware,32.17
+2026,Delaware State,42.38
+2026,Denver,25.3
+2026,Detroit Mercy,26.62
+2026,Drake,67.24
+2026,Drexel,26.38
+2026,Duke,11.47
+2026,Duquesne,61.13
+2026,East Carolina,56.16
+2026,East Tennessee State,71.05
+2026,East Texas A&M,63.39
+2026,Eastern Illinois,26.73
+2026,Eastern Kentucky,45.09
+2026,Eastern Michigan,81.94
+2026,Eastern Washington,48.71
+2026,Elon,70.31
+2026,Evansville,33.41
+2026,Fairfield,33.42
+2026,Fairleigh Dickinson,47.1
+2026,Florida,48.98
+2026,Florida A&M,57.64
+2026,Florida Atlantic,55.94
+2026,Florida Gulf Coast,37.31
+2026,Florida International,62.56
+2026,Florida State,67.06
+2026,Fordham,79.92
+2026,Fresno State,36.66
+2026,Furman,22.46
+2026,Gardner-Webb,31.62
+2026,George Mason,85.29
+2026,George Washington,62.62
+2026,Georgetown,61.24
+2026,Georgia,51.63
+2026,Georgia Southern,49.3
+2026,Georgia State,23.77
+2026,Georgia Tech,48.37
+2026,Gonzaga,70.94
+2026,Grambling,73.09
+2026,Grand Canyon,87.52
+2026,Green Bay,17.53
+2026,Hampton,62.91
+2026,Harvard,0.0
+2026,Hawai'i,68.76
+2026,High Point,84.82
+2026,Hofstra,44.93
+2026,Holy Cross,15.82
+2026,Houston,22.29
+2026,Houston Christian,68.64
+2026,Howard,31.59
+2026,IU Indianapolis,23.41
+2026,Idaho,76.57
+2026,Idaho State,24.17
+2026,Illinois,53.37
+2026,Illinois State,37.83
+2026,Incarnate Word,66.54
+2026,Indiana,92.6
+2026,Indiana State,33.18
+2026,Iona,77.9
+2026,Iowa,75.52
+2026,Iowa State,43.63
+2026,Jackson State,46.6
+2026,Jacksonville,40.54
+2026,Jacksonville State,71.47
+2026,James Madison,67.25
+2026,Kansas,36.3
+2026,Kansas City,33.53
+2026,Kansas State,58.92
+2026,Kennesaw State,11.22
+2026,Kent State,60.22
+2026,Kentucky,57.76
+2026,LSU,75.27
+2026,La Salle,75.58
+2026,Lafayette,0.0
+2026,Lamar,2.6
+2026,Le Moyne,41.61
+2026,Lehigh,0.0
+2026,Liberty,28.21
+2026,Lindenwood,50.8
+2026,Lipscomb,59.67
+2026,Little Rock,62.75
+2026,Long Beach State,59.09
+2026,Long Island University,43.27
+2026,Longwood,56.14
+2026,Louisiana,48.42
+2026,Louisiana Tech,26.62
+2026,Louisville,68.98
+2026,Loyola Chicago,57.83
+2026,Loyola Maryland,23.62
+2026,Loyola Marymount,72.15
+2026,Maine,44.48
+2026,Manhattan,30.81
+2026,Marist,29.56
+2026,Marquette,0.0
+2026,Marshall,33.98
+2026,Maryland,63.55
+2026,Maryland Eastern Shore,45.67
+2026,Massachusetts,53.01
+2026,McNeese,76.36
+2026,Memphis,94.82
+2026,Mercer,72.45
+2026,Mercyhurst,15.71
+2026,Merrimack,39.68
+2026,Miami,58.77
+2026,Miami (OH),35.09
+2026,Michigan,71.96
+2026,Michigan State,12.51
+2026,Middle Tennessee,54.31
+2026,Milwaukee,29.41
+2026,Minnesota,66.58
+2026,Mississippi State,46.27
+2026,Mississippi Valley State,3.19
+2026,Missouri,59.65
+2026,Missouri State,13.7
+2026,Monmouth,30.76
+2026,Montana,40.51
+2026,Montana State,21.44
+2026,Morehead State,46.58
+2026,Morgan State,25.39
+2026,Mount St. Mary's,69.9
+2026,Murray State,72.36
+2026,NC State,68.48
+2026,NJIT,13.02
+2026,Navy,0.0
+2026,Nebraska,61.89
+2026,Nevada,56.33
+2026,New Hampshire,59.24
+2026,New Haven,21.52
+2026,New Mexico,43.8
+2026,New Mexico State,68.31
+2026,New Orleans,45.21
+2026,Niagara,39.68
+2026,Nicholls,76.05
+2026,Norfolk State,66.48
+2026,North Alabama,0.0
+2026,North Carolina,48.05
+2026,North Carolina A&T,40.75
+2026,North Carolina Central,77.87
+2026,North Dakota,23.13
+2026,North Dakota State,17.87
+2026,North Florida,30.75
+2026,North Texas,80.63
+2026,Northeastern,29.62
+2026,Northern Arizona,48.69
+2026,Northern Colorado,53.29
+2026,Northern Illinois,43.87
+2026,Northern Iowa,35.23
+2026,Northern Kentucky,14.41
+2026,Northwestern,32.25
+2026,Northwestern State,38.01
+2026,Notre Dame,15.89
+2026,Oakland,29.86
+2026,Ohio,42.04
+2026,Ohio State,24.0
+2026,Oklahoma,79.12
+2026,Oklahoma State,80.85
+2026,Old Dominion,81.17
+2026,Ole Miss,61.91
+2026,Omaha,33.03
+2026,Oral Roberts,68.57
+2026,Oregon,37.21
+2026,Oregon State,36.22
+2026,Pacific,73.34
+2026,Penn State,41.15
+2026,Pennsylvania,44.1
+2026,Pepperdine,72.47
+2026,Pittsburgh,60.18
+2026,Portland,29.57
+2026,Portland State,69.87
+2026,Prairie View A&M,54.55
+2026,Presbyterian,15.21
+2026,Princeton,0.0
+2026,Providence,35.06
+2026,Purdue,13.17
+2026,Purdue Fort Wayne,53.84
+2026,Queens University,43.8
+2026,Quinnipiac,37.33
+2026,Radford,90.32
+2026,Rhode Island,92.36
+2026,Rice,68.17
+2026,Richmond,52.96
+2026,Rider,46.16
+2026,Robert Morris,60.79
+2026,Rutgers,26.3
+2026,SE Louisiana,59.71
+2026,SIU Edwardsville,27.22
+2026,SMU,63.97
+2026,Sacramento State,76.14
+2026,Sacred Heart,44.52
+2026,Saint Francis,50.77
+2026,Saint Joseph's,53.87
+2026,Saint Louis,77.2
+2026,Saint Mary's,18.48
+2026,Saint Peter's,40.44
+2026,Sam Houston,37.96
+2026,Samford,76.74
+2026,San Diego,57.69
+2026,San Diego State,13.72
+2026,San Francisco,41.4
+2026,San José State,49.19
+2026,Santa Clara,9.87
+2026,Seattle U,49.67
+2026,Seton Hall,90.15
+2026,Siena,10.04
+2026,South Alabama,24.88
+2026,South Carolina,72.73
+2026,South Carolina State,9.87
+2026,South Carolina Upstate,12.42
+2026,South Dakota,38.98
+2026,South Dakota State,6.97
+2026,South Florida,59.81
+2026,Southeast Missouri State,26.51
+2026,Southern,38.82
+2026,Southern Illinois,54.97
+2026,Southern Indiana,69.72
+2026,Southern Miss,42.4
+2026,Southern Utah,65.23
+2026,St. Bonaventure,63.42
+2026,St. John's,90.27
+2026,St. Thomas-Minnesota,20.4
+2026,Stanford,17.5
+2026,Stephen F. Austin,37.08
+2026,Stetson,17.33
+2026,Stonehill,36.42
+2026,Stony Brook,48.73
+2026,Syracuse,72.2
+2026,TCU,55.05
+2026,Tarleton State,42.22
+2026,Temple,67.33
+2026,Tennessee,42.71
+2026,Tennessee State,43.21
+2026,Tennessee Tech,58.53
+2026,Texas,93.64
+2026,Texas A&M,87.53
+2026,Texas A&M-Corpus Christi,30.54
+2026,Texas Southern,37.59
+2026,Texas State,45.31
+2026,Texas Tech,59.84
+2026,The Citadel,27.76
+2026,Toledo,40.04
+2026,Towson,25.82
+2026,Troy,12.18
+2026,Tulane,72.54
+2026,Tulsa,56.76
+2026,UAB,65.82
+2026,UAlbany,50.17
+2026,UC Davis,56.2
+2026,UC Irvine,37.27
+2026,UC Riverside,49.45
+2026,UC San Diego,54.87
+2026,UC Santa Barbara,57.63
+2026,UCF,99.74
+2026,UCLA,75.74
+2026,UConn,35.07
+2026,UIC,63.42
+2026,UL Monroe,35.13
+2026,UMBC,27.32
+2026,UMass Lowell,48.68
+2026,UNC Asheville,33.07
+2026,UNC Greensboro,29.45
+2026,UNC Wilmington,64.21
+2026,UNLV,56.43
+2026,USC,86.21
+2026,UT Arlington,50.89
+2026,UT Martin,11.22
+2026,UT Rio Grande Valley,53.5
+2026,UTEP,53.58
+2026,UTSA,39.87
+2026,Utah,77.29
+2026,Utah State,57.14
+2026,Utah Tech,53.19
+2026,Utah Valley,57.02
+2026,VCU,50.81
+2026,VMI,32.33
+2026,Valparaiso,18.97
+2026,Vanderbilt,74.0
+2026,Vermont,45.66
+2026,Villanova,69.8
+2026,Virginia,61.39
+2026,Virginia Tech,50.72
+2026,Wagner,19.42
+2026,Wake Forest,73.77
+2026,Washington,56.18
+2026,Washington State,63.14
+2026,Weber State,33.76
+2026,West Georgia,32.2
+2026,West Virginia,84.1
+2026,Western Carolina,53.52
+2026,Western Illinois,44.96
+2026,Western Kentucky,57.02
+2026,Western Michigan,43.94
+2026,Wichita State,79.36
+2026,William & Mary,43.43
+2026,Winthrop,90.74
+2026,Wisconsin,46.57
+2026,Wofford,33.45
+2026,Wright State,45.38
+2026,Wyoming,45.18
+2026,Xavier,99.71
+2026,Yale,13.16
+2026,Youngstown State,61.69
