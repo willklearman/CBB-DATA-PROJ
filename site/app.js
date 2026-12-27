@@ -1,6 +1,6 @@
 // The pages: today's trend, the data behind it, past trends, about. Each trend is one JSON file in data/trends.
 {
-const COMMENTS='';   // Firebase project id. Empty = no comment box.
+const COMMENTS='cbbproj-76bec';   // Firebase project id. Empty = no comment box.
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.flat().filter(x=>x!=null));return e};
 const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),date=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
 const long=d=>date(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),short=d=>date(d,{month:'long',day:'numeric',year:'numeric'});let job=0;
