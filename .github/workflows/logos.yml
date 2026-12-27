@@ -1,0 +1,18 @@
+# Run by hand, maybe once a year: fetches a small logo for every team listed in site/logos/teams.txt.
+name: Team logos
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd site/logos
+          while read -r id; do
+            [ -s "$id.png" ] || curl -sfL --retry 2 -o "$id.png" "https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/$id.png&w=96&h=96" || { echo "none for $id"; rm -f "$id.png"; }
+          done < teams.txt
+          file *.png | grep -v "PNG image" | cut -d: -f1 | xargs -r rm
+          ls *.png | wc -l; du -sh .
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git diff --cached --quiet || (git commit -m "Team logos" && git pull --rebase && git push)
