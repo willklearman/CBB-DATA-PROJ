@@ -1,1 +1,50 @@
-{"next": {}, "looked": [], "liked": []}
+{
+ "next": {},
+ "looked": [
+  "teams"
+ ],
+ "liked": [
+  {
+   "id": "team record:2027:net:356",
+   "area": "teams",
+   "title": "Illinois is off to the best start since 2006",
+   "cool": 90.4,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "team record:2027:fg2:356",
+   "area": "teams",
+   "title": "Illinois is off to the best two-point shooting start since 2006",
+   "cool": 80.4,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "team record:2027:margin:356",
+   "area": "teams",
+   "title": "Nobody since 2006 has blown teams out like Illinois",
+   "cool": 76.3,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "mover:2027:-1:130",
+   "area": "teams",
+   "title": "Nobody has fallen harder than Michigan",
+   "cool": 76.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "conference:2027:SEC",
+   "area": "teams",
+   "title": "The SEC is on top again",
+   "cool": 74.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "luck:2027:lucky:193",
+   "area": "teams",
+   "title": "Don’t trust Miami (OH)’s 10-2 record",
+   "cool": 73.6,
+   "since": "2026-12-27"
+  }
+ ]
+}
