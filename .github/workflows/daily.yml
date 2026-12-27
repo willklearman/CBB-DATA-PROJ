@@ -2,14 +2,30 @@
 name: Daily update
 on:
   schedule:
-    - cron: "17 13 * * *"   # 13:17 UTC, morning in the US, after the source posts new games
+    # Out by 6 AM Eastern. GitHub sometimes starts late or skips one, so the later times are
+    # backups: they stop right away if today's trend is already up.
+    - {cron: "43 5 * * *", timezone: America/New_York}
+    - {cron: "7 6 * * *", timezone: America/New_York}
+    - {cron: "7 7 * * *", timezone: America/New_York}
+    - {cron: "17 9 * * *", timezone: America/New_York}
   push:
     branches: [main]
   workflow_dispatch:         # adds a "Run workflow" button on GitHub
 permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: {group: pages, cancel-in-progress: false}
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.up.outputs.go }}"}
+    steps:
+      - id: up
+        run: |
+          page="https://$GITHUB_REPOSITORY_OWNER.github.io/${GITHUB_REPOSITORY#*/}/t/$(TZ=America/New_York date +%F)/"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && curl -sfL -o /dev/null "$page"; then go=no; else go=yes; fi
+          echo "$page go=$go"; echo "go=$go" >> "$GITHUB_OUTPUT"
   update:
+    needs: check
+    if: needs.check.outputs.go == 'yes'
     runs-on: ubuntu-latest
     environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
     steps:
