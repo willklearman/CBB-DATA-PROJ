@@ -78,12 +78,12 @@ const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=e
  paint=()=>{box.replaceChildren(wall(days.slice(0,n)));if(n<days.length)box.append(el('p',{className:'more'},more))};paint();return box};
 async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
- document.body.dataset.page=kind;if(h!=='#credits')scrollTo(0,0);
+ document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
  if(kind==='about'){document.title='About · Hoopothesis';show([$('about-top').content.cloneNode(true)],[$('about').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
  try{const all=await js('index.json');if(me!==job)return;
   if(kind==='past'){document.title='Past trends · Hoopothesis';return show([el('h1',{},'Past trends'),el('p',{className:'say'},'A new one every morning. Newest first.')],[pages([...all].reverse())])}
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
-  $('nav-t').textContent='Today';$('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
+  $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`,step=(j,text)=>all[j]?el('a',{href:go(j)},text):null;
   const steps=[step(i-1,'← Previous'),step(i+1,'Next →')].filter(Boolean),turn=el('nav',{},steps);turn.setAttribute('aria-label','Other days');
   const head=[el('div',{className:'day'},el('b',{},'Trend of the day'),el('span',{},long(t.date)),steps.length?turn:null),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))],pic=()=>el('div',{className:'chart'},chart(t.chart,t.title));
@@ -94,6 +94,8 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-
  }catch(e){if(me===job)show([el('p',{},'Today’s trend didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
+// ---- the side menu. Esc, the X, a tap outside it, or picking a page all close it.
+{const m=$('menu');$('menu-open').onclick=()=>m.showModal();m.onclick=e=>{if(e.target===m||e.target.closest('.shut,a'))m.close()}}
 addEventListener('hashchange',route);route();
 }
 // The newsletter sign-up. It drops down once the hippo lands. "Not now" puts it away for a day, and the Newsletter button
