@@ -18,14 +18,16 @@ import tempfile
 import threading
 from pathlib import Path
 
+from plain import clear
+
 ROOT = Path(__file__).parent
 OUT, DAYS, DATA = ROOT / "_site", ROOT / "trends" / "days", ROOT / "_site" / "data" / "trends"
 URL = os.environ.get("SITE_URL", "https://hoopothesiscbb.com/")
 
 
-def picture(chrome, port, day, graph=False):
-    """Photograph the #card version of the page, or just the graph for the post on X."""
-    out, view, size = (DAYS / f"{day}-graph.png", "graph", "1200,675") if graph else (DAYS / f"{day}.png", "card", "1200,630")
+def picture(chrome, port, day, view="card"):
+    """Photograph the #card version of the page, or just a graph for the post on X (graph, and graph2 when there are two)."""
+    out, size = (DAYS / f"{day}.png", "1200,630") if view == "card" else (DAYS / f"{day}-{view}.png", "1200,675")
     with tempfile.TemporaryDirectory() as profile:
         subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}", f"--window-size={size}", "--virtual-time-budget=8000", f"--screenshot={out}", f"http://localhost:{port}/#{view}-{day}"], check=True, timeout=60, capture_output=True)
     print("drew", out.name)
@@ -51,33 +53,39 @@ def extras(index):
     urls = [(URL, days[0]["date"])] + [(f"{URL}t/{d['date']}/", d["date"]) for d in days]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{e(u)}</loc><lastmod>{day}</lastmod></url>" for u, day in urls) + "</urlset>")
     items = "".join(f"<item><title>{e(d['title'])}</title><link>{URL}t/{d['date']}/</link><guid>{URL}t/{d['date']}/</guid><pubDate>{email.utils.format_datetime(datetime.datetime.fromisoformat(d['date'] + 'T12:00:00+00:00'))}</pubDate><description>{e(d['text'])}</description></item>" for d in days[:30])
-    (OUT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Hoopothesis</title><link>{URL}</link><description>One college basketball trend every day.</description>{items}</channel></rss>')
+    (OUT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Hoopothesis</title><link>{URL}</link><description>One cool college hoops stat a day.</description>{items}</channel></rss>')
     fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', (OUT / "index.html").read_text())[0]
-    (OUT / "404.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="{URL}"><title>Air ball · Hoopothesis</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg">{fonts}<link rel="stylesheet" href="style.css"></head><body class="lost"><img src="mark.svg" alt="" width="150" height="160"><h1>Air ball.</h1><p>There’s no page here.</p><a class="go" href="{URL}">Go to today’s trend</a></body></html>')
+    (OUT / "404.html").write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="{URL}"><title>Air ball · Hoopothesis</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="mark.svg">{fonts}<link rel="stylesheet" href="style.css"></head><body class="lost"><img src="mark.svg" alt="" width="150" height="160"><h1>Air ball</h1><p>There’s no page here.</p><a class="go" href="{URL}">Go to today’s stat</a></body></html>')
 
 
 def main():
     shutil.rmtree(OUT, ignore_errors=True); shutil.copytree(ROOT / "site", OUT); shutil.copytree(DAYS, DATA)
     for f in (ROOT / "trends" / "library").glob("*.csv"): shutil.copy(f, DATA)  # full rows behind the ready-made trends
     index = json.loads((DAYS / "index.json").read_text())
+    for d in index:  # every graph gets its plain-English labels here, so old days read the same way as new ones
+        file = DATA / f"{d['date']}.json"; t = json.loads(file.read_text()); t["chart"] = clear(t["chart"])
+        for part in [t.get("proof"), *t.get("more", [])]:
+            if part: part["chart"] = clear(part["chart"])
+        file.write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"))); d["two"] = bool(t.get("more"))
     missing = [d["date"] for d in index if not (DAYS / f"{d['date']}.png").exists()]
     chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chrome"])), None)
-    newest = index[-1]["date"]; graph = DAYS / f"{newest}-graph.png"
-    if (missing or not graph.exists()) and chrome:
+    newest = index[-1]["date"]; graphs = {v: DAYS / f"{newest}-{v}.png" for v in (["graph", "graph2"] if index[-1]["two"] else ["graph"])}; todo = [v for v, f in graphs.items() if not f.exists()]
+    if (missing or todo) and chrome:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a): pass
         server = http.server.ThreadingHTTPServer(("localhost", 0), functools.partial(Quiet, directory=str(OUT))); threading.Thread(target=server.serve_forever, daemon=True).start()
         for day in missing:
             try: picture(chrome, server.server_port, day)
             except Exception as err: print("no picture for", day, "-", err)
-        if not graph.exists():
-            try: picture(chrome, server.server_port, newest, graph=True)
-            except Exception as err: print("no graph for", newest, "-", err)
+        for view in todo:
+            try: picture(chrome, server.server_port, newest, view)
+            except Exception as err: print("no", view, "for", newest, "-", err)
         server.shutdown()
     for d in index:
         png = DAYS / f"{d['date']}.png"; d["img"] = png.exists(); d["text"] = json.loads((DAYS / f"{d['date']}.json").read_text())["text"]
         if d["img"]: shutil.copy(png, DATA)
-    if graph.exists(): shutil.copy(graph, DATA)
+    for f in graphs.values():
+        if f.exists(): shutil.copy(f, DATA)
     # Stamp each file with a code that changes when it does, so browsers never show an old saved copy
     shell = (OUT / "index.html").read_text()
     for f in ("style.css", "charts.js", "app.js", "intro.js", "mark.svg"): shell = shell.replace(f'"{f}"', f'"{f}?{hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]}"')

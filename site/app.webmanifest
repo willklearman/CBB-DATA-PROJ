@@ -1,13 +1,13 @@
 {
  "name": "Hoopothesis",
  "short_name": "Hoopothesis",
- "description": "One college basketball trend every day.",
+ "description": "One cool college hoops stat a day.",
  "id": "/",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "background_color": "#f1eff8",
- "theme_color": "#f1eff8",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",

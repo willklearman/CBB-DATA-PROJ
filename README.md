@@ -12,6 +12,7 @@ Behind it is every Division I men's basketball game ESPN has data for, 2005-06 t
 | `python 04_find_trends.py` | The big scan: tests 1,300+ possible trends, then keeps only the ones that show up again in seasons it hasn't seen. Results in `trends/ideas.csv`. Add `--scramble` to check it finds nothing in shuffled data. |
 | `python 05_trend_of_the_day.py` | Researches, picks and publishes the trend of the day. No AI, so it's free. Add `--list` to see today's candidates, or `--research` for a round of research. |
 | `mathsteps.py` | Writes the step-by-step math on the data page, and checks every line by doing the arithmetic again. |
+| `plain.py` | The words on every graph: a plain label, the exact meaning in small print, and a line on how to read it. Change a label here and it changes on every graph, old ones too. |
 | `python 06_build_site.py` | Builds the website into `_site/`, with a page and a share picture for every trend. |
 | `python 07_newsletter.py` | Emails the trend of the day to the newsletter through Resend. Needs `RESEND_API_KEY` and `FIREBASE_KEY` in the repository secrets. Add `--draft` to save a draft and send nothing. |
 | `lab.py` | The deeper trends: shot quality, runs, shot clock, rule breakers, title odds and more. Run it by itself once a year to refresh `trends/history.parquet`. |

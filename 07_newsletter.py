@@ -76,14 +76,15 @@ def add_signups(store, segment):
 
 def email(trend, day):
     link, title = f"{SITE}t/{day}/", html.escape(trend["title"])
-    font = "font-family:Helvetica,Arial,sans-serif;color:#1a1433"
+    font = "font-family:Helvetica,Arial,sans-serif;color:#111"
+    second = f'<p style="{font};font-size:18px;margin:24px 0 0"><strong>{html.escape(trend["more"][0]["title"])}</strong></p>\n<p><a href="{link}"><img src="{SITE}data/trends/{day}-graph2.png" alt="The second graph" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>\n' if (DAYS / f"{day}-graph2.png").exists() else ""
     return f"""<div style="max-width:600px;margin:0 auto;padding:8px 4px">
-<p style="{font};font-size:14px;color:#4a37b0"><strong>{day:%A, %B} {day.day}</strong></p>
-<h1 style="font-family:Georgia,serif;color:#1a1433;font-size:32px;line-height:1.15;margin:0 0 14px">{title}</h1>
+<p style="{font};font-size:15px;margin:0 0 6px"><strong>Stat of the day</strong> {day:%A, %B} {day.day}</p>
+<h1 style="{font};font-size:28px;line-height:1.2;margin:0 0 12px">{title}</h1>
 <p style="{font};font-size:17px;line-height:1.55">{html.escape(trend["text"])}</p>
 <p><a href="{link}"><img src="{SITE}data/trends/{day}.png" alt="Chart: {title}" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>
-<p style="{font};font-size:17px"><a href="{link}" style="color:#4a37b0"><strong>See the full chart and the data</strong></a></p>
-<p style="{font};font-size:13px;color:#5e5873;margin-top:36px">You signed up for this at <a href="{SITE}" style="color:#5e5873">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#5e5873">Unsubscribe</a></p></div>"""
+{second}<p style="{font};font-size:17px"><a href="{link}" style="color:#111">See it on the site and how we got it</a></p>
+<p style="{font};font-size:13px;color:#666;margin-top:36px">You signed up for this at <a href="{SITE}" style="color:#666">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p></div>"""
 
 
 def main(draft=False, now=None):

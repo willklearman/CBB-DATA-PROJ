@@ -1,32 +1,31 @@
-// The pages: today's trend, the data behind it, past trends, about. Each trend is one JSON file in data/trends.
+// The pages: today's stat, how we got it, past stats, about. Each stat is one JSON file in data/trends.
 {
 const COMMENTS='cbbproj-76bec';   // Firebase project id. Empty = no comment box.
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.flat().filter(x=>x!=null));return e};
 const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),date=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
-const long=d=>date(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),short=d=>date(d,{month:'long',day:'numeric',year:'numeric'});let job=0;
+const long=d=>date(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),short=d=>date(d,{month:'long',day:'numeric',year:'numeric'}),brief=d=>date(d,{weekday:'short',month:'short',day:'numeric'});let job=0;
 const nb=s=>s.split(/(\S*\w-\w\S*)/).map((x,i)=>i%2&&x.length<18?el('span',{className:'nb'},x):x); // keep "5-point" on one line
 const linked=s=>s.split(/(https?:\/\/\S+)/).flatMap((x,i)=>i%2?[el('a',{href:x},'see it here')]:nb(x));
 const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$('main').replaceChildren(...main.filter(x=>x!=null))};
 
-// Every section on the site: its name on the left, what's in it on the right
-const sec=(name,...k)=>el('section',{className:'sec'},el('div',{},typeof name==='string'?el('h2',{},name):name),el('div',{},...k));
+// Every section on the site: its name, then what's in it
+const sec=(name,...k)=>el('section',{className:'sec'},el('h2',{},name),...k);
+// A graph with a line on how to read it. A stat that makes two points gets two graphs.
+const graph=(c,title,again)=>el('div',{className:'chart'+(again?' again':'')},again?el('h2',{},title):null,c.read?el('p',{className:'read'},nb(c.read)):null,chart(c,title)),graphs=t=>[graph(t.chart,t.title),...(t.more||[]).map(m=>graph(m.chart,m.title,true))];
 
 // ---- the data page: a walk from the raw games to today's finding
 // What we did, then the math with the real numbers, then the answer, then the chart it all adds up to.
-const lineOf=([label,left,ans],big)=>el('p',{className:'eq'+(big?' big':'')},label?el('span',{className:'lab'},label):null,el('span',{},left+'\u00a0='),el('b',{},ans));
+const lineOf=([label,left,ans])=>el('p',{className:'eq'},label?el('span',{className:'lab'},label):null,el('span',{},left+'\u00a0='),el('b',{},ans));
 const didOf=t=>sec('What we did',el('ol',{className:'nums'},t.how.map(x=>el('li',{},el('p',{},linked(x))))));
 // Splits the math into the steps and the last one, the answer. When the last step has no numbers of its own, the step before it joins in.
 const split=t=>{const m=t.math||[],steps=m.filter(s=>!s.end),end=m.find(s=>s.end);if(!end)return{steps};if(end.eq.length)return{steps,say:[end.say],eq:end.eq};
  const p=steps.at(-1);return p?.eq.length===1?{steps:steps.slice(0,-1),say:[p.say,end.say],eq:p.eq}:{steps,say:[end.say],eq:p?.eq.slice(-1)||[]}};
 const total=/^(All|Together)/i;
-const mathOf=t=>{const{steps:m}=split(t);return m.length?sec('The math',el('ol',{className:'nums steps'},m.map(s=>el('li',{},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map((q,i)=>lineOf(q,s.eq.length===1||i===s.eq.length-1&&total.test(q[0]||'')))))))):null};
-const answerOf=t=>{const{say,eq=[]}=split(t),last=eq.at(-1);if(!last)return null;const n=el('strong',{},last[2]);countUp(n,last[2]);
- return sec('The answer',el('div',{className:'answer'},el('div',{className:'total'},last[0]&&!total.test(last[0])?el('span',{},last[0]):null,n,el('em',{},last[1])),el('div',{className:'why'},say.map(x=>el('p',{},nb(x))),eq.length>1?el('div',{className:'eqs'},eq.slice(0,-1).map(q=>lineOf(q))):null)))};
-// The answer counts up when you scroll to it, and always lands on the exact text
-function countUp(node,text){const m=text.match(/^([^\d]*)([\d,]*\.?\d+)(.*)$/);if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const goal=+m[2].replace(/,/g,''),d=(m[2].split('.')[1]||'').length;
- new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();const t0=performance.now(),tick=now=>{const k=Math.min((now-t0)/900,1),v=goal*(1-(1-k)**3);node.textContent=k<1?m[1]+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+m[3]:text;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},{threshold:.6}).observe(node)}
-const proofOf=t=>t.proof?el('div',{className:'proof'},el('h3',{},t.proof.title),el('p',{},nb(t.proof.text)),chart(t.proof.chart,t.proof.title)):null;
-const rowsOf=t=>sec('Every number',el('details',{},el('summary',{},'Show the full tables'),proofOf(t),...tables(t.tables),t.file?el('div',{className:'data'},el('h3',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null),el('p',{className:'note',style:'margin-top:14px'},'Includes games through '+short(t.through)+'.'));
+const mathOf=t=>{const{steps:m}=split(t);return m.length?sec('The math',el('ol',{className:'nums steps'},m.map(s=>el('li',{},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map(lineOf)))))):null};
+const answerOf=t=>{const{say,eq=[]}=split(t),last=eq.at(-1);if(!last)return null;
+ return sec('The answer',el('div',{className:'answer'},el('div',{className:'total'},last[0]&&!total.test(last[0])?el('span',{},last[0]):null,el('em',{},last[1]+'\u00a0='),el('strong',{},last[2])),el('div',{className:'why'},say.map(x=>el('p',{},nb(x))),eq.length>1?el('div',{className:'eqs'},eq.slice(0,-1).map(lineOf)):null)))};
+const proofOf=t=>t.proof?el('div',{className:'proof'},el('h3',{},t.proof.title),el('p',{},nb(t.proof.text)),t.proof.chart.read?el('p',{className:'read'},nb(t.proof.chart.read)):null,chart(t.proof.chart,t.proof.title)):null;
+const rowsOf=t=>sec('All the numbers',el('details',{},el('summary',{},'Show the full tables'),proofOf(t),...tables(t.tables),t.file?el('div',{className:'data'},el('h3',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null),el('p',{className:'note',style:'margin-top:14px'},'Includes games through '+short(t.through)+'.'));
 function csv(t){const q=v=>v==null?'':/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;return'\ufeff'+[t.cols,...t.rows].map(r=>r.map(q).join(',')).join('\n')}
 function save(name,text){const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv'})),download:name.replace(/[^\w]+/g,'-').toLowerCase()+'.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
 // Tables: a bar inside the column that matters, tap a heading to sort, first 10 rows until you ask for more.
@@ -60,8 +59,8 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
 function comments({date:day}){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/databases/(default)/documents`,post=(what,body)=>fetch(`https://firestore.googleapis.com/v1/${db}:${what}`,{method:'POST',body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;return r.json()});
  const list=el('ul',{className:'said'}),empty=el('p',{className:'note',hidden:true}),say=el('p',{className:'note',role:'status'}),send=el('button',{type:'submit',className:'main'},'Post');
  const num=el('span',{className:'c-count'}),SHOW=2,rest=el('button',{type:'button',className:'quiet',hidden:true,onclick:()=>{list.classList.add('all');rest.hidden=true}}),count=n=>{total+=n;num.textContent=total||'';rest.textContent=`Show all ${total}`;rest.hidden=total<=SHOW||list.classList.contains('all')};let total=0;
- const add=(name,text,at,first)=>{const li=el('li',{},el('i',{ariaHidden:'true'},name[0].toUpperCase()),el('div',{},el('b',{},name),el('time',{},at.toLocaleDateString('en-US',{month:'short',day:'numeric'})),el('p',{},text)));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
- const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (stays private)',ariaLabel:'Email, only Will sees this',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',rows:1,placeholder:'Add a comment',onfocus:()=>form.classList.add('open'),ariaLabel:'Your comment on this trend',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.email||''}catch{}
+ const add=(name,text,at,first)=>{const li=el('li',{},el('b',{},name),el('time',{},at.toLocaleDateString('en-US',{month:'short',day:'numeric'})),el('p',{},text));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
+ const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (stays private)',ariaLabel:'Email, only Will sees this',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',rows:1,placeholder:'Add a comment',onfocus:()=>form.classList.add('open'),ariaLabel:'Your comment on this stat',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.email||''}catch{}
  const form=el('form',{onsubmit:async e=>{e.preventDefault();const n=name.value.trim(),t=text.value.trim(),m=email.value.trim();if(!n||!t||!m||trap.value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){say.textContent='That email doesn’t look right.';return}
   if(/https?:\/\/|www\./i.test(n+' '+t)){say.textContent='Links aren’t allowed. Take it out and try again.';return}
   send.disabled=true;say.textContent='';try{const f=v=>({stringValue:v});const id=crypto.randomUUID(),doc=(where,fields)=>({update:{name:`${db}/${where}/${id}`,fields},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}),c=doc('comments',{day:f(day),name:f(n),text:f(t)});
@@ -69,32 +68,33 @@ function comments({date:day}){if(!COMMENTS)return null;const db=`projects/${COMM
    await post('commit',{writes:[c,doc('emails',{email:f(m)})]}).catch(()=>post('commit',{writes:[c]}));add(n,t,new Date(),true);text.value='';form.classList.remove('open');say.textContent='Posted.';try{localStorage.name=n;localStorage.email=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
   el('div',{className:'write'},text,el('div',{className:'who'},name,email,send)),trap,say);
  post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:day}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)text.placeholder='Be the first to comment'}).catch(()=>{empty.hidden=false;empty.textContent='Comments didn’t load.'});
- const box=sec('',form,empty,list,rest);box.id='comments';box.firstChild.replaceChildren(el('h2',{},'Comments on this trend',num),el('p',{className:'note about-this'},short(day)));return box}
+ const box=el('section',{className:'sec',id:'comments'},el('h2',{},'Comments on this stat',num),el('p',{className:'note about-this'},short(day)),form,empty,list,rest);return box}
 
 // ---- pages
 const mini=d=>{const box=el('div',{className:'mini'});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,true))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
-const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},mini(d),el('h3',{},nb(d.title)),el('span',{},long(d.date)))));
-// Past trends, 12 at a time. Remembers how far you got, so going back lands in the same place.
+const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.date}/`},el('span',{},long(d.date)),el('h3',{},nb(d.title)),mini(d))));
+// Past stats, 12 at a time. Remembers how far you got, so going back lands in the same place.
 const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=el('div',{}),more=el('button',{type:'button',onclick:()=>{const at=n;n+=12;try{sessionStorage.seen=n}catch(e){}paint();box.querySelectorAll('.wall a')[at]?.focus({preventScroll:true})}},'Show more'),
  paint=()=>{box.replaceChildren(wall(days.slice(0,n)));if(n<days.length)box.append(el('p',{className:'more'},more))};paint();return box};
-async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
+async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph2?)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
- if(kind==='about'){document.title='About · Hoopothesis';show([$('about-top').content.cloneNode(true)],[$('about').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
+ if(kind==='about'){document.title='About · Hoopothesis';show([$('about').content.cloneNode(true)],[$('used').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
  try{const all=await js('index.json');if(me!==job)return;
-  if(kind==='past'){document.title='Past trends · Hoopothesis';return show([el('h1',{},'Past trends'),el('p',{className:'say'},'A new one every morning. Newest first.')],[pages([...all].reverse())])}
+  if(kind==='past'){document.title='Past stats · Hoopothesis';return show([el('h1',{},'Past stats'),el('p',{className:'say'},'There’s one for every day, newest first.')],[pages([...all].reverse())])}
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`,step=(j,text)=>all[j]?el('a',{href:go(j)},text):null;
-  const steps=[step(i-1,'← Previous'),step(i+1,'Next →')].filter(Boolean),turn=el('nav',{},steps);turn.setAttribute('aria-label','Other days');
-  const head=[el('div',{className:'day'},el('b',{},'Trend of the day'),el('span',{},long(t.date)),steps.length?turn:null),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))],pic=()=>el('div',{className:'chart'},chart(t.chart,t.title));
-  if(kind==='data')return show(head,[didOf(t),mathOf(t),answerOf(t),sec('The chart',pic(),t.note?el('p',{className:'note'},nb(t.note)):null,el('p',{className:'row',style:'margin-top:20px'},el('a',{className:'go',href:go(i,'today')},'Back to the trend'))),rowsOf(t)]);
+  const steps=[step(i-1,'← '+brief(all[i-1]?.date)),step(i+1,brief(all[i+1]?.date)+' →')].filter(Boolean),turn=el('nav',{},steps);turn.setAttribute('aria-label','Other days');
+  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},long(t.date)),steps.length?turn:null),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))],
+   next=el('div',{className:'next'},el('p',{},...(last?[el('b',{},'That’s today’s stat.'),' There’s a new one every morning around 7 Eastern.']:[el('b',{},`That was the stat for ${date(t.date,{month:'long',day:'numeric'})}.`),' There’s a new one every morning.'])),last?el('button',{type:'button',className:'quiet news',onclick:()=>openJoin()},'Get it by email'):el('a',{href:'#'},'See today’s'));
+  if(kind==='data')return show(head,[didOf(t),mathOf(t),answerOf(t),rowsOf(t),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
   // Just the graph, for the picture in the daily post on X. Short charts get blown up to fill it.
-  if(kind==='graph'){document.body.className='card graph';const p=el('div',{className:'panel'},chart(t.chart,t.title));show([p]);return requestAnimationFrame(function go(){const s=p.querySelector('svg');if(!s)return requestAnimationFrame(go);const tall=()=>+p.querySelector('svg').getAttribute('height')+(p.querySelector('.key')?.offsetHeight||0),z=Math.min(1.8,Math.max(1.35,612/tall()));p.style.zoom=z;setTimeout(()=>{const s=p.querySelector('svg'),over=tall()-612/z;if(over>0){s.style.height=s.getAttribute('height')-over+'px';s.style.width='100%'}document.body.dataset.ready=1},300)})}
-  if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?44:n>42?52:62}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
-  show([...head,pic(),el('div',{className:'foot'},el('p',{className:'note'},nb(t.note||'')),el('p',{className:'row'},el('a',{className:'go main',href:go(i,'data')},'See the data'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save image'):null))],
-   [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'More trends'),el('a',{href:'#past'},'See them all')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse())):null]);
- }catch(e){if(me===job)show([el('p',{},'Today’s trend didn’t load. Try again in a minute.')])}}
+  if(kind.startsWith('graph')){const c=kind==='graph'?t.chart:t.more[0].chart;document.body.className='card graph';const p=el('div',{className:'panel'},chart(c,t.title));show([p]);return requestAnimationFrame(function go(){const s=p.querySelector('svg');if(!s)return requestAnimationFrame(go);const tall=()=>+p.querySelector('svg').getAttribute('height')+(p.querySelector('.key')?.offsetHeight||0),z=Math.min(1.8,Math.max(1.35,612/tall()));p.style.zoom=z;setTimeout(()=>{const s=p.querySelector('svg'),over=tall()-612/z;if(over>0){s.style.height=s.getAttribute('height')-over+'px';s.style.width='100%'}document.body.dataset.ready=1},300)})}
+  if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?37:n>42?43:52}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
+  show([...head,...graphs(t),el('div',{className:'foot'},el('p',{className:'note'},nb(t.note||'')),el('p',{className:'row'},el('a',{className:'go',href:go(i,'data')},'How we got it'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save picture'):null)),next],
+   [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'The last few days'),el('a',{href:'#past'},'All past stats')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse())):null]);
+ }catch(e){if(me===job)show([el('p',{},'Today’s stat didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
 // ---- the side menu. Esc, the X, a tap outside it, or picking a page all close it.
@@ -109,11 +109,9 @@ const NEWSLETTER=true,JOIN_AFTER=30;
  const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||/^#(card|graph)/.test(location.hash))return joined();
  slim.hidden=false;new IntersectionObserver(([e])=>document.documentElement.classList.toggle('slim-on',e.isIntersecting)).observe(slim);  // one sign-up button at a time
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
- // Drops past where it belongs, bounces back, and the words and the button pop in behind it
+ // Drops a little past where it belongs, then bounces back
  const open=()=>{due(-1);if(!f.hidden)return;f.hidden=false;if(calm)return;const h=f.offsetHeight;f.style.overflow='hidden';
-  f.animate([{height:'0px',easing:'cubic-bezier(.2,.7,.3,1)'},{height:h*1.16+'px',offset:.42,easing:'ease-in-out'},{height:h*.95+'px',offset:.64,easing:'ease-in-out'},{height:h*1.03+'px',offset:.82,easing:'ease-in-out'},{height:h+'px'}],{duration:900}).finished.catch(()=>{}).then(()=>f.style.overflow='');
-  [...f.querySelectorAll('label b,label span,.ask,.later')].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(-34px) scale(.92)'},{opacity:1,transform:'translateY(5px) scale(1.02)',offset:.65},{opacity:1,transform:'none'}],{duration:520,delay:180+i*90,easing:'ease-out',fill:'backwards'}));
-  b.animate([{transform:'none'},{transform:`scale(${innerWidth<600?1.05:1.12}) rotate(${innerWidth<600?-1:-2}deg)`},{transform:'scale(.97) rotate(.5deg)'},{transform:'none'}],{duration:520,delay:1150,easing:'ease-in-out'})},close=()=>slide(f.offsetHeight,0,()=>f.hidden=true);
+  f.animate([{height:'0px',easing:'cubic-bezier(.2,.7,.3,1)'},{height:h*1.16+'px',offset:.42,easing:'ease-in-out'},{height:h*.95+'px',offset:.64,easing:'ease-in-out'},{height:h*1.03+'px',offset:.82,easing:'ease-in-out'},{height:h+'px'}],{duration:900}).finished.catch(()=>{}).then(()=>f.style.overflow='');},close=()=>slide(f.offsetHeight,0,()=>f.hidden=true);
  // Clicking from one page of the site to another keeps the same 30 seconds going. It waits if someone is typing or looking at another tab.
  const inside=document.referrer.startsWith(location.origin+'/')&&performance.getEntriesByType('navigation')[0]?.type==='navigate';
  function due(at){try{if(at)sessionStorage.join=at;return+sessionStorage.join}catch(e){return at}}
