@@ -13,6 +13,7 @@ WORDS = {  # the exact label: (plain words, small print)
     # how good a team is
     "Points better than an average team, per 100 possessions": ("How good the team is", f"Points it would beat an average team by {TRIPS}"),
     "Offense: points better than average per 100 possessions": ("How good the offense is", "Points it would score above an average team in 100 trips down the court. A game is about 70"),
+    "Offense: points above average per 100 possessions": ("How good the offense is", "Points it would score above an average team in 100 trips down the court. A game is about 70"),
     "Defense: points better than average per 100 possessions": ("How good the defense is", "Points it would give up below an average team in 100 trips down the court. A game is about 70"),
     "Points better than an average D1 team, per 100 possessions": ("How good the conference is", f"Points its average team would beat an average D1 team by {TRIPS}"),
     "Average scoring margin, in points per game": ("How much they win by", "Points scored minus points allowed, per game. Below 0 means they usually lose"),
