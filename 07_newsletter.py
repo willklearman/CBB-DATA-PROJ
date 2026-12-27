@@ -1,7 +1,7 @@
 """Email today's trend to everyone on the newsletter, through Resend (resend.com).
 
 python 07_newsletter.py          add new signups, then schedule today's email for 7 AM Eastern (or right away if it's past 7)
-python 07_newsletter.py --draft  save a draft in Resend and send nothing, to see how it looks
+python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
 
 Signups from the website wait in the private "subscribers" folder in Firebase. This moves them into Resend, which
 keeps the list from then on and handles unsubscribing. Never print an email address: these logs are public.
@@ -51,6 +51,10 @@ def add_signups(store, segment):
     added = bad = 0
     for signup in store().get("documents", []):
         address = signup["fields"]["email"]["stringValue"].strip().lower()
+        if address.endswith("@example.com"):  # a test, never a real person
+            store(signup["name"], "DELETE")
+            print("Cleared a test signup.")
+            continue
         person = "/contacts/" + urllib.parse.quote(address, safe="@")
         try:
             try:
@@ -98,6 +102,10 @@ def main(draft=False, now=None):
     if os.environ.get("REPLY_TO"):
         body["reply_to"] = [os.environ["REPLY_TO"]]
     if draft:
+        if os.environ.get("FIREBASE_KEY"):
+            add_signups(firebase(), segment)
+        else:
+            print("No Firebase key yet, so signups can't be added.")
         resend("/broadcasts", {**body, "name": "DRAFT " + name, "send": False})
         return print("Saved a draft in Resend. Nothing was sent.")
     if now.hour >= 12:
@@ -111,6 +119,8 @@ def main(draft=False, now=None):
             add_signups(firebase(), segment)
     except Exception as problem:  # everyone already on the list still gets today's email
         trouble = type(problem).__name__
+    if not resend(f"/segments/{segment}/contacts")["data"]:
+        return print("Nobody has signed up yet, so no email.")
     at = max(now.replace(hour=7, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
     resend("/broadcasts", {**body, "send": True, "scheduled_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     print(f"Email set for {at:%H:%M} Eastern.")
