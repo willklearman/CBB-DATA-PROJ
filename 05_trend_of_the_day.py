@@ -29,6 +29,7 @@ import lab
 
 ROOT = Path(__file__).parent
 DAYS, LIB = ROOT / "trends" / "days", ROOT / "trends" / "library"
+PICKS = ROOT / "trends" / "picks.json"  # trends chosen by hand: {"2026-12-28": "the idea's id"}; --list shows the ids
 con = duckdb.connect(str(ROOT / "cbb.duckdb"), read_only=True)
 TODAY = dt.date.fromisoformat(sys.argv[sys.argv.index("--date") + 1]) if "--date" in sys.argv else dt.datetime.now(ZoneInfo("America/New_York")).date()
 GRAY, STAR, OTHER = 0, 1, 2  # dot colors: background, today's subject, the comparison
@@ -410,8 +411,11 @@ def main():
             if d.get("look") == look(i): s -= {1: 16, 2: 9, 3: 4}.get(ago, 0)  # every day should look different
         return s
     I = sorted(((score(i), i) for i in I), key=lambda t: -t[0])
+    # A trend picked by hand for a certain day goes first, with fresh numbers. If it stopped being true, the bot picks as usual.
+    pick = json.loads(PICKS.read_text()).get(str(TODAY)) if PICKS.exists() else None
+    I.sort(key=lambda t: t[1]["id"] != pick)
     if "--list" in sys.argv:
-        for s, i in I[:45]: print(f"{s:6.1f}  {i['kind']:<14} {i['title']}\n{'':24}{i['text']}")
+        for s, i in I[:45]: print(f"{s:6.1f}  {i['kind']:<14} {i['title']}\n{'':24}{i['text']}\n{'':24}id: {i['id']}")
         print(len(I), "ideas"); return
     today = DAYS / f"{TODAY}.json"
     if (not today.exists() or "--redo" in sys.argv) and I and I[0][0] > -500:

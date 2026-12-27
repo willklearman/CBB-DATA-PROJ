@@ -61,6 +61,8 @@ Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse
 ## Daily website update
 `.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database, picks the trend, and publishes the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
 
+To choose a day's trend by hand, put its date and id in `trends/picks.json` (`python 05_trend_of_the_day.py --list` shows the ids). If that trend stops being true overnight, the robot picks one itself.
+
 ## Posts on X
 `08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.
 
