@@ -1,40 +1,89 @@
-"""Email today's trend to everyone on the newsletter, through Kit (kit.com).
+"""Email today's trend to everyone on the newsletter, through Resend (resend.com).
 
-python 07_newsletter.py          schedule today's email for 7 AM Eastern (or right away if it's past 7)
-python 07_newsletter.py --draft  save a draft in Kit and send nothing, to see how it looks
+python 07_newsletter.py          add new signups, then schedule today's email for 7 AM Eastern (or right away if it's past 7)
+python 07_newsletter.py --draft  save a draft in Resend and send nothing, to see how it looks
 
-Needs KIT_API_KEY, which lives in the GitHub repository's secrets. Without it, this does nothing.
+Signups from the website wait in the private "subscribers" folder in Firebase. This moves them into Resend, which
+keeps the list from then on and handles unsubscribing. Never print an email address: these logs are public.
+
+Needs two GitHub repository secrets: RESEND_API_KEY and FIREBASE_KEY. Without the first, this does nothing.
 """
-import html, json, os, sys, urllib.request
+import html, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-API = os.environ.get("KIT_API", "https://api.kit.com/v4")
-SITE = "https://hoopothesiscbb.com/"
-DAYS = Path(__file__).parent / "trends" / "days"
+SITE, FROM = "https://hoopothesiscbb.com/", "Hoopothesis <will@hoopothesiscbb.com>"
+DAYS, LIST = Path(__file__).parent / "trends" / "days", "Newsletter"
+MOST = 300  # new signups to add in one morning, so a spam bot can't fill the list
 
 
-def kit(path, body=None):
-    request = urllib.request.Request(
-        API + path, data=json.dumps(body).encode() if body else None,
-        headers={"X-Kit-Api-Key": os.environ["KIT_API_KEY"], "Content-Type": "application/json", "Accept": "application/json"})
+def call(url, headers, body=None, method=None):
+    request = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                     headers={"Content-Type": "application/json", "User-Agent": "newsletter/1.0", **headers})
     with urllib.request.urlopen(request, timeout=30) as reply:
-        return json.load(reply)
+        return json.loads(reply.read() or b"{}")
+
+
+def resend(path, body=None, method=None):
+    time.sleep(0.6)  # Resend allows a couple of requests a second
+    return call("https://api.resend.com" + path, {"Authorization": "Bearer " + os.environ["RESEND_API_KEY"]}, body, method)
+
+
+def firebase():
+    """A function that reads and clears the signup folder."""
+    from google.auth.transport.requests import Request
+    from google.oauth2 import service_account
+    info = json.loads(os.environ["FIREBASE_KEY"])
+    login = service_account.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/datastore"])
+    login.refresh(Request())
+    base = "https://firestore.googleapis.com/v1/"
+    folder = f"projects/{info['project_id']}/databases/(default)/documents/subscribers"
+    return lambda path=folder + f"?pageSize={MOST}", method=None: call(base + path, {"Authorization": "Bearer " + login.token}, method=method)
+
+
+def newsletter_list():
+    found = [s["id"] for s in resend("/segments")["data"] if s["name"] == LIST]
+    return found[0] if found else resend("/segments", {"name": LIST})["id"]
+
+
+def add_signups(store, segment):
+    added = bad = 0
+    for signup in store().get("documents", []):
+        address = signup["fields"]["email"]["stringValue"].strip().lower()
+        person = "/contacts/" + urllib.parse.quote(address, safe="@")
+        try:
+            try:
+                resend("/contacts", {"email": address, "unsubscribed": False, "segments": [{"id": segment}]})
+            except urllib.error.HTTPError as problem:
+                if problem.code not in (400, 409, 422):
+                    raise
+                # Already known: they're signing up again, so turn their emails back on
+                resend(person, {"unsubscribed": False}, "PATCH")
+                resend(f"{person}/segments/{segment}", {}, "POST")
+            added += 1
+        except urllib.error.HTTPError as problem:
+            if problem.code not in (400, 404, 409, 422):
+                raise
+            bad += 1  # not a real address
+        store(signup["name"], "DELETE")
+    print(f"New signups: {added}. Skipped: {bad}.")
 
 
 def email(trend, day):
     link, title = f"{SITE}t/{day}/", html.escape(trend["title"])
     font = "font-family:Helvetica,Arial,sans-serif;color:#1a1433"
-    return f"""<p style="{font};font-size:14px;color:#4a37b0"><strong>{day:%A, %B} {day.day}</strong></p>
+    return f"""<div style="max-width:600px;margin:0 auto;padding:8px 4px">
+<p style="{font};font-size:14px;color:#4a37b0"><strong>{day:%A, %B} {day.day}</strong></p>
 <h1 style="font-family:Georgia,serif;color:#1a1433;font-size:32px;line-height:1.15;margin:0 0 14px">{title}</h1>
 <p style="{font};font-size:17px;line-height:1.55">{html.escape(trend["text"])}</p>
 <p><a href="{link}"><img src="{SITE}data/trends/{day}.png" alt="Chart: {title}" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>
-<p style="{font};font-size:17px"><a href="{link}" style="color:#4a37b0"><strong>See the full chart and the data</strong></a></p>"""
+<p style="{font};font-size:17px"><a href="{link}" style="color:#4a37b0"><strong>See the full chart and the data</strong></a></p>
+<p style="{font};font-size:13px;color:#5e5873;margin-top:36px">You signed up for this at <a href="{SITE}" style="color:#5e5873">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#5e5873">Unsubscribe</a></p></div>"""
 
 
 def main(draft=False, now=None):
-    if not os.environ.get("KIT_API_KEY"):
+    if not os.environ.get("RESEND_API_KEY"):
         return print("No newsletter key yet, so no email.")
     now = now or datetime.now(ZoneInfo("America/New_York"))
     day = now.date()
@@ -43,20 +92,30 @@ def main(draft=False, now=None):
     file = DAYS / f"{day}.json"
     if not file.exists():
         return print("No trend for today, so no email.")
-    trend, name = json.loads(file.read_text()), f"Hoopothesis {day}"
-    body = {"subject": trend["title"], "preview_text": trend["text"][:140], "description": name,
-            "content": email(trend, day), "public": False}
+    trend, name, segment = json.loads(file.read_text()), f"Hoopothesis {day}", newsletter_list()
+    body = {"segment_id": segment, "from": FROM, "subject": trend["title"], "preview_text": trend["text"][:140],
+            "name": name, "html": email(trend, day), "text": f"{trend['text']}\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
+    if os.environ.get("REPLY_TO"):
+        body["reply_to"] = [os.environ["REPLY_TO"]]
     if draft:
-        kit("/broadcasts", {**body, "description": "DRAFT " + name})
-        return print("Saved a draft in Kit. Nothing was sent.")
+        resend("/broadcasts", {**body, "name": "DRAFT " + name, "send": False})
+        return print("Saved a draft in Resend. Nothing was sent.")
     if now.hour >= 12:
         return print("It's past noon, so no email today.")
     # If this check fails the script stops, because no email is better than two
-    if any(b.get("description") == name for b in kit("/broadcasts?per_page=50")["broadcasts"]):
+    if any(b.get("name") == name for b in resend("/broadcasts?limit=100")["data"]):
         return print("Today's email already went out.")
+    trouble = None
+    try:
+        if os.environ.get("FIREBASE_KEY"):
+            add_signups(firebase(), segment)
+    except Exception as problem:  # everyone already on the list still gets today's email
+        trouble = type(problem).__name__
     at = max(now.replace(hour=7, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
-    kit("/broadcasts", {**body, "send_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    resend("/broadcasts", {**body, "send": True, "scheduled_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     print(f"Email set for {at:%H:%M} Eastern.")
+    if trouble:
+        sys.exit(f"New signups weren't all added ({trouble}). They'll be tried again tomorrow.")
 
 
 if __name__ == "__main__":

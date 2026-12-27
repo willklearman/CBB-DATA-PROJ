@@ -76,11 +76,11 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
 addEventListener('hashchange',route);route();
 }
-// The newsletter strip at the top. NEWSLETTER is the Kit form's number; while it's empty the strip stays hidden.
-const NEWSLETTER='';
-(()=>{const f=document.getElementById('join');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('button');let done;try{done=localStorage.joined}catch(e){}
+// The newsletter strip at the top. It stays hidden until NEWSLETTER is true.
+const NEWSLETTER=false;
+(()=>{const f=document.getElementById('join');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('button'),box=f.querySelector('input');let done;try{done=localStorage.joined}catch(e){}
  if(!NEWSLETTER||done||location.hash.startsWith('#card'))return;f.hidden=false;
- f.onsubmit=async e=>{e.preventDefault();b.disabled=true;say.hidden=true;let ok=false;
-  try{const r=await fetch(`https://app.kit.com/forms/${NEWSLETTER}/subscriptions`,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});ok=r.ok&&(await r.json()).status!=='failed'}catch(e){}
-  b.disabled=false;say.hidden=false;say.textContent=ok?'Almost done. Check your email and tap the link to confirm.':'That didn’t go through. Check your email address and try again.';
+ f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))try{ok=(await fetch(`https://firestore.googleapis.com/v1/${db}:commit`,{method:'POST',body:JSON.stringify({writes:[{update:{name:`${db}/subscribers/${crypto.randomUUID()}`,fields:{email:{stringValue:email}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})})).ok}catch(e){}
+  b.disabled=false;say.hidden=false;say.textContent=ok?'You’re in. The next trend will be in your inbox around 7 AM Eastern.':'That didn’t go through. Check your email address and try again.';
   if(ok){f.classList.add('done');try{localStorage.joined=1}catch(e){}}}})();

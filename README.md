@@ -13,7 +13,7 @@ Behind it is every Division I men's basketball game ESPN has data for, 2005-06 t
 | `python 05_trend_of_the_day.py` | Picks the trend of the day for the website. No AI, so it's free. Add `--list` to see today's candidates. |
 | `mathsteps.py` | Writes the step-by-step math on the data page, and checks every line by doing the arithmetic again. |
 | `python 06_build_site.py` | Builds the website into `_site/`, with a page and a share picture for every trend. |
-| `python 07_newsletter.py` | Emails the trend of the day to the newsletter through Kit. Needs `KIT_API_KEY` in the repository secrets. Add `--draft` to save a draft and send nothing. |
+| `python 07_newsletter.py` | Emails the trend of the day to the newsletter through Resend. Needs `RESEND_API_KEY` and `FIREBASE_KEY` in the repository secrets. Add `--draft` to save a draft and send nothing. |
 | `trends/make_library.py` | Rebuilds the ready-made trends that get mixed in. Needs play-by-play for every season. |
 | `analysis/champions.py` | What national champions had in common and how they have changed (`champions_chart.py` and `champions_flip.py` draw the charts in `analysis/charts`). |
 | `analysis/levers.py` | Which things teams can control go along with getting better (`levers_chart.py` draws the chart). Needs play-by-play for all seasons, so run `python 01_download.py` without `--recent-plays`. |

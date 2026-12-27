@@ -20,5 +20,12 @@ service cloud.firestore {
         && request.resource.data.at == request.time
         && existsAfter(/databases/$(database)/documents/comments/$(id));
     }
+    // Newsletter signups are private too: anyone can add their address, nobody but the owner can read the list.
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'at'])
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.at == request.time;
+    }
   }
 }

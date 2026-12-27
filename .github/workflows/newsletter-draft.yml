@@ -1,4 +1,4 @@
-# Run by hand to save a draft of the latest trend's email in Kit. It never sends anything.
+# Run by hand to save a draft of the latest trend's email in Resend. It never sends anything.
 name: Newsletter draft
 on: workflow_dispatch
 permissions: {contents: read}
@@ -8,4 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 07_newsletter.py --draft
-        env: {KIT_API_KEY: "${{ secrets.KIT_API_KEY }}"}
+        env:
+          RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
+          FIREBASE_KEY: "${{ secrets.FIREBASE_KEY }}"
+          REPLY_TO: "${{ secrets.REPLY_TO }}"

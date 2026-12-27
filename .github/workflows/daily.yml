@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
-      - run: pip install duckdb numpy pandas
+      - run: pip install duckdb numpy pandas google-auth requests
       - run: python 01_download.py --refresh --recent-plays
       - run: python 02_build_db.py
       - id: trend
@@ -64,7 +64,10 @@ jobs:
         if: steps.trend.outcome == 'success' && steps.save.outcome == 'success'
         continue-on-error: true
         run: python 07_newsletter.py
-        env: {KIT_API_KEY: "${{ secrets.KIT_API_KEY }}"}
+        env:
+          RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
+          FIREBASE_KEY: "${{ secrets.FIREBASE_KEY }}"
+          REPLY_TO: "${{ secrets.REPLY_TO }}"
       # GitHub turns off daily jobs after 60 days without code changes; this resets that clock
       - if: always()
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/enable"
