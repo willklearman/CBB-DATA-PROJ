@@ -5,7 +5,7 @@ const NS='http://www.w3.org/2000/svg',C=c=>`var(--c${c})`;
 const s=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const n in a)if(a[n]!=null)e.setAttribute(n,a[n]);e.append(...k);return e};
 const h=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e};
 const season=v=>`${v-1}-${String(v).slice(2)}`;
-const fmt=(ax,v)=>ax.season?`’${String(v).slice(2)}`:ax.neg?String(Math.abs(v)):+v.toFixed(2)+(ax.unit||'');
+const fmt=(ax,v)=>ax.season?`’${String(v).slice(2)}`:ax.neg?String(Math.abs(v)):(ax.plus&&v>0?'+':'')+String(+v.toFixed(2)).replace('-','−')+(ax.unit||'');
 function ticks(ax,n){if(ax.ticks)return ax.ticks;const step0=(ax.hi-ax.lo)/n,p=10**Math.floor(Math.log10(step0)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=step0),o=[];for(let v=Math.ceil(ax.lo/st)*st;v<=ax.hi+1e-9;v+=st)o.push(+v.toFixed(6));return o}
 // A team logo centered on x,y. If the picture won't load, a plain dot takes its place.
 const logo=(id,x,y,z,c=0)=>{const e=s('image',{href:`logos/${id}.png`,x:x-z/2,y:y-z/2,width:z,height:z,style:`--i:${Math.round(x/22)}`});e.onerror=()=>e.replaceWith(s('circle',{cx:x,cy:y,r:6,fill:C(c),stroke:'var(--bg)','stroke-width':2}));return e};
@@ -16,23 +16,29 @@ function draw(d,W,mini){
  const small=W<560,rowed=d.type==='bars'||d.type==='pairs',svg=s('svg',{role:'img'}),marks=[];
  const T=(x,y,t,a={})=>{const e=s('text',{x,y,...a});e.textContent=t;svg.append(e);return e};
  const wide=t=>String(t).length*(small?7.2:8.1);
+ // Break an axis title into as many lines as it needs, all about the same length
+ const fold=t=>{if(!t)return[];const w=small?7:7.5,n=Math.ceil(String(t).length*w/(W-8)),out=[''];for(const word of String(t).split(' ')){const now=out.at(-1);if(now&&(now.length+word.length+1>t.length/n+5||(now.length+word.length+1)*w>W-8))out.push(word);else out[out.length-1]=now?now+' '+word:word}return out};
  if(d.type==='court'){
   // Half court seen from above, basket at the top. Feet to pixels: 50 wide, 34 deep.
-  const DEEP=33,k=Math.min(W/50,(mini?240:small?400:560)/DEEP),ox=(W-50*k)/2,H=mini?TH:Math.round(DEEP*k)+10,X=v=>ox+(v+25)*k,Y=v=>v*k+2,line={fill:'none',stroke:'#b9b3cc','stroke-width':1.5};
+  const DEEP=33,k=Math.min(W/50,(mini?240:small?400:560)/DEEP),ox=(W-50*k)/2,cap=mini?[]:fold('Bigger hexagons mean more shots. Color is how well the team scores from that area.'),H=mini?TH:Math.round(DEEP*k)+16+16*cap.length,X=v=>ox+(v+25)*k,Y=v=>v*k+2,line={fill:'none',stroke:'#b9b3cc','stroke-width':1.5};
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   const hoop=4.25,r3=22.146,cy=9.9;   // the corner lines are 21'8" out and meet the arc about 10 feet from the baseline
   svg.append(s('path',{...line,d:`M${X(-25)},${Y(0)}H${X(25)}V${Y(DEEP)}M${X(-25)},${Y(0)}V${Y(DEEP)}`}),s('path',{...line,d:`M${X(-6)},${Y(0)}V${Y(19)}H${X(6)}V${Y(0)}M${X(-6)},${Y(19)}A${6*k},${6*k} 0 0 0 ${X(6)},${Y(19)}`}),s('path',{...line,d:`M${X(-21.65)},${Y(0)}V${Y(cy)}A${r3*k},${r3*k} 0 0 0 ${X(21.65)},${Y(cy)}V${Y(0)}`}));
   const most=[...d.shots].sort((a,b)=>b[2]-a[2])[Math.min(5,d.shots.length-1)][2],R=1.4*k,shade=v=>{const t=Math.max(-1,Math.min(1,v/35)),to=t>0?[238,85,20]:[90,69,196],mid=[205,200,218],q=Math.abs(t);return`rgb(${mid.map((m,i)=>Math.round(m+(to[i]-m)*q))})`};
   for(const[x,y,n,v]of d.shots){if(y>DEEP-1||y<0)continue;const r=R*Math.max(.26,Math.min(1,Math.sqrt(n/most))),p=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return`${(X(x)+r*Math.cos(a)).toFixed(1)},${(Y(y)+r*Math.sin(a)).toFixed(1)}`}).join(' ');svg.append(s('polygon',{points:p,fill:shade(v)}));marks.push({x:X(x),y:Y(y),t:`${n} shot${n>1?'s':''} from here. This area: ${Math.abs(v)} points per 100 shots ${v<0?'worse':'better'} than D1`})}
   svg.append(s('path',{fill:'none',stroke:'var(--ink)','stroke-width':2,d:`M${X(-3)},${Y(3.4)}H${X(3)}`}),s('circle',{cx:X(0),cy:Y(hoop+.6),r:.75*k,fill:'none',stroke:'var(--ink)','stroke-width':2}));
+  cap.forEach((t,i)=>T(W/2,H-4-16*(cap.length-1-i),t,{'text-anchor':'middle',class:'ax'}));
   return{svg,H,marks}}
  if(rowed){
   const pairs=d.type==='pairs',vals=d.rows.flatMap(r=>pairs?[r.a,r.b]:[r.v]),faces=!mini&&d.rows.some(r=>r.id),longest=Math.max(...d.rows.map(r=>wide(r.label)))+18+(faces?34:0),stack=small?longest>137:longest>W*.5;
-  const L=stack?6:longest,tw=k=>Math.max(...d.rows.map(r=>String(r[k]||'').length))*(small?7.4:8)+(small?8:12),R=pairs&&d.rows[0].ta?tw('ta')+tw('tb')+12:58,rh=stack?48:pairs?30:34,rows=mini?d.rows.slice(0,Math.floor(TH/rh)):d.rows,top=mini?(TH-rows.length*rh)/2:pairs?26:8,H=mini?TH:top+rows.length*rh+52,floor=mini?top+rows.length*rh+4:H-46;
+  const L=stack?6:longest,tw=k=>Math.max(...d.rows.map(r=>String(r[k]||'').length))*(small?7.4:8)+(small?8:12),R=pairs&&d.rows[0].ta?tw('ta')+tw('tb')+12:58,rh=stack?48:pairs?30:34,cap=mini?[]:fold(d.xlabel),rows=mini?d.rows.slice(0,Math.floor(TH/rh)):d.rows,top=mini?(TH-rows.length*rh)/2:pairs?26:8,floor=top+rows.length*rh+(mini?4:6),H=mini?TH:floor+(pairs?24:8)+16*cap.length+6;
   let lo=d.lo??Math.min(...vals,d.mid??0),hi=d.hi??Math.max(...vals,d.mid??0);const pad=(hi-lo)*.04;if(d.lo==null&&lo<(d.mid??0))lo-=(hi-lo)*.16;if(d.hi==null)hi+=pad;
   const X=v=>L+(v-lo)/(hi-lo)*(W-L-R),mid=d.mid??lo,f=v=>(d.plus&&v>0?'+':'')+v.toFixed(d.d??1).replace('-','−')+(d.unit||'');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   if(d.mid!=null&&!stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:top-4,y2:floor,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'6 4':null}));
+  if(pairs&&!mini){   // a scale along the bottom, and a dot over each column of numbers to say whose it is
+   const ax={lo,hi,unit:d.unit,plus:lo<0&&hi>0};for(const v of ticks(ax,small?3:5)){svg.append(s('line',{x1:X(v),x2:X(v),y1:top-4,y2:floor,stroke:'var(--line)'}));T(X(v),floor+17,fmt(ax,v),{'text-anchor':'middle'})}
+   if(d.rows[0].ta)[['ta',1,W-2-tw('tb')],['tb',2,W-2]].forEach(([k,c,x])=>svg.append(s('circle',{cx:x-(tw(k)-(small?8:12))/2,cy:top-12,r:5,fill:C(c)})))}
   rows.forEach((r,i)=>{const y=top+i*rh+(stack?33:rh/2);
    if(d.mid!=null&&stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:y-12,y2:y+12,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'5 4':null}));
    T(stack?(r.id&&faces?30:0):L-12-(faces?34:0),stack?y-17:y+4.5,r.label,{'text-anchor':stack?'start':'end',class:'b',style:'font-weight:400'});if(r.id&&faces)svg.append(logo(r.id,stack?12:L-26,stack?y-22:y,stack?22:26));
@@ -42,17 +48,16 @@ function draw(d,W,mini){
     marks.push({x:(X(r.a)+X(r.b))/2,y,row:rh/2,t:`${r.label}: ${d.names[0]} ${r.ta}, ${d.names[1]} ${r.tb}`})}
    else{const a=X(Math.min(mid,r.v)),b=X(Math.max(mid,r.v)),w=Math.max(b-a,2),q=Math.min(4,w);const right=r.v>=mid,p=right?`M${a},${y-9}h${w-q}q${q},0 ${q},${q}v${18-2*q}q0,${q} ${-q},${q}h${-(w-q)}z`:`M${b},${y-9}h${-(w-q)}q${-q},0 ${-q},${q}v${18-2*q}q0,${q} ${q},${q}h${w-q}z`;
     svg.append(s('path',{d:p,fill:C(r.hi?1:0)}));T(right?b+7:a-7,y+4.5,f(r.v),{'text-anchor':right?'start':'end',class:'b'});marks.push({x:(a+b)/2,y,row:rh/2,t:`${r.label}: ${f(r.v)}`})}});
-  const cap=d.xlabel||'',cut=wide(cap)>W-20?cap.lastIndexOf(' ',Math.ceil(cap.length/2)+4):-1,cx=wide(cap)>W-L-R?W/2:L+(W-L-R)/2;
-  if(!mini)(cut>0?[cap.slice(0,cut),cap.slice(cut+1)]:[cap]).forEach((t,i,a)=>T(cx,H-10-(a.length-1-i)*16,t,{'text-anchor':'middle'}));
+  const cx=Math.max(0,...cap.map(t=>t.length))*7.5>W-L-R?W/2:L+(W-L-R)/2;cap.forEach((t,i)=>T(cx,H-6-(cap.length-1-i)*16,t,{'text-anchor':'middle',class:'ax'}));
   return{svg,H,marks}}
- const H=mini?TH:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?50:54,fold=t=>{if(!t||mini||t.length*6.7<=W-8)return[t||''];const c=t.lastIndexOf(' ',Math.ceil(t.length/2)+4);return[t.slice(0,c),t.slice(c+1)]},yl=fold(d.y.label),xl=fold(d.x.season?'Season (’27 means 2026-27)':d.x.label),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=mini?14:14+16*yl.length,bot=mini?28:28+16*xl.length;
+ const H=mini?TH:small?380:460,ends=d.type==='lines'&&d.series.length>1,L=small?50:54,more=(t,a)=>d.type==='dots'&&!d.x.season&&!/[→↑]$/.test(t)?t+' '+a:t,yl=mini?[]:fold(more(d.y.label,'↑')),xl=mini?[]:fold(d.x.season?'Season (’27 means 2026-27)':more(d.x.label,'→')),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,top=mini?14:16+16*yl.length,bot=mini?28:28+16*xl.length;
  let xs=d.x;if(xs.season){const a=(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0]);xs={...xs,lo:Math.min(...a)-.6,hi:Math.max(...a)+.6}}
  const X=v=>L+(v-xs.lo)/(xs.hi-xs.lo)*(W-L-R),Y=v=>H-bot-(v-d.y.lo)/(d.y.hi-d.y.lo)*(H-bot-top);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
  for(const v of ticks(d.y,mini?3:5)){svg.append(s('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'}));T(L-8,Y(v)+4.5,fmt(d.y,v),{'text-anchor':'end'})}
  const xt=xs.season?Array.from({length:Math.round(xs.hi-xs.lo)},(_,i)=>Math.ceil(xs.lo)+i).filter((v,i,a)=>(a.at(-1)-v)%(mini?5:small?4:2)===0):ticks(xs,small?4:7).filter((v,i,a)=>!mini||a.length<5||i%2===0);
  for(const v of xt)T(X(v),H-bot+20,fmt(xs,v),{'text-anchor':'middle'});
- if(!mini){yl.forEach((t,i)=>T(0,14+16*i,t,{}));const mid=L+(W-L-R)/2,w=Math.max(...xl.map(t=>t.length))*6.7;xl.forEach((t,i)=>T(w>W-L-R?W/2:mid,H-4-16*(xl.length-1-i),t,{'text-anchor':'middle'}))}
+ if(!mini){yl.forEach((t,i)=>T(0,14+16*i,t,{class:'ax'}));const mid=L+(W-L-R)/2,w=Math.max(...xl.map(t=>t.length))*7.5;xl.forEach((t,i)=>T(w>W-L-R?W/2:mid,H-4-16*(xl.length-1-i),t,{'text-anchor':'middle',class:'ax'}))}
  const boxes=[],label=(x,y,t,near=11)=>{const w=wide(t)+6;for(const[dx,dy,a]of[[near,4,'start'],[-near,4,'end'],[0,-near-3,'middle'],[0,near+13,'middle'],[near,-12,'start'],[-near,-12,'end'],[near,20,'start'],[-near,20,'end']]){const bx={x:a==='start'?x+dx:a==='end'?x+dx-w:x-w/2,y:y+dy-13,w,h:17};if(bx.x<2||bx.x+w>W-2||bx.y<16||bx.y+17>H-bot+4||boxes.some(b=>hit(b,bx)))continue;boxes.push(bx);T(x+dx,y+dy,t,{'text-anchor':a,class:'b'});return true}return false};
  if(d.band){const[a,b]=d.band.map(Y);svg.append(s('rect',{x:L,y:Math.max(b,top-8),width:W-L-R,height:a-Math.max(b,top-8),fill:'var(--c2)','fill-opacity':.1}))}
  if(d.cross){const[a,b]=d.cross;svg.append(s('path',{d:`M${X(a)},${top}V${H-bot}M${L},${Y(b)}H${W-R}`,stroke:'var(--soft)','stroke-opacity':.55,'stroke-width':1.5,fill:'none'}))}
