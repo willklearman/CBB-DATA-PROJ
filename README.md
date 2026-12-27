@@ -61,5 +61,8 @@ Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse
 ## Daily website update
 `.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database, picks the trend, and publishes the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
 
+## Posts on X
+`08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.
+
 ## Comments
 Comments live in a free Firebase database. To turn them on, put the Firebase project ID in `COMMENTS` at the top of `site/app.js` and paste `comments.rules` into Firestore's Rules tab. To remove a comment, delete it in the Firebase console.

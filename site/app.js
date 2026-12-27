@@ -77,7 +77,7 @@ const wall=days=>el('div',{className:'wall'},days.map(d=>el('a',{href:`t/${d.dat
 // Past trends, 12 at a time. Remembers how far you got, so going back lands in the same place.
 const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=el('div',{}),more=el('button',{type:'button',onclick:()=>{const at=n;n+=12;try{sessionStorage.seen=n}catch(e){}paint();box.querySelectorAll('.wall a')[at]?.focus({preventScroll:true})}},'Show more'),
  paint=()=>{box.replaceChildren(wall(days.slice(0,n)));if(n<days.length)box.append(el('p',{className:'more'},more))};paint();return box};
-async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
+async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
  if(kind==='about'){document.title='About · Hoopothesis';show([$('about-top').content.cloneNode(true)],[$('about').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
@@ -89,6 +89,8 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card)?-
   const steps=[step(i-1,'← Previous'),step(i+1,'Next →')].filter(Boolean),turn=el('nav',{},steps);turn.setAttribute('aria-label','Other days');
   const head=[el('div',{className:'day'},el('b',{},'Trend of the day'),el('span',{},long(t.date)),steps.length?turn:null),el('h1',{},nb(t.title)),el('p',{className:'say'},nb(t.text))],pic=()=>el('div',{className:'chart'},chart(t.chart,t.title));
   if(kind==='data')return show(head,[didOf(t),mathOf(t),answerOf(t),sec('The chart',pic(),t.note?el('p',{className:'note'},nb(t.note)):null,el('p',{className:'row',style:'margin-top:20px'},el('a',{className:'go',href:go(i,'today')},'Back to the trend'))),rowsOf(t)]);
+  // Just the graph, for the picture in the daily post on X. Short charts get blown up to fill it.
+  if(kind==='graph'){document.body.className='card graph';const p=el('div',{className:'panel'},chart(t.chart,t.title));show([p]);return requestAnimationFrame(function go(){const s=p.querySelector('svg');if(!s)return requestAnimationFrame(go);const tall=()=>+p.querySelector('svg').getAttribute('height')+(p.querySelector('.key')?.offsetHeight||0),z=Math.min(1.8,Math.max(1.35,612/tall()));p.style.zoom=z;setTimeout(()=>{const s=p.querySelector('svg'),over=tall()-612/z;if(over>0){s.style.height=s.getAttribute('height')-over+'px';s.style.width='100%'}document.body.dataset.ready=1},300)})}
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?44:n>42?52:62}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   show([...head,pic(),el('div',{className:'foot'},el('p',{className:'note'},nb(t.note||'')),el('p',{className:'row'},el('a',{className:'go main',href:go(i,'data')},'See the data'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save image'):null))],
    [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'More trends'),el('a',{href:'#past'},'See them all')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse())):null]);
@@ -103,7 +105,7 @@ addEventListener('hashchange',route);route();
 // puts it away, and the Newsletter button at the top brings it back. Signing up makes it say thanks and hides all of it for good. Set NEWSLETTER to false to hide it.
 const NEWSLETTER=true;
 (()=>{const f=document.getElementById('join');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('.go'),box=f.querySelector('input'),get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
- const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||location.hash.startsWith('#card'))return joined();
+ const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||/^#(card|graph)/.test(location.hash))return joined();
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
  // Drops past where it belongs, bounces back, and the words and the button pop in behind it
  const open=()=>{if(!f.hidden)return;f.hidden=false;if(calm)return;const h=f.offsetHeight;f.style.overflow='hidden';

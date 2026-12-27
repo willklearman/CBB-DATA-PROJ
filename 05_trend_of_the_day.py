@@ -419,7 +419,7 @@ def main():
         try: i["math"], wrong = i["math"]() if callable(i.get("math")) else i.get("math", []), None
         except Exception as e: i["math"], wrong = [], e  # still publish the trend, just without the math
         i["date"], i["through"] = str(TODAY), str(last); today.write_text(json.dumps(i, ensure_ascii=False, separators=(",", ":")))
-        (DAYS / f"{TODAY}.png").unlink(missing_ok=True)  # the share picture gets redrawn
+        for end in ("", "-graph"): (DAYS / f"{TODAY}{end}.png").unlink(missing_ok=True)  # the pictures get redrawn
         index = old + [dict(date=str(TODAY), id=i["id"], kind=i["kind"], subject=i["subject"], title=i["title"], look=look(i))]
         (DAYS / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=0)); print("Today’s trend:", i["title"])
         if wrong: sys.exit(f"Published, but the math section was left out: {wrong!r}")  # GitHub emails about this

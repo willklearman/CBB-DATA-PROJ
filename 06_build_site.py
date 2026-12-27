@@ -23,11 +23,11 @@ OUT, DAYS, DATA = ROOT / "_site", ROOT / "trends" / "days", ROOT / "_site" / "da
 URL = os.environ.get("SITE_URL", "https://hoopothesiscbb.com/")
 
 
-def picture(chrome, port, day):
-    """Photograph the #card version of the page."""
-    out = DAYS / f"{day}.png"
+def picture(chrome, port, day, graph=False):
+    """Photograph the #card version of the page, or just the graph for the post on X."""
+    out, view, size = (DAYS / f"{day}-graph.png", "graph", "1200,675") if graph else (DAYS / f"{day}.png", "card", "1200,630")
     with tempfile.TemporaryDirectory() as profile:
-        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}", "--window-size=1200,630", "--virtual-time-budget=8000", f"--screenshot={out}", f"http://localhost:{port}/#card-{day}"], check=True, timeout=60, capture_output=True)
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}", f"--window-size={size}", "--virtual-time-budget=8000", f"--screenshot={out}", f"http://localhost:{port}/#{view}-{day}"], check=True, timeout=60, capture_output=True)
     print("drew", out.name)
 
 
@@ -62,17 +62,22 @@ def main():
     index = json.loads((DAYS / "index.json").read_text())
     missing = [d["date"] for d in index if not (DAYS / f"{d['date']}.png").exists()]
     chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chrome"])), None)
-    if missing and chrome:
+    newest = index[-1]["date"]; graph = DAYS / f"{newest}-graph.png"
+    if (missing or not graph.exists()) and chrome:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a): pass
         server = http.server.ThreadingHTTPServer(("localhost", 0), functools.partial(Quiet, directory=str(OUT))); threading.Thread(target=server.serve_forever, daemon=True).start()
         for day in missing:
             try: picture(chrome, server.server_port, day)
             except Exception as err: print("no picture for", day, "-", err)
+        if not graph.exists():
+            try: picture(chrome, server.server_port, newest, graph=True)
+            except Exception as err: print("no graph for", newest, "-", err)
         server.shutdown()
     for d in index:
         png = DAYS / f"{d['date']}.png"; d["img"] = png.exists(); d["text"] = json.loads((DAYS / f"{d['date']}.json").read_text())["text"]
         if d["img"]: shutil.copy(png, DATA)
+    if graph.exists(): shutil.copy(graph, DATA)
     # Stamp each file with a code that changes when it does, so browsers never show an old saved copy
     shell = (OUT / "index.html").read_text()
     for f in ("style.css", "charts.js", "app.js", "intro.js", "mark.svg"): shell = shell.replace(f'"{f}"', f'"{f}?{hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]}"')

@@ -55,7 +55,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add trends/days
+          new=$(git diff --cached --name-only --diff-filter=A -- "trends/days/$(TZ=America/New_York date +%F).json")
           git diff --cached --quiet || (git commit -m "Trend of the day" && git pull --rebase && git push)
+          if [ -n "$new" ]; then echo "new=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}
       - id: deploy
@@ -68,10 +70,16 @@ jobs:
           RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
           FIREBASE_KEY: "${{ secrets.FIREBASE_KEY }}"
           REPLY_TO: "${{ secrets.REPLY_TO }}"
+      # Only when today's trend was saved for the first time just now, so it can't post twice
+      - id: tweet
+        if: steps.trend.outcome == 'success' && steps.save.outputs.new == 'yes'
+        continue-on-error: true
+        run: python 08_tweet.py
+        env: {BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
       # GitHub turns off daily jobs after 60 days without code changes; this resets that clock
       - if: always()
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/enable"
         env: {GH_TOKEN: "${{ github.token }}"}
       # The site is already updated by now; this just makes GitHub email about a trend problem
-      - if: steps.trend.outcome == 'failure' || steps.save.outcome == 'failure' || steps.email.outcome == 'failure'
+      - if: steps.trend.outcome == 'failure' || steps.save.outcome == 'failure' || steps.email.outcome == 'failure' || steps.tweet.outcome == 'failure'
         run: exit 1

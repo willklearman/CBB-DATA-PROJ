@@ -1,0 +1,11 @@
+# A test: saves the newest trend as a draft in Buffer. Nothing is posted.
+name: Tweet draft
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 08_tweet.py --draft
+        env: {BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
