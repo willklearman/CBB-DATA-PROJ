@@ -11,4 +11,7 @@ jobs:
         env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"}
       - run: python3 07_newsletter.py --check-me
         env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}", MY_EMAIL: "${{ secrets.MY_EMAIL }}"}
+      - run: python3 07_newsletter.py --check-gmail
+        if: always()
+        env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}", GMAIL_ADDRESS: "${{ secrets.GMAIL_ADDRESS }}", GMAIL_PASSWORD: "${{ secrets.GMAIL_PASSWORD }}", MY_EMAIL: "${{ secrets.MY_EMAIL }}"}
       - run: dig +short TXT _dmarc.hoopothesiscbb.com | sed 's/^/DMARC /' || true

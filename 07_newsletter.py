@@ -142,6 +142,25 @@ def from_gmail(body, day, people):
     print(f"Sent from Gmail to {len(people)} person." if len(people) == 1 else f"Sent from Gmail to {len(people)} people.")
 
 
+def check_gmail():
+    """Did the site's Gmail send, and did anything bounce? Looks only at sent mail and bounce notices, and prints no addresses."""
+    import email as mail, imaplib
+    account, me = os.environ["GMAIL_ADDRESS"].strip().lower(), os.environ.get("MY_EMAIL", "").strip().lower()
+    same = lambda a: a.split("@")[0].split("+")[0].replace(".", "") + "@" + a.split("@")[-1]
+    print("GMAIL is Will's own address:", same(account) == same(me))
+    box = imaplib.IMAP4_SSL("imap.gmail.com", timeout=30); box.login(account, os.environ["GMAIL_PASSWORD"].replace(" ", ""))
+    box.select('"[Gmail]/Sent Mail"', readonly=True); sent = box.search(None, "ALL")[1][0].split()
+    for n in sent[-3:]:
+        head = mail.message_from_bytes(box.fetch(n, "(BODY.PEEK[HEADER.FIELDS (DATE TO)])")[1][0][1])
+        print("GMAIL sent:", head["Date"], "| to the saved address:", me in (head["To"] or "").lower())
+    box.select("INBOX", readonly=True); bounces = box.search(None, '(FROM "mailer-daemon")')[1][0].split()
+    print("GMAIL bounces:", len(bounces))
+    for n in bounces[-3:]:
+        words = box.fetch(n, "(BODY.PEEK[])")[1][0][1].decode(errors="replace")
+        print("GMAIL bounce codes:", sorted(set(re.findall(r"\b[45]\.\d\.\d{1,3}\b", words)))[:5])
+    box.logout()
+
+
 def only_me(body, day):
     """Send the newest email to Will alone, at the private address in the MY_EMAIL secret, to see which tab it lands in."""
     me = os.environ.get("MY_EMAIL", "").strip().lower()
@@ -200,6 +219,8 @@ def main(draft=False, now=None):
         return print("No newsletter key yet, so no email.")
     if "--signups" in sys.argv:
         return signups_only()
+    if "--check-gmail" in sys.argv:
+        return check_gmail()
     if "--check-me" in sys.argv:
         return check_me()
     if "--status" in sys.argv:
