@@ -1,6 +1,6 @@
 """Post today's stat on X, with just its graph (or both in one picture, on days with two), through Buffer (buffer.com, free plan).
 
-python 08_tweet.py          set today's post for 7 AM Eastern (or a couple of minutes from now if it's past 7)
+python 08_tweet.py          set today's post for 10 AM Eastern (or a couple of minutes from now if it's past 10)
 python 08_tweet.py --draft  save the newest trend as a draft in Buffer, but post nothing
 python 08_tweet.py --show   print the last few posts here, but send nothing
 
@@ -81,7 +81,7 @@ def main(draft=False, now=None):
     if draft:
         post |= {"mode": "addToQueue", "saveToDraft": True}
     else:
-        at = max(now.replace(hour=7, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
+        at = max(now.replace(hour=10, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
         post |= {"mode": "customScheduled", "dueAt": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")}
     done = buffer("mutation($input: CreatePostInput!) { createPost(input: $input) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }", input=post)["createPost"]
     if not done.get("post"):

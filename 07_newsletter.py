@@ -1,6 +1,6 @@
 """Email today's trend to everyone on the newsletter, through Resend (resend.com).
 
-python 07_newsletter.py          add new signups, then schedule today's email for 7 AM Eastern (or right away if it's past 7)
+python 07_newsletter.py          add new signups, then schedule today's email for 10 AM Eastern (or right away if it's past 10)
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
 python 07_newsletter.py --signups  only move new signups into Resend (runs all day, so the list there stays current)
 
@@ -138,7 +138,7 @@ def main(draft=False, now=None):
         trouble = type(problem).__name__
     if not resend(f"/segments/{segment}/contacts")["data"]:
         return print("Nobody has signed up yet, so no email.")
-    at = max(now.replace(hour=7, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
+    at = max(now.replace(hour=10, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
     resend("/broadcasts", {**body, "send": True, "scheduled_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     print(f"Email set for {at:%H:%M} Eastern.")
     if trouble:

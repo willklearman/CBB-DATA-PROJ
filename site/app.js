@@ -148,5 +148,5 @@ const NEWSLETTER=true,JOIN_AFTER=30;
  f.querySelector('.later').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!f.hidden)close()});
  f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))try{ok=(await fetch(`https://firestore.googleapis.com/v1/${db}:commit`,{method:'POST',body:JSON.stringify({writes:[{update:{name:`${db}/subscribers/${crypto.randomUUID()}`,fields:{email:{stringValue:email}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})})).ok}catch(e){}
-  b.disabled=false;say.hidden=false;say.textContent=ok?'You’re in. The next one lands around 7 AM Eastern.':'That didn’t go through. Check your email address and try again.';
+  b.disabled=false;say.hidden=false;say.textContent=ok?'You’re in. The next one lands around 10 AM Eastern.':'That didn’t go through. Check your email address and try again.';
   if(ok){set('joined',1);joined();f.classList.add('done');setTimeout(close,2600)}}})();

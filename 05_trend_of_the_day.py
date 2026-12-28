@@ -6,7 +6,7 @@
     python 05_trend_of_the_day.py --list      just show today's best candidates
     add --date 2026-02-01 to pretend it's another day, or --now "2026-12-29 21:05" with --research
 
-No AI is used here, so it's free to run. Each "finder" below looks for one kind of story and gives every story
+No AI is used here, so it's free to run. editor.py reads every stat before it can be picked. Each "finder" below looks for one kind of story and gives every story
 a score. How a day goes (.github/workflows/research.yml and daily.yml run it):
     9 AM to 7 PM    a few rounds of research, each in a different area. What it likes goes in trends/notebook.json.
     9 PM            it checks its list again and picks a favorite. The ones it liked but didn't pick go into the
@@ -37,6 +37,7 @@ import pandas as pd
 from mathsteps import calc, many, step
 from plain import known, labels as words
 from ratings import rate
+import editor
 import lab
 
 ROOT = Path(__file__).parent
@@ -333,7 +334,7 @@ def lucky(D):
         pts = [[round(r.margin, 1), round(r.win, 1), f"{r.team}: {int(r.w)}-{int(r.g - r.w)}, {r.margin:+.1f} a game", STAR if r.team_id == me.team_id else GRAY, int(r.team_id == me.team_id), *([r.team, int(r.team_id)] if r.team_id in best or r.team_id == me.team_id else [])] for r in now.itertuples()]
         for p in pts:
             if p[4]: p.append(me.team)
-        yield idea("luck", me.team_id, f"{D.S}:{word}:{me.team_id}", 70 + min(abs(me.luck) - 12, 12) * .6, title, text, dict(type="dots", x=axis("Average scoring margin, in points per game", now.margin, plus=True), y=axis("Share of games won", now.win, "%"), points=pts, trend=[round(b[0], 4), round(b[1], 2)], linename="What’s normal", corners=["Lucky so far", "", "", "Unlucky so far"], legend=["Every D1 team", me.team]), ["For every team, we compared its record with its average scoring margin. Good teams win by a lot, so margin tells you what a record should be.", f"Then we found every past team in a similar spot on this date: about the same record, and at least 80% as far from what its margin says. There are {len(past)}.", "Last, we checked how those teams did the rest of the season, before the NCAA tournament.", SAME + D.gap],
+        yield idea("luck", me.team_id, f"{D.S}:{word}:{me.team_id}", 70 + min(abs(me.luck) - 12, 12) * .6, title, text, dict(type="dots", x=axis("Average scoring margin, in points per game", now.margin, plus=True), y=axis("Share of games won", now.win, "%"), points=pts, trend=[round(b[0], 4), round(b[1], 2)], linename="What’s normal", gap=f"{abs(round(me.win) - round(float(np.polyval(b, me.margin)))):.0f}", gapword="%", corners=["Lucky so far", "", "", "Unlucky so far"], legend=["Every D1 team", me.team]), ["For every team, we compared its record with its average scoring margin. Good teams win by a lot, so margin tells you what a record should be.", f"Then we found every past team in a similar spot on this date: about the same record, and at least 80% as far from what its margin says. There are {len(past)}.", "Last, we checked how those teams did the rest of the season, before the NCAA tournament.", SAME + D.gap],
                    lambda me=me, past=past, sign=sign: [team_games(D, me.season, me.team_id, "margin"), table(f"The {len(past)} similar past teams, by season", ["Season", "Teams", "Average margin", "Win % then", "Win % the rest of the way"], [[yr(int(s)), len(q), q.margin.mean(), q.win.mean(), q.rest.mean()] for s, q in sorted(past.groupby("season"), key=lambda x: -x[0])]),
                             table(f"This year’s {'luckiest' if sign > 0 else 'unluckiest'} teams", ["Team", "Record", "Margin", "Win %", "Win % you’d expect"], [[r.team, record(r), r.margin, r.win, r.win - r.luck] for r in now.sort_values("luck", ascending=sign < 0).head(25).itertuples()], "Includes teams with losing margins, which we skip when picking the headline.")], "The line shows the record you’d expect from the scoring margin.",
                    math=lambda me=me, past=past, same=same: [step(f"First, how much does {me.team} win or lose by on average?", stat_line(me.season, me.team_id, "margin", me.margin, label="Margin")),
@@ -392,13 +393,15 @@ def conf_math(D, me, h, rank, low):
             step(f"Last, compare it with the {me.conf}’s {'next highest' if rank == 1 else 'next lowest' if low == 1 else 'best'} season, {yr(int(old.season))}.", calc("{} − {}", max(a, b), min(a, b), label=f"{'Higher' if a >= b else 'Lower'} by"), end=True)]
 def conferences(D):
     A = D.T[D.T.conf.notna()].groupby(["season", "conf"]).agg(net=("net", "mean"), n=("net", "size")).reset_index(); A = A[A.n >= 6]; now = A[A.season == D.S].sort_values("net", ascending=False)
+    top = D.T[D.T.season == D.S].nlargest(25, "net").conf.value_counts()
+    def in_top(c): n = int(top.get(c, 0)); return f"The {c} has {n} of our top 25 teams{', more than anyone else' if n == top.max() and (top == n).sum() == 1 else ''}." if n else ""
     for k, me in enumerate(now.head(8).itertuples()):
         h = A[A.conf == me.conf]; rank = int((h.net > me.net).sum()) + 1; low = int((h.net < me.net).sum()) + 1; overall = int((A.net > me.net).sum()) + 1
         if len(h) < 12 or not (rank == 1 or low == 1 or (k == 0 and overall <= 3)): continue
         others = now[now.conf != me.conf].conf.head(4).tolist(); verb = "is" if D.live else "was"
         title = f"The {me.conf} {verb} the strongest {'conference anyone has been' if overall == 1 else 'it has been'} since 2006" if rank == 1 else f"The {me.conf} {verb} the weakest it has been since 2006" if low == 1 else f"The {me.conf} is on top again"
         old = h[h.season != D.S].sort_values("net"); old = old.iloc[0] if low == 1 else old.iloc[-1]; then = "at this point in a season" if D.live else "in a full season"
-        text = lines(f"Over 100 trips down the court, the average {me.conf} team would {'beat' if me.net > 0 else 'lose to'} an average D1 team by {f1(abs(me.net))} points.", per_game(me.net),
+        text = lines(f"Over 100 trips down the court, the average {me.conf} team would {'beat' if me.net > 0 else 'lose to'} an average D1 team by {f1(abs(me.net))} points.", in_top(me.conf),
             f"That {'makes' if D.live else 'made'} it {'the best' if k == 0 else 'the ' + nth(k + 1) + '-best'} conference this season" + (f", and the {best(overall)} we’ve seen from any conference {then} since 2006." if overall <= 10 else "."),
             f"The {me.conf} had never been this good {then} in our data. Its old high was {f1(old.net)}, in {yr(int(old.season))}." if rank == 1 else f"The {me.conf} had never been this weak {then} in our data. Its old low was {f1(old.net)}, in {yr(int(old.season))}." if low == 1 else f"The best the {me.conf} has ever been {then} is {f1(old.net)}, in {yr(int(old.season))}.")
         series = [dict(name=c, color=GRAY, pts=[[int(r.season), round(r.net, 1)] for r in A[A.conf == c].itertuples()]) for c in others] + [dict(name=me.conf, color=STAR, pts=[[int(r.season), round(r.net, 1)] for r in h.itertuples()])]
@@ -422,7 +425,7 @@ def movers(D):
         pts = [[round(q.before, 1), round(q.net, 1), f"{q.team}: {q.before:+.1f} to {q.net:+.1f}", STAR if q.team_id == me.team_id else GRAY, int(q.team_id == me.team_id), *([q.team, int(q.team_id)] if q.team_id in top25 or q.team_id == me.team_id else [])] for q in A.itertuples()]
         for p in pts:
             if p[4]: p.append(me.team)
-        yield idea("mover", me.team_id, f"{D.S}:{sign}:{me.team_id}", (71 if sign > 0 else 68) + 8 * champ, title, text, dict(type="dots", x=axis(f"End of {yr(D.S - 1)}: points better than an average team, per 100 possessions", A.before, plus=True), y=axis(f"{D.when[0].upper() + D.when[1:]}: points better than an average team, per 100 possessions", A.net, plus=True), points=pts, trend=[1, 0], linename="Same as last season", corners=["Better than last season", "", "", "Worse than last season"], legend=["Every D1 team", me.team]), [f"We rated every D1 team at the end of {yr(D.S - 1)} (before the NCAA tournament) and again {D.when}, then ranked the change.", RATING], lambda me=me, A=A, sign=sign: [table("Every team’s change", ["Team", f"Rating {yr(D.S - 1)}", f"Rating {'now' if D.live else yr(D.S)}", "Change"], [[q.team, q.before, q.net, q.jump] for q in A.sort_values("jump", ascending=sign < 0).itertuples()], hi=[0]), team_games(D, D.S, me.team_id)], "Rating is points better than an average team per 100 possessions. Above the line means better than last year.",
+        yield idea("mover", me.team_id, f"{D.S}:{sign}:{me.team_id}", (71 if sign > 0 else 68) + 8 * champ, title, text, dict(type="dots", x=axis(f"End of {yr(D.S - 1)}: points better than an average team, per 100 possessions", A.before, plus=True), y=axis(f"{D.when[0].upper() + D.when[1:]}: points better than an average team, per 100 possessions", A.net, plus=True), points=pts, trend=[1, 0], linename="Same as last season", gap=f"{abs(round(me.net, 1) - round(me.before, 1)):.1f}", corners=["Better than last season", "", "", "Worse than last season"], legend=["Every D1 team", me.team]), [f"We rated every D1 team at the end of {yr(D.S - 1)} (before the NCAA tournament) and again {D.when}, then ranked the change.", RATING], lambda me=me, A=A, sign=sign: [table("Every team’s change", ["Team", f"Rating {yr(D.S - 1)}", f"Rating {'now' if D.live else yr(D.S)}", "Change"], [[q.team, q.before, q.net, q.jump] for q in A.sort_values("jump", ascending=sign < 0).itertuples()], hi=[0]), team_games(D, D.S, me.team_id)], "Rating is points better than an average team per 100 possessions. Above the line means better than last year.",
                    math=lambda me=me: [*rating_math(D, D.S, me.team_id, "net"), step(f"Last season’s rating is worked out the same way, using every game before the NCAA tournament. {me.team} finished at {me.before:+.1f}.".replace("-", "−")), step("Now subtract last season from this one.", calc("{} − {}", float(me.net), float(me.before), to=me.jump, plus=True, label="Change"), end=True)]) | dict(more=lambda me=me: [lab.both_ends(D, me)])
 def LAST_YEAR(D):
     q = con.execute(f"SELECT t.team_id, opp_id, off_eff, CASE WHEN coalesce(t.neutral_site, false) THEN 0 WHEN home_away = 'home' THEN 1 ELSE -1 END h FROM team_games t JOIN games x USING (game_id) WHERE t.season = {D.S - 1} AND t.d1_game AND NOT x.ncaa_tourney").fetchnumpy()
@@ -446,7 +449,8 @@ def sport_wide(D):
         if not (up or me < past.min()) or not D.live or f1(me) == f1(past.max() if up else past.min()): continue
         ref = past.max() if up else past.min(); when = past.idxmax() if up else past.idxmin(); far = past.min() if up else past.max(); fw = past.idxmin() if up else past.idxmax()
         say = phrase.format(v=f1(me))
-        text = lines(f"{say[0].upper() + say[1:]} this season.", f"That’s the {'highest' if up else 'lowest'} we’ve seen at this point in any season since 2006. The old {'high' if up else 'low'} was {f1(ref)}{unit}, in {yr(when)}.", f"For comparison, it was {f1(far)}{unit} at this point in {yr(fw)}, the {'lowest' if up else 'highest'} we’ve seen.")
+        text = lines(f"{say[0].upper() + say[1:]} this season.", f"That’s the {'highest' if up else 'lowest'} we’ve seen at this point in any season since 2006. The old {'high' if up else 'low'} was {f1(ref)}{unit}, in {yr(when)}. " + f"For comparison, it was {f1(far)}{unit} at this point in {yr(fw)}, the {'lowest' if up else 'highest'} we’ve seen.")
+        if c == "threes": half = lambda s: int((D.T[D.T.season == s].threes > 50).sum()); now3, then3 = D.T[D.T.season == D.S].fg3.mean(), D.T[D.T.season == fw].fg3.mean(); text += f"\nTeams aren’t any better at making them. They hit {f1(now3)}% now and {f1(then3)}% back then." * bool(now3 < then3 + .5) + f"\n{num(half(D.S), 'team')} take more than half their shots from three. At this point in {yr(fw)}, {half(fw) or 'nobody'} did."
         yield idea("whole sport", c, f"{D.S}:{c}", 67 + min(abs(me - ref) / past.std() * 6, 8), hi if up else lo, text, dict(type="lines", x=SEASONS, y=axis(lab, v, unit, pad=.15), series=[dict(name="D1 average", color=STAR, pts=[[int(s), round(q, 1)] for s, q in v.items()])], callouts=[[int(D.S), f1(me) + unit], [int(fw), f1(far) + unit]]), [f"We worked out this number for every D1 team {D.when} in each season: “{lab}.”", "Then we averaged all the teams, so each one counts the same.", SAME + D.gap], lambda c=c, lab=lab, unit=unit: [table("Every season on this date", ["Season", "Teams", "Games per team", lab], [[yr(s), len(q), q.g.mean(), f"{q[c].mean():.2f}{unit}"] for s, q in sorted(D.T.groupby("season"), key=lambda t: -t[0])], hi=[0]),
                     table(f"Every team this season", ["Team", "Games", lab], [[q.team, q.g, q[c]] for _, q in D.T[D.T.season == D.S].sort_values(c, ascending=False).iterrows()])], "All D1 teams, every season measured on the same date.", math=lambda c=c, lab=lab, unit=unit, ref=ref, when=when, me=me: sport_math(D, c, unit, me, ref, when))
 
@@ -457,6 +461,7 @@ AREAS = {  # one research round each
     "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star],
     "players": [player_records, twins, hot_shooters, lab.heavy_load, lab.rare_mix, lab.connection, lab.sixth_man], "shots": [lab.shot_quality, lab.shot_map, lab.shot_clock],
     "styles": [lab.rule_breakers, lab.one_of_a_kind, lab.kill_shots, lab.two_ways], "big trends": [champion_starts, lab.short_list, sport_wide]}
+editor.use(con=con, f1=f1, nth=nth)
 lab.use(**{k: v for k, v in globals().items() if k in "con idea table axis SEASONS SAME RATING yr nth last_name f1 poss listing record box rating_math player_games ranking by_season stat_line player_line score_line poss last_name lines num per_game best RANKS SCORE_SAYS".split()})
 
 
@@ -465,7 +470,7 @@ def look_into(D, areas):
     found, broken = [], []
     for area in areas:
         for f in AREAS[area] if D else []:  # one broken finder shouldn't cost us the day
-            try: found += [{**i, "area": area} for i in f(D)]
+            try: found += [{**editor.support(i, D), "area": area} for i in f(D)]
             except Exception as e: broken.append(f"{f.__name__}: {e!r}")
         if area == "big trends": found += [{**json.loads(p.read_text()), "area": area} for p in sorted(LIB.glob("*.json"))]
     if broken: print("Skipped:", *broken, sep="\n  ")
@@ -491,11 +496,15 @@ def research(I, score, notes, names, season, days):
     if not NIGHT: notes.update(looked=[*notes["looked"], *[a for a in AREAS if a in areas]], liked=sorted(liked, key=lambda n: -n["cool"])); print(f"Looked into {', '.join(sorted(areas))}. Batch for {TODAY}: {len(liked)}")
     else:
         order = sorted((fresh[n["id"]] for n in liked), key=lambda i: -score(i)); hand = picked().get("id")
+        rough = {}
         for i in order[:]:  # the favorite has to pass every check now, not in the morning
+            if len(rough) >= 15: break
             try: ok = not old_names({**i, "more": second(i), "tables": i["tables"]() if callable(i["tables"]) else i["tables"], "math": i["math"]() if callable(i.get("math")) else i.get("math", [])}, season, names)
             except Exception as e: ok = False; print("Left out:", i["title"], repr(e))
-            if ok: break
+            if ok and not (wrong := editor.review({**i, "more": second(i)})): break
             order.remove(i)
+            if ok: rough[i["id"]] = (len(wrong), i); print("Not good enough:", i["title"], "|", "; ".join(wrong[:3]))
+        order += [i for _, i in sorted(rough.values(), key=lambda x: x[0])]  # these go only if nothing cleaner is left
         order.sort(key=lambda i: same(i["id"]) != same(hand or "")); ids = [i["id"] for i in order]
         if hand and same(hand) not in map(same, ids): ids.insert(0, hand)
         notes.update(next=dict(date=str(TODAY), ids=ids[:10]), looked=[], liked=sorted((n for n in liked if n["id"] in ids[1:]), key=lambda n: ids.index(n["id"]))[:20])
@@ -540,17 +549,22 @@ def main():
     today = DAYS / f"{TODAY}.json"
     if today.exists() and "--redo" not in sys.argv: print("Today already has a trend."); return
     # Changing the site at night also runs this, and that must not put tomorrow's stat out early
-    if "--date" not in sys.argv and (NOW.hour, NOW.minute) < (6, 30): print("Too early. Today’s stat comes out around 7."); return
-    for s, i in I:  # the best one that passes the last check, now that its tables and math are filled in
+    if "--date" not in sys.argv and (NOW.hour, NOW.minute) < (9, 30): print("Too early. Today’s stat comes out around 10."); return
+    rough = []; hand = same(picked().get("id", ""))
+    for s, i in I + [(0, None)]:  # the best one that passes the last check, now that its tables and math are filled in
+        if i is None or len(rough) >= 15:  # nothing was clean, so take whatever had the least wrong with it
+            if not rough: sys.exit("Nothing new to show today.")
+            _, i, wrong = min(rough, key=lambda x: x[0]); break
         if s < -500: continue
         i["tables"] = i["tables"]() if callable(i["tables"]) else i["tables"]
         try: i["math"], wrong = i["math"]() if callable(i.get("math")) else i.get("math", []), None
         except Exception as e: i["math"], wrong = [], e  # still publish the trend, just without the math
         i["more"] = [] if picked().get("graphs") == 1 and same(i["id"]) == line[0] else second(i)
         bad = old_names(i, season, names)
-        if not bad: break
-        print("Skipped, it names someone from a past season:", i["title"], "|", bad)
-    else: sys.exit("Nothing new to show today.")
+        if bad: print("Skipped, it names someone from a past season:", i["title"], "|", bad); continue
+        notes_ = editor.review(i)  # one picked by hand goes out either way
+        if not notes_ or same(i["id"]) == hand: break
+        print("Not good enough:", i["title"], "|", "; ".join(notes_[:3])); rough.append((len(notes_), i, wrong))
     i.pop("area"); i["date"], i["through"] = str(TODAY), str(last); today.write_text(json.dumps(i, ensure_ascii=False, separators=(",", ":")))
     for end in ("", "-graph", "-graph2", "-both"): (DAYS / f"{TODAY}{end}.png").unlink(missing_ok=True)  # the pictures get redrawn
     index = old + [dict(date=str(TODAY), id=i["id"], kind=i["kind"], subject=i["subject"], title=i["title"], look=look(i))]

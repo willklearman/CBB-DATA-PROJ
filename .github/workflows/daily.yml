@@ -2,13 +2,13 @@
 name: Daily update
 on:
   schedule:
-    # Out around 7 AM Eastern. GitHub sometimes starts late or skips one, so there are backups:
-    # they stop right away if today's trend is already up. Before 7, a run also stops if the
+    # Out around 10 AM Eastern. GitHub sometimes starts late or skips one, so there are backups:
+    # they stop right away if today's trend is already up. Before 10, a run also stops if the
     # source hasn't posted its morning update yet (usually around 6:30).
-    - {cron: "43 6 * * *", timezone: America/New_York}
-    - {cron: "53 6 * * *", timezone: America/New_York}
-    - {cron: "7 7 * * *", timezone: America/New_York}
-    - {cron: "17 9 * * *", timezone: America/New_York}
+    - {cron: "43 9 * * *", timezone: America/New_York}
+    - {cron: "53 9 * * *", timezone: America/New_York}
+    - {cron: "7 10 * * *", timezone: America/New_York}
+    - {cron: "17 11 * * *", timezone: America/New_York}
   push:
     branches: [main]
   workflow_dispatch:         # adds a "Run workflow" button on GitHub
@@ -24,7 +24,7 @@ jobs:
           export TZ=America/New_York; today=$(date +%F); go=yes
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
             if curl -sfL -o /dev/null "https://hoopothesiscbb.com/t/$today/"; then go=no; echo "Already up."
-            elif [ "$(date +%H)" -lt 7 ]; then
+            elif [ "$(date +%H)" -lt 10 ]; then
               games=https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mens_college_basketball_schedules
               posted=$(curl -sIL "$games/mbb_schedule_$(date -d '+2 months' +%Y).parquet" | tr -d '\r' | sed -n 's/^last-modified: //Ip' | tail -1)
               if [ -z "$posted" ] || [ "$(date -d "$posted" +%F)" != "$today" ]; then go=no; echo "New games aren't posted yet (last update: $posted)."; fi

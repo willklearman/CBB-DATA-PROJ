@@ -68,7 +68,7 @@ Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse
 Trends are about this season's teams and players. Past seasons are only used for trends (averages, odds, how rare something is), and nothing gets published if it names a team or player from one. Trends about the whole sport over the years run at most once a week.
 
 ## Daily website update
-`.github/workflows/daily.yml` runs on GitHub every morning: it downloads new games, rebuilds the database, publishes the trend picked the night before, and updates the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
+`.github/workflows/daily.yml` runs on GitHub every morning (out at 10 AM Eastern): it downloads new games, rebuilds the database, publishes the trend picked the night before, and updates the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
 
 To choose a day's trend by hand, put its date and id in `trends/picks.json`, like `{"2026-12-28": {"id": "the id"}}`, with `"graphs": 1` to skip any second graph (`python 05_trend_of_the_day.py --list` shows the ids). If that trend stops being true, the bot's own pick goes instead.
 
@@ -77,3 +77,5 @@ To choose a day's trend by hand, put its date and id in `trends/picks.json`, lik
 
 ## Comments
 Comments live in a free Firebase database. To turn them on, put the Firebase project ID in `COMMENTS` at the top of `site/app.js` and paste `comments.rules` into Firestore's Rules tab. To remove a comment, delete it in the Firebase console.
+
+`editor.py` reads every stat before it can be picked: it adds one related fact, checks the words and the graph against a list of rules, and draws the graph at phone and laptop size to make sure nothing is cut off. Anything that fails waits for a better day.

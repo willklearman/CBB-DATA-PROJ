@@ -21,7 +21,7 @@ function draw(d,W,mini,room){
  const fold=(t,w=small?7:7.7,room=W-8)=>{if(!t)return[];const n=Math.ceil(String(t).length*w/room),out=[''];for(const word of String(t).split(' ')){const now=out.at(-1);if(now&&(now.length+word.length+1>t.length/n+5||(now.length+word.length+1)*w>room))out.push(word);else out[out.length-1]=now?now+' '+word:word}return out};
  const titled=(big,fine,room)=>mini?[]:[...fold(big,undefined,room).map(t=>[t,'ax']),...fold(fine,small?6.1:6.4,room).map(t=>[t,'fine'])];
  // The label for the up-and-down axis runs up the left side, right next to its numbers
- const side=(lines,y0,y1)=>{const m=(y0+y1)/2;lines.forEach(([t,c],i)=>T(0,0,t,{'text-anchor':'middle',class:c,transform:`translate(${13+16*i},${m}) rotate(-90)`}))},gutter=(ax,n,lines)=>Math.max(...ticks(ax,n).map(v=>fmt(ax,v).length))*(small?7.2:8)+12+16*lines.length+(lines.length?4:0);
+ const side=(lines,y0,y1)=>{const m=(y0+y1)/2;lines.forEach(([t,c],i)=>T(0,0,t,{'text-anchor':'middle',class:c,transform:`translate(${13+16*i},${m}) rotate(-90)`}))},gutter=(ax,n,lines)=>Math.max(...ticks(ax,n).map(v=>fmt(ax,v).length))*(small?7.2:8)+12+(ax.unit==='%'?5:0)+16*lines.length+(lines.length?4:0);
  if(d.type==='court'){
   // Half court seen from above, basket at the top. Feet to pixels: 50 wide, 34 deep.
   const DEEP=33,cap=titled('Where the shots come from','A bigger hexagon means more shots from that spot'),k=Math.min(W/50,(mini?TH-10:room?room-24-16*cap.length:small?400:560)/DEEP),ox=(W-50*k)/2,H=mini?TH:Math.round(DEEP*k)+16+16*cap.length,X=v=>ox+(v+25)*k,Y=v=>v*k+2,line={fill:'none',stroke:'#b5b5b5','stroke-width':1.5};
@@ -98,7 +98,7 @@ function draw(d,W,mini,room){
    else (g?strip(x):svg).append(s('circle',{class:g?null:p[4]?'star':'pt',cx:x,cy:y,r,fill:C(p[3]),'fill-opacity':g?(faces?.35:.6):1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));
    if(!g||shown.has(p))boxes.push({x:x-r,y:y-r,w:2*r,h:2*r,dot:turn});marks.push({x,y,t:xs.season&&!p[6]?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g&&!p[6]?1:0})}
   // how far apart they are, written beside the bracket in the clearest spot. A small logo in the way turns back into a dot
-  if(gapAt){const[x,a,b]=gapAt;let best=null;for(const say of[d.gap+' points',d.gap])for(const left of[false,true])for(const f of[.5,.35,.65,.22,.78]){const w=wide(say)+4,o={x:left?x-11-w:x+11,y:a+(b-a)*f-9,w,h:18};if(o.x<L||o.x+w>W-1)continue;const on=boxes.filter(q=>hit(q,o)),n=on.length*10+(say===d.gap?3:0)+(left?2:0)+Math.abs(f-.5);if(!best||n<best.n)best={n,o,on,say,left}}
+  if(gapAt){const[x,a,b]=gapAt;let best=null;for(const say of[d.gap+(d.gapword??' points'),d.gapword==='%'?d.gap+'%':d.gap])for(const left of[false,true])for(const f of[.5,.35,.65,.22,.78]){const w=wide(say)+4,o={x:left?x-11-w:x+11,y:a+(b-a)*f-9,w,h:18};if(o.x<L||o.x+w>W-1)continue;const on=boxes.filter(q=>hit(q,o)),n=on.length*10+(say===d.gap?3:0)+(left?2:0)+Math.abs(f-.5);if(!best||n<best.n)best={n,o,on,say,left}}
    if(best){for(const q of best.on)if(q.dot){q.dot();boxes.splice(boxes.indexOf(q),1)}boxes.push(best.o);T(best.left?x-11:x+11,best.o.y+14,best.say,{'text-anchor':best.left?'end':'start',class:'b name'})}}
   for(const p of [...P].reverse().filter(p=>p[4]&&!mini&&(!p[6]||shown.has(p)))){const near=p[6]?(big(p)?size(p)/2+(small?9:10):small?14:14*grow+4):12,t=p[5]||p[2];label(X(p[0]),Y(p[1]),t,near)||label(X(p[0]),Y(p[1]),t.split(':')[0],near)||big(p)&&label(X(p[0]),Y(p[1]),t.split(':')[0],near,true)}
   // what the dashed line means, written along it where the fewest dots are in the way
