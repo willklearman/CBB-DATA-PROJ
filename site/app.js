@@ -120,7 +120,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?37:n>42?43:52}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   // The headline, then the graph. Everything else comes after it.
   show([...head,graph(t.chart,t.title),text,...(t.more||[]).map(m=>graph(m.chart,m.title,true)),next],
-   [comments(t),el('a',{className:'maker',href:'#about'},el('img',{src:'photos/welsh-ryan.jpg',alt:'',width:150,height:150,loading:'lazy'}),el('span',{},el('b',{},'Hi, I’m Will. I made this.'),el('span',{},'I’ve been like this about college basketball since I was a kid.'),el('u',{},'More about me')))]);
+   [comments(t),el('a',{className:'maker',href:'#about'},el('img',{src:'photos/welsh-ryan.jpg',alt:'',width:150,height:150,loading:'lazy'}),el('span',{},el('b',{},'I’m Will, a freshman at Duke.'),el('span',{},'This is me at a Northwestern game as a kid.'),el('u',{},'About me')))]);
  }catch(e){if(me===job)show([el('p',{},'Today’s stat didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
