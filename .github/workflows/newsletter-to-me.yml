@@ -1,0 +1,13 @@
+# Run by hand to send the newest email to Will only. Nobody else gets it.
+name: Newsletter to me
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 07_newsletter.py --me
+        env:
+          RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
+          REPLY_TO: "${{ secrets.REPLY_TO }}"

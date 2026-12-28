@@ -2,6 +2,7 @@
 
 python 07_newsletter.py          add new signups, then schedule today's email for 10 AM Eastern (or right away if it's past 10)
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
+python 07_newsletter.py --me     send the newest email to Will only
 python 07_newsletter.py --status  say how the latest emails went (counts only)
 python 07_newsletter.py --signups  only move new signups into Resend (runs all day, so the list there stays current)
 
@@ -119,6 +120,30 @@ def status():
         print("Couldn't look at single emails:", problem.code)
 
 
+def only_me(body):
+    """Send the newest email to Will alone, at the private address in the REPLY_TO secret, to see which tab it lands in."""
+    me = os.environ.get("REPLY_TO", "").strip().lower()
+    if not me:
+        sys.exit("There's no REPLY_TO secret, so nothing was sent.")
+    print("Going to an address at", me.split("@")[-1])  # only the part after the @, because these logs are public
+    segment = next((s["id"] for s in resend("/segments")["data"] if s["name"] == "Only Will"), None) or resend("/segments", {"name": "Only Will"})["id"]
+    try:
+        resend("/contacts", {"email": me, "segments": [{"id": segment}]})
+    except urllib.error.HTTPError as problem:
+        if problem.code not in (400, 409, 422):
+            raise
+    try:
+        resend(f"/contacts/{urllib.parse.quote(me, safe='@')}/segments/{segment}", {}, "POST")
+    except urllib.error.HTTPError as problem:
+        if problem.code not in (400, 409, 422):
+            raise
+    people = [p["email"].lower() for p in resend(f"/segments/{segment}/contacts")["data"]]
+    if people != [me]:
+        sys.exit(f"That list has {len(people)} people on it instead of just Will, so nothing was sent.")
+    resend("/broadcasts", {**body, "segment_id": segment, "name": "ONLY WILL " + body["name"], "send": True})
+    print("Sent to 1 person.")
+
+
 def main(draft=False, now=None):
     if not os.environ.get("RESEND_API_KEY"):
         return print("No newsletter key yet, so no email.")
@@ -128,7 +153,8 @@ def main(draft=False, now=None):
         return status()
     now = now or datetime.now(ZoneInfo("America/New_York"))
     day = now.date()
-    if draft:
+    me = "--me" in sys.argv
+    if draft or me:
         day = datetime.strptime(max(p.stem for p in DAYS.glob("2*.json")), "%Y-%m-%d").date()
     file = DAYS / f"{day}.json"
     if not file.exists():
@@ -137,6 +163,8 @@ def main(draft=False, now=None):
     body = {"segment_id": segment, "from": FROM, "subject": trend["title"], "preview_text": trend["text"].replace("\n", " ")[:140],
             "name": name, "html": email(trend, day), "text": trend["text"].replace("\n", "\n\n") + f"\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
     body["reply_to"] = [os.environ.get("REPLY_TO") or "wsk14@duke.edu"]  # the address that's on the About page
+    if me:
+        return only_me(body)
     if draft:
         if os.environ.get("FIREBASE_KEY"):
             add_signups(firebase(), segment)
