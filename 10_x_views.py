@@ -1,12 +1,11 @@
-"""Add up the views on every post on X. For now: see which numbers Buffer has."""
+"""Add up the views on every post on X. For now: see the numbers Buffer has."""
 import importlib
+from datetime import datetime, timezone
 tweet = importlib.import_module("08_tweet")
-kind = "kind name ofType { kind name ofType { kind name ofType { name } } }"
-types = tweet.buffer("{ __schema { queryType { fields { name args { name } } } types { name fields { name type { %s } } inputFields { name type { %s } } enumValues { name } } } }" % (kind, kind))["__schema"]
-def name(t):
-    while t and not t.get("name"): t = t.get("ofType")
-    return (t or {}).get("name")
-print("Q", [(f["name"], [a["name"] for a in f["args"]]) for f in types["queryType"]["fields"]])
-for t in types["types"]:
-    if t["name"] in ("Post", "Channel") or any(w in t["name"].lower() for w in ("metric", "statistic", "analytic", "insight", "impression")):
-        print("T", t["name"], [(f["name"], name(f["type"])) for f in (t["fields"] or t["inputFields"] or [])], [e["name"] for e in t["enumValues"] or []])
+channel = tweet.x_account(); print("NOW", datetime.now(timezone.utc))
+def ask(what, q, **v):
+    try: print(what, tweet.buffer(q, **v))
+    except BaseException as e: print(what, "Error", repr(e)[:600])
+for group in tweet.buffer("{ account { organizations { id } } }")["account"]["organizations"]:
+    ask("POSTS", "query($in: PostsInput!) { posts(first: 50, input: $in) { edges { node { text externalLink sentAt metricsUpdatedAt metrics { type name value unit } } } pageInfo { hasNextPage endCursor } } }", **{"in": {"organizationId": group["id"], "filter": {"channelIds": [channel], "status": ["sent"]}}})
+    ask("ALL", "query($in: AggregatedPostMetricsInput!) { aggregatedPostMetrics(input: $in) { metricsUpdatedAt metrics { type name value unit } } }", **{"in": {"organizationId": group["id"], "channelIds": [channel], "startDateTime": "2026-12-01T00:00:00.000Z", "endDateTime": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")}})
