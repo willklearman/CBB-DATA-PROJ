@@ -177,3 +177,7 @@ function burst(f,x,y){const c=make('canvas',{className:'burst'}),g=c.getContext(
    g.save();g.translate(b.x,b.y);g.rotate(b.a);if(b.ball){const s=b.s;g.lineWidth=s*.13;g.strokeStyle='#231a4d';g.fillStyle='#ff6b2c';g.beginPath();g.arc(0,0,s,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-s,0);g.lineTo(s,0);g.moveTo(0,-s);g.lineTo(0,s);g.moveTo(-s*.7,-s*.71);g.quadraticCurveTo(-s*.1,0,-s*.7,s*.71);g.moveTo(s*.7,-s*.71);g.quadraticCurveTo(s*.1,0,s*.7,s*.71);g.stroke()}
    else{g.fillStyle=b.c;g.scale(1,Math.abs(Math.cos(b.a*2))+.15);g.fillRect(-b.s,-b.s*.6,b.s*2,b.s*1.2)}g.restore()}
   requestAnimationFrame(go)})}
+// hoopothesiscbb.com/?show=signup plays the thank-you without signing anyone up
+if(new URL(location.href).searchParams.get('show')==='signup')(window.hippo||Promise.resolve()).then(()=>setTimeout(()=>{const f=document.getElementById('join'),say=f.querySelector('p'),x=innerWidth>899?innerWidth*.8:innerWidth/2;
+ say.hidden=false;say.replaceChildren(make('b',{},'You’re in.'),make('span',{},' The next one lands around 10 AM Eastern.'));f.hidden=false;f.classList.add('done');celebrate(f,{left:x,top:170,width:0,height:0},0);
+ setTimeout(()=>{f.hidden=true;f.classList.remove('done','big');f.style.overflow='';f.querySelector('.catch')?.remove();say.hidden=true;say.replaceChildren()},4600)},400));
