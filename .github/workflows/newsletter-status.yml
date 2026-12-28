@@ -1,0 +1,11 @@
+# Run by hand to see how the latest emails went. It only prints counts, never addresses, and sends nothing.
+name: Newsletter status
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 07_newsletter.py --status
+        env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"}

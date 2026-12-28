@@ -2,6 +2,7 @@
 
 python 07_newsletter.py          add new signups, then schedule today's email for 10 AM Eastern (or right away if it's past 10)
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
+python 07_newsletter.py --status  say how the latest emails went (counts only)
 python 07_newsletter.py --signups  only move new signups into Resend (runs all day, so the list there stays current)
 
 Signups from the website wait in the private "subscribers" folder in Firebase. This moves them into Resend, which
@@ -100,11 +101,29 @@ def signups_only():
         sys.exit(f"Signups weren't added: {urllib.parse.urlparse(problem.url).netloc} answered {problem.code}.")
 
 
+def status():
+    """Say how the latest emails went: counts only, never who."""
+    segment = newsletter_list(); people = resend(f"/segments/{segment}/contacts?limit=100")["data"]
+    print(f"On the list: {len(people)} ({sum(bool(p.get('unsubscribed')) for p in people)} unsubscribed)")
+    for b in resend("/broadcasts?limit=5")["data"]:
+        b = resend(f"/broadcasts/{b['id']}")
+        print(" | ".join(f"{k}: {b.get(k)}" for k in ("name", "status", "scheduled_at", "sent_at")), "| goes to this list:", segment in (b.get("segment_id"), b.get("audience_id")))
+    try:
+        sent = resend("/emails?limit=100")["data"]; count = {}
+        for e in sent:
+            key = (str(e.get("created_at"))[:13], e.get("subject"), e.get("last_event")); count[key] = count.get(key, 0) + 1
+        for key, n in sorted(count.items(), key=str): print(n, *key, sep=" | ")
+    except urllib.error.HTTPError as problem:
+        print("Couldn't look at single emails:", problem.code)
+
+
 def main(draft=False, now=None):
     if not os.environ.get("RESEND_API_KEY"):
         return print("No newsletter key yet, so no email.")
     if "--signups" in sys.argv:
         return signups_only()
+    if "--status" in sys.argv:
+        return status()
     now = now or datetime.now(ZoneInfo("America/New_York"))
     day = now.date()
     if draft:
