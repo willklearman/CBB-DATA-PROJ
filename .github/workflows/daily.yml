@@ -2,12 +2,12 @@
 name: Daily update
 on:
   schedule:
-    # Out around 10 AM Eastern. GitHub sometimes starts late or skips one, so there are backups:
+    # Out around 10 AM Eastern. GitHub can start these hours late, so clock.yml does it on time and these are backups:
     # they stop right away if today's trend is already up. Before 10, a run also stops if the
     # source hasn't posted its morning update yet (usually around 6:30).
-    - {cron: "43 9 * * *", timezone: America/New_York}
-    - {cron: "53 9 * * *", timezone: America/New_York}
+    - {cron: "57 9 * * *", timezone: America/New_York}
     - {cron: "7 10 * * *", timezone: America/New_York}
+    - {cron: "37 10 * * *", timezone: America/New_York}
     - {cron: "17 11 * * *", timezone: America/New_York}
   push:
     branches: [main]

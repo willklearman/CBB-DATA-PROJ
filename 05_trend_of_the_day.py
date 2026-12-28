@@ -549,7 +549,7 @@ def main():
     today = DAYS / f"{TODAY}.json"
     if today.exists() and "--redo" not in sys.argv: print("Today already has a trend."); return
     # Changing the site at night also runs this, and that must not put tomorrow's stat out early
-    if "--date" not in sys.argv and (NOW.hour, NOW.minute) < (9, 30): print("Too early. Today’s stat comes out around 10."); return
+    if "--date" not in sys.argv and (NOW.hour, NOW.minute) < (9, 55): print("Too early. Today’s stat comes out around 10."); return
     rough = []; hand = same(picked().get("id", ""))
     for s, i in I + [(0, None)]:  # the best one that passes the last check, now that its tables and math are filled in
         if i is None or len(rough) >= 15:  # nothing was clean, so take whatever had the least wrong with it

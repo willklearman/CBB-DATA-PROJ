@@ -1,27 +1,34 @@
-# A backup alarm clock. GitHub's timers sometimes start late or not at all, so this looks every few minutes
-# whether the morning stat, the 9 PM pick or a round of research is due, and starts whichever one is missing.
+# The alarm clock. GitHub's own timers can start hours late, so whichever one shows up overnight waits here until
+# 9:57 AM Eastern and then starts the morning stat. It also starts the 9 PM pick or a round of research if one was missed.
 name: Clock
 on:
   schedule:
     - cron: "2-59/7 * * * *"
   workflow_dispatch:
 permissions: {contents: read, actions: write}
-concurrency: {group: clock, cancel-in-progress: true}
 jobs:
   look:
     runs-on: ubuntu-latest
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          export TZ=America/New_York; now=$((10#$(date +%H%M))); today=$(date +%F); tomorrow=$(date -d '+1 day' +%F)
-          busy() { [ "$(gh run list -w "$1" -L 5 --json status -q '[.[]|select(.status!="completed")]|length')" != 0 ]; }
-          start() { if busy "$1"; then echo "$1 is already running."; else gh workflow run "$1"; echo "Started $1."; fi; }
+          export TZ=America/New_York; sleep 20
+          clock() { echo $((10#$(date +%H%M))); }
+          running() { gh run list -w "$1" -L 20 --json status,databaseId -q "[.[]|select(.status!=\"completed\" and .databaseId!=$GITHUB_RUN_ID)]|length"; }
+          start() { if [ "$(running "$1")" != 0 ]; then echo "$1 is already running."; else gh workflow run "$1"; echo "Started $1."; fi; }
           echo "It's $(date +%H:%M) Eastern."
-          if [ $now -ge 955 ] && [ $now -lt 1300 ] && ! curl -sfL -o /dev/null "https://hoopothesiscbb.com/t/$today/"; then start daily.yml; fi
-          if [ $now -ge 2104 ]; then
-            [ "$(jq -r '.next.date // ""' trends/notebook.json)" = "$tomorrow" ] || start research.yml
-          elif [ $now -ge 913 ] && [ $now -lt 2045 ]; then
-            last=$(gh run list -w research.yml -L 1 --json createdAt -q '.[0].createdAt // "2000-01-01"')
-            [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 7500 ] || start research.yml
+          if [ "$(running clock.yml)" != 0 ]; then echo "Another clock is already waiting."; exit 0; fi
+          now=$(clock); last=$(gh run list -w research.yml -L 1 --json createdAt -q '.[0].createdAt // "2000-01-01"'); ago=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          if [ $now -ge 2104 ] || [ $now -lt 500 ]; then
+            stat=$(date -d "$(date -d '6 hours ago' +%F) +1 day" +%F)
+            [ "$(jq -r '.next.date // ""' trends/notebook.json)" = "$stat" ] || start research.yml
+          elif [ $now -ge 1000 ] && [ $now -lt 2045 ] && [ $ago -gt 7500 ]; then start research.yml; fi
+          # A job can only run for 6 hours, so a clock that starts right after midnight hands off to a new one
+          if [ $now -lt 957 ]; then
+            left=$(( $(date -d 'today 09:57' +%s) - $(date +%s) )); [ $left -le 20400 ] || left=20400
+            echo "Waiting $((left / 60)) minutes."; sleep $left
+            if [ $(clock) -lt 957 ]; then gh workflow run clock.yml; echo "Handed off."; exit 0; fi
           fi
+          if [ $(clock) -lt 1300 ] && ! curl -sfL -o /dev/null "https://hoopothesiscbb.com/t/$(date +%F)/"; then start daily.yml; fi
