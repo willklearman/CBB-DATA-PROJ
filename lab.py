@@ -415,6 +415,15 @@ def lead_chart(L, me):
     for r in L.itertuples(): x = round(r.t / 60, 2); pts += [[x, last, ""], [x, int(r.m), f"{int(r.us)}-{int(r.them)}"]]; last = int(r.m)
     pts.append([length / 60, last, f"{me.pts}-{me.opp_pts}"])
     return length, dict(type="lines", step=True, zero=True, x=dict(label="Minutes played", lo=0, hi=length / 60, ticks=[*range(0, 41, 10), *([length / 60] if length > 2400 else [])]), y=axis(f"{me.team}’s lead", [q[1] for q in pts], plus=True), series=[dict(name=me.team, color=STAR, pts=pts)])
+def score_chart(L, me, a, b, words):
+    """Both teams' scores, point by point. The winner went without scoring from second a to second b, so its line goes flat there."""
+    length = lead_chart(L, me)[0]; both = {"us": [[0, 0]], "them": [[0, 0]]}; spot = round((a + (b - a) * .35) / 60, 2)
+    for r in L.itertuples():
+        for k, pts in both.items():  # straight across, then straight up
+            x = round(r.t / 60, 2); pts += [[round(x - .01, 2), pts[-1][1]], [x, int(getattr(r, k))]]
+    for pts in both.values(): pts.append([length / 60, pts[-1][1]])
+    flat = [p for p in both["us"] if p[0] <= spot][-1][1]; both["us"] = sorted([*both["us"], [spot, flat]], key=lambda p: p[0])
+    return length, dict(type="lines", step=True, x=dict(label="Minutes played", lo=0, hi=length / 60, ticks=[*range(0, 41, 10), *([length / 60] if length > 2400 else [])]), y=axis("Points", [0, me.pts, me.opp_pts], zero=True), callouts=[[spot, words]], series=[dict(name=me.opp, color=GRAY, pts=both["them"]), dict(name=me.team, color=STAR, pts=both["us"])])
 def lately(D, d): return pd.to_datetime(d) >= pd.Timestamp(D.cut) - pd.Timedelta(days=8)
 def day(d): return f"{d:%B} {d.day}"
 
@@ -433,6 +442,82 @@ def wild_game(D):
                lambda: [table("Every lead change", ["Minutes in", me.team, me.opp, "Who went ahead"], [[r.t / 60, int(r.us), int(r.them), me.team if r.m > 0 else me.opp] for r in turns.itertuples()]), table("The most lead changes this season", ["Rank", "Date", "Winner", "Opponent", "Score", "Lead changes", "Box score"], [[int((B.n > r.n).sum()) + 1, f"{r.game_date:%b} {r.game_date.day}", r.team, r.opp, f"{r.pts}-{r.opp_pts}", int(r.n), box(i)] for i, r in zip(B.index[:40], B.head(40).itertuples())], hi=[list(B.index).index(gid)] if list(B.index).index(gid) < 40 else [])], "" if length == 2400 else "This one went to overtime.",
                math=lambda: [step(f"Go through the game and count every time the team ahead changed. There were {n}, and the table lists them all."), step("Do that for every game and take the average.", calc("{} lead changes ÷ {} games", int(B.n.sum()), len(B), label="Average game")), step("Last, compare.", calc("{} − {}", n, round(float(B.n.mean()), 1), label="More than average by"), end=True)]) \
         | dict(look="game", more=[dict(title="How often a game goes back and forth", chart=dict(type="bars", rows=[dict(label=str(i), v=round(100 * v / len(B), 1), hi=int(j == spot)) for j, (i, v) in enumerate(k.items())], unit="%", d=1, lo=0, xlabel="Share of games with that many lead changes"))])
+
+
+def dry_spell(D):
+    """The longest a team went without scoring, in a game from the last week that it won anyway."""
+    if not D.live or D.S < 2027 or D.games < 5: return
+    p, B = flow(D); rows = []
+    for gid, q in p.groupby("game_id"):
+        length = 2400 + 300 * max(int(q.period.max()) - 2, 0)
+        for won, us, them in ((1, "us", "them"), (0, "them", "us")):  # both teams, so we know how often it costs you the game
+            t = [0, *q.t[q[us].diff().fillna(q[us]) > 0].tolist(), length]; gaps = np.diff(t); k = int(gaps.argmax()); a, b = int(t[k]), int(t[k + 1]); was = q[them][q.t <= a].max() if (q.t <= a).any() else 0
+            rows.append((gid, won, int(gaps[k]), a, b, int(max(q[them][q.t <= b].max() if (q.t <= b).any() else 0, was) - was)))
+    X = pd.DataFrame(rows, columns=["gid", "won", "dry", "a", "b", "gave"]); W = X[X.won == 1].set_index("gid").join(B).sort_values("dry", ascending=False); new = W[lately(D, W.game_date)]
+    if len(W) < 300 or new.empty: return
+    gid, me = new.index[0], new.iloc[0]; dry = int(me.dry); rank = int((W.dry > dry).sum()) + 1; tie = int((W.dry == dry).sum()) > 1
+    if dry < 420 or rank > 15 or me.gave < 8: return
+    clock = lambda s: f"{int(s) // 60}:{int(s) % 60:02d}"; mins = dry // 60; hole = X[X.dry >= 60 * mins]; n, w = len(hole), int(hole.won.sum()); usual = W.dry.mean()
+    length, chart = score_chart(p[p.game_id == gid], me, me.a, me.b, f"{clock(dry)} with no points")
+    edges, names = [0, 180, 240, 300, 360, 420, 9999], ["Under 3 minutes", "3 minutes", "4 minutes", "5 minutes", "6 minutes", "7 or more"]; cut = pd.cut(X.dry, edges, labels=names, right=False); k = X.groupby(cut, observed=True).won.agg(["mean", "size", "sum"]); spot = names.index(pd.cut([dry], edges, labels=names, right=False)[0])
+    text = lines(f"{me.team} went {mins} minutes and {num(dry % 60, 'second')} without scoring against {me.opp} on {day(me.game_date)}. {me.opp} scored {int(me.gave)} points during it, and {me.team} still won {me.pts}-{me.opp_pts}.",
+        f"This season, D1 teams that went {mins} minutes or more without a point have won just {w} of {n:,} games.",
+        f"It’s {'tied for ' if tie else ''}the {'' if rank == 1 else nth(rank) + '-'}longest scoreless stretch by a winning team this season. The average winner’s longest is {clock(usual)}.")
+    yield idea("dry spell", me.team_id, f"{D.S}:{gid}", 91 - .7 * (rank - 1), f"{me.team} didn’t score for {mins} minutes and still won", text, chart,
+               ["We went through the play-by-play of every game between two D1 teams this season and timed how long each team went between points. Free throws count as points.", f"We used the {len(B):,} games where every basket is in the play-by-play and adds up to the final score.", "Then we took each team’s longest stretch in each game and checked who won."],
+               lambda: [table("The longest scoreless stretches by a team that won", ["Rank", "Date", "Winner", "Opponent", "Score", "Longest stretch without scoring", "Points given up during it", "Box score"], [[int((W.dry > r.dry).sum()) + 1, f"{r.game_date:%b} {r.game_date.day}", r.team, r.opp, f"{r.pts}-{r.opp_pts}", clock(r.dry), int(r.gave), box(i)] for i, r in zip(W.index[:40], W.head(40).itertuples())], hi=[list(W.index).index(gid)]),
+                        table("How often teams win anyway", ["Longest stretch without scoring", "Games", "Wins", "Win %"], [[str(i), int(r["size"]), int(r["sum"]), 100 * r["mean"]] for i, r in k.iterrows()], hi=[spot])], "" if length == 2400 else "This one went to overtime.",
+               math=lambda: [step(f"{me.team} had been stuck on the same score since {clock(me.a)} into the game. Its next point came {clock(me.b)} in. In seconds, that’s this long.", calc("{} − {}", int(me.b), int(me.a), d=0, label="Seconds without scoring")), step(f"Turn that into minutes. That’s {clock(dry)} on the clock.", calc("{} ÷ 60", dry, label="Minutes")),
+                             step(f"Now every team this season that went {mins} minutes or more without scoring.", calc("{} wins ÷ {} games × 100", w, n, unit="%", label="Still won"), end=True)]) \
+        | dict(look="game", more=[dict(title="How often teams win after going cold", chart=dict(type="bars", rows=[dict(label=str(i), v=round(100 * r["mean"], 1), hi=int(str(i) == names[spot])) for i, r in k.iterrows()], unit="%", d=0, lo=0, xlabel="Games won, by the longest a team went without scoring"))])
+
+
+# ---------- what if? ----------
+# Change one rule and replay the whole season. Each world says what the margin would have been in every game.
+WORLDS = {
+    "half": dict(rule="If games ended at halftime", col="Wins if games ended at halftime", at="at halftime", secs=1200),
+    "early": dict(rule="If games ended 5 minutes sooner", col="Wins if games ended 5 minutes sooner", at="with 5 minutes left", secs=2100),
+    "ft": dict(rule="Without free throws", col="Wins without free throws", at="without free throws", made="ftm", what="free throws"),
+    "three": dict(rule="If threes only counted for two", col="Wins if threes counted for two", at="with threes worth two", made="fg3m", what="threes")}
+def wl(w, l, t=0): return f"{int(w)}-{int(l)}" + (f"-{int(t)}" if t else "")
+def losses(n): return f"{int(n)} loss{'' if n == 1 else 'es'}"
+def what_if(D):
+    """One rule changes. Whose season looks completely different?"""
+    if not D.live or D.S < 2027 or D.games < 8: return
+    G = con.execute(f"SELECT game_id, team_id, team, game_date, opp, opp_id, won, pts, opp_pts, pts - opp_pts real, ftm, opp_ftm, fg3m, opp_fg3m FROM g WHERE season = {D.S} AND d1_game ORDER BY game_date, game_id").df(); p, _ = flow(D)
+    for key, w in WORLDS.items():
+        if "secs" in w:  # the score at that moment, from the play-by-play
+            z = p[p.t <= w["secs"]].groupby("game_id").tail(1); m = {(a, b): c for a, b, c in zip(z.game_id, z.team_id, z.m)} | {(a, b): -c for a, b, c in zip(z.game_id, z.opp_id, z.m)}; X = G.assign(m=[m.get(k) for k in zip(G.game_id, G.team_id)]); X["edge"] = X.real - X.m
+        else: X = G.assign(edge=G[w["made"]] - G["opp_" + w["made"]]); X["m"] = X.real - X.edge  # each one is worth a point: a free throw, or the extra one on a three
+        X = X[X.m.notna()].assign(m=lambda x: x.m.astype(int), w1=X.won.astype(int)); X["w2"], X["l2"], X["t2"] = (X.m > 0).astype(int), (X.m < 0).astype(int), (X.m == 0).astype(int)
+        A = X.groupby("team_id").agg(team=("team", "first"), n=("m", "size"), w1=("w1", "sum"), w2=("w2", "sum"), l2=("l2", "sum"), t2=("t2", "sum"), edge=("edge", "mean")).reset_index(); A["l1"] = A.n - A.w1; A["d"] = A.w2 + A.t2 / 2 - A.w1
+        full = A.team_id.map(G.groupby("team_id").size()); E = A[A.n >= .8 * full].edge  # who's best and worst at it
+        A = A[full == A.n].reset_index(drop=True)  # every one of its games, or the record would be wrong
+        if len(A) < 150: continue
+        A["buzz"] = A.team_id.map(D.buzz).fillna(0); A["pull"] = A.d.abs() + .3 * A.buzz + (A.l1 == 0) * (A.d <= -2)
+        whole = con.execute(f"SELECT team_id, count(*) n, count(*) FILTER (NOT won) l FROM g WHERE season = {D.S} GROUP BY 1").df().set_index("team_id"); A["extra"] = A.team_id.map(whole.n) - A.n  # games against small colleges, which aren't in here
+        me = A[(A.d.abs() >= 2) & (A.team_id.map(whole.l) == A.l1)].sort_values("pull", ascending=False).head(1)
+        if me.empty: continue
+        me = me.iloc[0]; mine = X[X.team_id == me.team_id]; worse = me.d < 0; now, then = wl(me.w1, me.l1), wl(me.w2, me.l2, me.t2)
+        flips = mine[(mine.won) & (mine.m < 0)] if worse else mine[(~mine.won) & (mine.m > 0)]; ties = mine[mine.m == 0]; one = X.drop_duplicates("game_id"); swap = 100 * ((one.m > 0) != one.won)[one.m != 0].mean(); clear_ = one[one.m != 0]; rank = int((E > me.edge).sum()) + 1 if me.edge > 0 else int((E < me.edge).sum()) + 1
+        k, all_ = len(flips), int(me.w1) if worse else int(me.l1); games_ = f"{'all ' if all_ == me.n else ''}{all_} of its games" if all_ < me.n or all_ == 1 else f"all {all_} of its games"
+        behind = f"{me.team} has {'won' if worse else 'lost'} {games_} against D1 teams."
+        if "secs" in w: first = f"{behind} But it was {'losing' if worse else 'winning'} {w['at']} in {k} of them."; why = f"After {'halftime' if key == 'half' else 'that point'}, {me.team} {'outscores teams' if me.edge > 0 else 'gets outscored'} by {abs(me.edge):.1f} points a game, {'the ' + ('' if rank == 1 else nth(rank) + '-') + ('best' if me.edge > 0 else 'worst')} in D1."
+        else: first = f"{behind} Take away {'every free throw' if key == 'ft' else 'the extra point on every three'}, for both teams, and {k} of those {'wins turn into losses' if worse else 'losses turn into wins'}."; why = f"{me.team} makes {abs(me.edge):.1f} {'more' if me.edge > 0 else 'fewer'} {w['what']} a game than its opponents, {'the ' + ('' if rank == 1 else nth(rank) + '-') + ('biggest edge' if me.edge > 0 else 'biggest gap the wrong way')} in D1."
+        if (me.edge > 0) != worse or rank > 60: why = ""  # it has to explain it
+        perfect = A[A.l1 == 0]; still = int((perfect.w2 == perfect.n).sum()); un = f"{len(perfect)} teams haven’t lost to a D1 team yet. {w['rule']}, {'none of them' if not still else 'only one of them' if still == 1 else f'only {still} of them'} would still be perfect." if len(perfect) >= 3 and len(perfect) == int((G.groupby("team_id").won.mean() == 1).sum()) and still <= len(perfect) / 2 else ""
+        sport = {"half": f"Across D1, the team ahead at halftime ends up losing {swap:.0f}% of the time.", "early": f"Across D1, the team ahead with 5 minutes left ends up losing {swap:.0f}% of the time."}.get(key, f"{w['rule']}, {swap:.0f}% of D1 games this season would have a different winner.")
+        near = A[A.buzz >= A.buzz.quantile(.75)].assign(s=lambda x: x.d.abs() + .15 * x.buzz); near = near[(near.d.abs() >= 1) & (near.team_id != me.team_id)].sort_values("s", ascending=False).head(9); show_ = pd.concat([A[A.team_id == me.team_id], near])
+        text = lines(first, why, un or sport, sport if un and not why else "")
+        yield idea("what if", me.team_id, f"{D.S}:{D.cut:%m}:{key}:{me.team_id}", 84 + 1.5 * min(abs(me.d), 5) + 2 * (worse and me.l1 == 0), f"{me.team} is {now}. {w['rule']}, they’d be {then}" if not me.extra else f"{me.team} {'has ' + losses(me.l1) if me.l1 else 'hasn’t lost'}. {w['rule']}, they’d have {losses(me.l2)}", text,
+                   dict(type="pairs", names=["Real wins", w["col"]], rows=[dict(label=r.team, a=int(r.w1), b=int(r.w2), ta=wl(r.w1, r.l1), tb=wl(r.w2, r.l2, r.t2)) for r in show_.itertuples()], lo=0, hi=int(max(show_.w1.max(), show_.w2.max())) + 1, xlabel="Wins against D1 teams this season"),
+                   [{"half": "For every game between two D1 teams, we took the score at halftime and pretended it was the final.", "early": "For every game between two D1 teams, we took the score with 5 minutes left in the second half and pretended it was the final.", "ft": "For every game between two D1 teams, we took made free throws away from both teams and added up the score again.", "three": "For every game between two D1 teams, we counted each made three as two points for both teams and added up the score again."}[key], "If a game would have been tied, it counts as a tie. That’s the third number in a record.", "Of course, teams would play differently if the rules changed. This only replays the games that really happened."],
+                   lambda A=A, me=me: [table(f"{poss(me.team)} games", ["Date", "Opponent", "Real score", "Real margin", "What-if margin", "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, f"{r.pts}-{r.opp_pts}", int(r.real), int(r.m), box(r.game_id)] for r in mine.itertuples()], hi=[j for j, r in enumerate(mine.itertuples()) if (r.m > 0) != r.won]),
+                                       table("The teams it changes the most", ["Team", "Real record", "What-if record", "Change in wins"], [[r.team, wl(r.w1, r.l1), wl(r.w2, r.l2, r.t2), r.d] for r in A.assign(z=A.d.abs()).sort_values("z", ascending=False).head(60).itertuples()], "A tie counts as half a win.")], "Only teams with every game in the play-by-play are here." if "secs" in w else "",
+                   math=lambda me=me, clear_=clear_, w=w, flips=flips: [step(f"Take one game. {me.team} beat {flips.iloc[0].opp} {flips.iloc[0].pts}-{flips.iloc[0].opp_pts}." if worse else f"Take one game. {me.team} lost to {flips.iloc[0].opp} {flips.iloc[0].pts}-{flips.iloc[0].opp_pts}.", calc("{} − {}", int(flips.iloc[0].pts), int(flips.iloc[0].opp_pts), d=0, plus=True, label="Real margin")),
+                                 step(f"{w['rule'][0].upper() + w['rule'][1:]}, that game goes the other way: {me.team} would have {'lost' if worse else 'won'} by {abs(int(flips.iloc[0].m))}."), step(f"Do that for all {int(me.n)} of its games and count them up. That’s {then} instead of {now}."),
+                                 step("Then do it for every D1 game, leaving out the ones that would be tied.", calc("{} games that flip ÷ {} games × 100", int(((clear_.m > 0) != clear_.won).sum()), len(clear_), unit="%", label="Different winner"), end=True)] if len(flips) else []) \
+            | dict(look="pairs", more=[dict(title=f"{poss(me.team)} games, {w['at']}", chart=games(mine, f"Points ahead or behind {w['at']}", lambda r: r.m, result, lambda r: (r.m > 0) != r.won, plus=True))])
 
 
 def upset(D):

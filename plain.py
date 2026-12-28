@@ -82,6 +82,12 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Points": ("Points", "In that game"), "Rebounds": ("Rebounds", "In that game"), "Assists": ("Assists", "In that game"), "Steals": ("Steals", "In that game"), "Blocks": ("Blocks", "In that game"), "Threes made": ("Threes made", "In that game"),
     "Minutes played": ("Minutes into the game", "Halftime is at 20"),
     "Games won, by the most the team was ever down": ("Percent of games they still won", "By the most points they were ever down"),
+    "Wins against D1 teams this season": ("Wins", "Against D1 teams this season"),
+    "Points ahead or behind at halftime": ("Points ahead or behind at halftime", "Below 0 means they were losing"),
+    "Points ahead or behind with 5 minutes left": ("Points ahead or behind with 5 minutes left", "Below 0 means they were losing"),
+    "Points ahead or behind without free throws": ("Points won or lost by, without free throws", "Below 0 is a loss"),
+    "Points ahead or behind with threes worth two": ("Points won or lost by, with threes worth two", "Below 0 is a loss"),
+    "Games won, by the longest a team went without scoring": ("Percent of games they won", "By the longest they went without scoring in the game"),
     # the tests, and the big questions
     "Shot making, points per 100 shots": ("Points above or below an average team", "On 100 of the same shots"),
     "Shot quality, compared with the average team": ("How good the shots are, compared with average", "Points an average team would score on 100 of them"),

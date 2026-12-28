@@ -458,11 +458,31 @@ def sport_wide(D):
 BIG_PICTURE = {"big picture", "coaching", "whole sport"}  # about the sport over the years, not this season's teams and players
 LAB = lab  # team_records uses "lab" for something else
 AREAS = {  # one research round each
-    "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star],
+    "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game, lab.dry_spell], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star],
     "players": [player_records, twins, hot_shooters, lab.heavy_load, lab.rare_mix, lab.connection, lab.sixth_man], "shots": [lab.shot_quality, lab.shot_map, lab.shot_clock],
-    "styles": [lab.rule_breakers, lab.one_of_a_kind, lab.kill_shots, lab.two_ways], "big trends": [champion_starts, lab.short_list, sport_wide]}
+    "styles": [lab.rule_breakers, lab.one_of_a_kind, lab.kill_shots, lab.two_ways, lab.what_if], "big trends": [champion_starts, lab.short_list, sport_wide]}
 editor.use(con=con, f1=f1, nth=nth)
 lab.use(**{k: v for k, v in globals().items() if k in "con idea table axis SEASONS SAME RATING yr nth last_name f1 poss listing record box rating_math player_games ranking by_season stat_line player_line score_line poss last_name lines num per_game best RANKS SCORE_SAYS".split()})
+
+
+# ---------- who cares? ----------
+def interest(D):
+    """How many people care about each team, 0 to 10: how many fans show up, how often it finishes ranked, and how good it is right now.
+    Attendance alone sells Duke short, because Cameron only holds about 9,300."""
+    crowd = con.execute(f"SELECT home_id, avg(attendance) a FROM games WHERE season IN ({D.S}, {D.S - 1}) AND game_date <= DATE '{D.cut or TODAY}' AND NOT neutral_site AND attendance > 0 GROUP BY 1 HAVING count(*) >= 5").df().set_index("home_id").a.rank(ascending=False)
+    ranked = dict(con.execute(f"SELECT team_id, count(*) FROM results WHERE ap_rank IS NOT NULL AND season BETWEEN {D.S - 10} AND {D.S - 1} GROUP BY 1").fetchall()); now = D.T[D.T.season == D.S].set_index("team_id").net.rank(ascending=False)
+    fans = {t: max(0, 1 - (crowd.get(t, 999) - 1) / 120) for t in now.index}
+    return {int(t): round(float(6 * min(1, .65 * fans[t] + .65 * min(1, ranked.get(t, 0) / 5)) + 4 * max(0, 1 - max(0, now[t] - 10) / 90)), 1) for t in now.index}
+def buzz(i, D):
+    """How much people will care about this one: its team, or a bigger team in the title. Stats about the whole sport land in the middle."""
+    if not D: return 5
+    who = {t: k for k, t in D.T[D.T.season == D.S].set_index("team_id").team.items()}; found, title = [], i["title"]
+    for t in sorted(who, key=len, reverse=True):  # Texas Tech before Texas
+        if re.search(rf"(?<!\w){re.escape(t)}(?!\w)", title): found.append(D.buzz.get(who[t], 0)); title = title.replace(t, " ")
+    s = i["subject"]
+    if s.isdigit():
+        s = int(s); team = s if s in D.buzz else next(iter(D.P[(D.P.season == D.S) & (D.P.player_id == s)].team_id), None); found.append(D.buzz.get(team, 0))
+    return max(found) if found else 5
 
 
 def look_into(D, areas):
@@ -519,6 +539,7 @@ def main():
     if live: D = Data(season, last)
     elif last.month == 4 or (TODAY - last).days > 14: D = Data(season)  # offseason: the season that just ended
     else: D = None  # the first couple of weeks: too early to say much about this season, so big trends only
+    if D: D.buzz = interest(D)
     notes = json.loads(NOTES.read_text()) if NOTES.exists() else dict(next={}, looked=[], liked=[])
     left = [a for a in AREAS if a not in notes["looked"]]  # GitHub sometimes skips a run, so each round takes the next area nobody has looked at
     if RESEARCH and not NIGHT and not left: print("Looked into everything already. Next stop is the 9 PM pick."); return
@@ -528,7 +549,7 @@ def main():
     old = [d for d in index if d["date"] < str(TODAY)]
     look = lambda i: i.get("look") or i["chart"]["type"]
     def score(i):
-        s = i["cool"] + (zlib.crc32(f"{TODAY}{i['id']}".encode()) % 100) / 40  # tiny shuffle to break ties
+        s = i["cool"] + buzz(i, D) + (zlib.crc32(f"{TODAY}{i['id']}".encode()) % 100) / 40  # tiny shuffle to break ties
         for d in old:
             ago = (TODAY - dt.date.fromisoformat(d["date"])).days
             if same(d["id"]) == same(i["id"]) and ago < 300: s -= 1000 if ago < 90 else 300  # a repeat only if there's nothing else, and never within 90 days
