@@ -32,6 +32,20 @@ def versions():
         "5 automatic update, graph": ("Hoopothesis <updates@hoopothesiscbb.com>", f"The {when} stat is posted", {"html": note, "headers": {"Auto-Submitted": "auto-generated"}}),
         "6 automatic update, plain words": ("Hoopothesis <updates@hoopothesiscbb.com>", f"Hoopothesis: new stat for {when}", {"text": f"The {when} stat is up: {trend['title']}.\n\n{plain}\n\n{news.SITE}", "headers": {"Auto-Submitted": "auto-generated"}}),
     }
+    auto, bot = {"Auto-Submitted": "auto-generated"}, "Hoopothesis <updates@hoopothesiscbb.com>"
+    stop = lambda page, words: page[:-6] + f'<p style="font-size:12px;color:#666">{words}</p></div>'; bye = 'Don’t want these? Reply “stop”.'
+    if os.environ.get("ROUND") == "3":  # which part gets it into Primary, does it work for another day's stat, and can it still have a way out?
+        old = sorted(p.stem for p in news.DAYS.glob("2*.json"))[-2]; o = json.loads((news.DAYS / f"{old}.json").read_text()); page = news.email(o, date.fromisoformat(old))
+        page = page[:page.index('<p style="font-size:12px')] + "</div>"; was = f"{date.fromisoformat(old):%b} {int(old[-2:])}"
+        return {
+            "1 another day, same style": (bot, f"The {was} stat is posted", {"html": page, "headers": auto}),
+            "2 no automatic tag": (bot, f"{when} stat is posted", {"html": note}),
+            "3 stat's title as subject": (bot, "Duke gets great shots. They just don't fall", {"html": note, "headers": auto}),
+            "4 date and title": (bot, f"{when} stat: Duke gets great shots", {"html": note, "headers": auto}),
+            "5 from will@": (site, f"Stat for {when} is posted", {"html": note, "headers": auto}),
+            "6 reply stop": (bot, f"Your {when} stat is posted", {"html": stop(note, bye), "headers": auto}),
+            "7 unsubscribe link": (bot, f"Today's stat is posted, {when}", {"html": stop(note, f'<a href="{news.SITE}">Unsubscribe</a>'), "headers": auto | unlist}),
+        }
     return {  # name: (from, subject, what's in it)
         "1 like today's newsletter": (site, trend["title"], {"html": note[:-6] + small, **unsub}),
         "2 no list tag": (site, "Duke at the rim this season", {"html": note}),
