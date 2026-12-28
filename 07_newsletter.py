@@ -153,11 +153,27 @@ def only_me(body):
     print("Sent 3 tests to 1 person.")
 
 
+def check_me():
+    """Is the address in MY_EMAIL one that signed up, or a typo? Says yes or no, never the address."""
+    import difflib
+    me = os.environ.get("MY_EMAIL", "").strip().lower()
+    people = [p["email"].lower() for p in resend(f"/segments/{newsletter_list()}/contacts?limit=100")["data"]]
+    print("CHECK on the newsletter list:", me in people)
+    print("CHECK looks like an address:", bool(re.fullmatch(r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]+", me)))
+    if me not in people:
+        print("CHECK almost the same as one on the list:", bool(difflib.get_close_matches(me, people, 1, 0.9)))
+    for e in resend("/emails?limit=100")["data"]:
+        if me in [a.lower() for a in e.get("to") or []]:
+            print("CHECK", e.get("created_at"), "|", e.get("subject"), "|", e.get("last_event"))
+
+
 def main(draft=False, now=None):
     if not os.environ.get("RESEND_API_KEY"):
         return print("No newsletter key yet, so no email.")
     if "--signups" in sys.argv:
         return signups_only()
+    if "--check-me" in sys.argv:
+        return check_me()
     if "--status" in sys.argv:
         return status()
     now = now or datetime.now(ZoneInfo("America/New_York"))
