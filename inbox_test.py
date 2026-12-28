@@ -96,21 +96,28 @@ def send():
     return out
 
 
-def where(sent):
+def tabs():
+    """The exact subject of every email from us in the test Gmail, and its tab. Gmail's own subject search is loose, so read the subjects instead."""
+    import email, email.policy
     box = imaplib.IMAP4_SSL("imap.gmail.com", timeout=30); box.login(INBOX, os.environ["GMAIL_PASSWORD"].replace(" ", "")); found = {}
-    folders = [("[Gmail]/Spam", ""), *(("[Gmail]/All Mail", f" category:{c}") for c in ("primary", "promotions", "updates", "social", "forums")), ("[Gmail]/All Mail", "")]
-    for folder, extra in folders:
-        box.select(f'"{folder}"', readonly=True)
-        for name, subject in sent.items():
-            if name in found: continue
-            words = " ".join(w for w in re.sub(r"[^A-Za-z0-9 ]", " ", subject.replace("’", " ")).split() if len(w) > 1 or w.isdigit())  # Gmail's search only takes plain letters here
-            query = f"subject:({words}){extra}"
-            if box.uid("SEARCH", None, "X-GM-RAW", f'"{query}"')[1][0]: found[name] = "SPAM" if "Spam" in folder else extra.replace(" category:", "").upper() or "ARRIVED, no tab"
-    box.logout(); return found
+    folders = [("[Gmail]/Spam", "SPAM", ""), *(("[Gmail]/All Mail", c.upper(), f" category:{c}") for c in ("primary", "promotions", "updates", "social", "forums")), ("[Gmail]/All Mail", "ARRIVED, no tab", "")]
+    for folder, tab, extra in folders:
+        box.select(f'"{folder}"', readonly=True); ids = box.uid("SEARCH", None, "X-GM-RAW", f'"from:hoopothesiscbb.com{extra}"')[1][0].split()
+        if not ids: continue
+        for part in box.uid("FETCH", b",".join(ids), "(BODY.PEEK[HEADER.FIELDS (SUBJECT)])")[1]:
+            if isinstance(part, tuple): found.setdefault(" ".join(str(email.message_from_bytes(part[1], policy=email.policy.default)["Subject"]).split()), []).append(tab)
+    box.logout(); return {s: " and ".join(sorted(set(t))) for s, t in found.items()}
+
+
+def where(sent):
+    have = tabs(); return {name: have[subject] for name, subject in sent.items() if subject in have}
 
 
 if __name__ == "__main__":
     if not INBOX or not INBOX.endswith("@gmail.com"): sys.exit("No test Gmail, so nothing was sent.")
+    if LOOK == "all":
+        for subject, tab in sorted(tabs().items(), key=lambda x: (x[0][-3:], x[0])): print("TAB", tab, "|", subject)
+        sys.exit()
     sent, found = {n: f"{v[1]} ({TAG})" for n, v in versions().items()} if LOOK else send(), {}
     for _ in range(1 if LOOK else 6):
         time.sleep(0 if LOOK else 8); found = where(sent)
