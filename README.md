@@ -67,6 +67,10 @@ Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse
 
 Trends are about this season's teams and players. Past seasons are only used for trends (averages, odds, how rare something is), and nothing gets published if it names a team or player from one. Trends about the whole sport over the years run at most once a week.
 
+## Look to aim for
+
+- **Player graphs:** use player headshots as the dots, with the name next to each one, the way team graphs use logos. Not built yet. `player_games.player_id` should be ESPN's player ID, so the photos could come from ESPN the way `.github/workflows/logos.yml` gets team logos. Fall back to a plain dot when a player has no photo, and show faces only for the players who stand out, so names and photos never pile up.
+
 ## Daily website update
 `.github/workflows/daily.yml` runs on GitHub every morning (out at 10 AM Eastern): it downloads new games, rebuilds the database, publishes the trend picked the night before, and updates the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
 
