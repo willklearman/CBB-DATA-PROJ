@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-SITE, FROM = "https://hoopothesiscbb.com/", "Hoopothesis <will@hoopothesiscbb.com>"
+SITE, FROM = "https://hoopothesiscbb.com/", "Will at Hoopothesis <will@hoopothesiscbb.com>"
 DAYS, LIST = Path(__file__).parent / "trends" / "days", "Newsletter"
 MOST = 300  # new signups to add in one morning, so a spam bot can't fill the list
 
@@ -77,17 +77,16 @@ def add_signups(store, segment):
 
 
 def email(trend, day):
-    link, title = f"{SITE}t/{day}/?from=email", html.escape(trend["title"])
-    font = "font-family:Helvetica,Arial,sans-serif;color:#111"
-    story = "\n".join(f'<p style="{font};font-size:17px;line-height:1.55;margin:0 0 12px">{html.escape(line)}</p>' for line in trend["text"].split("\n"))
-    second = f'<p style="{font};font-size:18px;margin:24px 0 0"><strong>{html.escape(trend["more"][0]["title"])}</strong></p>\n<p><a href="{link}"><img src="{SITE}data/trends/{day}-graph2.png" alt="The second graph" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>\n' if (DAYS / f"{day}-graph2.png").exists() else ""
-    return f"""<div style="max-width:600px;margin:0 auto;padding:8px 4px">
-<p style="{font};font-size:15px;margin:0 0 6px"><strong>Stat of the day</strong> {day:%A, %B} {day.day}</p>
-<h1 style="{font};font-size:28px;line-height:1.2;margin:0 0 12px">{title}</h1>
-{story}
-<p><a href="{link}"><img src="{SITE}data/trends/{day}.png" alt="Chart: {title}" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>
-{second}<p style="{font};font-size:17px"><a href="{link}" style="color:#111">See it on the site and how we got it</a></p>
-<p style="{font};font-size:13px;color:#666;margin-top:36px">You signed up for this at <a href="{SITE}?from=email" style="color:#666">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p></div>"""
+    """Written like a normal email, not a flyer: a big headline, buttons, linked pictures and lots of links send it to Gmail's Promotions tab."""
+    link, p = f"{SITE}t/{day}/?from=email", lambda words: f"<p>{words}</p>"
+    def graph(end, words):  # the tall picture if there is one, then the wide ones
+        name = next((n for n in (f"{day}-mail{end}", f"{day}-graph{end}", f"{day}") if (DAYS / f"{n}.png").exists()), day)
+        return p(f'<img src="{SITE}data/trends/{name}.png" alt="{html.escape(words)}" width="600" style="width:100%;max-width:600px;height:auto">')
+    out = [graph("", trend["title"]), *(p(html.escape(line)) for line in trend["text"].split("\n"))]
+    if trend.get("more"): out += [p(html.escape(trend["more"][0]["title"])), graph("2", trend["more"][0]["title"])]
+    out += [p(f'Here’s <a href="{link}">how we got it</a>. You can reply to this and it comes straight to me.'), p("Will"),
+            f'<p style="font-size:12px;color:#666">If this went to Promotions, move it to Primary and Gmail will keep it there. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p>']
+    return '<div style="font-size:16px;line-height:1.5">' + "\n".join(out) + "</div>"
 
 
 def signups_only():
@@ -137,8 +136,7 @@ def main(draft=False, now=None):
     trend, name, segment = json.loads(file.read_text()), f"Hoopothesis {day}", newsletter_list()
     body = {"segment_id": segment, "from": FROM, "subject": trend["title"], "preview_text": trend["text"].replace("\n", " ")[:140],
             "name": name, "html": email(trend, day), "text": trend["text"].replace("\n", "\n\n") + f"\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
-    if os.environ.get("REPLY_TO"):
-        body["reply_to"] = [os.environ["REPLY_TO"]]
+    body["reply_to"] = [os.environ.get("REPLY_TO") or "wsk14@duke.edu"]  # the address that's on the About page
     if draft:
         if os.environ.get("FIREBASE_KEY"):
             add_signups(firebase(), segment)

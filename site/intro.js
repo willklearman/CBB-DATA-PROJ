@@ -11,7 +11,7 @@ const hippoArt=`<svg viewBox="4 2 92 98"><g class="in-jaw"><path d="M14 44h72v44
  <circle cx="37" cy="26" r="7" fill="#fff"/><circle cx="63" cy="26" r="7" fill="#fff"/><g class="in-eyes"><circle cx="38.5" cy="28" r="3.5" fill="#231a4d"/><circle cx="61.5" cy="28" r="3.5" fill="#231a4d"/></g><path d="M28 21l15-3M72 21l-15-3" stroke="#231a4d" stroke-width="3" stroke-linecap="round"/></g>
  <g class="in-x"><g class="in-y"><g class="in-spin"><g transform="translate(50 76) rotate(20)"><circle r="15" fill="#ff6b2c"/><path fill="none" stroke="#231a4d" stroke-width="1.65" d="M-15 0H15M0 -15V15M-10.5 -10.65Q-1.5 0 -10.5 10.65M10.5 -10.65Q1.5 0 10.5 10.65"/></g></g></g></g></svg>`;
 (()=>{const inside=document.referrer.startsWith(location.origin+'/')&&performance.getEntriesByType('navigation')[0]?.type==='navigate';
- if(inside||/^#(card|graph|both)/.test(location.hash)||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
+ if(inside||/^#(card|graph|both|mail)/.test(location.hash)||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
  let done,open;window.hippo=new Promise(ok=>done=ok);window.curtain=new Promise(ok=>open=ok);  // the graph starts building as the screen clears
  const box=document.createElement('div');box.className='intro';box.setAttribute('aria-hidden','true');
  box.innerHTML=hippoArt;

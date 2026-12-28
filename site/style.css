@@ -92,6 +92,7 @@ body:not(.card) .plot.full:not(.still){& image,& .star,& .hex{transform-box:fill
 .said .new{animation:land .45s cubic-bezier(.3,1.4,.5,1) both;transform-origin:left top}.fold[open]>.in{animation:down .3s ease-out}#menu[open]{animation:side .2s ease-out}}
 @keyframes side{from{transform:translateX(100%)}}@keyframes pop{from{opacity:0;transform:scale(.4)}}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes show{from{opacity:0}}@keyframes land{from{opacity:0;transform:scale(.2)}}@keyframes wide{from{transform:scaleX(0)}}@keyframes tall{from{transform:scaleY(0)}}@keyframes pull{from{opacity:0;transform:translateX(var(--from))}}@keyframes down{from{opacity:0;transform:translateY(-8px)}}
 
+.mail,.mail #top{width:1200px;height:auto}.mail header{display:none}.mail #top{padding:16px 24px 8px}.mail #top .chart{margin:0}.mail .panel{display:block;height:auto;zoom:2.6}
 /* the shaded regions of a graph */
 .zone path{fill:#8b8794;fill-opacity:.07}.zone.hot path{fill:#ff6b2c;fill-opacity:.11}.plot .zone text{fill:#5c5866;font-weight:600;font-style:normal;stroke:none}.plot .zone.hot text{fill:#b23c08}
 .off{fill:none;stroke:var(--ink);stroke-width:1.75}

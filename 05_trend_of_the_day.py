@@ -566,7 +566,7 @@ def main():
         if not notes_ or same(i["id"]) == hand: break
         print("Not good enough:", i["title"], "|", "; ".join(notes_[:3])); rough.append((len(notes_), i, wrong))
     i.pop("area"); i["date"], i["through"] = str(TODAY), str(last); today.write_text(json.dumps(i, ensure_ascii=False, separators=(",", ":")))
-    for end in ("", "-graph", "-graph2", "-both"): (DAYS / f"{TODAY}{end}.png").unlink(missing_ok=True)  # the pictures get redrawn
+    for end in ("", "-graph", "-graph2", "-both", "-mail", "-mail2"): (DAYS / f"{TODAY}{end}.png").unlink(missing_ok=True)  # the pictures get redrawn
     index = old + [dict(date=str(TODAY), id=i["id"], kind=i["kind"], subject=i["subject"], title=i["title"], look=look(i))]
     (DAYS / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=0)); print("Today’s trend:", i["title"])
     if wrong: sys.exit(f"Published, but the math section was left out: {wrong!r}")  # GitHub emails about this

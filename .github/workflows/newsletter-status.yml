@@ -9,3 +9,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 07_newsletter.py --status
         env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"}
+      - run: dig +short TXT _dmarc.hoopothesiscbb.com | sed 's/^/DMARC /' || true

@@ -26,10 +26,13 @@ URL = os.environ.get("SITE_URL", "https://hoopothesiscbb.com/")
 
 
 def picture(chrome, port, day, view="card"):
-    """Photograph the #card version of the page, or just the graph for the post on X. Days with two graphs also get graph2 for the email and both, one tall picture, for X."""
+    """Photograph the #card version of the page, or just the graph for the post on X. mail is the tall one at the top of the email. Days with two graphs also get mail2 and both, one tall picture, for X."""
     out, size = (DAYS / f"{day}.png", "1200,630") if view == "card" else (DAYS / f"{day}-{view}.png", "1200,1500" if view == "both" else "1200,675")
-    with tempfile.TemporaryDirectory() as profile:
-        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}", f"--window-size={size}", "--virtual-time-budget=8000", f"--screenshot={out}", f"http://localhost:{port}/#{view}-{day}"], check=True, timeout=60, capture_output=True)
+    def run(size, *ask):
+        with tempfile.TemporaryDirectory() as profile:
+            return subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}", f"--window-size={size}", "--virtual-time-budget=8000", *ask, f"http://localhost:{port}/#{view}-{day}"], check=True, timeout=60, capture_output=True, text=True).stdout
+    if view.startswith("mail"): size = f"1200,{re.search(r'data-tall=.(\d+)', run('1200,1600', '--dump-dom'))[1]}"  # as tall as the graph needs
+    run(size, f"--screenshot={out}")
     print("drew", out.name)
 
 
@@ -69,7 +72,7 @@ def main():
         file.write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"))); d["two"] = bool(t.get("more"))
     missing = [d["date"] for d in index if not (DAYS / f"{d['date']}.png").exists()]
     chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chrome"])), None)
-    newest = index[-1]["date"]; graphs = {v: DAYS / f"{newest}-{v}.png" for v in (["graph", "graph2", "both"] if index[-1]["two"] else ["graph"])}; todo = [v for v, f in graphs.items() if not f.exists()]
+    newest = index[-1]["date"]; graphs = {v: DAYS / f"{newest}-{v}.png" for v in (["graph", "graph2", "both", "mail", "mail2"] if index[-1]["two"] else ["graph", "mail"])}; todo = [v for v, f in graphs.items() if not f.exists()]
     if (missing or todo) and chrome:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a): pass

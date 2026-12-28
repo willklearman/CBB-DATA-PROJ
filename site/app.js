@@ -99,7 +99,7 @@ const wall=(days,tall=250)=>el('div',{className:'wall'},days.map(d=>el('a',{href
 // Past stats, 12 at a time. Remembers how far you got, so going back lands in the same place.
 const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=el('div',{}),more=el('button',{type:'button',onclick:()=>{const at=n;n+=12;try{sessionStorage.seen=n}catch(e){}paint();box.querySelectorAll('.wall a')[at]?.focus({preventScroll:true})}},'Show more'),
  paint=()=>{box.replaceChildren(wall(days.slice(0,n)));if(n<days.length)box.append(el('p',{className:'more'},more))};paint();return box};
-async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph2?|both)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
+async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph2?|both|mail2?)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
  if(kind==='about'){document.title='About · Hoopothesis';show([$('about').content.cloneNode(true)],[$('used').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
@@ -111,6 +111,8 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},innerWidth<600?date(t.date,{weekday:'short',month:'short',day:'numeric'}):day(t.date)),kind==='today'?shareButton(t):null),el('h1',{},nb(t.title))],text=story(t.text,t.note),
    next=last?null:el('div',{className:'next'},el('p',{},`This was the ${plainDay(t.date)} stat.`),el('a',{href:'#'},'See today’s'));
   if(kind==='data')return show(head,[answerOf(t),mathOf(t),el('section',{className:'sec folds'},didOf(t),rowsOf(t)),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
+  // The graph the way a phone shows it, blown up, for the top of the email. Its height goes on the page so the picture fits it exactly.
+  if(/^mail2?$/.test(kind)){document.body.className='card mail';const p=el('div',{className:'panel'},chart(kind==='mail'?t.chart:t.more[0].chart,t.title));show([p]);return requestAnimationFrame(function go(){if(!p.querySelector('svg'))return requestAnimationFrame(go);document.body.dataset.tall=Math.ceil($('top').getBoundingClientRect().height)})}
   // Just the graph, for the daily post on X, blown up to fill the picture. A day with two gets both in one tall picture (#both),
   // because X trims the sides off pictures that sit next to each other.
   if(/^(graph2?|both)$/.test(kind)){const cs=kind==='both'?[t.chart,t.more[0].chart]:[kind==='graph'?t.chart:t.more[0].chart],room=kind==='both'?1350:612;document.body.className='card graph '+kind;
@@ -138,7 +140,7 @@ const make=(tag,o={},...kids)=>{const e=Object.assign(document.createElement(tag
  const joined=()=>document.documentElement.classList.add('joined');
  // Someone who came from the email is on the list already, whichever browser this is. Then take the tag off, so a link they copy is clean.
  const from=new URL(location.href);if(from.searchParams.get('from')==='email'){set('joined',1);from.searchParams.delete('from');history.replaceState(null,'',from)}
- if(get('joined')||!NEWSLETTER||/^#(card|graph|both)/.test(location.hash))return joined();
+ if(get('joined')||!NEWSLETTER||/^#(card|graph|both|mail)/.test(location.hash))return joined();
  slim.hidden=false;new IntersectionObserver(([e])=>document.documentElement.classList.toggle('slim-on',e.isIntersecting)).observe(slim);  // one sign-up button at a time
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
  // Drops a little past where it belongs, then bounces back
@@ -153,7 +155,7 @@ const make=(tag,o={},...kids)=>{const e=Object.assign(document.createElement(tag
  f.querySelector('.later').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!f.hidden)close()});
  f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))try{ok=(await fetch(`https://firestore.googleapis.com/v1/${db}:commit`,{method:'POST',body:JSON.stringify({writes:[{update:{name:`${db}/subscribers/${crypto.randomUUID()}`,fields:{email:{stringValue:email}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})})).ok}catch(e){}
-  b.disabled=false;say.hidden=false;ok?say.replaceChildren(make('b',{},'You’re in.'),make('span',{},' The next one lands around 10 AM Eastern.')):say.textContent='That didn’t go through. Check your email address and try again.';
+  b.disabled=false;say.hidden=false;ok?say.replaceChildren(make('b',{},'You’re in.'),make('span',{},' The next one lands around 10 AM Eastern. Check Promotions if you don’t see it.')):say.textContent='That didn’t go through. Check your email address and try again.';
   if(!ok)return;set('joined',1);joined();const start=b.getBoundingClientRect(),h=f.offsetHeight;f.classList.add('done');document.activeElement?.blur();
   if(calm||typeof hippoArt==='undefined')return setTimeout(close,3500);
   celebrate(f,start,h);const t=setTimeout(close,4600);setTimeout(()=>f.onclick=()=>{clearTimeout(t);f.onclick=null;close()},600)}})();
@@ -180,5 +182,5 @@ function burst(f,x,y){const c=make('canvas',{className:'burst'}),g=c.getContext(
   requestAnimationFrame(go)})}
 // hoopothesiscbb.com/?show=signup plays the thank-you without signing anyone up
 if(new URL(location.href).searchParams.get('show')==='signup')(window.hippo||Promise.resolve()).then(()=>setTimeout(()=>{const f=document.getElementById('join'),say=f.querySelector('p'),x=innerWidth>899?innerWidth*.8:innerWidth/2;
- say.hidden=false;say.replaceChildren(make('b',{},'You’re in.'),make('span',{},' The next one lands around 10 AM Eastern.'));f.hidden=false;f.classList.add('done');celebrate(f,{left:x,top:170,width:0,height:0},0);
+ say.hidden=false;say.replaceChildren(make('b',{},'You’re in.'),make('span',{},' The next one lands around 10 AM Eastern. Check Promotions if you don’t see it.'));f.hidden=false;f.classList.add('done');celebrate(f,{left:x,top:170,width:0,height:0},0);
  setTimeout(()=>{f.hidden=true;f.classList.remove('done','big');f.style.overflow='';f.querySelector('.catch')?.remove();say.hidden=true;say.replaceChildren()},4600)},400));
