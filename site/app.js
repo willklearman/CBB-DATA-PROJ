@@ -6,7 +6,23 @@ const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0
 const short=d=>date(d,{month:'long',day:'numeric',year:'numeric'}),day=d=>date(d,{weekday:'long',month:'long',day:'numeric'}),plainDay=d=>date(d,{month:'long',day:'numeric'});let job=0;
 const nb=s=>s.split(/(\S*\w-\w\S*)/).map((x,i)=>i%2&&x.length<18?el('span',{className:'nb'},x):x); // keep "5-point" on one line
 const linked=s=>s.split(/(https?:\/\/\S+)/).flatMap((x,i)=>i%2?[el('a',{href:x},'see it here')]:nb(x));
-const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$('main').replaceChildren(...main.filter(x=>x!=null))};
+// The write-up, broken up so it's easy to take in: the main point big, then one line for each thing after it, with the numbers in bold.
+const sentences=s=>{const out=[];let glue=false;  // a question stays with its setup, and a tiny sentence rides with the one after it
+ for(const x of s.split(/(?<=[.?!”])\s+(?=[A-Z0-9“])/)){const last=out.at(-1),ask=/\?$/.test(x);if(last&&(glue||ask&&out.length===1&&last.length<60||/\b(St|Jr|Sr|Mr|Dr|vs|No)\.$/.test(last)))out[out.length-1]+=' '+x;else out.push(x);
+  glue=out.length===1?ask&&out[0]===x&&x.length<60:!/\d/.test(out.at(-1))&&out.at(-1).length<40}
+ if(glue&&out.length>2){const x=out.pop();out[out.length-1]+=' '+x}return out};
+const MONTH=/(January|February|March|April|May|June|July|August|September|October|November|December) $/,YEAR=/^(19|20)\d\d(-\d\d)?$/;
+// Only the numbers that carry the line: percents if it has any, then decimals, then places like 3rd, then the rest. Three at most.
+const NUM=/(?<![\w’.-])[+−]?\d[\d,]*(?:\.\d+)?(?: of \d[\d,]*(?![\d%.])|(?:-\d+)?(?:%|st|nd|rd|th)?(?:-[a-z]+)?)/g,rank=n=>/%$/.test(n)?4:/\./.test(n)?3:/(st|nd|rd|th)(-|$)/.test(n)?2:/-(point|minute|second)/.test(n)?0:1;
+const bold=s=>{let all=[...s.matchAll(NUM)].map(m=>({at:m.index,n:m[0].replace(/,$/,'')})).filter(({at,n})=>!(YEAR.test(n)||MONTH.test(s.slice(0,at))||/top $/.test(s.slice(0,at))||/^ (best|or more)/.test(s.slice(at+n.length))||/^ minutes? (left|to go)|^ seconds/.test(s.slice(at+n.length))||n==='100'&&/^ (shots|possessions|trips)/.test(s.slice(at+3))));
+ const top=Math.max(...all.map(x=>rank(x.n)));all=all.filter(x=>rank(x.n)===top).slice(0,3);let at=0;return[...all.flatMap(x=>{const a=nb(s.slice(at,x.at));at=x.at+x.n.length;return[...a,el('b',{},x.n)]}),...nb(s.slice(at))]};
+const story=s=>{const[first,...rest]=sentences(s);return el('div',{className:'story'},el('p',{className:'lead'},nb(first)),rest.length?el('ul',{className:'points'},rest.map(x=>el('li',{},bold(x)))):null)};
+// ---- motion. Things slide in the first time you scroll to them, and big numbers count up. Off for people who ask for less motion.
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window),seen=(e,then)=>new IntersectionObserver((x,o)=>{if(x.some(y=>y.isIntersecting)){o.disconnect();then()}},{rootMargin:'0px 0px -40px 0px'}).observe(e);
+const rise=(list,step=70)=>{if(!calm)[...list].forEach((e,i)=>{e.classList.add('rise');seen(e,()=>{e.style.transitionDelay=i%4*step+'ms';e.classList.add('in')})})};
+const countUp=(e,text)=>{e.textContent=text;const m=text.match(/^(\D*)([\d,]+(?:\.(\d+))?)(.*)$/);if(calm||!m)return e;const to=+m[2].replace(/,/g,''),d=(m[3]||'').length,put=v=>e.textContent=m[1]+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+m[4];
+ e.style.minWidth=text.length*.56+'em';put(0);seen(e,()=>Promise.resolve(window.curtain).then(()=>{const t0=performance.now(),tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100)),z=1-(1-k)**3;if(k<1){put(to*z);requestAnimationFrame(tick)}else e.textContent=text};requestAnimationFrame(tick)}));return e};
+const show=(top,main=[])=>{$('top').replaceChildren(...top.filter(x=>x!=null));$('main').replaceChildren(...main.filter(x=>x!=null));rise(document.querySelectorAll('.points li,.steps>li,.fold,.about section>*,#main .wall a'))};
 
 // Every section on the site: its name, then what's in it
 const sec=(name,...k)=>el('section',{className:'sec'},el('h2',{},name),...k);
@@ -17,16 +33,17 @@ const graph=(c,title,again)=>el('div',{className:'chart'+(again?' again':'')},ag
 // ---- the data page: a walk from the raw games to today's finding
 // What we did, then the math with the real numbers, then the answer, then the chart it all adds up to.
 const lineOf=([label,left,ans])=>el('p',{className:'eq'},label?el('span',{className:'lab'},label):null,el('span',{},left+'\u00a0='),el('b',{},ans));
-const didOf=t=>sec('What we did',el('ol',{className:'nums'},t.how.map(x=>el('li',{},el('p',{},linked(x))))));
+const fold=(name,...k)=>el('details',{className:'fold'},el('summary',{},name),el('div',{className:'in'},...k));
+const didOf=t=>fold('Where the numbers come from',el('ol',{className:'nums'},t.how.map(x=>el('li',{},el('p',{},linked(x))))),t.note?el('p',{className:'note'},nb(t.note)):null,el('p',{className:'note'},'Includes games through '+short(t.through)+'.'));
 // Splits the math into the steps and the last one, the answer. When the last step has no numbers of its own, the step before it joins in.
 const split=t=>{const m=t.math||[],steps=m.filter(s=>!s.end),end=m.find(s=>s.end);if(!end)return{steps};if(end.eq.length)return{steps,say:[end.say],eq:end.eq};
  const p=steps.at(-1);return p?.eq.length===1?{steps:steps.slice(0,-1),say:[p.say,end.say],eq:p.eq}:{steps,say:[end.say],eq:p?.eq.slice(-1)||[]}};
 const total=/^(All|Together)/i;
-const mathOf=t=>{const{steps:m}=split(t);return m.length?sec('The math',el('ol',{className:'nums steps'},m.map(s=>el('li',{},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map(lineOf)))))):null};
+const mathOf=t=>{const{steps:m}=split(t);return m.length?sec('How we got there',el('ol',{className:'nums steps'},m.map(s=>el('li',{},el('p',{},nb(s.say)),el('div',{className:'eqs'},s.eq.map(lineOf)))))):null};
 const answerOf=t=>{const{say,eq=[]}=split(t),last=eq.at(-1);if(!last)return null;
- return sec('The answer',el('div',{className:'answer'},el('div',{className:'total'},last[0]&&!total.test(last[0])?el('span',{},last[0]):null,el('em',{},last[1]+'\u00a0='),el('strong',{},last[2])),el('div',{className:'why'},say.map(x=>el('p',{},nb(x))),eq.length>1?el('div',{className:'eqs'},eq.slice(0,-1).map(lineOf)):null)))};
+ return el('section',{className:'sec'},el('div',{className:'answer'},el('div',{className:'total'},last[0]&&!total.test(last[0])?el('span',{},last[0]):null,el('strong',{},countUp(el('span',{}),last[2])),el('em',{},'='+'\u00a0'+last[1])),el('div',{className:'why'},say.map(x=>el('p',{},nb(x))),eq.length>1?el('div',{className:'eqs'},eq.slice(0,-1).map(lineOf)):null)))};
 const proofOf=t=>t.proof?el('div',{className:'proof'},el('h3',{},t.proof.title),el('p',{},nb(t.proof.text)),t.proof.chart.read?el('p',{className:'read'},nb(t.proof.chart.read)):null,chart(t.proof.chart,t.proof.title)):null;
-const rowsOf=t=>sec('All the numbers',el('details',{},el('summary',{},'Show the full tables'),proofOf(t),...tables(t.tables),t.file?el('div',{className:'data'},el('h3',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null),el('p',{className:'note',style:'margin-top:14px'},'Includes games through '+short(t.through)+'.'));
+const rowsOf=t=>fold('Every number',proofOf(t),...tables(t.tables),t.file?el('div',{className:'data'},el('h3',{},'Every row we used'),el('p',{className:'note'},t.file.about),el('a',{className:'go',href:'data/trends/'+t.file.name,download:t.file.name},'Download the full data')):null);
 function csv(t){const q=v=>v==null?'':/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;return'\ufeff'+[t.cols,...t.rows].map(r=>r.map(q).join(',')).join('\n')}
 function save(name,text){const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:'text/csv'})),download:name.replace(/[^\w]+/g,'-').toLowerCase()+'.csv'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
 // Tables: a bar inside the column that matters, tap a heading to sort, first 10 rows until you ask for more.
@@ -57,10 +74,14 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
 
 // ---- comments: one line until someone taps it, and the two newest until someone asks for all of them.
 // Kept in a small free Firebase database. comments.rules says what's allowed in.
+// "Today at 6:42 PM", in the reader's own time zone. Point at it for the full date.
+const when=at=>{const days=Math.round((new Date().setHours(0,0,0,0)-new Date(at).setHours(0,0,0,0))/864e5),time=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return Date.now()-at<6e4?'Just now':(days<=0?'Today':days===1?'Yesterday':at.toLocaleDateString('en-US',{month:'short',day:'numeric',...(at.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}))+' at '+time};
+// Everyone gets a circle with their first letter. The same name always gets the same color.
+const face=name=>{const i=el('i',{className:'face',ariaHidden:'true'},[...name.trim()][0]?.toUpperCase()||'?');i.style.background=['#1f6fb5','#c2480a','#6d5bd0','#2d7a4d','#444'][[...name.trim().toLowerCase()].reduce((n,c)=>n*31+c.codePointAt(0)>>>0,7)%5];return i};
 function comments({date:on}){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/databases/(default)/documents`,post=(what,body)=>fetch(`https://firestore.googleapis.com/v1/${db}:${what}`,{method:'POST',body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;return r.json()});
  const list=el('ul',{className:'said'}),empty=el('p',{className:'note',hidden:true}),say=el('p',{className:'note',role:'status'}),send=el('button',{type:'submit',className:'main'},'Post');
  const num=el('span',{className:'c-count'}),SHOW=2,rest=el('button',{type:'button',className:'quiet',hidden:true,onclick:()=>{list.classList.add('all');rest.hidden=true}}),count=n=>{total+=n;num.textContent=total||'';rest.textContent=`Show all ${total}`;rest.hidden=total<=SHOW||list.classList.contains('all')};let total=0;
- const add=(name,text,at,first)=>{const li=el('li',{},el('b',{},name),el('time',{},at.toLocaleDateString('en-US',{month:'short',day:'numeric'})),el('p',{},text));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
+ const add=(name,text,at,first)=>{const li=el('li',{className:first?'new':''},face(name),el('div',{className:'bubble'},el('b',{},name),el('time',{dateTime:at.toISOString(),title:at.toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'})},when(at)),el('p',{},text)));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
  const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (stays private)',ariaLabel:'Email, only Will sees this',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',rows:1,placeholder:'Add a comment',onfocus:()=>form.classList.add('open'),ariaLabel:'Your comment on this stat',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.email||''}catch{}
  const form=el('form',{onsubmit:async e=>{e.preventDefault();const n=name.value.trim(),t=text.value.trim(),m=email.value.trim();if(!n||!t||!m||trap.value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){say.textContent='That email doesn’t look right.';return}
   if(/https?:\/\/|www\./i.test(n+' '+t)){say.textContent='Links aren’t allowed. Take it out and try again.';return}
@@ -69,7 +90,7 @@ function comments({date:on}){if(!COMMENTS)return null;const db=`projects/${COMME
    await post('commit',{writes:[c,doc('emails',{email:f(m)})]}).catch(()=>post('commit',{writes:[c]}));add(n,t,new Date(),true);text.value='';form.classList.remove('open');say.textContent='Posted.';try{localStorage.name=n;localStorage.email=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
   el('div',{className:'write'},text,el('div',{className:'who'},name,email,send)),trap,say);
  post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:on}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue)));if(!c.length)text.placeholder='Be the first to comment'}).catch(()=>{empty.hidden=false;empty.textContent='Comments didn’t load.'});
- const box=el('section',{className:'sec',id:'comments'},el('h2',{},`Comments on the ${plainDay(on)} stat`,num),form,empty,list,rest);return box}
+ const box=el('section',{className:'talk',id:'comments'},el('div',{},el('h2',{},`Comments on the ${plainDay(on)} stat`,num),form),el('div',{className:'thread'},empty,list,rest));return box}
 
 // ---- pages
 const mini=(d,tall)=>{const box=el('div',{className:'mini',style:`height:${tall}px`});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,tall))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
@@ -86,9 +107,9 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`;
-  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},day(t.date))),el('h1',{},nb(t.title))],text=el('p',{className:'say'},nb(t.text)),
+  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},day(t.date))),el('h1',{},nb(t.title))],text=story(t.text),
    next=el('div',{className:'next'},el('p',{},last?'New stat every morning around 7 Eastern.':`This was the ${plainDay(t.date)} stat. There’s a new one every morning.`),last?el('button',{type:'button',className:'quiet news',onclick:()=>openJoin()},'Get it by email'):el('a',{href:'#'},'See today’s'));
-  if(kind==='data')return show([...head,text],[didOf(t),mathOf(t),answerOf(t),rowsOf(t),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
+  if(kind==='data')return show(head,[answerOf(t),mathOf(t),el('section',{className:'sec folds'},didOf(t),rowsOf(t)),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
   // Just the graph, for the daily post on X, blown up to fill the picture. A day with two gets both in one tall picture (#both),
   // because X trims the sides off pictures that sit next to each other.
   if(/^(graph2?|both)$/.test(kind)){const cs=kind==='both'?[t.chart,t.more[0].chart]:[kind==='graph'?t.chart:t.more[0].chart],room=kind==='both'?1350:612;document.body.className='card graph '+kind;

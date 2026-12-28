@@ -3,7 +3,7 @@
 // for people who ask for less motion. Tap or press a key to skip. `hippo` tells the newsletter sign-up when it's over.
 (()=>{const inside=document.referrer.startsWith(location.origin+'/')&&performance.getEntriesByType('navigation')[0]?.type==='navigate';
  if(inside||/^#(card|graph|both)/.test(location.hash)||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
- let done;window.hippo=new Promise(ok=>done=ok);
+ let done,open;window.hippo=new Promise(ok=>done=ok);window.curtain=new Promise(ok=>open=ok);  // the graph starts building as the screen clears
  const box=document.createElement('div');box.className='intro';box.setAttribute('aria-hidden','true');
  // The same drawing as mark.svg, in two layers: the head moves, the jaw stays put, and the ball is free to drop.
  box.innerHTML=`<svg viewBox="4 2 92 98"><g class="in-jaw"><path d="M14 44h72v44H14z" fill="#231a4d"/></g>
@@ -19,8 +19,8 @@
  const finish=()=>{if(over)return;over=true;svg.getAnimations().forEach(x=>x.cancel());const mark=document.querySelector('.brand img'),a=svg.getBoundingClientRect(),b=mark.getBoundingClientRect(),o={duration:620,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'};
   // Fly to where the logo sits, while the screen fades off the page behind it
   const fly=svg.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(${b.height/a.height})`}],o);
-  box.animate([{backgroundColor:'#fff'},{backgroundColor:'rgba(255,255,255,0)'}],{...o,duration:480,delay:80});document.documentElement.classList.remove('opening');document.documentElement.classList.add('opened');
-  const end=()=>{done();box.remove();document.documentElement.classList.remove('opened')};fly.finished.then(end,end);setTimeout(end,1200)};
+  setTimeout(open,260);box.animate([{backgroundColor:'#fff'},{backgroundColor:'rgba(255,255,255,0)'}],{...o,duration:480,delay:80});document.documentElement.classList.remove('opening');document.documentElement.classList.add('opened');
+  const end=()=>{done();open();box.remove();document.documentElement.classList.remove('opened')};fly.finished.then(end,end);setTimeout(end,1200)};
  svg.animate([{transform:'translateY(60vh)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
  go('.in-eyes',[{transform:'none'},{transform:'translate(3px,-3.5px)',offset:.25},{transform:'translate(1px,-4px)',offset:.6},{transform:'none'}],{duration:860,delay:340});  // watches the ball
  go('.in-head',[{transform:'none'},{transform:'translateY(-19px) rotate(-3deg)',offset:.5},{transform:'translateY(-19px) rotate(-3deg)',offset:.8},{transform:'translateY(1.5px)',offset:.94},{transform:'none'}],{duration:1000,delay:380,easing:'ease-out'}); // opens wide, then chomps

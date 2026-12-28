@@ -29,7 +29,7 @@ function draw(d,W,mini,room){
   const hoop=4.25,r3=22.146,cy=9.9;   // the corner lines are 21'8" out and meet the arc about 10 feet from the baseline
   svg.append(s('path',{...line,d:`M${X(-25)},${Y(0)}H${X(25)}V${Y(DEEP)}M${X(-25)},${Y(0)}V${Y(DEEP)}`}),s('path',{...line,d:`M${X(-6)},${Y(0)}V${Y(19)}H${X(6)}V${Y(0)}M${X(-6)},${Y(19)}A${6*k},${6*k} 0 0 0 ${X(6)},${Y(19)}`}),s('path',{...line,d:`M${X(-21.65)},${Y(0)}V${Y(cy)}A${r3*k},${r3*k} 0 0 0 ${X(21.65)},${Y(cy)}V${Y(0)}`}));
   const most=[...d.shots].sort((a,b)=>b[2]-a[2])[Math.min(5,d.shots.length-1)][2],R=1.4*k,shade=v=>{const t=Math.max(-1,Math.min(1,v/35)),to=t>0?[232,89,12]:[31,111,181],mid=[208,208,208],q=Math.abs(t);return`rgb(${mid.map((m,i)=>Math.round(m+(to[i]-m)*q))})`};
-  for(const[x,y,n,v]of d.shots){if(y>DEEP-1||y<0)continue;const r=R*Math.max(.26,Math.min(1,Math.sqrt(n/most))),p=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return`${(X(x)+r*Math.cos(a)).toFixed(1)},${(Y(y)+r*Math.sin(a)).toFixed(1)}`}).join(' ');svg.append(s('polygon',{points:p,fill:shade(v)}));marks.push({x:X(x),y:Y(y),t:`${n} shot${n>1?'s':''} from here. This area: ${Math.abs(v)} points per 100 shots ${v<0?'worse':'better'} than D1`})}
+  for(const[x,y,n,v]of d.shots){if(y>DEEP-1||y<0)continue;const r=R*Math.max(.26,Math.min(1,Math.sqrt(n/most))),p=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return`${(X(x)+r*Math.cos(a)).toFixed(1)},${(Y(y)+r*Math.sin(a)).toFixed(1)}`}).join(' ');svg.append(s('polygon',{class:'hex',style:`--i:${Math.hypot(x,y-4.25).toFixed(0)}`,points:p,fill:shade(v)}));marks.push({x:X(x),y:Y(y),t:`${n} shot${n>1?'s':''} from here. This area: ${Math.abs(v)} points per 100 shots ${v<0?'worse':'better'} than D1`})}
   svg.append(s('path',{fill:'none',stroke:'var(--ink)','stroke-width':2,d:`M${X(-3)},${Y(3.4)}H${X(3)}`}),s('circle',{cx:X(0),cy:Y(hoop+.6),r:.75*k,fill:'none',stroke:'var(--ink)','stroke-width':2}));
   cap.forEach(([t,c],i)=>T(W/2,H-4-16*(cap.length-1-i),t,{'text-anchor':'middle',class:c}));
   return{svg,H,marks}}
@@ -46,19 +46,19 @@ function draw(d,W,mini,room){
   rows.forEach((r,i)=>{const y=top+i*rh+(stack?33:rh/2);
    if(d.mid!=null&&stack)svg.append(s('line',{x1:X(mid),x2:X(mid),y1:y-12,y2:y+12,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':d.mid?'5 4':null}));
    T(stack?(r.id&&faces?30:0):L-12-(faces?34:0),stack?y-17:y+4.5,r.label,{'text-anchor':stack?'start':'end',class:'b',style:'font-weight:400'});if(r.id&&faces)svg.append(logo(r.id,stack?12:L-26,stack?y-22:y,stack?22:26));
-   if(pairs){svg.append(s('line',{x1:X(r.a),x2:X(r.b),y1:y,y2:y,stroke:C(r.a>=r.b?1:2),'stroke-opacity':.35,'stroke-width':7}));
-    for(const[v,c]of[[r.b,2],[r.a,1]])svg.append(s('circle',{cx:X(v),cy:y,r:6.5,fill:C(c),stroke:'var(--bg)','stroke-width':2}));
+   if(pairs){const half=(X(r.a)+X(r.b))/2;svg.append(s('line',{class:'gap',style:`--i:${i}`,x1:X(r.a),x2:X(r.b),y1:y,y2:y,stroke:C(r.a>=r.b?1:2),'stroke-opacity':.35,'stroke-width':7}));
+    for(const[v,c]of[[r.b,2],[r.a,1]])svg.append(s('circle',{class:'pull',style:`--i:${i};--from:${(half-X(v)).toFixed(1)}px`,cx:X(v),cy:y,r:6.5,fill:C(c),stroke:'var(--bg)','stroke-width':2}));
     if(r.ta){T(W-2-tw('tb'),y+4.5,r.ta,{'text-anchor':'end',class:'b'});T(W-2,y+4.5,r.tb,{'text-anchor':'end'})}
     marks.push({x:(X(r.a)+X(r.b))/2,y,row:rh/2,t:`${r.label}: ${d.names[0]} ${r.ta}, ${d.names[1]} ${r.tb}`})}
    else{const a=X(Math.min(mid,r.v)),b=X(Math.max(mid,r.v)),w=Math.max(b-a,2);const right=r.v>=mid,p=`M${a},${y-thick}h${w}v${2*thick}h${-w}z`;
-    svg.append(s('path',{d:p,fill:C(r.hi?1:0)}));T(right?b+7:a-7,y+4.5,f(r.v),{'text-anchor':right?'start':'end',class:'b'});marks.push({x:(a+b)/2,y,row:rh/2,t:`${r.label}: ${f(r.v)}`})}});
+    svg.append(s('path',{class:'grow'+(right?'':' back'),style:`--i:${i}`,d:p,fill:C(r.hi?1:0)}));T(right?b+7:a-7,y+4.5,f(r.v),{'text-anchor':right?'start':'end',class:'b val',style:`--i:${i}`});marks.push({x:(a+b)/2,y,row:rh/2,t:`${r.label}: ${f(r.v)}`})}});
   const cx=Math.max(0,...cap.map(([t])=>t.length))*7.5>W-L-R?W/2:L+(W-L-R)/2;cap.forEach(([t,c],i)=>T(cx,H-6-(cap.length-1-i)*16,t,{'text-anchor':'middle',class:c}));
   return{svg,H,marks}}
  if(d.type==='cols'){
   const xl=titled(d.x.label,d.x.small),H=mini?TH:room||(small?340:400),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=gutter(d.y,5,yl),top=28,bot=(mini?14:14+16*xl.length)+12,n=d.rows.length,step=(W-L-8)/n,w=Math.min(step*.72,56),z=Math.min(w,small?20:28),lo=Math.min(0,d.y.lo),hi=Math.max(0,d.y.hi),Y=v=>H-bot-(v-lo)/(hi-lo)*(H-bot-top);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   for(const v of ticks({...d.y,lo,hi},mini?3:5).filter(v=>Number.isInteger(v)||hi-lo<2)){svg.append(s('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?'var(--line)':'var(--soft)'}));T(L-8,Y(v)+4.5,fmt(d.y,v),{'text-anchor':'end'})}
-  d.rows.forEach((r,i)=>{const x=L+8+step*(i+.5)-4,a=Y(Math.max(0,r.v)),b=Y(Math.min(0,r.v));svg.append(s('rect',{x:x-w/2,y:a,width:w,height:Math.max(b-a,2),fill:C(r.hi?1:0)}));
+  d.rows.forEach((r,i)=>{const x=L+8+step*(i+.5)-4,a=Y(Math.max(0,r.v)),b=Y(Math.min(0,r.v));svg.append(s('rect',{class:'rise-up'+(r.v<0?' back':''),style:`--i:${i}`,x:x-w/2,y:a,width:w,height:Math.max(b-a,2),fill:C(r.hi?1:0)}));
    if(r.id&&z>=13)svg.append(logo(r.id,x,r.v<0?b+z/2+3:a-z/2-3,z));else if(!r.id&&w>44)T(x,r.v<0?b+15:a-6,'not D1',{'text-anchor':'middle',class:'fine'});marks.push({x,y:(a+b)/2,col:step/2,t:`${r.label}: ${r.say||fmt(d.y,r.v)}`})});
   side(yl,top,H-bot);xl.forEach(([t,c],i)=>T(W/2,H-4-16*(xl.length-1-i),t,{'text-anchor':'middle',class:c}));
   return{svg,H,marks}}
@@ -70,7 +70,7 @@ function draw(d,W,mini,room){
  const xt=xs.season?Array.from({length:Math.round(xs.hi-xs.lo)},(_,i)=>Math.ceil(xs.lo)+i).filter((v,i,a)=>(a.at(-1)-v)%(mini?5:small?4:2)===0):ticks(xs,small?4:7).filter((v,i,a)=>!mini||a.length<5||i%2===0);
  for(const v of xt)T(X(v),H-bot+20+cs,fmt(xs,v),{'text-anchor':'middle'});
  if(!mini){side(yl,top,H-bot);const mid=L+(W-L-R)/2,w=Math.max(...xl.map(([t])=>t.length))*7.5;xl.forEach(([t,c],i)=>T(w>W-L-R?W/2:mid,H-4-16*(xl.length-1-i),t,{'text-anchor':'middle',class:c}))}
- const boxes=mini?[]:ticks(d.y,5).map(v=>{const w=wide(fmt(d.y,v));return{x:L-8-w,y:Y(v)-9,w,h:18}}),label=(x0,y,t,near=11,force)=>{const w=wide(t)+6;let x=x0,best=null;const put=o=>{boxes.push(o.bx);T(o.x,o.y,t,{'text-anchor':o.a,class:'b'});return true};for(const[dx,dy,a]of[[near,4,'start'],[-near,4,'end'],[0,near+13,'middle'],[0,-near-3,'middle'],...(t.includes(':')?[[0,near+30,'middle'],[0,near+44,'middle']]:[]),[near,-12,'start'],[-near,-12,'end'],[near,20,'start'],[-near,20,'end']]){if(a==='middle')x=Math.max(w/2+(mini?2:16*yl.length+6),Math.min(W-2-w/2,x0));else x=x0;const bx={x:a==='start'?x+dx:a==='end'?x+dx-w:x-w/2,y:y+dy-13,w,h:17};if(bx.x<(mini?2:16*yl.length+6)||bx.x+w>W-2||bx.y<(mini?16:2)||bx.y+17>H-bot+4)continue;const on=boxes.filter(b=>hit(b,bx)),o={bx,x:x+dx,y:y+dy,a,on};if(!on.length)return put(o);if(force&&on.every(b=>b.dot)&&(!best||on.length<best.on.length))best=o}
+ const boxes=mini?[]:ticks(d.y,5).map(v=>{const w=wide(fmt(d.y,v));return{x:L-8-w,y:Y(v)-9,w,h:18}}),label=(x0,y,t,near=11,force)=>{const w=wide(t)+6;let x=x0,best=null;const put=o=>{boxes.push(o.bx);T(o.x,o.y,t,{'text-anchor':o.a,class:'b name'});return true};for(const[dx,dy,a]of[[near,4,'start'],[-near,4,'end'],[0,near+13,'middle'],[0,-near-3,'middle'],...(t.includes(':')?[[0,near+30,'middle'],[0,near+44,'middle']]:[]),[near,-12,'start'],[-near,-12,'end'],[near,20,'start'],[-near,20,'end']]){if(a==='middle')x=Math.max(w/2+(mini?2:16*yl.length+6),Math.min(W-2-w/2,x0));else x=x0;const bx={x:a==='start'?x+dx:a==='end'?x+dx-w:x-w/2,y:y+dy-13,w,h:17};if(bx.x<(mini?2:16*yl.length+6)||bx.x+w>W-2||bx.y<(mini?16:2)||bx.y+17>H-bot+4)continue;const on=boxes.filter(b=>hit(b,bx)),o={bx,x:x+dx,y:y+dy,a,on};if(!on.length)return put(o);if(force&&on.every(b=>b.dot)&&(!best||on.length<best.on.length))best=o}
   if(!best)return false;for(const b of best.on){b.dot();boxes.splice(boxes.indexOf(b),1)}return put(best)};  // the featured team always gets its name, even if a small logo or two has to turn back into a dot
  if(d.band){const[a,b]=d.band.map(Y);svg.append(s('rect',{x:L,y:Math.max(b,top-8),width:W-L-R,height:a-Math.max(b,top-8),fill:'var(--c2)','fill-opacity':.1}))}
  if(d.zero&&d.y.lo<0&&d.y.hi>0){svg.append(s('line',{x1:L,x2:W-R,y1:Y(0),y2:Y(0),stroke:'var(--ink)','stroke-width':1.5}))}
@@ -82,9 +82,10 @@ function draw(d,W,mini,room){
   const stars=d.points.filter(p=>p[3]===1),faces=d.points.some(p=>p[6]),rank=p=>(p[3]===1?6:p[6]?4:p[3])+(p[4]?.5:0),P=[...d.points].sort((a,b)=>rank(a)-rank(b)),many=P.length>150,big=p=>p[4]&&p[3]===1&&stars.length<4;
   // Logos that would sit on top of each other turn back into dots (point at one and it still says the team)
   const size=p=>big(p)?(mini?26:small?38:48*grow):mini?15:small?21:28*grow,placed=[],shown=new Set();for(const p of [...P].reverse()){if(!p[6])continue;const x=X(p[0]),y=Y(p[1]),z=size(p);if(p[3]===0&&placed.some(o=>Math.hypot(o.x-x,o.y-y)<(o.z+z)*.42))continue;shown.add(p);placed.push({x,y,z})}
+  const strips=[],strip=x=>strips[Math.max(0,Math.min(23,Math.floor((x-L)/(W-L-R)*24)))]||svg;if(!mini)for(let i=0;i<24;i++){strips.push(s('g',{class:'wave',style:`--i:${i}`}));svg.append(strips[i])}
   for(const p of P){const g=p[3]===0,x=X(p[0]),y=Y(p[1]);let r=g?(many||faces?3.6:4.6):p[4]?8:6,turn=null;
-   if(shown.has(p)){const z=size(p);r=z/2;if(big(p))svg.append(s('circle',{cx:x,cy:y,r:r+(mini?3:5),fill:'#fff',stroke:C(1),'stroke-width':mini?2:3}));const g=logo(p[6],x,y,z,p[3]);svg.append(g);if(big(p))r+=5;else if(p[3]===0)turn=()=>g.replaceWith(s('circle',{cx:x,cy:y,r:3.6,fill:C(0),'fill-opacity':.35}))}
-   else svg.append(s('circle',{cx:x,cy:y,r,fill:C(p[3]),'fill-opacity':g?(faces?.35:.6):1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));
+   if(shown.has(p)){const z=size(p);r=z/2;const g=logo(p[6],x,y,z,p[3]);if(big(p))svg.append(s('g',{class:'star'},s('circle',{cx:x,cy:y,r:r+(mini?3:5),fill:'#fff',stroke:C(1),'stroke-width':mini?2:3}),g));else svg.append(g);if(big(p))r+=5;else if(p[3]===0)turn=()=>g.replaceWith(s('circle',{cx:x,cy:y,r:3.6,fill:C(0),'fill-opacity':.35}))}
+   else (g?strip(x):svg).append(s('circle',{class:g?null:p[4]?'star':'pt',cx:x,cy:y,r,fill:C(p[3]),'fill-opacity':g?(faces?.35:.6):1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));
    if(!g||shown.has(p))boxes.push({x:x-r,y:y-r,w:2*r,h:2*r,dot:turn});marks.push({x,y,t:xs.season&&!p[6]?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g&&!p[6]?1:0})}
   for(const p of [...P].reverse().filter(p=>p[4]&&!mini&&(!p[6]||shown.has(p)))){const near=p[6]?(big(p)?(small?28:24*grow+10):small?14:14*grow+4):12,t=p[5]||p[2];label(X(p[0]),Y(p[1]),t,near)||label(X(p[0]),Y(p[1]),t.split(':')[0],near)||big(p)&&label(X(p[0]),Y(p[1]),t.split(':')[0],near,true)}
   // what the dashed line means, written along it where the fewest dots are in the way
@@ -111,7 +112,7 @@ function draw(d,W,mini,room){
 function legend(d){if(d.type==='court')return h('ul',{className:'key'},...d.legend.map((n,i)=>{const k=h('i');k.style.background=['var(--c2)','#d0d0d0','var(--c1)'][i];return h('li',{},k,n)}));
  const items=d.type==='pairs'?d.names.map((n,i)=>[n,i+1]):d.type==='dots'&&d.legend?d.legend.map((n,i)=>[n,d.points.some(p=>p[3]===i)?i:null]).filter(q=>q[1]!=null):d.type==='lines'&&d.series.some(q=>q.name.length>18)?d.series.map(q=>[q.name,q.color]):[];
  return items.length>1||d.type==='pairs'?h('ul',{className:'key'},...items.map(([n,c])=>{const i=h('i');i.style.background=C(c);return h('li',{},i,n)})):null}
-window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide;
+window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?'':' full')}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide;
  const paint=()=>{const w=Math.round(plot.clientWidth);if(!w||w===w0)return;if(w0)plot.classList.add('still');w0=w;now=draw(d,w,mini,fill&&fill(plot.getBoundingClientRect().top+scrollY));guide=null;now.svg.setAttribute('aria-label',title||'Chart');plot.replaceChildren(now.svg,tip);tip.hidden=true};
  const gone=()=>{tip.hidden=true;guide?.remove();guide=null};
  // On line charts, show every line's number at the spot you point to
@@ -122,6 +123,7 @@ window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'}),tip=h(
   const b=plot.clientWidth,tw=tip.offsetWidth;tip.style.left=(cx+18+tw<b?cx+18:Math.max(0,cx-18-tw))+'px';tip.style.top=Math.max(0,Math.min(y-30,now.H-tip.offsetHeight-40))+'px'};
  const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.col?(Math.abs(k.x-x)<=k.col?Math.abs(k.x-x):1e9):k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
   if(!m||best>(m.row||m.col||34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row||m.col?null:s('circle',{cx:m.x,cy:m.y,r:10,fill:'none',stroke:'var(--ink)','stroke-width':2});if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-14;tip.style.top=(up<0?m.y+14:up)+'px'};
+ new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();Promise.resolve(window.curtain).then(()=>plot.classList.add('play'))}},{threshold:.2}).observe(plot);  // builds itself once you can see it
  if(!mini){plot.onpointermove=move;plot.onpointerdown=move;plot.onpointerleave=gone}new ResizeObserver(paint).observe(plot);
  return h('div',{},...(key?[key]:[]),plot)};
 }
