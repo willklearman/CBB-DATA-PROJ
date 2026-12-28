@@ -16,7 +16,7 @@ const MONTH=/(January|February|March|April|May|June|July|August|September|Octobe
 const NUM=/(?<![\w’.-])[+−]?\d[\d,]*(?:\.\d+)?(?: of \d[\d,]*(?![\d%.])|(?:-\d+)?(?:%|st|nd|rd|th)?(?:-[a-z]+)?)/g,rank=n=>/%$/.test(n)?4:/\./.test(n)?3:/(st|nd|rd|th)(-|$)/.test(n)?2:/-(point|minute|second)/.test(n)?0:1;
 const bold=s=>{let all=[...s.matchAll(NUM)].map(m=>({at:m.index,n:m[0].replace(/,$/,'')})).filter(({at,n})=>!(YEAR.test(n)||MONTH.test(s.slice(0,at))||/top $/.test(s.slice(0,at))||/^ (best|or more)/.test(s.slice(at+n.length))||/^ minutes? (left|to go)|^ seconds/.test(s.slice(at+n.length))||n==='100'&&/^ (shots|possessions|trips)/.test(s.slice(at+3))));
  const top=Math.max(...all.map(x=>rank(x.n)));all=all.filter(x=>rank(x.n)===top).slice(0,3);let at=0;return[...all.flatMap(x=>{const a=nb(s.slice(at,x.at));at=x.at+x.n.length;return[...a,el('b',{},x.n)]}),...nb(s.slice(at))]};
-const story=s=>{const[first,...rest]=sentences(s);return el('div',{className:'story'},el('p',{className:'lead'},nb(first)),rest.length?el('ul',{className:'points'},rest.map(x=>el('li',{},bold(x)))):null)};
+const story=(s,note)=>{const[first,...rest]=sentences(s);return el('div',{className:'story'},el('p',{className:'lead'},nb(first)),rest.length?el('ul',{className:'points'},rest.map(x=>el('li',{},bold(x)))):null,note?el('p',{className:'note'},nb(note)):null)};
 // ---- motion. Things slide in the first time you scroll to them, and big numbers count up. Off for people who ask for less motion.
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window),seen=(e,then)=>new IntersectionObserver((x,o)=>{if(x.some(y=>y.isIntersecting)){o.disconnect();then()}},{rootMargin:'0px 0px -40px 0px'}).observe(e);
 const rise=(list,step=70)=>{if(!calm)[...list].forEach((e,i)=>{e.classList.add('rise');seen(e,()=>{e.style.transitionDelay=i%4*step+'ms';e.classList.add('in')})})};
@@ -68,9 +68,9 @@ function tableOf(set){let t=set[0],sort=null,open=false;const box=el('div',{clas
 const tables=all=>{const sets=[];for(const t of all){const s=sets.at(-1);s&&s[0].cols.join()===t.cols.join()&&s.length<6?s.push(t):sets.push([t])}return sets.map(tableOf)};
 
 // ---- sharing
-function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,b=el('button',{className:'share'},navigator.share?'Share':'Copy link');
+function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,label=el('span',{},'Share'),b=el('button',{type:'button',className:'share',innerHTML:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v8h14v-8"/></svg>'});b.append(label);
  b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:t.title,url})}catch{}return}
-  try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch{prompt('Copy this link:',url)}setTimeout(()=>b.textContent='Copy link',2500)};return b}
+  try{await navigator.clipboard.writeText(url);label.textContent='Link copied'}catch{prompt('Copy this link:',url)}setTimeout(()=>label.textContent='Share',2500)};return b}
 
 // ---- comments: one line until someone taps it, and the two newest until someone asks for all of them.
 // Kept in a small free Firebase database. comments.rules says what's allowed in.
@@ -107,7 +107,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`;
-  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},day(t.date))),el('h1',{},nb(t.title))],text=story(t.text),
+  const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},innerWidth<600?date(t.date,{weekday:'short',month:'short',day:'numeric'}):day(t.date)),kind==='today'?shareButton(t):null),el('h1',{},nb(t.title))],text=story(t.text,t.note),
    next=el('div',{className:'next'},el('p',{},last?'New stat every morning around 7 Eastern.':`This was the ${plainDay(t.date)} stat. There’s a new one every morning.`),last?el('button',{type:'button',className:'quiet news',onclick:()=>openJoin()},'Get it by email'):el('a',{href:'#'},'See today’s'));
   if(kind==='data')return show(head,[answerOf(t),mathOf(t),el('section',{className:'sec folds'},didOf(t),rowsOf(t)),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
   // Just the graph, for the daily post on X, blown up to fill the picture. A day with two gets both in one tall picture (#both),
@@ -119,7 +119,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
     setTimeout(()=>{const s=svg(big),over=all()-room/z;if(over>0){s.style.height=s.getAttribute('height')-over+'px';s.style.width='100%'}document.body.dataset.ready=1},300)})}
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?37:n>42?43:52}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   // The headline, then the graph. Everything else comes after it.
-  show([...head,graph(t.chart,t.title),text,...(t.more||[]).map(m=>graph(m.chart,m.title,true)),el('div',{className:'foot'},el('p',{className:'row'},el('a',{className:'go',href:go(i,'data')},'How we got it'),shareButton(t),all[i].img?el('a',{className:'go',href:`data/trends/${t.date}.png`,download:`hoopothesis-${t.date}.png`},'Save picture'):null),t.note?el('p',{className:'note'},nb(t.note)):null),next],
+  show([...head,graph(t.chart,t.title),text,...(t.more||[]).map(m=>graph(m.chart,m.title,true)),next],
    [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'The last few days'),el('a',{href:'#past'},'All past stats')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse(),180)):null]);
  }catch(e){if(me===job)show([el('p',{},'Today’s stat didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
