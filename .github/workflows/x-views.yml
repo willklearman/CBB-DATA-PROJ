@@ -1,0 +1,10 @@
+name: X views
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 10_x_views.py
+        env: {BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
