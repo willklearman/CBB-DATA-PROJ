@@ -22,6 +22,16 @@ def versions():
     site, nolink = news.FROM, re.sub(r"<p>Here’s <a.*?</p>\n?", "", note, flags=re.S)
     unsub = {"headers": {"List-Unsubscribe": f"<{news.SITE}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
     small = '<p style="font-size:12px;color:#666">Unsubscribe</p></div>'
+    a_list = {"List-Id": "Hoopothesis stat of the day <daily.hoopothesiscbb.com>", "List-Post": "NO", "List-Archive": f"<{news.SITE}#past>", "List-Help": f"<{news.SITE}#about>", "Precedence": "list"}
+    unlist = {"List-Unsubscribe": "<mailto:wsk14@duke.edu?subject=stop>"}; when = f"{date.fromisoformat(day):%b} {int(day[-2:])}"
+    if os.environ.get("ROUND") == "2": return {  # does Gmail file it under Forums or Updates if it's told plainly that this is a mailing list or an automatic update?
+        "1 marked as a list, graph": (site, "[Hoopothesis] Duke at the rim", {"html": note, "headers": a_list}),
+        "2 marked as a list, with a way out": (site, "[Hoopothesis] Duke and easy shots", {"html": note, "headers": a_list | unlist}),
+        "3 marked as a list, plain words": (site, "[Hoopothesis] Why Duke is missing", {"text": plain + "\n\nWill", "headers": a_list | unlist}),
+        "4 list, other address": ("Hoopothesis <daily@hoopothesiscbb.com>", "[Hoopothesis] Duke good looks", {"html": note, "headers": a_list | unlist}),
+        "5 automatic update, graph": ("Hoopothesis <updates@hoopothesiscbb.com>", f"The {when} stat is posted", {"html": note, "headers": {"Auto-Submitted": "auto-generated"}}),
+        "6 automatic update, plain words": ("Hoopothesis <updates@hoopothesiscbb.com>", f"Hoopothesis: new stat for {when}", {"text": f"The {when} stat is up: {trend['title']}.\n\n{plain}\n\n{news.SITE}", "headers": {"Auto-Submitted": "auto-generated"}}),
+    }
     return {  # name: (from, subject, what's in it)
         "1 like today's newsletter": (site, trend["title"], {"html": note[:-6] + small, **unsub}),
         "2 no list tag": (site, "Duke at the rim this season", {"html": note}),

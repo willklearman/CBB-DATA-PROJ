@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       look: {description: "Number of an earlier test to look up again, without sending", type: string, default: ""}
+      round: {description: "Which set of versions", type: string, default: "1"}
 permissions: {contents: read}
 jobs:
   test:
@@ -12,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 inbox_test.py
         env:
+          ROUND: "${{ inputs.round }}"
           LOOK: "${{ inputs.look }}"
           RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
           GMAIL_ADDRESS: "${{ secrets.GMAIL_ADDRESS }}"
