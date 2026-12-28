@@ -79,6 +79,9 @@ To choose a day's trend by hand, put its date and id in `trends/picks.json`, lik
 ## Posts on X
 `08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.
 
+## Visitors
+The numbers are at [hoopothesis.goatcounter.com](https://hoopothesis.goatcounter.com). `COUNTER` at the top of `site/app.js` is the account's name; empty turns counting off.
+
 ## Join the conversation
 People talk about each stat on X, not on the site. A few minutes after the morning post goes up, `x-link.yml` runs `09_x_link.py`, which asks Buffer for the post's link and saves it in `trends/days/x.json`. Then the stat's page gets a button to that post. A day with no saved link just doesn't show that part.
 

@@ -1,5 +1,13 @@
 // The pages: today's stat, how we got it, past stats, about. Each stat is one JSON file in data/trends.
 {
+// ---- counting visits, with GoatCounter: no cookies, nothing about who you are. The numbers are at hoopothesis.goatcounter.com.
+// Only on the real site, so building pictures and testing never count. Each page counts under its own name, since they're all one file.
+const COUNTER='hoopothesis';
+const visit=(()=>{let last,from=new URL(location.href).searchParams.get('from')==='email'?'Newsletter':document.referrer;const waiting=[];
+ if(!COUNTER||location.hostname!=='hoopothesiscbb.com'||/^#(card|graph|both|mail)/.test(location.hash))return()=>{};
+ window.goatcounter={no_onload:true};const tag=document.createElement('script');tag.async=true;tag.src='https://gc.zgo.at/count.js';tag.dataset.goatcounter=`https://${COUNTER}.goatcounter.com/count`;
+ const send=v=>window.goatcounter.count?.(v);tag.onload=()=>waiting.splice(0).forEach(send);document.head.append(tag);
+ return(path,title)=>{if(path===last)return;last=path;const v={path,title,referrer:from};from='';window.goatcounter.count?send(v):waiting.push(v)}})();
 const FIREBASE='cbbproj-76bec';   // Firebase project id, for newsletter sign-ups.
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.flat().filter(x=>x!=null));return e};
 const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),date=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
@@ -85,11 +93,11 @@ const pages=days=>{let n=12;try{n=+sessionStorage.seen||12}catch(e){}const box=e
 async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|graph2?|both|mail2?)?-?(\d{4}-\d\d-\d\d)?$/)||[],kind=/^#(about|credits)$/.test(h)?'about':h==='#past'?'past':m[1]||'today';
  for(const[i,k]of[['t','today'],['d','data'],['p','past'],['a','about']]){const a=$('nav-'+i),on=k===kind;a.className=on?'on':'';on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
- if(kind==='about'){document.title='About · Hoopothesis';show([$('about').content.cloneNode(true)],[$('used').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
+ if(kind==='about'){visit('/about','About');document.title='About · Hoopothesis';show([$('about').content.cloneNode(true)],[$('used').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
  try{const all=await js('index.json');if(me!==job)return;
-  if(kind==='past'){document.title='Past stats · Hoopothesis';return show([el('h1',{},'Past stats')],[pages([...all].reverse())])}
+  if(kind==='past'){visit('/past','Past stats');document.title='Past stats · Hoopothesis';return show([el('h1',{},'Past stats')],[pages([...all].reverse())])}
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
-  $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
+  if(kind==='today')visit(`/${t.date}`,t.title);if(kind==='data')visit(`/${t.date}/how`,'How we got it: '+t.title);$('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`;
   const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},innerWidth<600?date(t.date,{weekday:'short',month:'short',day:'numeric'}):day(t.date)),kind==='today'?shareButton(t):null),el('h1',{},nb(t.title))],text=story(t.text,t.note),
    next=last?null:el('div',{className:'next'},el('p',{},`This was the ${plainDay(t.date)} stat.`),el('a',{href:'#'},'See today’s'));
