@@ -1,0 +1,63 @@
+"""Which Gmail tab does each version of the email land in? Run by hand from the "Inbox test" workflow.
+
+Sends several versions of the newest email to the site's own test Gmail and nobody else, waits, then looks up where each one went.
+Prints only the version's name and the tab, because these logs are public.
+"""
+import base64, imaplib, importlib, json, os, re, sys, time, urllib.error
+from datetime import date
+
+news = importlib.import_module("07_newsletter")
+TAG = os.environ.get("GITHUB_RUN_NUMBER", "0")
+INBOX = os.environ.get("GMAIL_ADDRESS", "").strip()
+
+
+def versions():
+    day = max(p.stem for p in news.DAYS.glob("2*.json"))
+    trend = json.loads((news.DAYS / f"{day}.json").read_text()); full = news.email(trend, date.fromisoformat(day))
+    foot = full.index('<p style="font-size:12px'); note = full[:foot] + "</div>"  # the same email without the small print
+    picture = re.search(r"<p><img[^>]*></p>\n?", note)[0]; words = note.replace(picture, "")
+    name = re.search(r"data/trends/([\w-]+\.png)", picture)[1]; plain = trend["text"].replace("\n", "\n\n")
+    inside = {"attachments": [{"filename": "graph.png", "content": base64.b64encode((news.DAYS / name).read_bytes()).decode(), "content_id": "graph"}]}
+    site, nolink = news.FROM, re.sub(r"<p>Here’s <a.*?</p>\n?", "", note, flags=re.S)
+    unsub = {"headers": {"List-Unsubscribe": f"<{news.SITE}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
+    small = '<p style="font-size:12px;color:#666">Unsubscribe</p></div>'
+    return {  # name: (from, subject, what's in it)
+        "1 like today's newsletter": (site, trend["title"], {"html": note[:-6] + small, **unsub}),
+        "2 no list tag": (site, "Duke at the rim this season", {"html": note}),
+        "3 graph inside the email": (site, "Duke and the easy shots", {"html": note.replace(f"{news.SITE}data/trends/{name}", "cid:graph"), **inside}),
+        "4 graph, no links": (site, "Why Duke keeps missing", {"html": nolink}),
+        "5 words and one link": (site, "Duke gets good looks", {"html": words}),
+        "6 plain words only": (site, "Duke is missing a lot", {"text": plain + "\n\nWill"}),
+        "7 other address, graph": ("Will Klearman <stats@hoopothesiscbb.com>", "Duke shooting numbers", {"html": note}),
+        "8 other address, plain words": ("Will Klearman <stats@hoopothesiscbb.com>", "Something odd about Duke", {"text": plain + "\n\nWill"}),
+    }
+
+
+def send():
+    out = {}
+    for name, (sender, subject, parts) in versions().items():
+        subject = f"{subject} ({TAG})"
+        try: news.resend("/emails", {"from": sender, "to": [INBOX], "reply_to": ["wsk14@duke.edu"], "subject": subject, **parts}); out[name] = subject
+        except urllib.error.HTTPError as problem: print("TAB", name, "| not sent, error", problem.code)
+    return out
+
+
+def where(sent):
+    box = imaplib.IMAP4_SSL("imap.gmail.com", timeout=30); box.login(INBOX, os.environ["GMAIL_PASSWORD"].replace(" ", "")); found = {}
+    folders = [("[Gmail]/Spam", ""), *(("[Gmail]/All Mail", f" category:{c}") for c in ("primary", "promotions", "updates", "social", "forums")), ("[Gmail]/All Mail", "")]
+    for folder, extra in folders:
+        box.select(f'"{folder}"', readonly=True)
+        for name, subject in sent.items():
+            if name in found: continue
+            query = f'subject:\\"{subject}\\"{extra}'
+            if box.uid("SEARCH", None, "X-GM-RAW", f'"{query}"')[1][0]: found[name] = "SPAM" if "Spam" in folder else extra.replace(" category:", "").upper() or "ARRIVED, no tab"
+    box.logout(); return found
+
+
+if __name__ == "__main__":
+    if not INBOX or not INBOX.endswith("@gmail.com"): sys.exit("No test Gmail, so nothing was sent.")
+    sent, found = send(), {}
+    for _ in range(8):
+        time.sleep(12); found = where(sent)
+        if len(found) == len(sent): break
+    for name in sent: print("TAB", name, "|", found.get(name, "not there yet"))

@@ -1,0 +1,14 @@
+# Run by hand: sends test versions of the email to the site's own Gmail only, and says which tab each one landed in.
+name: Inbox test
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 inbox_test.py
+        env:
+          RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
+          GMAIL_ADDRESS: "${{ secrets.GMAIL_ADDRESS }}"
+          GMAIL_PASSWORD: "${{ secrets.GMAIL_PASSWORD }}"
