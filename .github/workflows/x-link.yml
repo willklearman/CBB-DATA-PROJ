@@ -1,0 +1,10 @@
+name: X link
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 09_x_link.py
+        env: {BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
