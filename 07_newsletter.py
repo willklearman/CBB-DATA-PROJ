@@ -2,7 +2,7 @@
 
 python 07_newsletter.py          add new signups, then schedule today's email for 10 AM Eastern (or right away if it's past 10)
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
-python 07_newsletter.py --me     send the newest email to Will only (add --try for three test versions)
+python 07_newsletter.py --me     send the newest email to Will only (add --try for three test versions, or --gmail to send it from the Gmail account)
 python 07_newsletter.py --status  say how the latest emails went (counts only)
 python 07_newsletter.py --signups  only move new signups into Resend (runs all day, so the list there stays current)
 
@@ -120,12 +120,38 @@ def status():
         print("Couldn't look at single emails:", problem.code)
 
 
-def only_me(body):
+def from_gmail(body, day, people):
+    """Send one normal email per person from the site's own Gmail account, with the graph inside the email itself."""
+    import smtplib
+    from email.message import EmailMessage
+    from email.utils import formataddr, make_msgid
+    account = os.environ["GMAIL_ADDRESS"].strip()
+    page = body["html"][:body["html"].index('<p style="font-size:12px')] + '<p>If you don’t want these anymore, just reply “stop”.</p></div>'
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as post:
+        post.login(account, os.environ["GMAIL_PASSWORD"].replace(" ", ""))
+        for person in people:
+            letter = EmailMessage(); letter["Subject"], letter["From"], letter["To"] = body["subject"], formataddr(("Will at Hoopothesis", account)), person
+            letter.set_content(body["text"].split("\n\nUnsubscribe")[0] + "\n\nIf you don’t want these anymore, just reply “stop”.")
+            mine, pictures = page, []
+            for name in re.findall(re.escape(SITE) + r"data/trends/([\w-]+\.png)", page):
+                tag = make_msgid(domain="gmail.com"); mine = mine.replace(f"{SITE}data/trends/{name}", "cid:" + tag[1:-1]); pictures.append((name, tag))
+            letter.add_alternative(mine, subtype="html")
+            for name, tag in pictures:
+                letter.get_payload()[1].add_related((DAYS / name).read_bytes(), "image", "png", cid=tag, filename=name, disposition="inline")
+            post.send_message(letter); time.sleep(1)
+    print(f"Sent from Gmail to {len(people)} person." if len(people) == 1 else f"Sent from Gmail to {len(people)} people.")
+
+
+def only_me(body, day):
     """Send the newest email to Will alone, at the private address in the MY_EMAIL secret, to see which tab it lands in."""
     me = os.environ.get("MY_EMAIL", "").strip().lower()
     if not me:
         sys.exit("There's no MY_EMAIL secret, so nothing was sent.")
     print("Going to an address at", me.split("@")[-1])  # only the part after the @, because these logs are public
+    if "--gmail" in sys.argv:
+        if not (os.environ.get("GMAIL_ADDRESS") and os.environ.get("GMAIL_PASSWORD")):
+            sys.exit("The Gmail secrets aren't there yet, so nothing was sent.")
+        return from_gmail(body, day, [me])
     segment = next((s["id"] for s in resend("/segments")["data"] if s["name"] == "Only Will"), None) or resend("/segments", {"name": "Only Will"})["id"]
     try:
         resend("/contacts", {"email": me, "segments": [{"id": segment}]})
@@ -191,7 +217,7 @@ def main(draft=False, now=None):
             "name": name, "html": email(trend, day), "text": trend["text"].replace("\n", "\n\n") + f"\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
     body["reply_to"] = [os.environ.get("REPLY_TO") or "wsk14@duke.edu"]  # the address that's on the About page
     if me:
-        return only_me(body)
+        return only_me(body, day)
     if draft:
         if os.environ.get("FIREBASE_KEY"):
             add_signups(firebase(), segment)
