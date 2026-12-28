@@ -46,6 +46,18 @@ def versions():
             "6 reply stop": (bot, f"Your {when} stat is posted", {"html": stop(note, bye), "headers": auto}),
             "7 unsubscribe link": (bot, f"Today's stat is posted, {when}", {"html": stop(note, f'<a href="{news.SITE}">Unsubscribe</a>'), "headers": auto | unlist}),
         }
+    if os.environ.get("ROUND") == "5":  # the automatic tag and the updates@ address together, on three days, then changing one thing at a time
+        def real(day, words=True):
+            trend = json.loads((news.DAYS / f"{day}.json").read_text()); page = news.email(trend, date.fromisoformat(day)); page = page[:page.index('<p style="font-size:12px')] + "</div>"
+            return trend["title"], f"{date.fromisoformat(day):%b} {int(day[-2:])}", stop(page, bye) if words else page
+        days = sorted(p.stem for p in news.DAYS.glob("2*.json"))[-3:]; out = {}
+        for i, one in enumerate(days, 1):
+            title, on, page = real(one); out[f"{i} updates@ and tag, {on}"] = (bot, f"The {on} stat is posted", {"html": page, "headers": auto})
+        out["4 same, from will@"] = (site, f"{on} stat is posted", {"html": page, "headers": auto})
+        out["5 same, no tag"] = (bot, f"Your {on} stat is posted", {"html": page})
+        out["6 same, no stop line"] = (bot, f"Stat for {on} is posted", {"html": real(days[-1], False)[2], "headers": auto})
+        out["7 same, bold title first"] = (bot, f"Hoopothesis: {on} stat is posted", {"html": page.replace("<p>", f"<p><strong>{title}</strong></p>\n<p>", 1), "headers": auto})
+        return out
     if os.environ.get("ROUND") == "4":  # the exact email for the list, on three different days, plus two ways to get the stat's title into the subject
         def real(day):
             trend = json.loads((news.DAYS / f"{day}.json").read_text()); page = news.email(trend, date.fromisoformat(day))
