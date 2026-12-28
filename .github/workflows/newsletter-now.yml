@@ -1,0 +1,15 @@
+# Run by hand to send today's email to the whole list right away. Anyone who already has it is skipped.
+name: Newsletter now
+on: workflow_dispatch
+permissions: {contents: read}
+concurrency: newsletter-now
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 07_newsletter.py --everyone-now
+        env:
+          RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
+          GMAIL_ADDRESS: "${{ secrets.GMAIL_ADDRESS }}"
+          GMAIL_PASSWORD: "${{ secrets.GMAIL_PASSWORD }}"

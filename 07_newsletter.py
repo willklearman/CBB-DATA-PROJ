@@ -1,6 +1,7 @@
 """Email today's trend to everyone on the newsletter, through Resend (resend.com).
 
 python 07_newsletter.py          add new signups, then schedule today's email for 10 AM Eastern (or right away if it's past 10)
+python 07_newsletter.py --everyone-now  send today's to everyone who doesn't have this version yet, right away
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
 python 07_newsletter.py --me     send the newest email to Will only (add --try for three test versions, or --gmail to send it from the Gmail account)
 python 07_newsletter.py --status  say how the latest emails went (counts only)
@@ -118,8 +119,9 @@ def stops(people):
 def one_by_one(trend, day, people, at):
     """Send each person their own email. Safe to run twice: anyone who already has today's is skipped."""
     subject = letter(trend, day, "")["subject"]
-    have = {a.lower() for e in resend("/emails?limit=100")["data"] if e.get("subject") == subject and str(e.get("created_at"))[:10] >= str(day) for a in e.get("to") or []}
-    todo, missed = [p for p in people if p not in have], 0
+    inbox = lambda a: a.lower() if not a.lower().endswith("@gmail.com") else a.lower().split("@")[0].split("+")[0].replace(".", "") + "@gmail.com"  # Gmail ignores dots
+    have = {inbox(a) for e in resend("/emails?limit=100")["data"] if e.get("subject") == subject and str(e.get("created_at"))[:10] >= str(day) for a in e.get("to") or []}
+    todo, missed = [p for p in people if inbox(p) not in have], 0
     for person in todo:
         try:
             time.sleep(0.6)
@@ -275,6 +277,13 @@ def main(draft=False, now=None):
     file = DAYS / f"{day}.json"
     if not file.exists():
         return print("No trend for today, so no email.")
+    if "--everyone-now" in sys.argv:  # by hand only, when the morning email needs to go out again. Anyone who already got this version is skipped
+        trend, segment = json.loads(file.read_text()), newsletter_list()
+        people = [p["email"].lower() for p in resend(f"/segments/{segment}/contacts?limit=100")["data"] if not p.get("unsubscribed")]
+        if len(people) > ONE_BY_ONE:
+            sys.exit("The list is too long to send one by one, so nothing was sent.")
+        gone = stops(people); missed = one_by_one(trend, day, [p for p in people if p not in gone], now + timedelta(minutes=2))
+        return sys.exit(f"{missed} emails didn't go.") if missed else None
     trend, name, segment = json.loads(file.read_text()), f"Hoopothesis {day}", newsletter_list()
     body = {"segment_id": segment, "from": FROM, "subject": trend["title"], "preview_text": trend["text"].replace("\n", " ")[:140],
             "name": name, "html": email(trend, day), "text": trend["text"].replace("\n", "\n\n") + f"\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
