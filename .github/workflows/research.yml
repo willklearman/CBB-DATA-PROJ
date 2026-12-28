@@ -40,6 +40,14 @@ jobs:
         continue-on-error: true
         run: pip install -q google-auth requests && python3 07_newsletter.py --signups
         env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}", FIREBASE_KEY: "${{ secrets.FIREBASE_KEY }}"}
+      # Once a day, from 3 PM on, count our views on X (see x-views.yml). By then today's post has some.
+      - if: always()
+        continue-on-error: true
+        run: |
+          export TZ=America/New_York; git fetch -q origin tally && last=$(git log -1 --date=format-local:%F --format=%cd FETCH_HEAD) || last=never
+          echo "Last counted: $last"
+          if [ "$(date +%-H)" -ge 15 ] && [ "$last" != "$(date +%F)" ]; then gh workflow run x-views.yml -R "$GITHUB_REPOSITORY"; fi
+        env: {GH_TOKEN: "${{ github.token }}"}
       # Overnight, make sure a clock is waiting to start the morning stat on time (see clock.yml)
       - if: always()
         continue-on-error: true

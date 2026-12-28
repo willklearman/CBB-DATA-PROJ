@@ -82,7 +82,7 @@ To choose a day's trend by hand, put its date and id in `trends/picks.json`, lik
 `08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.
 
 ## Views on X
-The tally counts every view on every stat posted to X. `x-views.yml` gets the numbers from Buffer every hour and saves them on the `tally` branch, which the site reads. Buffer allows 1,000 requests a month, so it always leaves enough for the morning posts.
+Each stat's page shows the views on its own post, and Past stats shows the total. `x-views.yml` gets the numbers from Buffer once a day, in the afternoon, and saves them on the `tally` branch, which the site reads.
 
 ## Visitors
 The numbers are at [hoopothesis.goatcounter.com](https://hoopothesis.goatcounter.com). `COUNTER` at the top of `site/app.js` is the account's name; empty turns counting off.

@@ -81,13 +81,13 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
   try{await navigator.clipboard.writeText(url);label.textContent='Link copied'}catch{prompt('Copy this link:',url)}setTimeout(()=>label.textContent='Share',2500)};return b}
 
 // ---- where people talk about the stat: its post on X. A day without a saved link (before the morning post goes up) gets nothing here.
-// The tally is every view on every stat we've posted. x-views.yml counts it each hour. If it can't load, the rest still shows.
-const TALLY='https://raw.githubusercontent.com/willklearman/CBB-DATA-PROJ/tally/views.json';
-const tally=()=>{const box=el('div',{className:'tally',hidden:true}),num=el('strong',{}),when=el('small',{});box.append(num,el('span',{},'total views on X'),when);let last;
- const look=()=>fetch(TALLY).then(r=>r.ok?r.json():0).then(v=>{if(!v||!(v.views>0)||v.views===last)return;const at=new Date(v.at),text=v.views.toLocaleString('en-US');box.hidden=false;last===undefined?countUp(num,text):num.textContent=text;last=v.views;
-  when.textContent=isNaN(at)?'':'As of '+(at.toDateString()===new Date().toDateString()?'':at.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', ')+at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}).catch(()=>{});
- look();const again=setInterval(()=>box.isConnected?look():clearInterval(again),36e5);return box};
-const talk=t=>/^https:\/\/x\.com\//.test(t.x||'')?el('section',{className:'talk'},tally(),el('div',{className:'say'},el('h2',{},'Join the conversation'),el('p',{},'Agree? Think it’s wrong? Tell us on X.')),
+// Views on X: each stat's page shows its own post's, and Past stats shows all of them together. x-views.yml counts them
+// once a day. Until there's a number, nothing shows.
+const TALLY='https://raw.githubusercontent.com/willklearman/CBB-DATA-PROJ/tally/views.json';let counted;
+const tally=(pick,label)=>{const box=el('div',{className:'tally',hidden:true}),num=el('strong',{}),when=el('small',{});box.append(num,' ',el('span',{},label),' ',when);
+ (counted??=fetch(TALLY).then(r=>r.ok?r.json():0)).then(v=>{const n=v&&pick(v);if(!(n>0))return;const at=new Date(v.at);box.hidden=false;countUp(num,n.toLocaleString('en-US'));
+  when.textContent=isNaN(at)?'':'As of '+at.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'})}).catch(()=>{});return box};
+const talk=t=>/^https:\/\/x\.com\//.test(t.x||'')?el('section',{className:'talk'},tally(v=>v.posts?.[t.x.split('/').pop()],'views on this post'),el('div',{className:'say'},el('h2',{},'Join the conversation'),el('p',{},'Agree? Think it’s wrong? Tell us on X.')),
  el('a',{className:'main',href:t.x,target:'_blank',rel:'noopener',innerHTML:'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>Reply to this stat'})):null;
 
 // ---- pages
@@ -101,7 +101,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
  document.body.dataset.page=kind;$('menu').close();if(h!=='#credits')scrollTo(0,0);
  if(kind==='about'){visit('/about','About');document.title='About · Hoopothesis';show([$('about').content.cloneNode(true)],[$('used').content.cloneNode(true)]);if(h==='#credits')$('credits').scrollIntoView();return}
  try{const all=await js('index.json');if(me!==job)return;
-  if(kind==='past'){visit('/past','Past stats');document.title='Past stats · Hoopothesis';return show([el('h1',{},'Past stats')],[pages([...all].reverse())])}
+  if(kind==='past'){visit('/past','Past stats');document.title='Past stats · Hoopothesis';return show([el('div',{className:'topper'},el('h1',{},'Past stats'),tally(v=>v.views,'total views on X'))],[pages([...all].reverse())])}
   const want=m[2]||(kind==='today'&&document.documentElement.dataset.day),f=all.findIndex(x=>x.date===want),i=f<0?all.length-1:f,last=i===all.length-1,t=await js(all[i].date+'.json');if(me!==job)return;
   if(kind==='today')visit(`/${t.date}`,t.title);if(kind==='data')visit(`/${t.date}/how`,'How we got it: '+t.title);$('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`;
