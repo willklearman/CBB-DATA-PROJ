@@ -23,7 +23,7 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Better or worse than last year’s rating predicts (points per 100 possessions)": ("Points better or worse than expected", "Per 100 trips down the court, going by last year"),
     "How much better or worse they were later (points per 100 possessions)": ("Points better or worse after that", "Per 100 trips down the court"),
     # shooting
-    "Points per 100 shots an average team would score on the same shots": ("Points an average team would score", SAME_SHOTS),
+    "Points per 100 shots an average team would score on the same shots": ("Points an average D1 team would score", SAME_SHOTS),
     "Points scored per 100 shots": ("Points this team scores", REALLY),
     "Shot quality (points per 100 shots), up to this date last season": ("Points an average team would score on their shots, by this date", "Last season, on 100 shots"),
     "Shot quality (points per 100 shots), rest of the season": ("Points an average team would score on their shots, after that", "On 100 shots"),
