@@ -2,6 +2,7 @@
 
 python 07_newsletter.py          add new signups, then schedule today's email for 7 AM Eastern (or right away if it's past 7)
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
+python 07_newsletter.py --signups  only move new signups into Resend (runs all day, so the list there stays current)
 
 Signups from the website wait in the private "subscribers" folder in Firebase. This moves them into Resend, which
 keeps the list from then on and handles unsubscribing. Never print an email address: these logs are public.
@@ -88,9 +89,22 @@ def email(trend, day):
 <p style="{font};font-size:13px;color:#666;margin-top:36px">You signed up for this at <a href="{SITE}" style="color:#666">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p></div>"""
 
 
+def signups_only():
+    """Move new signups over without sending anything."""
+    if not os.environ.get("FIREBASE_KEY"):
+        return print("No Firebase key yet, so signups can't be added.")
+    try:
+        segment = newsletter_list(); add_signups(firebase(), segment)
+        print("On the list in Resend:", len(resend(f"/segments/{segment}/contacts?limit=100")["data"]), "(counts up to 100)")
+    except urllib.error.HTTPError as problem:  # which service and what it said, never who
+        sys.exit(f"Signups weren't added: {urllib.parse.urlparse(problem.url).netloc} answered {problem.code}.")
+
+
 def main(draft=False, now=None):
     if not os.environ.get("RESEND_API_KEY"):
         return print("No newsletter key yet, so no email.")
+    if "--signups" in sys.argv:
+        return signups_only()
     now = now or datetime.now(ZoneInfo("America/New_York"))
     day = now.date()
     if draft:
@@ -111,7 +125,8 @@ def main(draft=False, now=None):
         resend("/broadcasts", {**body, "name": "DRAFT " + name, "send": False})
         return print("Saved a draft in Resend. Nothing was sent.")
     if now.hour >= 12:
-        return print("It's past noon, so no email today.")
+        print("It's past noon, so no email today.")
+        return signups_only()
     # If this check fails the script stops, because no email is better than two
     if any(b.get("name") == name for b in resend("/broadcasts?limit=100")["data"]):
         return print("Today's email already went out.")

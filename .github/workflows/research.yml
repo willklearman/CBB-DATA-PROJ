@@ -35,6 +35,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add trends/notebook.json
           git diff --cached --quiet || (git commit -m "Research notes" && git pull --rebase && git push)
+      # People who signed up since the last round go into the list in Resend
+      - if: always()
+        continue-on-error: true
+        run: pip install -q google-auth requests && python3 07_newsletter.py --signups
+        env: {RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}", FIREBASE_KEY: "${{ secrets.FIREBASE_KEY }}"}
       # GitHub turns off scheduled jobs after 60 days without code changes; this resets that clock
       - if: always()
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/research.yml/enable"
