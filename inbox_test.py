@@ -46,6 +46,11 @@ def versions():
             "6 reply stop": (bot, f"Your {when} stat is posted", {"html": stop(note, bye), "headers": auto}),
             "7 unsubscribe link": (bot, f"Today's stat is posted, {when}", {"html": stop(note, f'<a href="{news.SITE}">Unsubscribe</a>'), "headers": auto | unlist}),
         }
+    if os.environ.get("ROUND") == "real":  # what the list really gets, on the last three days
+        out = {}
+        for d in sorted(p.stem for p in news.DAYS.glob("2*.json"))[-3:]:
+            mail = news.letter(json.loads((news.DAYS / f"{d}.json").read_text()), date.fromisoformat(d), INBOX); out[f"real one, {d}"] = (mail["from"], mail["subject"], {k: mail[k] for k in ("html", "text", "headers", "reply_to")})
+        return out
     if os.environ.get("ROUND") == "5":  # the automatic tag and the updates@ address together, on three days, then changing one thing at a time
         def real(day, words=True):
             trend = json.loads((news.DAYS / f"{day}.json").read_text()); page = news.email(trend, date.fromisoformat(day)); page = page[:page.index('<p style="font-size:12px')] + "</div>"

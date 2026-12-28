@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       try: {description: "Send three test versions instead", type: boolean, default: false}
+      real: {description: "Send exactly what the list gets", type: boolean, default: false}
       gmail: {description: "Send it from the Gmail account", type: boolean, default: false}
 permissions: {contents: read}
 jobs:
@@ -11,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 07_newsletter.py --me ${{ inputs.try && '--try' || '' }} ${{ inputs.gmail && '--gmail' || '' }}
+      - run: python3 07_newsletter.py --me ${{ inputs.try && '--try' || '' }} ${{ inputs.gmail && '--gmail' || '' }} ${{ inputs.real && '--real' || '' }}
         env:
           RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
           GMAIL_ADDRESS: "${{ secrets.GMAIL_ADDRESS }}"

@@ -11,13 +11,14 @@ keeps the list from then on and handles unsubscribing. Never print an email addr
 
 Needs two GitHub repository secrets: RESEND_API_KEY and FIREBASE_KEY. Without the first, this does nothing.
 """
-import html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SITE, FROM = "https://hoopothesiscbb.com/", "Will at Hoopothesis <will@hoopothesiscbb.com>"
 DAYS, LIST = Path(__file__).parent / "trends" / "days", "Newsletter"
+ONE_BY_ONE = 90  # Resend's free plan sends 100 single emails a day, so a longer list goes out as a broadcast again
 MOST = 300  # new signups to add in one morning, so a spam bot can't fill the list
 
 
@@ -88,6 +89,45 @@ def email(trend, day):
     out += [p(f'Here’s <a href="{link}">how we got it</a>. You can reply to this and it comes straight to me.'), p("Will"),
             f'<p style="font-size:12px;color:#666">If this went to Promotions, move it to Primary and Gmail will keep it there. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p>']
     return '<div style="font-size:16px;line-height:1.5">' + "\n".join(out) + "</div>"
+
+
+def letter(trend, day, to):
+    """One person's email. Tested with inbox_test.py: a plain "stat is posted" subject and the automatic tag usually reach Gmail's main inbox.
+    The stat's title as the subject, an unsubscribe link, or sending it as a Resend broadcast all land in Promotions."""
+    page = email(trend, day); page = page[:page.index('<p style="font-size:12px')] + '<p style="font-size:12px;color:#666">Don’t want these? Reply “stop”.</p></div>'
+    return {"from": "Hoopothesis <updates@hoopothesiscbb.com>", "to": [to], "subject": f"The {day:%b} {day.day} stat is posted", "html": page,
+            "text": trend["text"].replace("\n", "\n\n") + f"\n\n{SITE}t/{day}/\n\nDon’t want these? Reply “stop”.",
+            "reply_to": [a for a in (os.environ.get("GMAIL_ADDRESS", "").strip(), "wsk14@duke.edu") if a], "headers": {"Auto-Submitted": "auto-generated"}}
+
+
+def stops(people):
+    """Take anyone who replied "stop" off the list. Replies come to the site's Gmail, and a star there means it's been handled."""
+    import email as mail, email.policy, email.utils, imaplib
+    if not (os.environ.get("GMAIL_ADDRESS") and os.environ.get("GMAIL_PASSWORD")): return set()
+    box = imaplib.IMAP4_SSL("imap.gmail.com", timeout=30); box.login(os.environ["GMAIL_ADDRESS"].strip(), os.environ["GMAIL_PASSWORD"].replace(" ", "")); gone = set()
+    for folder in ("INBOX", '"[Gmail]/Spam"'):
+        box.select(folder)
+        for n in box.search(None, '(UNFLAGGED SUBJECT "stat is posted")')[1][0].split():
+            note = mail.message_from_bytes(box.fetch(n, "(BODY.PEEK[])")[1][0][1], policy=mail.policy.default); who = mail.utils.parseaddr(str(note["From"]))[1].lower()
+            body = note.get_body(("plain", "html")); words = re.sub(r"<[^>]+>", " ", body.get_content() if body else "").strip().lower()
+            if who in people and re.match(r"\W*(please\s+)?(stop|unsubscribe)\b", words):
+                resend(f"/contacts/{urllib.parse.quote(who, safe='@')}", {"unsubscribed": True}, "PATCH"); box.store(n, "+FLAGS", "\\Flagged"); gone.add(who)
+    box.logout(); print("Took off the list:", len(gone)); return gone
+
+
+def one_by_one(trend, day, people, at):
+    """Send each person their own email. Safe to run twice: anyone who already has today's is skipped."""
+    subject = letter(trend, day, "")["subject"]
+    have = {a.lower() for e in resend("/emails?limit=100")["data"] if e.get("subject") == subject and str(e.get("created_at"))[:10] >= str(day) for a in e.get("to") or []}
+    todo, missed = [p for p in people if p not in have], 0
+    for person in todo:
+        try:
+            time.sleep(0.6)
+            call("https://api.resend.com/emails", {"Authorization": "Bearer " + os.environ["RESEND_API_KEY"], "Idempotency-Key": hashlib.sha256(f"{day}{person}".encode()).hexdigest()},
+                 letter(trend, day, person) | {"scheduled_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
+        except urllib.error.HTTPError as problem:
+            if problem.code != 409: missed += 1  # 409 means this person's copy was already set
+    print(f"Email set for {at:%H:%M} Eastern, one by one, to {len(todo) - missed} people. Already had it: {len(people) - len(todo)}. Didn't go: {missed}."); return missed
 
 
 def signups_only():
@@ -167,6 +207,8 @@ def only_me(body, day):
     if not me:
         sys.exit("There's no MY_EMAIL secret, so nothing was sent.")
     print("Going to an address at", me.split("@")[-1])  # only the part after the @, because these logs are public
+    if "--real" in sys.argv:  # exactly what everyone on the list gets
+        resend("/emails", letter(json.loads((DAYS / f"{day}.json").read_text()), day, me)); return print("Sent the real one to 1 person.")
     if "--gmail" in sys.argv:
         if not (os.environ.get("GMAIL_ADDRESS") and os.environ.get("GMAIL_PASSWORD")):
             sys.exit("The Gmail secrets aren't there yet, so nothing was sent.")
@@ -258,9 +300,19 @@ def main(draft=False, now=None):
             add_signups(firebase(), segment)
     except Exception as problem:  # everyone already on the list still gets today's email
         trouble = type(problem).__name__
-    if not resend(f"/segments/{segment}/contacts")["data"]:
+    people = [p["email"].lower() for p in resend(f"/segments/{segment}/contacts?limit=100")["data"] if not p.get("unsubscribed")]
+    if not people:
         return print("Nobody has signed up yet, so no email.")
+    try:
+        gone = stops(people); people = [p for p in people if p not in gone]
+    except Exception as problem:
+        trouble = trouble or type(problem).__name__
     at = max(now.replace(hour=10, minute=0, second=0, microsecond=0), now + timedelta(minutes=2))
+    if len(people) <= ONE_BY_ONE:
+        missed = one_by_one(trend, day, people, at)
+        if missed or trouble:
+            sys.exit(f"Something needs a look: {missed} emails didn't go, sign-ups or stop replies: {trouble or 'fine'}.")
+        return
     resend("/broadcasts", {**body, "send": True, "scheduled_at": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     print(f"Email set for {at:%H:%M} Eastern.")
     if trouble:

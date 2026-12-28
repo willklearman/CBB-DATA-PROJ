@@ -77,6 +77,8 @@ jobs:
           RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
           FIREBASE_KEY: "${{ secrets.FIREBASE_KEY }}"
           REPLY_TO: "${{ secrets.REPLY_TO }}"
+          GMAIL_ADDRESS: "${{ secrets.GMAIL_ADDRESS }}"
+          GMAIL_PASSWORD: "${{ secrets.GMAIL_PASSWORD }}"
       # Only when today's trend was saved for the first time just now, so it can't post twice
       - id: tweet
         if: steps.trend.outcome == 'success' && steps.save.outputs.new == 'yes'
