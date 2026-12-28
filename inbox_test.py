@@ -46,6 +46,18 @@ def versions():
             "6 reply stop": (bot, f"Your {when} stat is posted", {"html": stop(note, bye), "headers": auto}),
             "7 unsubscribe link": (bot, f"Today's stat is posted, {when}", {"html": stop(note, f'<a href="{news.SITE}">Unsubscribe</a>'), "headers": auto | unlist}),
         }
+    if os.environ.get("ROUND") == "4":  # the exact email for the list, on three different days, plus two ways to get the stat's title into the subject
+        def real(day):
+            trend = json.loads((news.DAYS / f"{day}.json").read_text()); page = news.email(trend, date.fromisoformat(day))
+            return trend["title"], f"{date.fromisoformat(day):%b} {int(day[-2:])}", stop(page[:page.index('<p style="font-size:12px')] + "</div>", bye)
+        days = sorted(p.stem for p in news.DAYS.glob("2*.json"))[-3:]; out = {}
+        for i, one in enumerate(days, 1):
+            title, on, page = real(one); out[f"{i} final, {on}"] = (site, f"The {on} stat is up", {"html": page})
+        title, on, page = real(days[-1])
+        out["4 title after"] = (site, f"The {on} stat is posted: Duke gets great shots, they just don't fall", {"html": page})
+        out["5 title in the first line"] = (site, f"Hoopothesis stat for {on} is posted", {"html": page.replace("<p>", f"<p><strong>{title}</strong></p>\n<p>", 1)})
+        out["6 title under the graph"] = (site, f"{on}: the stat is posted", {"html": page.replace("</p>\n<p>", f"</p>\n<p><strong>{title}</strong></p>\n<p>", 1)})
+        return out
     return {  # name: (from, subject, what's in it)
         "1 like today's newsletter": (site, trend["title"], {"html": note[:-6] + small, **unsub}),
         "2 no list tag": (site, "Duke at the rim this season", {"html": note}),
