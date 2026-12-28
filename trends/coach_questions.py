@@ -17,6 +17,9 @@ def tab(title, cols, rows, note="", hi=()): return dict(title=title, cols=cols, 
 def save(key, cool, title, text, chart, how, tables, math, note="", look=None, proof=None):
     out = dict(id=f"library:{key}", kind="coaching", subject=key, cool=cool, title=title, text=text, chart=chart, note=note, how=how, tables=tables, math=math)
     if proof: out["proof"] = proof
+    old = LIB / f"{key}.json"
+    if old.exists() and "--new-words" not in sys.argv:  # reworded by hand, so keep the words and show the fresh numbers
+        out["text"] = json.loads(old.read_text())["text"]; print(f"{key}: kept the hand-written words. Check them against: {text}")
     (LIB / f"{key}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"))); print(f"{key}: {title}\n   {text}")
 
 

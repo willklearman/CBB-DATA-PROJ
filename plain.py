@@ -10,7 +10,7 @@ poss = lambda name: name + ("’" if name.endswith("s") else "’s")
 
 TRIPS = "Per 100 trips down the court. A game is about 70"
 TRUE = "True shooting: extra credit for threes and free throws"
-SHOULD, REALLY = "What an average team would score on 100 shots from the same spots", "On 100 shots, not counting free throws"
+SAME_SHOTS, REALLY = "On 100 of the same shots this team takes", "On 100 shots, not counting free throws"
 WORDS = {  # the exact label: (plain words that say what the number is, small print)
     # how good a team is
     "Points better than an average team, per 100 possessions": ("Points better than an average team", TRIPS),
@@ -23,12 +23,12 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Better or worse than last year’s rating predicts (points per 100 possessions)": ("Points better or worse than expected", "Per 100 trips down the court, going by last year"),
     "How much better or worse they were later (points per 100 possessions)": ("Points better or worse after that", "Per 100 trips down the court"),
     # shooting
-    "Points per 100 shots an average team would score on the same shots": ("Points they should score", SHOULD),
-    "Points scored per 100 shots": ("Points they really score", REALLY),
-    "Shot quality (points per 100 shots), up to this date last season": ("Points they should have scored by this date", "Last season, on 100 shots"),
-    "Shot quality (points per 100 shots), rest of the season": ("Points they should have scored after that", "On 100 shots"),
-    "Shot making (points per 100 shots), up to this date last season": ("Points above or below what they should have, by this date", "Last season, on 100 shots"),
-    "Shot making (points per 100 shots), rest of the season": ("Points above or below what they should have, after that", "On 100 shots"),
+    "Points per 100 shots an average team would score on the same shots": ("Points an average team would score", SAME_SHOTS),
+    "Points scored per 100 shots": ("Points this team scores", REALLY),
+    "Shot quality (points per 100 shots), up to this date last season": ("Points an average team would score on their shots, by this date", "Last season, on 100 shots"),
+    "Shot quality (points per 100 shots), rest of the season": ("Points an average team would score on their shots, after that", "On 100 shots"),
+    "Shot making (points per 100 shots), up to this date last season": ("Points above or below an average team, by this date", "Last season, on 100 shots"),
+    "Shot making (points per 100 shots), rest of the season": ("Points above or below an average team, after that", "On 100 shots"),
     "Extra shots per game, compared with the opponent": ("Extra shots they get per game", "Their shots minus the other team’s, counting trips to the line"),
     "Shooting edge: points per 100 shots, compared with the opponent": ("Extra points they get on 100 shots", "Their points on 100 shots minus the other team’s"),
     "Share of shots that are threes": ("Percent of their shots that are threes", ""),
@@ -82,8 +82,8 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Minutes played": ("Minutes into the game", "Halftime is at 20"),
     "Games won, by the most the team was ever down": ("Percent of games they still won", "By the most points they were ever down"),
     # the tests, and the big questions
-    "Shot making, points per 100 shots": ("Points above or below what they should score", "On 100 shots"),
-    "Shot quality, compared with the average team": ("Points they should score, compared with average", "On 100 shots"),
+    "Shot making, points per 100 shots": ("Points above or below an average team", "On 100 of the same shots"),
+    "Shot quality, compared with the average team": ("How good the shots are, compared with average", "Points an average team would score on 100 of them"),
     "Percent of shots that come from here": ("Percent of all their shots", ""),
     "Points per 100 shots, by how long the team had the ball": ("Points per 100 shots", "By how long they had the ball before shooting"),
     "Percentile among D1 teams this season (100 is the most)": ("Where they rank in D1", "0 is the least of any team, 50 is the middle, 100 is the most"),

@@ -82,7 +82,7 @@ def main():
             except Exception as err: print("no", view, "for", newest, "-", err)
         server.shutdown()
     for d in index:
-        png = DAYS / f"{d['date']}.png"; d["img"] = png.exists(); d["text"] = json.loads((DAYS / f"{d['date']}.json").read_text())["text"]
+        png = DAYS / f"{d['date']}.png"; d["img"] = png.exists(); d["text"] = json.loads((DAYS / f"{d['date']}.json").read_text())["text"].replace("\n", " ")
         if d["img"]: shutil.copy(png, DATA)
     for f in graphs.values():
         if f.exists(): shutil.copy(f, DATA)

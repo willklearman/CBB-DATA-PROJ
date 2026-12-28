@@ -24,6 +24,9 @@ def save(key, cool, title, text, chart, note="", how=(), tables=(), full=None, a
     """how/tables fill the data page; `full` is every row used, saved as a spreadsheet people can download."""
     out = dict(id=f"library:{key}", kind="big picture", subject=key, cool=cool, title=title, text=text, chart=chart, note=note, how=list(how), tables=list(tables))
     if full is not None: full.round(2).to_csv(LIB / f"{key}.csv", index=False); out["file"] = dict(name=f"{key}.csv", about=f"{len(full):,} rows. {about}")
+    old = LIB / f"{key}.json"
+    if old.exists() and "--new-words" not in sys.argv:  # the write-ups were reworded by hand, so keep them and say what the fresh numbers are
+        out["text"] = json.loads(old.read_text())["text"]; print(f"{key}: kept the hand-written words. Check them against: {text}")
     (LIB / f"{key}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"))); print(f"{key}: {title}\n   {text}")
 def math(key, *steps):
     """Adds the worked math to a saved trend. calc() checks every line against the number the page claims."""

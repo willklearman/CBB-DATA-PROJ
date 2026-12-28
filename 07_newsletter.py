@@ -77,11 +77,12 @@ def add_signups(store, segment):
 def email(trend, day):
     link, title = f"{SITE}t/{day}/", html.escape(trend["title"])
     font = "font-family:Helvetica,Arial,sans-serif;color:#111"
+    story = "\n".join(f'<p style="{font};font-size:17px;line-height:1.55;margin:0 0 12px">{html.escape(line)}</p>' for line in trend["text"].split("\n"))
     second = f'<p style="{font};font-size:18px;margin:24px 0 0"><strong>{html.escape(trend["more"][0]["title"])}</strong></p>\n<p><a href="{link}"><img src="{SITE}data/trends/{day}-graph2.png" alt="The second graph" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>\n' if (DAYS / f"{day}-graph2.png").exists() else ""
     return f"""<div style="max-width:600px;margin:0 auto;padding:8px 4px">
 <p style="{font};font-size:15px;margin:0 0 6px"><strong>Stat of the day</strong> {day:%A, %B} {day.day}</p>
 <h1 style="{font};font-size:28px;line-height:1.2;margin:0 0 12px">{title}</h1>
-<p style="{font};font-size:17px;line-height:1.55">{html.escape(trend["text"])}</p>
+{story}
 <p><a href="{link}"><img src="{SITE}data/trends/{day}.png" alt="Chart: {title}" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>
 {second}<p style="{font};font-size:17px"><a href="{link}" style="color:#111">See it on the site and how we got it</a></p>
 <p style="{font};font-size:13px;color:#666;margin-top:36px">You signed up for this at <a href="{SITE}" style="color:#666">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p></div>"""
@@ -98,8 +99,8 @@ def main(draft=False, now=None):
     if not file.exists():
         return print("No trend for today, so no email.")
     trend, name, segment = json.loads(file.read_text()), f"Hoopothesis {day}", newsletter_list()
-    body = {"segment_id": segment, "from": FROM, "subject": trend["title"], "preview_text": trend["text"][:140],
-            "name": name, "html": email(trend, day), "text": f"{trend['text']}\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
+    body = {"segment_id": segment, "from": FROM, "subject": trend["title"], "preview_text": trend["text"].replace("\n", " ")[:140],
+            "name": name, "html": email(trend, day), "text": trend["text"].replace("\n", "\n\n") + f"\n\n{SITE}t/{day}/\n\nUnsubscribe: {{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}"}
     if os.environ.get("REPLY_TO"):
         body["reply_to"] = [os.environ["REPLY_TO"]]
     if draft:
