@@ -329,7 +329,7 @@ def lucky(D):
         text = lines(f"{me.team} is {rec}, but it hasn’t really played like a {rec} team." if sign > 0 else f"{me.team} is {rec}, but it has played a lot better than that.",
             f"It wins by {f1(abs(me.margin))} points a game on average. Teams that win by that much usually win about {np.polyval(b, me.margin):.0f}% of their games. {me.team} has won {me.win:.0f}%.", close,
             f"We found {len(past)} past teams that were in this same spot at this point in a season. They won {past.rest.mean():.0f}% of their games the rest of the way. All teams with about this record won {same.rest.mean():.0f}%, so {'expect a few more losses than the record says' if sign > 0 else 'expect more wins than the record says'}.")
-        best = set(now.nlargest(30, "net").team_id)
+        best = set(now.nlargest(25, "net").team_id)
         pts = [[round(r.margin, 1), round(r.win, 1), f"{r.team}: {int(r.w)}-{int(r.g - r.w)}, {r.margin:+.1f} a game", STAR if r.team_id == me.team_id else GRAY, int(r.team_id == me.team_id), *([r.team, int(r.team_id)] if r.team_id in best or r.team_id == me.team_id else [])] for r in now.itertuples()]
         for p in pts:
             if p[4]: p.append(me.team)
@@ -418,8 +418,8 @@ def movers(D):
         side = lambda v: f"{f1(abs(v))} points {'better' if v >= 0 else 'worse'} than average"; now_is = "Now it’s" if D.live else "This season it was"
         text = lines(f"{me.team} won the national title last season and went into that tournament as the {best(rb)} team in the country by our numbers. {now_is} {nth(r)}." if champ and sign < 0 else f"By our numbers, {me.team} was the {best(rb)} team in the country at the end of last season. {now_is} {nth(r)}.",
             f"{RANKS} Over 100 trips down the court, {me.team} went from {side(me.before)} to {side(me.net)}.", f"No other D1 team {'has ' if D.live else ''}{'improved' if sign > 0 else 'dropped'} that much since last season.")
-        top30 = set(A.nlargest(30, "net").team_id)
-        pts = [[round(q.before, 1), round(q.net, 1), f"{q.team}: {q.before:+.1f} to {q.net:+.1f}", STAR if q.team_id == me.team_id else GRAY, int(q.team_id == me.team_id), *([q.team, int(q.team_id)] if q.team_id in top30 or q.team_id == me.team_id else [])] for q in A.itertuples()]
+        top25 = set(A.nlargest(25, "net").team_id)
+        pts = [[round(q.before, 1), round(q.net, 1), f"{q.team}: {q.before:+.1f} to {q.net:+.1f}", STAR if q.team_id == me.team_id else GRAY, int(q.team_id == me.team_id), *([q.team, int(q.team_id)] if q.team_id in top25 or q.team_id == me.team_id else [])] for q in A.itertuples()]
         for p in pts:
             if p[4]: p.append(me.team)
         yield idea("mover", me.team_id, f"{D.S}:{sign}:{me.team_id}", (71 if sign > 0 else 68) + 8 * champ, title, text, dict(type="dots", x=axis(f"End of {yr(D.S - 1)}: points better than an average team, per 100 possessions", A.before, plus=True), y=axis(f"{D.when[0].upper() + D.when[1:]}: points better than an average team, per 100 possessions", A.net, plus=True), points=pts, trend=[1, 0], linename="Same as last season", corners=["Better than last season", "", "", "Worse than last season"], legend=["Every D1 team", me.team]), [f"We rated every D1 team at the end of {yr(D.S - 1)} (before the NCAA tournament) and again {D.when}, then ranked the change.", RATING], lambda me=me, A=A, sign=sign: [table("Every team’s change", ["Team", f"Rating {yr(D.S - 1)}", f"Rating {'now' if D.live else yr(D.S)}", "Change"], [[q.team, q.before, q.net, q.jump] for q in A.sort_values("jump", ascending=sign < 0).itertuples()], hi=[0]), team_games(D, D.S, me.team_id)], "Rating is points better than an average team per 100 possessions. Above the line means better than last year.",
