@@ -130,7 +130,7 @@ function draw(d,W,mini,room){
 function legend(d){if(d.type==='court')return h('ul',{className:'key'},...d.legend.map((n,i)=>{const k=h('i');k.style.background=['var(--c2)','#d0d0d0','var(--c1)'][i];return h('li',{},k,n)}));
  const items=d.type==='pairs'?d.names.map((n,i)=>[n,i+1]):d.type==='dots'&&d.legend?d.legend.map((n,i)=>[n,d.points.some(p=>p[3]===i)?i:null]).filter(q=>q[1]!=null):d.type==='lines'&&d.series.some(q=>q.name.length>18)?d.series.map(q=>[q.name,q.color]):[];
  return items.length>1||d.type==='pairs'?h('ul',{className:'key'},...items.map(([n,c])=>{const i=h('i');i.style.background=C(c);return h('li',{},i,n)})):null}
-window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?'':' full')}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide;
+window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?'':' full')}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide,thumb=false,held=false,timer,from;
  const paint=()=>{const w=Math.round(plot.clientWidth);if(!w||w===w0)return;if(w0)plot.classList.add('still');w0=w;now=draw(d,w,mini,fill&&fill(plot.getBoundingClientRect().top+scrollY));guide=null;now.svg.setAttribute('aria-label',title||'Chart');plot.replaceChildren(now.svg,tip);tip.hidden=true};
  const gone=()=>{tip.hidden=true;guide?.remove();guide=null};
  // On line charts, show every line's number at the spot you point to
@@ -140,8 +140,16 @@ window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?''
   tip.hidden=false;tip.replaceChildren(h('b',{},g.at(v)),...got.map(({q,p})=>{const i=h('i');i.style.background=C(q.color);return h('span',{},i,h('em',{},q.name),h('strong',{},d.y.plus?fmt(d.y,p[1]):p[1]+(d.y.unit||'')),p[2]?h('small',{},p[2]):'')}));
   const b=plot.clientWidth,tw=tip.offsetWidth;tip.style.left=(cx+18+tw<b?cx+18:Math.max(0,cx-18-tw))+'px';tip.style.top=Math.max(0,Math.min(y-30,now.H-tip.offsetHeight-40))+'px'};
  const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.col?(Math.abs(k.x-x)<=k.col?Math.abs(k.x-x):1e9):k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
-  if(!m||best>(m.row||m.col||34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row||m.col?null:s('circle',{cx:m.x,cy:m.y,r:10,fill:'none',stroke:'var(--ink)','stroke-width':2});if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-14;tip.style.top=(up<0?m.y+14:up)+'px'};
+  if(!m||best>(m.row||m.col||34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row||m.col?null:s('circle',{cx:m.x,cy:m.y,r:10,fill:'none',stroke:'var(--ink)','stroke-width':2});if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-(thumb?30:14);tip.style.top=(up<(thumb?-70:0)?m.y+14:up)+'px'};  // a thumb covers more, so the box sits higher
  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();Promise.resolve(window.curtain).then(()=>plot.classList.add('play'))}},{threshold:.2}).observe(plot);  // builds itself once you can see it
- if(!mini){plot.onpointermove=move;plot.onpointerdown=move;plot.onpointerleave=gone}new ResizeObserver(paint).observe(plot);
+ // With a mouse, point at a dot. On a phone, tap one and its box stays until you tap somewhere else. Or hold for a moment
+ // and slide your thumb from dot to dot: the page stays still while you do. A normal swipe still scrolls and shows nothing.
+ if(!mini){const touch=e=>e.pointerType!=='mouse',away=e=>{if(!plot.isConnected)return document.removeEventListener('pointerdown',away);if(!plot.contains(e.target))gone()};
+  plot.onpointerdown=e=>{thumb=touch(e);if(!thumb)return move(e);held=false;from=[e.clientX,e.clientY];clearTimeout(timer);timer=setTimeout(()=>{held=true;move(e)},180)};
+  plot.onpointermove=e=>{if(!touch(e)){thumb=false;return move(e)}if(held)return move(e);if(from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])>10)clearTimeout(timer)};
+  plot.onpointerup=e=>{if(!touch(e))return;clearTimeout(timer);if(held||from&&Math.hypot(e.clientX-from[0],e.clientY-from[1])<=10)move(e);held=false;from=null};
+  plot.onpointercancel=()=>{clearTimeout(timer);held=false;from=null};plot.onpointerleave=e=>{if(!touch(e))gone()};
+  plot.addEventListener('touchmove',e=>{if(held&&e.cancelable)e.preventDefault()},{passive:false});
+  plot.oncontextmenu=e=>{if(thumb)e.preventDefault()};document.addEventListener('pointerdown',away)}new ResizeObserver(paint).observe(plot);
  return h('div',{},...(key?[key]:[]),plot)};
 }
