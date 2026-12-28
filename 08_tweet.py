@@ -46,7 +46,7 @@ def buffer(query, **variables):
         {"Authorization": "Bearer " + os.environ["BUFFER_KEY"], "Content-Type": "application/json", "User-Agent": "daily-post/1.0"})
     try:
         with urllib.request.urlopen(request, timeout=30) as reply:
-            answer = json.loads(reply.read())
+            answer = json.loads(reply.read()); buffer.left = reply.headers.get("x-ratelimit-remaining"), reply.headers.get("x-ratelimit-reset")  # Buffer allows 1,000 requests a month
     except urllib.error.HTTPError as problem:
         sys.exit("Buffer didn't accept the key. Make a new one and update BUFFER_KEY." if problem.code == 401 else f"Buffer had a problem ({problem.code}).")
     if answer.get("errors"):

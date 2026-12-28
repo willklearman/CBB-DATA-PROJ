@@ -81,7 +81,13 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
   try{await navigator.clipboard.writeText(url);label.textContent='Link copied'}catch{prompt('Copy this link:',url)}setTimeout(()=>label.textContent='Share',2500)};return b}
 
 // ---- where people talk about the stat: its post on X. A day without a saved link (before the morning post goes up) gets nothing here.
-const talk=t=>/^https:\/\/x\.com\//.test(t.x||'')?el('section',{className:'talk'},el('div',{},el('h2',{},'Join the conversation'),el('p',{},'Agree? Think it’s wrong? Tell us on X.')),
+// The tally is every view on every stat we've posted. x-views.yml counts it each hour. If it can't load, the rest still shows.
+const TALLY='https://raw.githubusercontent.com/willklearman/CBB-DATA-PROJ/tally/views.json';
+const tally=()=>{const box=el('div',{className:'tally',hidden:true}),num=el('strong',{}),when=el('small',{});box.append(num,el('span',{},'total views on X'),when);let last;
+ const look=()=>fetch(TALLY).then(r=>r.ok?r.json():0).then(v=>{if(!v||!(v.views>0)||v.views===last)return;const at=new Date(v.at),text=v.views.toLocaleString('en-US');box.hidden=false;last===undefined?countUp(num,text):num.textContent=text;last=v.views;
+  when.textContent=isNaN(at)?'':'As of '+(at.toDateString()===new Date().toDateString()?'':at.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', ')+at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}).catch(()=>{});
+ look();const again=setInterval(()=>box.isConnected?look():clearInterval(again),36e5);return box};
+const talk=t=>/^https:\/\/x\.com\//.test(t.x||'')?el('section',{className:'talk'},tally(),el('div',{className:'say'},el('h2',{},'Join the conversation'),el('p',{},'Agree? Think it’s wrong? Tell us on X.')),
  el('a',{className:'main',href:t.x,target:'_blank',rel:'noopener',innerHTML:'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>Reply to this stat'})):null;
 
 // ---- pages

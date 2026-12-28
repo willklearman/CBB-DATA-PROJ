@@ -1,10 +1,30 @@
+# Counts our views on X every hour, for the tally on the site. GitHub's own timers can be hours late, so this one keeps
+# itself going: it counts on the hour for about 5 hours, then starts the next one. The timer below only restarts it if it ever stops.
 name: X views
-on: workflow_dispatch
-permissions: {contents: read}
+on:
+  schedule:
+    - cron: "24 * * * *"
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: {group: x-views, cancel-in-progress: false}
 jobs:
-  views:
+  count:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - run: python3 10_x_views.py
-        env: {BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
+      - uses: actions/cache@v4
+        with: {path: ~/buffer, key: "buffer-${{ github.run_id }}", restore-keys: buffer-}
+      - env: {GH_TOKEN: "${{ github.token }}", BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
+        run: |
+          mkdir ../tally; git fetch -q origin tally && git show FETCH_HEAD:views.json > ../tally/views.json || true
+          for round in 1 2 3 4 5; do
+            before=$(cat ../tally/views.json 2>/dev/null || true)
+            python3 10_x_views.py ../tally/views.json
+            if [ -s ../tally/views.json ] && [ "$before" != "$(cat ../tally/views.json)" ]; then
+              # one commit that gets replaced every time, so the project's history doesn't fill up
+              (cd ../tally && rm -rf .git && git init -q -b tally && git add views.json && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Views on X" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" tally) || echo "Couldn't save it this time."
+            fi
+            sleep $((3630 - $(date +%s) % 3600))
+          done
+          gh workflow run x-views.yml

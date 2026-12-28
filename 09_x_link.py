@@ -12,14 +12,15 @@ from zoneinfo import ZoneInfo
 
 tweet = importlib.import_module("08_tweet")
 FILE = tweet.DAYS / "x.json"
+GROUPS = []
 
 
 def sent():
     """The newest posts that are up on X: what each one says and its link."""
-    channel, out = tweet.x_account(), []
-    for group in tweet.buffer("{ account { organizations { id } } }")["account"]["organizations"]:
+    out = []; GROUPS[:] = GROUPS or tweet.buffer("{ account { organizations { id } } }")["account"]["organizations"]  # ask once: requests are limited
+    for group in GROUPS:
         found = tweet.buffer("query($in: PostsInput!) { posts(first: 50, input: $in) { edges { node { text externalLink } } } }",
-                             **{"in": {"organizationId": group["id"], "filter": {"channelIds": [channel], "status": ["sent"]}, "sort": [{"field": "dueAt", "direction": "desc"}]}})
+                             **{"in": {"organizationId": group["id"], "filter": {"status": ["sent"]}, "sort": [{"field": "dueAt", "direction": "desc"}]}})
         out += [(e["node"]["text"], e["node"]["externalLink"] or "") for e in found["posts"]["edges"]]
     return out
 
@@ -41,10 +42,11 @@ def main(wait=False):
     today = f"{datetime.now(ZoneInfo('America/New_York')):%Y-%m-%d}"
     have = json.loads(FILE.read_text()) if FILE.exists() else {}
     days = {p.stem: json.loads(p.read_text())["title"] for p in tweet.DAYS.glob("2*.json") if p.stem not in have}
-    for turn in range(30 if wait else 1):
+    if wait: time.sleep(60)  # give it a minute to go up
+    for turn in range(15 if wait else 1):
         new = match(sent(), days)
         if not wait or today in new or today in have: break
-        time.sleep(30)
+        time.sleep(60)
     if new:
         FILE.write_text(json.dumps(dict(sorted({**have, **new}.items())), indent=1) + "\n")
     print("Links found:", ", ".join(sorted(new)) or "none")
