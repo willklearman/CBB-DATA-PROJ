@@ -10,7 +10,7 @@ poss = lambda name: name + ("’" if name.endswith("s") else "’s")
 
 TRIPS = "Per 100 trips down the court. A game is about 70"
 TRUE = "True shooting: extra credit for threes and free throws"
-SAME_SHOTS, REALLY = "On 100 of the same shots this team takes", "On 100 shots, not counting free throws"
+SAME_SHOTS = "On 100 of the same shots this team takes"
 WORDS = {  # the exact label: (plain words that say what the number is, small print)
     # how good a team is
     "Points better than an average team, per 100 possessions": ("Points better than an average team", TRIPS),
@@ -24,8 +24,8 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "How much better or worse they were later (points per 100 possessions)": ("Points better or worse after that", "Per 100 trips down the court"),
     # shooting
     "Points per 100 shots an average team would score on the same shots": ("Points an average D1 team would score", SAME_SHOTS),
-    "Points per 100 shots the average top 25 team would score on the same shots": ("Points the average top 25 team would score", SAME_SHOTS),
-    "Points scored per 100 shots": ("Points this team scores", REALLY),
+    "Points per 100 shots the average top 25 team would score on the same shots": ("Shot quality", "Points the average top 25 team would score on 100 of this team’s shots, based on where they’re taken"),
+    "Points scored per 100 shots": ("Points", "Scored on 100 shots, not counting free throws"),
     "Shot quality (points per 100 shots), up to this date last season": ("Points an average team would score on their shots, by this date", "Last season, on 100 shots"),
     "Shot quality (points per 100 shots), rest of the season": ("Points an average team would score on their shots, after that", "On 100 shots"),
     "Shot making (points per 100 shots), up to this date last season": ("Points above or below an average team, by this date", "Last season, on 100 shots"),
