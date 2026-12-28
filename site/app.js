@@ -132,8 +132,12 @@ addEventListener('hashchange',route);route();
 // each time the site is opened or reloaded. "Not now" goes back to the small line. Signing up makes it say thanks and hides
 // all of it for good. Set NEWSLETTER to false to hide it.
 const NEWSLETTER=true,JOIN_AFTER=30;
+const make=(tag,o={},...kids)=>{const e=Object.assign(document.createElement(tag),o);e.append(...kids);return e};
 (()=>{const f=document.getElementById('join'),slim=document.getElementById('slim');if(!f)return;const say=f.querySelector('p'),b=f.querySelector('.go'),box=f.querySelector('input'),get=k=>{try{return localStorage[k]}catch(e){}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
- const joined=()=>document.documentElement.classList.add('joined');if(get('joined')||!NEWSLETTER||/^#(card|graph|both)/.test(location.hash))return joined();
+ const joined=()=>document.documentElement.classList.add('joined');
+ // Someone who came from the email is on the list already, whichever browser this is. Then take the tag off, so a link they copy is clean.
+ const from=new URL(location.href);if(from.searchParams.get('from')==='email'){set('joined',1);from.searchParams.delete('from');history.replaceState(null,'',from)}
+ if(get('joined')||!NEWSLETTER||/^#(card|graph|both)/.test(location.hash))return joined();
  slim.hidden=false;new IntersectionObserver(([e])=>document.documentElement.classList.toggle('slim-on',e.isIntersecting)).observe(slim);  // one sign-up button at a time
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||!f.animate,slide=(from,to,then)=>{if(calm)return then?.();f.style.overflow='hidden';f.animate([{height:from+'px'},{height:to+'px'}],{duration:560,easing:'cubic-bezier(.3,.9,.25,1)'}).finished.catch(()=>{}).then(()=>{f.style.overflow='';then?.()})};
  // Drops a little past where it belongs, then bounces back
@@ -148,5 +152,28 @@ const NEWSLETTER=true,JOIN_AFTER=30;
  f.querySelector('.later').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!f.hidden)close()});
  f.onsubmit=async e=>{e.preventDefault();const email=box.value.trim(),db='projects/cbbproj-76bec/databases/(default)/documents';let ok=false;say.hidden=true;b.disabled=true;
   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))try{ok=(await fetch(`https://firestore.googleapis.com/v1/${db}:commit`,{method:'POST',body:JSON.stringify({writes:[{update:{name:`${db}/subscribers/${crypto.randomUUID()}`,fields:{email:{stringValue:email}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})})).ok}catch(e){}
-  b.disabled=false;say.hidden=false;say.textContent=ok?'You’re in. The next one lands around 10 AM Eastern.':'That didn’t go through. Check your email address and try again.';
-  if(ok){set('joined',1);joined();f.classList.add('done');setTimeout(close,2600)}}})();
+  b.disabled=false;say.hidden=false;ok?say.replaceChildren(make('b',{},'You’re in.'),make('span',{},' The next one lands around 10 AM Eastern.')):say.textContent='That didn’t go through. Check your email address and try again.';
+  if(!ok)return;set('joined',1);joined();const start=b.getBoundingClientRect(),h=f.offsetHeight;f.classList.add('done');document.activeElement?.blur();
+  if(calm||typeof hippoArt==='undefined')return setTimeout(close,3500);
+  celebrate(f,start,h);const t=setTimeout(close,4600);setTimeout(()=>f.onclick=()=>{clearTimeout(t);f.onclick=null;close()},600)}})();
+// Someone signed up: the panel fills the screen, the ball goes from the button into the hippo's mouth, and it bursts.
+function celebrate(f,start,h){const art=make('div',{className:'catch',innerHTML:hippoArt});art.setAttribute('aria-hidden','true');f.querySelector('.in').prepend(art);f.classList.add('big');
+ const svg=art.firstChild,go=(s,frames,o)=>[...art.querySelectorAll(s)].map(e=>e.animate(frames,{fill:'both',...o})),say=f.querySelector('p');
+ f.style.overflow='hidden';f.animate([{height:h+'px'},{height:innerHeight+'px'}],{duration:420,easing:'cubic-bezier(.3,.9,.25,1)'});
+ const r=svg.getBoundingClientRect(),k=r.width/92,mx=r.left+46*k,my=r.top+74*k,dx=(start.left+start.width/2-mx)/k,dy=(start.top+start.height/2-my)/k,up=Math.min(dy,0)-60,flight={duration:820,delay:260},hit=1080;
+ svg.animate([{transform:'translateY(70vh)'},{transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'});
+ go('.in-head',[{transform:'none'},{transform:'translateY(-21px) rotate(-3deg)',offset:.5},{transform:'translateY(-21px) rotate(-3deg)',offset:.8},{transform:'translateY(2px)',offset:.94},{transform:'none'}],{duration:1000,delay:250,easing:'ease-out'});
+ go('.in-x',[{transform:`translateX(${dx}px)`},{transform:'none'}],flight);go('.in-y',[{transform:`translateY(${dy}px)`,easing:'cubic-bezier(.2,.6,.4,1)'},{transform:`translateY(${up}px)`,offset:.55,easing:'cubic-bezier(.6,0,.8,.4)'},{transform:'none'}],flight);
+ go('.in-spin',[{transform:'scale(1.5) rotate(-540deg)'},{transform:'none'}],flight);go('.in-x',[{visibility:'visible'},{visibility:'hidden'}],{duration:1,delay:hit});go('.in-ball',[{visibility:'hidden'},{visibility:'visible'}],{duration:1,delay:hit});
+ svg.animate([{scale:'1 1'},{scale:'1.16 .82'},{scale:'.95 1.08'},{scale:'1 1'}],{duration:420,delay:hit+50});
+ say.firstChild.animate([{opacity:0,transform:'scale(2.6)'},{opacity:1,transform:'scale(.94)',offset:.6},{opacity:1,transform:'none'}],{duration:380,delay:hit+90,easing:'cubic-bezier(.3,.8,.4,1)',fill:'both'});
+ say.lastChild.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:350,delay:hit+520,easing:'ease-out',fill:'both'});
+ setTimeout(()=>burst(f,mx,my-20*k),hit+60)}
+// Basketballs and bits of paper fly out of (x, y), fall, and bounce once or twice off the bottom of the screen
+function burst(f,x,y){const c=make('canvas',{className:'burst'}),g=c.getContext('2d'),W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2),small=W<600,r=(a,b)=>a+Math.random()*(b-a);c.width=W*d;c.height=H*d;c.setAttribute('aria-hidden','true');f.append(c);g.scale(d,d);
+ const reach=Math.min(1,Math.max(.62,W/1100)),bits=[...Array(small?90:150)].map((_,i)=>{const ball=i%6===0,a=r(-Math.PI,0),v=r(500,1500)*reach;return{ball,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v*1.05-250,s:ball?r(12,small?20:28):r(5,10),a:r(0,6),w:r(-7,7),c:['#fff','#6d5bd0','#231a4d'][i%3]}});let was=performance.now();const t0=was;
+ requestAnimationFrame(function go(now){if(!c.isConnected||f.hidden||now-t0>3600)return c.remove();const t=Math.min(.033,(now-was)/1e3);was=now;g.clearRect(0,0,W,H);
+  for(const b of bits){b.vy+=1900*t;if(!b.ball){b.vx*=1-1.6*t;b.vy=Math.min(b.vy,520)}b.x+=b.vx*t;b.y+=b.vy*t;b.a+=b.w*t;if(b.ball&&b.y>H-b.s&&b.vy>0){b.y=H-b.s;b.vy*=-.62}
+   g.save();g.translate(b.x,b.y);g.rotate(b.a);if(b.ball){const s=b.s;g.lineWidth=s*.13;g.strokeStyle='#231a4d';g.fillStyle='#ff6b2c';g.beginPath();g.arc(0,0,s,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-s,0);g.lineTo(s,0);g.moveTo(0,-s);g.lineTo(0,s);g.moveTo(-s*.7,-s*.71);g.quadraticCurveTo(-s*.1,0,-s*.7,s*.71);g.moveTo(s*.7,-s*.71);g.quadraticCurveTo(s*.1,0,s*.7,s*.71);g.stroke()}
+   else{g.fillStyle=b.c;g.scale(1,Math.abs(Math.cos(b.a*2))+.15);g.fillRect(-b.s,-b.s*.6,b.s*2,b.s*1.2)}g.restore()}
+  requestAnimationFrame(go)})}

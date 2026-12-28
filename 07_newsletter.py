@@ -76,7 +76,7 @@ def add_signups(store, segment):
 
 
 def email(trend, day):
-    link, title = f"{SITE}t/{day}/", html.escape(trend["title"])
+    link, title = f"{SITE}t/{day}/?from=email", html.escape(trend["title"])
     font = "font-family:Helvetica,Arial,sans-serif;color:#111"
     story = "\n".join(f'<p style="{font};font-size:17px;line-height:1.55;margin:0 0 12px">{html.escape(line)}</p>' for line in trend["text"].split("\n"))
     second = f'<p style="{font};font-size:18px;margin:24px 0 0"><strong>{html.escape(trend["more"][0]["title"])}</strong></p>\n<p><a href="{link}"><img src="{SITE}data/trends/{day}-graph2.png" alt="The second graph" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>\n' if (DAYS / f"{day}-graph2.png").exists() else ""
@@ -86,7 +86,7 @@ def email(trend, day):
 {story}
 <p><a href="{link}"><img src="{SITE}data/trends/{day}.png" alt="Chart: {title}" width="600" style="width:100%;max-width:600px;height:auto;border:0"></a></p>
 {second}<p style="{font};font-size:17px"><a href="{link}" style="color:#111">See it on the site and how we got it</a></p>
-<p style="{font};font-size:13px;color:#666;margin-top:36px">You signed up for this at <a href="{SITE}" style="color:#666">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p></div>"""
+<p style="{font};font-size:13px;color:#666;margin-top:36px">You signed up for this at <a href="{SITE}?from=email" style="color:#666">hoopothesiscbb.com</a>. <a href="{{{{{{RESEND_UNSUBSCRIBE_URL}}}}}}" style="color:#666">Unsubscribe</a></p></div>"""
 
 
 def signups_only():
