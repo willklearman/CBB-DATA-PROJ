@@ -161,7 +161,9 @@ def check_me():
     print("CHECK on the newsletter list:", me in people)
     print("CHECK looks like an address:", bool(re.fullmatch(r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]+", me)))
     if me not in people:
+        same = lambda a: a.split("@")[0].split("+")[0].replace(".", "") + "@" + a.split("@")[-1]  # Gmail ignores dots and anything after a +
         print("CHECK almost the same as one on the list:", bool(difflib.get_close_matches(me, people, 1, 0.9)))
+        print("CHECK the same inbox as one on the list:", me.endswith("@gmail.com") and same(me) in map(same, people))
     for e in resend("/emails?limit=100")["data"]:
         if me in [a.lower() for a in e.get("to") or []]:
             print("CHECK", e.get("created_at"), "|", e.get("subject"), "|", e.get("last_event"))
