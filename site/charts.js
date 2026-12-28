@@ -90,16 +90,21 @@ function draw(d,W,mini,room){
   // Logos that would sit on top of each other turn back into dots (point at one and it still says the team)
   const size=p=>big(p)?(mini?26:d.trend?(small?25:32*grow):small?38:48*grow):mini?15:small?21:28*grow,placed=[],shown=new Set();for(const p of [...P].reverse()){if(!p[6])continue;const x=X(p[0]),y=Y(p[1]),z=size(p);if(p[3]===0&&placed.some(o=>Math.hypot(o.x-x,o.y-y)<(o.z+z)*.42))continue;shown.add(p);placed.push({x,y,z})}
   let gapAt=null;const lead=stars.find(p=>p[4]);if(lead&&d.trend&&!mini){const x=X(lead[0]),y=Y(d.trend[0]*lead[0]+d.trend[1]),dir=Math.sign(Y(lead[1])-y),a=y+3*dir,b=Y(lead[1])-dir*((lead[6]?size(lead)/2+5:8)+5);
-   if((b-a)*dir>7){svg.append(s('path',{class:'off',d:`M${x-6},${a}h12M${x},${a}V${b}M${x-6},${b}h12`}));boxes.push({x:x-7,y:Math.min(a,b)-1,w:14,h:Math.abs(b-a)+2});
+   if((b-a)*dir>7){svg.append(s('path',{class:'off',d:`M${x-6},${a}h12M${x},${a}V${b}M${x-6},${b}h12`,style:d.gap?'stroke:var(--c1);stroke-width:2.25':''}));boxes.push({x:x-7,y:Math.min(a,b)-1,w:14,h:Math.abs(b-a)+2,gap:1});
     if(d.gap)gapAt=[x,a,b]}}
   const strips=[],strip=x=>strips[Math.max(0,Math.min(23,Math.floor((x-L)/(W-L-R)*24)))]||svg;if(!mini)for(let i=0;i<24;i++){strips.push(s('g',{class:'wave',style:`--i:${i}`}));svg.append(strips[i])}
   for(const p of P){const g=p[3]===0,x=X(p[0]),y=Y(p[1]);let r=g?(many||faces?3.6:4.6):p[4]?8:6,turn=null;
    if(shown.has(p)){const z=size(p);r=z/2;const g=logo(p[6],x,y,z,p[3]);if(big(p))svg.append(s('g',{class:'star'},s('circle',{cx:x,cy:y,r:r+(mini?3:5),fill:'#fff',stroke:C(1),'stroke-width':mini?2:3}),g));else svg.append(g);if(big(p))r+=5;else if(p[3]===0)turn=()=>g.replaceWith(s('circle',{cx:x,cy:y,r:3.6,fill:C(0),'fill-opacity':.35}))}
    else (g?strip(x):svg).append(s('circle',{class:g?null:p[4]?'star':'pt',cx:x,cy:y,r,fill:C(p[3]),'fill-opacity':g?(faces?.35:.6):1,stroke:g?null:'var(--bg)','stroke-width':g?null:2}));
    if(!g||shown.has(p))boxes.push({x:x-r,y:y-r,w:2*r,h:2*r,dot:turn});marks.push({x,y,t:xs.season&&!p[6]?`${p[2]}: ${p[1]}${d.y.unit||''}`:p[2],w:g&&!p[6]?1:0})}
-  // how far apart they are, written beside the bracket in the clearest spot. A small logo in the way turns back into a dot
-  if(gapAt){const[x,a,b]=gapAt;let best=null;for(const say of[d.gap+(d.gapword??' points'),d.gapword==='%'?d.gap+'%':d.gap])for(const left of[false,true])for(const f of[.5,.35,.65,.22,.78]){const w=wide(say)+4,o={x:left?x-11-w:x+11,y:a+(b-a)*f-9,w,h:18};if(o.x<L||o.x+w>W-1)continue;const on=boxes.filter(q=>hit(q,o)),n=on.length*10+(say===d.gap?3:0)+(left?2:0)+Math.abs(f-.5);if(!best||n<best.n)best={n,o,on,say,left}}
-   if(best){for(const q of best.on)if(q.dot){q.dot();boxes.splice(boxes.indexOf(q),1)}boxes.push(best.o);T(best.left?x-11:x+11,best.o.y+14,best.say,{'text-anchor':best.left?'end':'start',class:'b name'})}}
+  // How far apart they are, on a tag that sits right on the bracket. If the bracket is too short for that, the tag hooks onto its side.
+  // It goes in the clearest spot, and a small logo in the way turns back into a dot.
+  if(gapAt){const[x,a,b]=gapAt,lo=Math.min(a,b),hi=Math.max(a,b),spots=[];let best=null;for(const say of[d.gap+(d.gapword??' points'),d.gapword==='%'?d.gap+'%':d.gap]){const w=wide(say)+16,h=22;
+    for(const f of[.5,.58,.42,.66,.34]){const y=lo+(hi-lo)*f-h/2;if(y-lo>=7&&hi-y-h>=7)spots.push({x:x-w/2,y,w,h,say,cost:Math.abs(f-.5)})}
+    for(const left of[false,true])spots.push({x:left?x-14-w:x+14,y:(lo+hi)/2-h/2,w,h,say,left,side:true,cost:5+(left?1:0)})}
+   for(const o of spots){if(o.x<L||o.x+o.w>W-1)continue;const on=boxes.filter(q=>!q.gap&&hit(q,{x:o.x-3,y:o.y,w:o.w+6,h:o.h})),n=on.length*10+(o.say===d.gap?3:0)+o.cost;if(!best||n<best.n)best={n,o,on}}
+   if(best){const{o,on}=best,mid=o.y+o.h/2;for(const q of on)if(q.dot){q.dot();boxes.splice(boxes.indexOf(q),1)}boxes.push(o);
+    svg.append(s('g',{class:'name'},o.side?s('path',{d:`M${x},${mid}H${o.left?o.x+o.w:o.x}`,stroke:C(1),'stroke-width':2.25}):null,s('rect',{x:o.x,y:o.y,width:o.w,height:o.h,rx:o.h/2,fill:'#fff',stroke:C(1),'stroke-width':2.25}),s('text',{class:'b',x:o.x+o.w/2,y:mid+5,'text-anchor':'middle',style:'stroke:none'},o.say)))}}
   for(const p of [...P].reverse().filter(p=>p[4]&&!mini&&(!p[6]||shown.has(p)))){const near=p[6]?(big(p)?size(p)/2+(small?9:10):small?14:14*grow+4):12,t=p[5]||p[2];label(X(p[0]),Y(p[1]),t,near)||label(X(p[0]),Y(p[1]),t.split(':')[0],near)||big(p)&&label(X(p[0]),Y(p[1]),t.split(':')[0],near,true)}
   // what the dashed line means, written along it where the fewest dots are in the way
   if(d.linename&&!mini&&line.length){const w=wide(d.linename),up=d.trend[0]<0;let best=null;for(let k=0;k<line.length;k+=3){const[x,y]=line[k],b={x:x+6,y:up?y-24:y+6,w,h:18};if(b.x+w>W-R||b.y<top||b.y+18>H-bot||boxes.some(o=>hit(o,b)))continue;const n=P.filter(p=>hit({x:X(p[0])-4,y:Y(p[1])-4,w:8,h:8},b)).length+k/100;if(!best||n<best.n)best={n,b}}
