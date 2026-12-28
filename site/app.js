@@ -125,7 +125,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
 // ---- the side menu. Esc, the X, a tap outside it, or picking a page all close it.
-{const m=$('menu');$('menu-open').onclick=()=>m.showModal();m.onclick=e=>{if(e.target===m||e.target.closest('.shut,a'))m.close()}}
+{const m=$('menu');$('menu-open').onclick=()=>{m.showModal();m.focus()};m.onclick=e=>{if(e.target===m||e.target.closest('.shut,a'))m.close()}}
 addEventListener('hashchange',route);route();
 }
 // The newsletter sign-up. It starts as a small line at the top. After 30 seconds the big one drops down over the page, once
