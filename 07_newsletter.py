@@ -105,6 +105,9 @@ def status():
     """Say how the latest emails went: counts only, never who."""
     segment = newsletter_list(); people = resend(f"/segments/{segment}/contacts?limit=100")["data"]
     print(f"On the list: {len(people)} ({sum(bool(p.get('unsubscribed')) for p in people)} unsubscribed)")
+    try:  # rewritten links and hidden pixels make mail look like an ad
+        for d in resend("/domains")["data"]: d = resend(f"/domains/{d['id']}"); print(" | ".join(f"{k}: {d.get(k)}" for k in ("name", "status", "open_tracking", "click_tracking")), "|", [(r.get("record"), r.get("type"), r.get("status")) for r in d.get("records", [])])
+    except urllib.error.HTTPError as problem: print("Couldn't look at the domain:", problem.code)
     for b in resend("/broadcasts?limit=5")["data"]:
         b = resend(f"/broadcasts/{b['id']}")
         print(" | ".join(f"{k}: {b.get(k)}" for k in ("name", "status", "scheduled_at", "sent_at")), "| goes to this list:", segment in (b.get("segment_id"), b.get("audience_id")))
