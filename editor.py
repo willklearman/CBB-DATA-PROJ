@@ -101,6 +101,7 @@ def read_off(i):
     out = []
     for row in rows[1:]:
         n = re.findall(r"\d+(?:\.\d+)?(?:st|nd|rd|th|%)?", re.sub(r"\b(?:19|20)\d\d(?:-\d\d)?\b|\b\d+ (?:trips|minutes|seconds|points up)\b|\b(?:[Uu]p|top) \d+|\b\d+-point", "", row).replace(",", ""))
+        if re.search(r"\b(?:home|road|neutral) (?:teams?|courts?|games?)\b", row, re.I) and "home" not in str(i["chart"]).lower(): continue  # split a way the graph isn't, so matching numbers are a coincidence
         if n and all(("." in v or v.endswith("%")) and v.rstrip("%") in on for v in n): out.append(row)
     return out, len(rows) - 1 - len(out)
 def problems(i):
