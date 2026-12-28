@@ -121,10 +121,10 @@ def status():
 
 
 def only_me(body):
-    """Send the newest email to Will alone, at the private address in the REPLY_TO secret, to see which tab it lands in."""
-    me = os.environ.get("REPLY_TO", "").strip().lower()
+    """Send the newest email to Will alone, at the private address in the MY_EMAIL secret, to see which tab it lands in."""
+    me = os.environ.get("MY_EMAIL", "").strip().lower()
     if not me:
-        sys.exit("There's no REPLY_TO secret, so nothing was sent.")
+        sys.exit("There's no MY_EMAIL secret, so nothing was sent.")
     print("Going to an address at", me.split("@")[-1])  # only the part after the @, because these logs are public
     segment = next((s["id"] for s in resend("/segments")["data"] if s["name"] == "Only Will"), None) or resend("/segments", {"name": "Only Will"})["id"]
     try:

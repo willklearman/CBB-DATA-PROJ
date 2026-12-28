@@ -10,4 +10,4 @@ jobs:
       - run: python3 07_newsletter.py --me
         env:
           RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
-          REPLY_TO: "${{ secrets.REPLY_TO }}"
+          MY_EMAIL: "${{ secrets.MY_EMAIL }}"
