@@ -2,7 +2,7 @@
 
 python 07_newsletter.py          add new signups, then schedule today's email for 10 AM Eastern (or right away if it's past 10)
 python 07_newsletter.py --draft  add new signups and save a draft in Resend, but send nothing
-python 07_newsletter.py --me     send the newest email to Will only
+python 07_newsletter.py --me     send the newest email to Will only (add --try for three test versions)
 python 07_newsletter.py --status  say how the latest emails went (counts only)
 python 07_newsletter.py --signups  only move new signups into Resend (runs all day, so the list there stays current)
 
@@ -11,7 +11,7 @@ keeps the list from then on and handles unsubscribing. Never print an email addr
 
 Needs two GitHub repository secrets: RESEND_API_KEY and FIREBASE_KEY. Without the first, this does nothing.
 """
-import html, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -140,8 +140,17 @@ def only_me(body):
     people = [p["email"].lower() for p in resend(f"/segments/{segment}/contacts")["data"]]
     if people != [me]:
         sys.exit(f"That list has {len(people)} people on it instead of just Will, so nothing was sent.")
-    resend("/broadcasts", {**body, "segment_id": segment, "name": "ONLY WILL " + body["name"], "send": True})
-    print("Sent to 1 person.")
+    if "--try" not in sys.argv:
+        resend("/broadcasts", {**body, "segment_id": segment, "name": "ONLY WILL " + body["name"], "send": True})
+        return print("Sent to 1 person.")
+    # Three versions, each missing one more thing, to find out what Gmail reacts to
+    foot = body["html"].index('<p style="font-size:12px'); plain = body["html"][:foot] + "</div>"; words = re.sub(r"<p><img[^>]*></p>\n?", "", plain)
+    out = '<p style="font-size:12px;color:#666"><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#666">Unsubscribe</a></p></div>'
+    text = body["text"].split("\n\nUnsubscribe")[0]; one = {"from": body["from"], "to": [me], "reply_to": body["reply_to"], "text": text}
+    resend("/broadcasts", {**body, "segment_id": segment, "name": "ONLY WILL test A", "subject": "A: Duke and the easy shots", "html": body["html"][:foot] + out, "send": True})
+    resend("/emails", {**one, "subject": "B: Duke at the rim", "html": plain})  # not sent as a newsletter, so Gmail isn't told it's a list
+    resend("/emails", {**one, "subject": "C: Why Duke is missing", "html": words})  # and no picture
+    print("Sent 3 tests to 1 person.")
 
 
 def main(draft=False, now=None):

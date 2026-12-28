@@ -1,13 +1,16 @@
 # Run by hand to send the newest email to Will only. Nobody else gets it.
 name: Newsletter to me
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      try: {description: "Send three test versions instead", type: boolean, default: false}
 permissions: {contents: read}
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 07_newsletter.py --me
+      - run: python3 07_newsletter.py --me ${{ inputs.try && '--try' || '' }}
         env:
           RESEND_API_KEY: "${{ secrets.RESEND_API_KEY }}"
           MY_EMAIL: "${{ secrets.MY_EMAIL }}"
