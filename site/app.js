@@ -108,7 +108,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   $('nav-d').href='#data'+(last?'':'-'+t.date);document.title=t.title+' · Hoopothesis';
   const go=(j,k=kind)=>k==='data'?'#data'+(j===all.length-1?'':'-'+all[j].date):j===all.length-1?'#':`t/${all[j].date}/`;
   const head=[el('div',{className:'day'},el('b',{},'Stat of the day'),el('span',{},innerWidth<600?date(t.date,{weekday:'short',month:'short',day:'numeric'}):day(t.date)),kind==='today'?shareButton(t):null),el('h1',{},nb(t.title))],text=story(t.text,t.note),
-   next=el('div',{className:'next'},el('p',{},last?'New stat every morning around 7 Eastern.':`This was the ${plainDay(t.date)} stat. There’s a new one every morning.`),last?el('button',{type:'button',className:'quiet news',onclick:()=>openJoin()},'Get it by email'):el('a',{href:'#'},'See today’s'));
+   next=last?null:el('div',{className:'next'},el('p',{},`This was the ${plainDay(t.date)} stat.`),el('a',{href:'#'},'See today’s'));
   if(kind==='data')return show(head,[answerOf(t),mathOf(t),el('section',{className:'sec folds'},didOf(t),rowsOf(t)),el('p',{className:'row'},el('a',{className:'go',href:go(i,'today')},'Back to the graph'))]);
   // Just the graph, for the daily post on X, blown up to fill the picture. A day with two gets both in one tall picture (#both),
   // because X trims the sides off pictures that sit next to each other.
@@ -120,7 +120,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?37:n>42?43:52}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   // The headline, then the graph. Everything else comes after it.
   show([...head,graph(t.chart,t.title),text,...(t.more||[]).map(m=>graph(m.chart,m.title,true)),next],
-   [comments(t),all.length>1?el('section',{className:'sec wide'},el('div',{className:'head'},el('h2',{},'The last few days'),el('a',{href:'#past'},'All past stats')),wall(all.filter(d=>d.date!==t.date).slice(-3).reverse(),180)):null]);
+   [comments(t)]);
  }catch(e){if(me===job)show([el('p',{},'Today’s stat didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}
