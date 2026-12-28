@@ -7,7 +7,8 @@ import base64, imaplib, importlib, json, os, re, sys, time, urllib.error
 from datetime import date
 
 news = importlib.import_module("07_newsletter")
-TAG = os.environ.get("GITHUB_RUN_NUMBER", "0")
+LOOK = os.environ.get("LOOK", "").strip()  # an earlier run's number: look its emails up again and send nothing
+TAG = LOOK or os.environ.get("GITHUB_RUN_NUMBER", "0")
 INBOX = os.environ.get("GMAIL_ADDRESS", "").strip()
 
 
@@ -49,15 +50,16 @@ def where(sent):
         box.select(f'"{folder}"', readonly=True)
         for name, subject in sent.items():
             if name in found: continue
-            query = f'subject:\\"{subject}\\"{extra}'
+            words = " ".join(w for w in re.sub(r"[^A-Za-z0-9 ]", " ", subject.replace("’", " ")).split() if len(w) > 1 or w.isdigit())  # Gmail's search only takes plain letters here
+            query = f"subject:({words}){extra}"
             if box.uid("SEARCH", None, "X-GM-RAW", f'"{query}"')[1][0]: found[name] = "SPAM" if "Spam" in folder else extra.replace(" category:", "").upper() or "ARRIVED, no tab"
     box.logout(); return found
 
 
 if __name__ == "__main__":
     if not INBOX or not INBOX.endswith("@gmail.com"): sys.exit("No test Gmail, so nothing was sent.")
-    sent, found = send(), {}
-    for _ in range(8):
-        time.sleep(12); found = where(sent)
+    sent, found = {n: f"{v[1]} ({TAG})" for n, v in versions().items()} if LOOK else send(), {}
+    for _ in range(1 if LOOK else 6):
+        time.sleep(0 if LOOK else 8); found = where(sent)
         if len(found) == len(sent): break
     for name in sent: print("TAB", name, "|", found.get(name, "not there yet"))
