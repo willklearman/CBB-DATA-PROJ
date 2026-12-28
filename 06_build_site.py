@@ -65,10 +65,12 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True); shutil.copytree(ROOT / "site", OUT); shutil.copytree(DAYS, DATA)
     for f in (ROOT / "trends" / "library").glob("*.csv"): shutil.copy(f, DATA)  # full rows behind the ready-made trends
     index = json.loads((DAYS / "index.json").read_text())
+    links = json.loads((DAYS / "x.json").read_text()) if (DAYS / "x.json").exists() else {}  # each day's post on X, from 09_x_link.py
     for d in index:  # every graph gets its plain-English labels here, so old days read the same way as new ones
         file = DATA / f"{d['date']}.json"; t = json.loads(file.read_text()); t["chart"] = clear(t["chart"])
         for part in [t.get("proof"), *t.get("more", [])]:
             if part: part["chart"] = clear(part["chart"])
+        if d["date"] in links: t["x"] = links[d["date"]]
         file.write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"))); d["two"] = bool(t.get("more"))
     missing = [d["date"] for d in index if not (DAYS / f"{d['date']}.png").exists()]
     chrome = next(filter(None, map(shutil.which, ["google-chrome", "chromium", "chrome"])), None)

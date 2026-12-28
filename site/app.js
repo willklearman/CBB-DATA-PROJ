@@ -1,6 +1,6 @@
 // The pages: today's stat, how we got it, past stats, about. Each stat is one JSON file in data/trends.
 {
-const COMMENTS='cbbproj-76bec';   // Firebase project id. Empty = no comment box.
+const FIREBASE='cbbproj-76bec';   // Firebase project id, for newsletter sign-ups.
 const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k.flat().filter(x=>x!=null));return e};
 const js=u=>fetch('data/trends/'+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),date=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
 const short=d=>date(d,{month:'long',day:'numeric',year:'numeric'}),day=d=>date(d,{weekday:'long',month:'long',day:'numeric'}),plainDay=d=>date(d,{month:'long',day:'numeric'});let job=0;
@@ -72,26 +72,9 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
  b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:t.title,url})}catch{}return}
   try{await navigator.clipboard.writeText(url);label.textContent='Link copied'}catch{prompt('Copy this link:',url)}setTimeout(()=>label.textContent='Share',2500)};return b}
 
-// ---- comments: one line until someone taps it, and the two newest until someone asks for all of them.
-// Kept in a small free Firebase database. comments.rules says what's allowed in.
-// "Today at 6:42 PM", in the reader's own time zone. Point at it for the full date.
-const when=at=>{const days=Math.round((new Date().setHours(0,0,0,0)-new Date(at).setHours(0,0,0,0))/864e5),time=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return Date.now()-at<6e4?'Just now':(days<=0?'Today':days===1?'Yesterday':at.toLocaleDateString('en-US',{month:'short',day:'numeric',...(at.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}))+' at '+time};
-// Everyone gets a circle with their first letter. The same name always gets the same color.
-const face=name=>{const i=el('i',{className:'face',ariaHidden:'true'},[...name.trim()][0]?.toUpperCase()||'?');i.style.background=['#1f6fb5','#c2480a','#6d5bd0','#2d7a4d','#444'][[...name.trim().toLowerCase()].reduce((n,c)=>n*31+c.codePointAt(0)>>>0,7)%5];return i};
-function comments({date:on}){if(!COMMENTS)return null;const db=`projects/${COMMENTS}/databases/(default)/documents`,post=(what,body)=>fetch(`https://firestore.googleapis.com/v1/${db}:${what}`,{method:'POST',body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0;return r.json()});
- const list=el('ul',{className:'said'}),empty=el('p',{className:'note',hidden:true}),say=el('p',{className:'note',role:'status'}),send=el('button',{type:'submit',className:'main'},'Post');
- const SHOW=2,rest=el('button',{type:'button',className:'quiet',hidden:true,onclick:()=>{list.classList.add('all');rest.hidden=true}}),count=n=>{total+=n;rest.textContent=`Show all ${total}`;rest.hidden=total<=SHOW||list.classList.contains('all')};let total=0;
- const add=(name,text,at,mail,first)=>{const li=el('li',{className:first?'new':''},face(name),el('div',{className:'bubble'},el('b',{},name),mail?el('span',{className:'mail'},mail):null,el('time',{dateTime:at.toISOString(),title:at.toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'})},when(at)),el('p',{},text)));count(1);first?list.prepend(li):list.append(li);empty.hidden=true};
- const name=el('input',{id:'c-name',placeholder:'Name',ariaLabel:'Name',maxLength:40,required:true,autocomplete:'nickname'}),email=el('input',{id:'c-email',placeholder:'Email (public)',ariaLabel:'Email, shown next to your comment',type:'email',maxLength:200,required:true,autocomplete:'email'}),text=el('textarea',{id:'c-text',rows:1,placeholder:'Add a comment',onfocus:()=>form.classList.add('open'),ariaLabel:'Your comment on this stat',maxLength:1000,required:true}),trap=el('input',{className:'hp',tabIndex:-1,autocomplete:'off',ariaHidden:'true'});try{name.value=localStorage.name||'';email.value=localStorage.shownEmail||''}catch{}
- const form=el('form',{onsubmit:async e=>{e.preventDefault();const n=name.value.trim(),t=text.value.trim(),m=email.value.trim();if(!n||!t||!m||trap.value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){say.textContent='That email doesn’t look right.';return}
-  if(/https?:\/\/|www\./i.test(n+' '+t)){say.textContent='Links aren’t allowed. Take it out and try again.';return}
-  send.disabled=true;say.textContent='';try{const f=v=>({stringValue:v});const id=crypto.randomUUID(),doc=(where,fields)=>({update:{name:`${db}/${where}/${id}`,fields},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}),c=mail=>doc('comments',{day:f(on),name:f(n),text:f(t),...mail});
-   // The email is shown with the comment. People who commented before this were told theirs was private, so those stay hidden.
-   // If the database rules don't allow a shown email, the comment still posts without it.
-   const mine=doc('emails',{email:f(m)}),shown=await post('commit',{writes:[c({email:f(m)}),mine]}).then(()=>m,()=>post('commit',{writes:[c(),mine]}).then(()=>null));add(n,t,new Date(),shown,true);text.value='';form.classList.remove('open');say.textContent='Posted.';try{localStorage.name=n;localStorage.shownEmail=m}catch{}}catch{say.textContent='That didn’t post. Try again in a minute.'}send.disabled=false}},
-  el('div',{className:'write'},text,el('div',{className:'who'},name,email,send)),el('p',{className:'note seen'},'Your name and email show up next to your comment.'),trap,say);
- post('runQuery',{structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'day'},op:'EQUAL',value:{stringValue:on}}},limit:300}}).then(r=>{const c=r.filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>a.at.timestampValue<b.at.timestampValue?1:-1);c.forEach(f=>add(f.name.stringValue,f.text.stringValue,new Date(f.at.timestampValue),f.email?.stringValue));if(!c.length)text.placeholder='Be the first to comment'}).catch(()=>{empty.hidden=false;empty.textContent='Comments didn’t load.'});
- const box=el('section',{className:'talk',id:'comments'},el('div',{},el('h2',{},`Comments on the ${plainDay(on)} stat`),form),el('div',{className:'thread'},empty,list,rest));return box}
+// ---- where people talk about the stat: its post on X. A day without a saved link (before the morning post goes up) gets nothing here.
+const talk=t=>/^https:\/\/x\.com\//.test(t.x||'')?el('section',{className:'talk'},el('div',{},el('h2',{},'Join the conversation'),el('p',{},'Agree? Think it’s wrong? Tell us on X.')),
+ el('a',{className:'main',href:t.x,target:'_blank',rel:'noopener',innerHTML:'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>Reply to this stat'})):null;
 
 // ---- pages
 const mini=(d,tall)=>{const box=el('div',{className:'mini',style:`height:${tall}px`});new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();js(d.date+'.json').then(t=>box.append(chart(t.chart,t.title,tall))).catch(()=>{})},{rootMargin:'300px'}).observe(box);return box};
@@ -123,7 +106,7 @@ async function route(){const me=++job,h=location.hash,m=h.match(/^#(data|card|gr
   if(kind==='card'){document.body.className='card';const n=t.title.length;show([el('div',{className:'hero'},el('div',{},el('h1',{style:`font-size:${n>62?37:n>42?43:52}px`},nb(t.title))),el('div',{className:'panel'},chart(t.chart,t.title)))]);if((t.chart.rows||[]).length>8){const q=document.querySelector('.panel').style;q.zoom=1;q.height='490px'}return fit()}
   // The headline, then the graph. Everything else comes after it.
   show([...head,graph(t.chart,t.title),text,...(t.more||[]).map(m=>graph(m.chart,m.title,true)),next],
-   [comments(t),el('a',{className:'maker',href:'#about'},el('img',{src:'photos/welsh-ryan.jpg',alt:'',width:150,height:150,loading:'lazy'}),el('span',{},el('b',{},'I’m Will, a freshman at Duke.'),el('span',{},'This is me at a Northwestern game as a kid.'),el('u',{},'About me')))]);
+   [talk(t),el('a',{className:'maker',href:'#about'},el('img',{src:'photos/welsh-ryan.jpg',alt:'',width:150,height:150,loading:'lazy'}),el('span',{},el('b',{},'I’m Will, a freshman at Duke.'),el('span',{},'This is me at a Northwestern game as a kid.'),el('u',{},'About me')))]);
  }catch(e){if(me===job)show([el('p',{},'Today’s stat didn’t load. Try again in a minute.')])}}
 // Shrink tall charts so they fit the share picture
 function fit(){requestAnimationFrame(()=>{const s=document.querySelector('.plot svg');if(!s)return fit();const room=(document.querySelector('.panel').style.zoom?450:360)-(document.querySelector('.key')?.offsetHeight||0);if(+s.getAttribute('height')>room){s.style.height=room+'px';s.style.width='100%'}document.body.dataset.ready=1})}

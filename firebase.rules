@@ -1,0 +1,14 @@
+// Paste this into Firebase > Firestore Database > Rules. It decides what strangers can do.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Comments moved to X, so nobody can read or add the old ones anymore. They're still in the database for the owner.
+    // Newsletter signups are private: anyone can add their address, nobody but the owner can read the list.
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'at'])
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && request.resource.data.at == request.time;
+    }
+  }
+}

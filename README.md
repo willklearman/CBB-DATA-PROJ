@@ -79,7 +79,9 @@ To choose a day's trend by hand, put its date and id in `trends/picks.json`, lik
 ## Posts on X
 `08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.
 
-## Comments
-Comments live in a free Firebase database. To turn them on, put the Firebase project ID in `COMMENTS` at the top of `site/app.js` and paste `comments.rules` into Firestore's Rules tab. To remove a comment, delete it in the Firebase console.
+## Join the conversation
+People talk about each stat on X, not on the site. A few minutes after the morning post goes up, `x-link.yml` runs `09_x_link.py`, which asks Buffer for the post's link and saves it in `trends/days/x.json`. Then the stat's page gets a button to that post. A day with no saved link just doesn't show that part.
+
+Newsletter sign-ups wait in a small free Firebase database. `firebase.rules` is what's allowed in. Paste it into Firestore's Rules tab after changing it.
 
 `editor.py` reads every stat before it can be picked: it adds one related fact, checks the words and the graph against a list of rules, and draws the graph at phone and laptop size to make sure nothing is cut off. Anything that fails waits for a better day.
