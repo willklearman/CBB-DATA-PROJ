@@ -14,7 +14,9 @@
    "shot clock:2027:12:238"
   ]
  },
- "looked": [],
+ "looked": [
+  "games"
+ ],
  "liked": [
   {
    "id": "two ways to win:2027:12",
@@ -24,17 +26,17 @@
    "since": "2026-12-27"
   },
   {
-   "id": "heavy load:2027:12:5174954",
-   "area": "players",
-   "title": "Nobody since 2006 has done what Motiejus Krivas is doing",
-   "cool": 88.0,
-   "since": "2026-12-27"
-  },
-  {
    "id": "chain:2027:12:356",
    "area": "games",
    "title": "By this logic, Canisius is better than Illinois",
    "cool": 89.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "heavy load:2027:12:5174954",
+   "area": "players",
+   "title": "Nobody since 2006 has done what Motiejus Krivas is doing",
+   "cool": 88.0,
    "since": "2026-12-27"
   },
   {
@@ -52,6 +54,13 @@
    "since": "2026-12-27"
   },
   {
+   "id": "shot making:2027:12:238",
+   "area": "shots",
+   "title": "Vanderbilt is scoring on shots that shouldn’t go in",
+   "cool": 87.0,
+   "since": "2026-12-27"
+  },
+  {
    "id": "big night:2027:401919766:5239571",
    "area": "games",
    "title": "Braden Frager just had the 3rd-best game of the season",
@@ -66,17 +75,31 @@
    "since": "2026-12-27"
   },
   {
-   "id": "shot making:2027:12:238",
-   "area": "shots",
-   "title": "Vanderbilt is scoring on shots that shouldn’t go in",
-   "cool": 87.0,
-   "since": "2026-12-27"
-  },
-  {
    "id": "shot clock:2027:12:238",
    "area": "shots",
    "title": "Vanderbilt makes everyone wait",
    "cool": 86.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "shot quality:2027:12:139",
+   "area": "shots",
+   "title": "Saint Louis gets the best shots in America",
+   "cool": 86.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "luck:three:2027:12:150",
+   "area": "teams",
+   "title": "Nobody can hit a three against Duke. That won’t last",
+   "cool": 85.8,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "shot map:2027:12:None:251",
+   "area": "shots",
+   "title": "Texas lives at the rim",
+   "cool": 85.6,
    "since": "2026-12-27"
   },
   {
@@ -94,38 +117,10 @@
    "since": "2026-12-27"
   },
   {
-   "id": "luck:three:2027:12:150",
-   "area": "teams",
-   "title": "Nobody can hit a three against Duke. That won’t last",
-   "cool": 85.8,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "shot quality:2027:12:139",
-   "area": "shots",
-   "title": "Saint Louis gets the best shots in America",
-   "cool": 86.0,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "shot map:2027:12:None:251",
-   "area": "shots",
-   "title": "Texas lives at the rim",
-   "cool": 85.6,
-   "since": "2026-12-27"
-  },
-  {
    "id": "shot map:2027:12:True:135",
    "area": "shots",
    "title": "Minnesota has almost deleted the midrange",
    "cool": 84.4,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "wild game:2027:401919038",
-   "area": "games",
-   "title": "Jacksonville State and Wichita State traded the lead 21 times",
-   "cool": 81.6,
    "since": "2026-12-27"
   },
   {
@@ -140,6 +135,13 @@
    "area": "shots",
    "title": "Vanderbilt still shoots from midrange, and it’s working",
    "cool": 82.4,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "wild game:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State and Wichita State traded the lead 21 times",
+   "cool": 81.6,
    "since": "2026-12-27"
   },
   {
