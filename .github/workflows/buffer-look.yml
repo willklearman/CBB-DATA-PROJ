@@ -1,0 +1,18 @@
+# Run by hand: asks Buffer what its API can do with posts that are already up. Changes nothing.
+name: Buffer look
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {BUFFER_KEY: "${{ secrets.BUFFER_KEY }}"}
+        run: |
+          python3 - <<'P'
+          import importlib, json
+          b = importlib.import_module("08_tweet").buffer
+          for f in b('{ __schema { mutationType { fields { name description args { name type { name ofType { name } } } } } } }')["__schema"]["mutationType"]["fields"]: print("LOOK", f["name"], "|", (f["description"] or "").replace("\n", " ")[:400], "|", [(a["name"], a["type"]["name"] or a["type"]["ofType"]["name"]) for a in f["args"]])
+          for t in ("DeletePostInput", "DeletePostPayload", "PostActionType"):
+              print("LOOK", t, json.dumps(b('query($n: String!) { __type(name: $n) { description inputFields { name description } possibleTypes { name description } enumValues { name description } } }', n=t)["__type"])[:1500])
+          P
