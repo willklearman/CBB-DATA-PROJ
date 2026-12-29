@@ -76,7 +76,7 @@ Trends are about this season's teams and players. Past seasons are only used for
 ## Daily website update
 `.github/workflows/daily.yml` runs on GitHub every morning (out at 10 AM Eastern): it downloads new games, rebuilds the database, publishes the trend picked the night before, and updates the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.
 
-To choose a day's trend by hand, put its date and id in `trends/picks.json`, like `{"2026-12-28": {"id": "the id"}}`, with `"graphs": 1` to skip any second graph (`python 05_trend_of_the_day.py --list` shows the ids). If that trend stops being true, the bot's own pick goes instead.
+To choose a day's trend by hand, put its date and id in `trends/picks.json`, like `{"2026-12-28": {"id": "the id"}}`, with `"graphs": 1` to skip any second graph, or `"tweet": 2` to post only the second graph on X (`python 05_trend_of_the_day.py --list` shows the ids). If that trend stops being true, the bot's own pick goes instead.
 
 ## Posts on X
 `08_tweet.py` posts each new trend with its chart, through a free [Buffer](https://buffer.com) account connected to X. It needs one GitHub secret, `BUFFER_KEY`. The "Tweet draft" workflow is a safe test: it saves a draft in Buffer and posts nothing.

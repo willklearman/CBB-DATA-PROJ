@@ -609,10 +609,11 @@ def in_front(D):
     for conf, T in N.groupby("conf"):
         T = T.sort_values("ahead40", ascending=False); me, i = T.iloc[0], int(T.index[0]); mine = G[G.team_id == i]; w, l = int(mine.won.sum()), int((~mine.won).sum())
         if not 8 <= len(T) <= 18 or len(T) < (W.conf == conf).sum() or me.have < me.games or w < .7 * (w + l) or round(me.ahead40) <= round(T.ahead40.iloc[1]) or sum(D.buzz.get(int(k), 0) >= 7 for k in T.index) < 4: continue
-        rank, few = int((N.ahead40 > me.ahead40).sum()) + 1, int((N.behind40 < me.behind40).sum()) + 1; low = mine[mine.hole == me.hole]; m = round(me.ahead40); shallow = (T.hole > me.hole).sum() == len(T) - 1
+        rank, few = int((N.ahead40 > me.ahead40).sum()) + 1, int((N.behind40 < me.behind40).sum()) + 1; low = mine[mine.hole == me.hole]; m = round(me.ahead40); shallow = (T.hole > me.hole).sum() == len(T) - 1; least = (W.hole < me.hole).sum() == 0
+        spots = f"{'once' if len(low) == 1 else 'twice' if len(low) == 2 else f'{len(low)} times'}, against {listing([r.opp for r in low.itertuples()])}, and it won {'that game' if len(low) == 1 else 'both' if len(low) == 2 else 'all of them'}" if low.won.all() and len(low) < 4 else ""
         text = lines(f"On average, {me.team} is ahead for {m} of a game’s 40 minutes. That’s {'the most in the whole country' if rank == 1 else f'{ordinal_best(rank)} in the country' if rank <= 25 else f'the most in the {conf}'}, and it’s {wl(w, l)}.",
                      f"It’s only behind for about {round(me.behind40)} minutes a game{', the least in the country' if few == 1 else ''}. The rest of the time it’s tied." if few <= 10 else "",
-                     f"The most it has been down all season is {me.hole}. That happened {'once' if len(low) == 1 else 'twice' if len(low) == 2 else f'{len(low)} times'}, against {listing([r.opp for r in low.itertuples()])}, and it won {'that game' if len(low) == 1 else 'both' if len(low) == 2 else 'all of them'}." if low.won.all() and len(low) < 4 else "")
+                     f"The most it has been down all season is {me.hole}. That happened {spots}." if spots else "")
         R = N.sort_values("ahead40", ascending=False).head(12) if rank == 1 else T  # the best in the country gets compared with the country, not just its conference
         gone = sorted({r.team for X in (R, T) for r in X[X.have < X.games].itertuples()})
         g0 = mine.iloc[-1]; mins = lambda s: round(float(s) / 60, 1)
@@ -623,7 +624,8 @@ def in_front(D):
                                                                 table("The most in the country", ["Rank", "Team", "Minutes ahead", "Minutes behind", "Games timed"], [[n + 1, r.team, round(float(r.ahead40), 1), round(float(r.behind40), 1), int(r.have)] for n, r in enumerate(N.sort_values("ahead40", ascending=False).head(25).itertuples())], hi=[n for n, k in enumerate(N.sort_values("ahead40", ascending=False).head(25).index) if k == i]),
                                                                 table(f"{poss(me.team)} games", ["Date", "Opponent", "Score", "Minutes ahead", "Minutes behind", "Most points down", "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, f"{'W' if r.won else 'L'} {r.pts}-{r.opp_pts}", mins(r.ahead), mins(r.behind), int(r.hole), box(r.game_id)] for r in mine.itertuples()])], "",
                    math=lambda me=me, g0=g0: [step(f"Take one game. Against {g0.opp}, {me.team} was ahead for {mins(g0.ahead)} minutes."), step(f"Do that for all {int(me.games)} games and add them up. {me.team} has been ahead for {mins(me.ahead)} of the {mins(me.end):g} minutes it has played."), step("Then turn that into a 40-minute game.", calc("{} ÷ {} × 40", mins(me.ahead), mins(me.end), to=float(me.ahead40), label="Minutes ahead"), end=True)]) \
-            | dict(look="rings", more=[dict(title=f"{me.team} hasn’t been down by more than {me.hole} all season", chart=sunk(T, i, conf))] if shallow else [])
+            | dict(look="rings", more=[dict(title=f"{me.team} hasn’t been down by more than {me.hole} all season", chart=sunk(T, i, conf),
+                                         text=lines(f"That’s the smallest number in {'the whole country' if least else f'the {conf}'}, and {me.team} is {wl(w, l)}.", f"It was down {me.hole} {spots}." if spots else ""))] if shallow else [])
 
 
 def upset(D):
