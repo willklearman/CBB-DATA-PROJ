@@ -458,7 +458,7 @@ def sport_wide(D):
 BIG_PICTURE = {"big picture", "coaching", "whole sport"}  # about the sport over the years, not this season's teams and players
 LAB = lab  # team_records uses "lab" for something else
 AREAS = {  # one research round each
-    "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game, lab.dry_spell], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star],
+    "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game, lab.dry_spell, lab.deep_holes], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star],
     "players": [player_records, twins, hot_shooters, lab.heavy_load, lab.rare_mix, lab.connection, lab.sixth_man], "shots": [lab.shot_quality, lab.shot_map, lab.shot_clock],
     "styles": [lab.rule_breakers, lab.one_of_a_kind, lab.kill_shots, lab.two_ways, lab.what_if], "big trends": [champion_starts, lab.short_list, sport_wide]}
 editor.use(con=con, f1=f1, nth=nth)

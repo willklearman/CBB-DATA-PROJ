@@ -114,10 +114,12 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Average true shooting %, by share of trips that end with the player": ("Shooting percentage, by how many of the team’s plays end with him", TRUE),
     "Share of teams that reached the Sweet 16, by 10-0 run gap on this date": ("Percent that reached the Sweet 16", "Teams grouped by 10-0 runs they went on minus runs they gave up"),
     "Chance of making the Final Four": ("Chance of making the Final Four", ""), "Share of those teams that made the Final Four": ("Percent that made the Final Four", "Teams at that rank on this date"),
+    "Biggest deficit at any moment this season": ("Most points they’ve been down by", "At any moment in any game this season"),
     "Season": ("Season", ""),
 }
 OBVIOUS = {"Assists per game", "Steals per game", "Blocks per game", "Rebounds per game", "Points per game", "Threes per game", "Threes made per game"}  # these already say it
 PATTERNS = [  # labels with a date, a season or a team inside
+    (r"Every (.+) team", lambda m: (m[0], "")),
     (r"(.+)’s lead", lambda m: (f"{poss(m[1])} lead, in points", "Below 0 means they’re behind")),
     (r"End of (\S+): points better than an average team, per 100 possessions", lambda m: ("Points better than average last season", f"Per 100 trips down the court, at the end of {m[1]}")),
     (r"(Through .+): points better than an average team, per 100 possessions", lambda m: ("Points better than average now", f"Per 100 trips down the court, {m[1][0].lower() + m[1][1:]}")),
