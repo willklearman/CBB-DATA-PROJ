@@ -250,12 +250,18 @@ def check_me():
     print("CHECK on the newsletter list:", me in people)
     print("CHECK looks like an address:", bool(re.fullmatch(r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]+", me)))
     if me not in people:
-        same = lambda a: a.split("@")[0].split("+")[0].replace(".", "") + "@" + a.split("@")[-1]  # Gmail ignores dots and anything after a +
+        same = lambda a: a.split("@")[0].split("+")[0].replace(".", "") + "@" + a.split("@")[-1]
         print("CHECK almost the same as one on the list:", bool(difflib.get_close_matches(me, people, 1, 0.9)))
         print("CHECK the same inbox as one on the list:", me.endswith("@gmail.com") and same(me) in map(same, people))
-    for e in resend("/emails?limit=100")["data"]:
-        if me in [a.lower() for a in e.get("to") or []]:
-            print("CHECK", e.get("created_at"), "|", e.get("subject"), "|", e.get("last_event"))
+    same = lambda a: a.lower() if not a.lower().endswith("@gmail.com") else a.lower().split("@")[0].split("+")[0].replace(".", "") + "@gmail.com"  # Gmail ignores dots and anything after a +
+    kind = lambda a: next((k for k in ("gmail.com", "duke.edu") if a.lower().endswith(k)), "another kind of address"); mail = resend("/emails?limit=100")["data"]
+    for e in mail:
+        for a in e.get("to") or []:
+            if same(a) in (same(me), "wsk14@duke.edu"): print("CHECK", "MINE" if same(a) == same(me) else "DUKE", e.get("created_at"), "|", e.get("subject"), "|", e.get("last_event"))
+    for e in mail:  # ones that didn't land, and why. Only what kind of address it is, never whose
+        if e.get("last_event") not in ("delivered", "opened", "clicked"):
+            more = resend(f"/emails/{e['id']}"); why = {k: v for k, v in more.items() if k not in ("to", "from", "cc", "bcc", "reply_to", "html", "text", "subject", "id", "object", "headers", "tags") and v}
+            print("CHECK didn't land:", e.get("subject"), "|", kind((e.get("to") or [""])[0]), "|", re.sub(r"[\w.+-]+@[\w.-]+", "(address)", json.dumps(why))[:400])
 
 
 def main(draft=False, now=None):
