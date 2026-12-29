@@ -115,6 +115,7 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Share of teams that reached the Sweet 16, by 10-0 run gap on this date": ("Percent that reached the Sweet 16", "Teams grouped by 10-0 runs they went on minus runs they gave up"),
     "Chance of making the Final Four": ("Chance of making the Final Four", ""), "Share of those teams that made the Final Four": ("Percent that made the Final Four", "Teams at that rank on this date"),
     "Minutes ahead per 40 minutes": ("Minutes they’re ahead in an average game", "A full circle is all 40 minutes"),
+    "Minutes ahead per 40 minutes, top 12 in the country": ("Minutes they’re ahead in an average game", "A full circle is all 40 minutes"),
     "Biggest deficit at any moment this season": ("Most points they’ve been down by", "At any moment in any game this season"),
     "Season": ("Season", ""),
 }

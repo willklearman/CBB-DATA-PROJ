@@ -1,0 +1,36 @@
+# What makes a good stat here
+
+This is how Will picks stats. `taste.py` and `editor.py` follow it on their own every day. Anyone (or any AI) helping by hand should read it first.
+
+## What he's looking for
+**You see the graph, you get it in about two seconds, and you want to find your team.** If it needs explaining, it's not the one.
+
+What the ones he loved have in common:
+1. **They come from inside the games.** How long you're ahead, how far behind you've been, how far from the rim you shoot, how long you take to shoot. Not season averages, and not our own ratings.
+2. **They're in things people already feel:** minutes, points, feet, seconds.
+3. **Everybody in a group is on it,** by logo, and one team clearly sticks out. A whole conference is great. So is the top of the whole country.
+4. **It's one idea.** Big, clean, few numbers.
+
+## What he turns down
+- **Two teams with nothing to do with each other.** No twins, no "closest match", no "by this logic A is better than B". One team or the whole group.
+- **Things that didn't happen.** What-ifs, odds and predictions.
+- **One wild game.** A 35-0 run or a crazy final score is fun, but it isn't a stat of the day.
+- **A plain ranking.** "4th in free throws" isn't interesting by itself.
+- **Crowds and attendance.** Never.
+- **Players**, most of the time. Teams first.
+- **Gimmicks.** Oceans, brick walls, basketballs as dots. Make a normal graph interesting, don't dress it up. When in doubt, use bars.
+- **Crowded graphs.** Lots of small charts or labels at once.
+- **Cutoffs picked to make a stat work.**
+
+## How to think about it
+1. **Start with a question a fan would ask out loud,** like "has Indiana even been losing this year?" Then find the number. Don't start from a column in the data.
+2. **Look at a lot of ideas, from different parts of the game,** before picking. When he says "keep going" he wants a new kind of idea, not another version of the last one.
+3. **When an idea is loved, keep the idea and fix the picture.** The simplest version usually wins.
+4. **Check how far the claim goes.** Best in the conference? See if it's best in the country. If it is, compare it with the country.
+5. **Two graphs only when both are about the same team and make one point.** The second one has to add something.
+6. **The words add to the graph.** They don't read it back. Each line makes sense by itself.
+7. **Mix up the teams.** He likes Big Ten stats, but the same team shouldn't come up again and again.
+8. **Check every number a second way,** and say when a game is missing.
+
+## Teaching the bot
+`trends/reactions.json` is every idea he's reacted to, from 2 (loved it) to -2 (hated it), with a few traits for each. The bot turns that into points for every trait, and those points go into each new idea's score. Add a line whenever he reacts to something, using the same trait names. `python taste.py` shows what it has learned.

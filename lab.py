@@ -100,12 +100,13 @@ def zone_table(D, me):
     q = con.execute(f"SELECT zone, count(*) FILTER (team_id = {me.team_id}) n, avg(pts) FILTER (team_id = {me.team_id}) p, count(*) an, avg(pts) ap FROM sq x WHERE season = {D.S} AND NOT ncaa_tourney AND {cut_sql(D)} GROUP BY 1 ORDER BY 2 DESC").fetchall(); n, an = sum(r[1] for r in q), sum(r[3] for r in q)
     return table(f"{poss(me.team)} shots by area", ["Area", "Shots", "Share of shots %", "D1 share %", "D1 points per 100 shots", "Points per 100 shots"], [[r[0], r[1], 100 * r[1] / n, 100 * r[3] / an, 100 * r[4], 100 * (r[2] or 0)] for r in q])
 def shot_map(D):
-    """The whole floor for one team: where it shoots, and how that compares with everyone else from the same spots."""
+    """The whole floor for one team: where it shoots, and how that compares with everyone else from the same spots.
+    ESPN counts y down the screen from the other side, so it gets flipped. Without that, lefties like Zion Williamson finish on the right."""
     if not D.live or D.S < 2027 or D.games < 6: return
     A = shot_tables(D); m = con.execute(f"SELECT team_id, 100.0 * avg((zone IN ('Long two', 'Short two'))::INT) mid, 100.0 * avg((zone = 'At the rim')::INT) rim FROM sq x WHERE season = {D.S} AND NOT ncaa_tourney AND {cut_sql(D)} GROUP BY 1").df(); A = A.merge(m, on="team_id"); A = A[A.n > 250]; top = A.sort_values("net", ascending=False).head(40); avg = A.mid.mean()
     for low in (True, False, None):  # None is the team that lives at the rim
         c = "rim" if low is None else "mid"; up = bool(low); me = top.sort_values(c, ascending=up).iloc[0]; r = int((A[c] < me[c]).sum() if up else (A[c] > me[c]).sum()) + 1; avg = A[c].mean()
-        q = con.execute(f"""SELECT 47 - abs(s.x) v, s.y * sign(s.x) u, s.pts, s.e FROM sq s JOIN (SELECT 1) ON true WHERE s.season = {D.S} AND s.team_id = {me.team_id} AND NOT s.ncaa_tourney AND {cut_sql(D, 's')} AND s.shot_distance < 32""").df()
+        q = con.execute(f"""SELECT 47 - abs(s.x) v, -s.y * sign(s.x) u, s.pts, s.e FROM sq s JOIN (SELECT 1) ON true WHERE s.season = {D.S} AND s.team_id = {me.team_id} AND NOT s.ncaa_tourney AND {cut_sql(D, 's')} AND s.shot_distance < 32""").df()
         R = 1.45; w = R * 3 ** .5; row = np.round(q.v / (1.5 * R)); col = np.round((q.u - (row % 2) * w / 2) / w); q["hx"], q["hy"] = (col * w + (row % 2) * w / 2).round(2), (row * 1.5 * R).round(2)
         near = lambda h, k: [((q.hx - h) ** 2 + (q.hy - k) ** 2) < 16][0]  # a small neighborhood, so one lucky make doesn't light up a spot
         H = [[h, k, len(g), round(100 * float((q.pts - q.e)[near(h, k)].mean()), 0)] for (h, k), g in q.groupby(["hx", "hy"])]
@@ -567,9 +568,10 @@ def holes(D):
     G["seen"] = G.hole.notna(); G["hole"] = np.fmax(G.hole.fillna(0), (G.opp_pts - G.pts).clip(lower=0)).astype(int)  # a loss with no play-by-play still counts for at least the final score
     W = G.loc[G.groupby("team_id").hole.idxmax()].set_index("team_id"); W["games"], W["have"] = G.groupby("team_id").size(), G.groupby("team_id").seen.sum(); W["conf"] = D.T[D.T.season == D.S].set_index("team_id").conf
     D.holes = G, W[W.games >= 7]; return D.holes
-def sunk(T, i):
-    """The graph of those: every team in a conference, deeper if it has been further behind."""
-    return dict(type="depth", xlabel="Biggest deficit at any moment this season", rows=[dict(label=r.team, v=int(r.hole), id=int(r.Index), hi=int(r.Index == i), say=f"down {r.hole} against {r.opp}") for r in T.sort_values(["hole", "team"]).itertuples()])
+def sunk(T, i, conf):
+    """The graph of those: a bar for every team in a conference, longer if it has been further behind."""
+    T = T.sort_values(["hole", "team"]); rows = [dict(label=r.team, v=-int(r.hole), id=int(r.Index), hi=int(r.Index == i), say=f"down {r.hole} against {r.opp}") for r in T.itertuples()]
+    return dict(type="cols", hang=1, rows=rows, x=dict(label=f"Every {conf} team"), y=dict(label="Biggest deficit at any moment this season", lo=-1.15 * float(T.hole.max()), hi=0, neg=True))
 def deep_holes(D):
     """One conference, every team, and the most points each has trailed by at any moment this season."""
     if not D.live or D.games < 8: return
@@ -587,7 +589,7 @@ def deep_holes(D):
                      f"{b.team} fell behind {b.opp} by {b.hole} and still won by {b.pts - b.opp_pts}." + (f" {me.team} is the only other {conf} team to win the game where it trailed by the most." if len(won) == 2 and i in won else "") if back else "")
         when = lambda r: "" if pd.isna(r.period) else f"{'1st half' if r.period == 1 else '2nd half' if r.period == 2 else 'Overtime'}, {int(r.secs_left) % 1200 // 60 if r.period < 3 else int(r.secs_left) // 60}:{int(r.secs_left) % 60:02d} left"
         yield idea("deep holes", i, f"{D.S}:{D.cut:%m}:{re.sub('[^a-z0-9]+', '-', conf.lower())}", 78 + min(8, nxt.hole - me.hole) + 6 * best, f"The deepest hole every {conf} team has been in", text,
-                   sunk(T, i),
+                   sunk(T, i, conf),
                    ["We went through the play-by-play of every game and found the most points each team was ever behind by.", "Overtime counts, and so do games against teams outside D1.", *(["If a game has no play-by-play, we use the final score."] if (T.have < T.games).any() else [])],
                    lambda T=T, full=full, conf=conf, i=i: [table(f"Every {conf} team at its lowest point", ["Team", "Down by", "Against", "Date", "When", "Final score", "Box score"], [[r.team, int(r.hole), r.opp, f"{r.game_date:%b} {r.game_date.day}", when(r), f"{'W' if r.won else 'L'} {r.pts}-{r.opp_pts}", box(r.game_id)] for r in T.itertuples()], hi=[0]),
                                                           table("The smallest in the country", ["Rank", "Team", "Biggest deficit", "Games"], [[int((full.hole < r.hole).sum()) + 1, r.team, int(r.hole), int(r.games)] for r in full.sort_values(["hole", "team"]).head(25).itertuples()], hi=[n for n, t in enumerate(full.sort_values(["hole", "team"]).head(25).index) if t == i])], "",
@@ -611,15 +613,17 @@ def in_front(D):
         text = lines(f"On average, {me.team} is ahead for {m} of a game’s 40 minutes. That’s {'the most in the whole country' if rank == 1 else f'{ordinal_best(rank)} in the country' if rank <= 25 else f'the most in the {conf}'}, and it’s {wl(w, l)}.",
                      f"It’s only behind for about {round(me.behind40)} minutes a game{', the least in the country' if few == 1 else ''}. The rest of the time it’s tied." if few <= 10 else "",
                      f"The most it has been down all season is {me.hole}. That happened {'once' if len(low) == 1 else 'twice' if len(low) == 2 else f'{len(low)} times'}, against {listing([r.opp for r in low.itertuples()])}, and it won {'that game' if len(low) == 1 else 'both' if len(low) == 2 else 'all of them'}." if low.won.all() and len(low) < 4 else "")
+        R = N.sort_values("ahead40", ascending=False).head(12) if rank == 1 else T  # the best in the country gets compared with the country, not just its conference
+        gone = sorted({r.team for X in (R, T) for r in X[X.have < X.games].itertuples()})
         g0 = mine.iloc[-1]; mins = lambda s: round(float(s) / 60, 1)
         yield idea("in front", i, f"{D.S}:{D.cut:%m}:{re.sub('[^a-z0-9]+', '-', conf.lower())}", 80 + 6 * (rank == 1) + 2 * (few == 1), f"{me.team} leads for {m} of every 40 minutes", text,
-                   dict(type="rings", full=40, unit="min", xlabel="Minutes ahead per 40 minutes", rows=[dict(label=r.team, v=round(float(r.ahead40), 1), id=int(r.Index), hi=int(r.Index == i), say=f"ahead {r.ahead40:.1f} minutes, behind {r.behind40:.1f}") for r in T.itertuples()]),
-                   ["We went through the play-by-play of every game and timed how long each team was ahead, behind and tied.", "Then we turned it into minutes out of 40, so overtime games don’t count extra.", *(["A game with no play-by-play is left out of the minutes. " + listing([f"{r.team} is missing one" for r in T[T.have < T.games].itertuples()]) + "."] if (T.have < T.games).any() else []), "The second graph is the most points each team was ever behind by, overtime included."],
+                   dict(type="rings", full=40, unit="min", d=int(rank == 1), head="The 12 teams that lead the most in the country" if rank == 1 else f"Every {conf} team", xlabel="Minutes ahead per 40 minutes, top 12 in the country" if rank == 1 else "Minutes ahead per 40 minutes", rows=[dict(label=r.team, v=round(float(r.ahead40), 1), id=int(r.Index), hi=int(r.Index == i), say=f"ahead {r.ahead40:.1f} minutes, behind {r.behind40:.1f}") for r in R.itertuples()]),
+                   ["We went through the play-by-play of every game and timed how long each team was ahead, behind and tied.", "Then we turned it into minutes out of 40, so overtime games don’t count extra.", *(["A game with no play-by-play is left out of the minutes. " + ("These teams are" if len(gone) > 1 else "This team is") + f" missing one: {listing(gone)}."] if gone else []), "The second graph is the most points each team was ever behind by, overtime included."],
                    lambda T=T, N=N, conf=conf, i=i, mine=mine, me=me: [table(f"Every {conf} team", ["Team", "Minutes ahead", "Minutes tied", "Minutes behind", "Most points down", "Games timed"], [[r.team, round(float(r.ahead40), 1), round(40 - float(r.ahead40) - float(r.behind40), 1), round(float(r.behind40), 1), int(r.hole), int(r.have)] for r in T.itertuples()], hi=[0]),
                                                                 table("The most in the country", ["Rank", "Team", "Minutes ahead", "Minutes behind", "Games timed"], [[n + 1, r.team, round(float(r.ahead40), 1), round(float(r.behind40), 1), int(r.have)] for n, r in enumerate(N.sort_values("ahead40", ascending=False).head(25).itertuples())], hi=[n for n, k in enumerate(N.sort_values("ahead40", ascending=False).head(25).index) if k == i]),
                                                                 table(f"{poss(me.team)} games", ["Date", "Opponent", "Score", "Minutes ahead", "Minutes behind", "Most points down", "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, f"{'W' if r.won else 'L'} {r.pts}-{r.opp_pts}", mins(r.ahead), mins(r.behind), int(r.hole), box(r.game_id)] for r in mine.itertuples()])], "",
                    math=lambda me=me, g0=g0: [step(f"Take one game. Against {g0.opp}, {me.team} was ahead for {mins(g0.ahead)} minutes."), step(f"Do that for all {int(me.games)} games and add them up. {me.team} has been ahead for {mins(me.ahead)} of the {mins(me.end):g} minutes it has played."), step("Then turn that into a 40-minute game.", calc("{} ÷ {} × 40", mins(me.ahead), mins(me.end), to=float(me.ahead40), label="Minutes ahead"), end=True)]) \
-            | dict(look="rings", more=[dict(title=f"{me.team} hasn’t been down by more than {me.hole} all season", chart=sunk(T, i))] if shallow else [])
+            | dict(look="rings", more=[dict(title=f"{me.team} hasn’t been down by more than {me.hole} all season", chart=sunk(T, i, conf))] if shallow else [])
 
 
 def upset(D):

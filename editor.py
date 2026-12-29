@@ -2,7 +2,7 @@
 
 05_trend_of_the_day.py finds the stats. This does three things to them, with no AI, so it's free:
     support()   adds one closely related fact, whichever is the most unusual, so the main number isn't alone
-    problems()  reads the words and the graph against a list of rules, and says what's wrong
+    problems()  reads the words and the graph against a list of rules, and says what's wrong (taste.py has the ones about what's interesting)
     drawn()     draws the graph on a phone and a laptop, and says if anything is cut off or overlapping
 The bot goes down its list until something has no problems. If nothing is clean, it takes the one with the fewest.
 """
@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+import taste
 from plain import clear, known, labels, poss
 
 SITE = Path(__file__).parent / "site"
@@ -109,7 +110,7 @@ def problems(i):
     out, c, text = [], i["chart"], i["text"]; rows = [r for r in text.split("\n") if r.strip()]; p = clear(c)
     axes = [p.get("xlabel", ""), p.get("xsmall", "")] if "xlabel" in p else [p[k][w] for k in "xy" for w in ("label", "small") if p.get(k, {}).get(w)] if c["type"] != "court" else []
     seen = " ".join([i["title"], text, *axes, c.get("linename") or "", *[z or "" for z in c.get("corners") or []]])
-    out += [say for pattern, say in VAGUE if re.search(pattern, seen, re.I)]
+    out += taste.problems(i) + [say for pattern, say in VAGUE if re.search(pattern, seen, re.I)]
     if len(i["title"]) > 75: out.append("the title is too long")
     if len(rows) < 2 and words(text) < 30: out.append("has nothing to back up the main number")
     again, new = read_off(i)
@@ -142,6 +143,8 @@ for(const box of document.querySelectorAll('.try')){const svg=box.querySelector(
  if(!svg||!svg.querySelector('text')){say('the graph didn’t draw');continue}
  const ax=[...svg.querySelectorAll('.ax,.fine')].map(q),o=[...svg.querySelectorAll('text:not(.ax):not(.fine)')].map(q),all=[...ax,...o];
  if(!ax.length)say('the axes have no names');
+ if(o.length>40)say('there are too many words and numbers on it ('+o.length+')');
+ for(const e of svg.querySelectorAll('image')){if(+e.getAttribute('width')<13){say('the logos are too small to read');break}}
  for(const a of all)if(a.l<W.left-14||a.r>W.right+14)say('“'+a.s+'” is cut off');
  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)if(hit(all[i],all[j]))say('“'+all[i].s+'” overlaps “'+all[j].s+'”');
  for(const a of ax)for(const e of svg.querySelectorAll('image,rect')){const b=e.getBoundingClientRect();if(b.width>12&&a.l<b.right&&b.left<a.r&&a.t<b.bottom&&b.top<a.b)say('“'+a.s+'” overlaps a picture')}}

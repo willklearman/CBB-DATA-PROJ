@@ -7,7 +7,7 @@
     add --date 2026-02-01 to pretend it's another day, or --now "2026-12-29 21:05" with --research
 
 No AI is used here, so it's free to run. editor.py reads every stat before it can be picked. Each "finder" below looks for one kind of story and gives every story
-a score. How a day goes (.github/workflows/research.yml and daily.yml run it):
+a score, and taste.py adds or takes away points for what Will likes. How a day goes (.github/workflows/research.yml and daily.yml run it):
     9 AM to 7 PM    a few rounds of research, each in a different area. What it likes goes in trends/notebook.json.
     9 PM            it checks its list again and picks a favorite. The ones it liked but didn't pick go into the
                     next day's batch, and the process starts over.
@@ -39,6 +39,7 @@ from plain import known, labels as words
 from ratings import rate
 import editor
 import lab
+import taste
 
 ROOT = Path(__file__).parent
 DAYS, LIB = ROOT / "trends" / "days", ROOT / "trends" / "library"
@@ -192,7 +193,7 @@ def axis(label, vals, unit="", pad=.06, zero=False, plus=False):
 def labeled(chart):
     """Every graph has to say what its numbers are, in words plain.py can explain, or it doesn't get published."""
     if not all(map(known, words(chart))): print("No plain words yet for:", [w for w in words(chart) if not known(w)])
-    return chart["type"] == "court" or bool(chart.get("xlabel") if chart["type"] in ("bars", "pairs", "strips", "rings", "depth") else chart["x"].get("label") and chart["y"].get("label"))
+    return chart["type"] == "court" or bool(chart.get("xlabel") if chart["type"] in ("bars", "pairs", "strips", "rings") else chart["x"].get("label") and chart["y"].get("label"))
 def old_names(i, S, names):
     """Finds text that puts a past season next to a team or player, like "Duke 2009-10". Past seasons are for trends, not for people."""
     def walk(x):
@@ -509,11 +510,11 @@ def research(I, score, notes, names, season, days):
     """Add what looks good to tomorrow's batch. At night, pick a favorite and keep the rest for the next one."""
     fresh = {i["id"]: i for i in I}; before = {n["id"]: n for n in notes["liked"]}; areas = {i["area"] for i in I}
     shown = {d["id"] for d in days if (TODAY - dt.date.fromisoformat(d["date"])).days < 300}
-    good = [i for a in areas for n, i in enumerate(sorted((i for i in I if i["area"] == a and i["id"] not in shown), key=lambda i: -i["cool"])[:8]) if n < 2 or i["cool"] >= 72]  # up to 8 it really likes, and always a couple of backups
+    good = [i for a in areas for n, i in enumerate(sorted((i for i in I if i["area"] == a and i["id"] not in shown), key=lambda i: -i["cool"] - taste.points(i))[:8]) if n < 2 or i["cool"] + taste.points(i) >= 72]  # up to 8 it really likes, and always a couple of backups
     # Ones it already liked stay only while they're still true, with today's numbers. Areas it isn't looking at now are left alone.
     keep = {k: n for k, n in before.items() if k not in shown and (n["area"] not in areas or k in fresh)} | {i["id"]: before.get(i["id"], {}) for i in good}
-    liked = [dict(id=k, area=fresh[k]["area"], title=fresh[k]["title"], cool=fresh[k]["cool"], since=n.get("since", str(NOW.date()))) if k in fresh else n for k, n in keep.items()]
-    if not NIGHT: notes.update(looked=[*notes["looked"], *[a for a in AREAS if a in areas]], liked=sorted(liked, key=lambda n: -n["cool"])); print(f"Looked into {', '.join(sorted(areas))}. Batch for {TODAY}: {len(liked)}")
+    liked = [dict(id=k, area=fresh[k]["area"], title=fresh[k]["title"], cool=fresh[k]["cool"], taste=round(taste.points(fresh[k]), 1), since=n.get("since", str(NOW.date()))) if k in fresh else n for k, n in keep.items()]
+    if not NIGHT: notes.update(looked=[*notes["looked"], *[a for a in AREAS if a in areas]], liked=sorted(liked, key=lambda n: -n["cool"] - n.get("taste", 0))); print(f"Looked into {', '.join(sorted(areas))}. Batch for {TODAY}: {len(liked)}")
     else:
         order = sorted((fresh[n["id"]] for n in liked), key=lambda i: -score(i)); hand = picked().get("id")
         rough = {}
@@ -549,7 +550,7 @@ def main():
     old = [d for d in index if d["date"] < str(TODAY)]
     look = lambda i: i.get("look") or i["chart"]["type"]
     def score(i):
-        s = i["cool"] + buzz(i, D) + (zlib.crc32(f"{TODAY}{i['id']}".encode()) % 100) / 40  # tiny shuffle to break ties
+        s = i["cool"] + taste.points(i) + buzz(i, D) + (zlib.crc32(f"{TODAY}{i['id']}".encode()) % 100) / 40  # tiny shuffle to break ties
         for d in old:
             ago = (TODAY - dt.date.fromisoformat(d["date"])).days
             if same(d["id"]) == same(i["id"]) and ago < 300: s -= 1000 if ago < 90 else 300  # a repeat only if there's nothing else, and never within 90 days
@@ -565,7 +566,7 @@ def main():
     line = [picked().get("id", ""), *(notes["next"]["ids"] if notes["next"].get("date") == str(TODAY) else [])]; line = [same(k) for k in line if k]
     I = sorted(((score(i), i) for i in I), key=lambda x: (line.index(same(x[1]["id"])) if same(x[1]["id"]) in line else len(line), -x[0]))
     if "--list" in sys.argv:
-        for s, i in I[:45]: print(f"{s:6.1f}  {i['kind']:<14} {i['title']}\n{'':24}{i['text']}\n{'':24}id: {i['id']}")
+        for s, i in I[:45]: print(f"{s:6.1f}  {i['kind']:<14} {i['title']}\n{'':24}{i['text']}\n{'':24}{taste.why(i)}\n{'':24}id: {i['id']}")
         print(len(I), "ideas"); return
     today = DAYS / f"{TODAY}.json"
     if today.exists() and "--redo" not in sys.argv: print("Today already has a trend."); return
