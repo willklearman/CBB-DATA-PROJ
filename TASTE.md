@@ -17,7 +17,7 @@ What the ones he loved have in common:
 - **One wild game.** A 35-0 run or a crazy final score is fun, but it isn't a stat of the day.
 - **A plain ranking.** "4th in free throws" isn't interesting by itself.
 - **Crowds and attendance.** Never.
-- **Players**, most of the time. Teams first. The exception he loved is a map of the whole country with players’ faces on it (`faces` graph). About 16 faces at most, or it feels cluttered, and a few names people know at the bottom too.
+- **Players**, most of the time. Teams first. The exception he loved is a map of the whole country with players’ faces on it (`faces` graph). About 16 faces at most, or it feels cluttered, and names people know over random small-school players, at the bottom too. Keep Jake West on it.
 - **Gimmicks.** Oceans, brick walls, basketballs as dots. Make a normal graph interesting, don't dress it up. When in doubt, use bars.
 - **Crowded graphs.** Lots of small charts or labels at once.
 - **Cutoffs picked to make a stat work.**

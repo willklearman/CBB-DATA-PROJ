@@ -133,7 +133,7 @@ function draw(d,W,mini,room){
    for(const{o}of order){const f=spot(o,z*3,set);if(f){set.push(f);cost+=f.r**2}else cost+=1e6;if(cost>=least)break}
    if(cost<least){least=cost;at.splice(0,at.length,...set)}}
   // A few more get a photo where there's clear room for it. The rest are dots.
-  for(const p of pics.slice(d.must)){if(at.length>=(small||mini?13:16))break;const f=spot(block(p),z*.4,at,mini?4:small?3:8);if(f)at.push(f)}
+  for(const p of pics.slice(d.must)){if(at.length>=(small||mini?13:16))break;const f=spot(block(p),z*.7,at,mini?4:small?2:5);if(f)at.push(f)}
   const shown=new Set(at.map(o=>o.p)),strips=Array.from({length:24},(_,i)=>s('g',{class:'wave',style:`--i:${i}`}));svg.append(...strips);
   for(const p of d.points)if(!shown.has(p)){const x=X(p.x),y=Y(p.y);strips[Math.max(0,Math.min(23,Math.floor((x-L)/(W-L-R)*24)))].append(s('circle',{cx:x,cy:y,r:mini?2.4:small?3:4.2,fill:C(0),'fill-opacity':.45}));marks.push({x,y,t:p.say,w:1})}
   svg.dataset.moved=at.map(o=>`${o.p.name} ${Math.round(Math.hypot(o.x-o.x0,o.y-o.y0))}`).filter(x=>!/ 0$/.test(x)).join(', ')+' / '+Math.round(z);
