@@ -16,7 +16,8 @@
  },
  "looked": [
   "games",
-  "teams"
+  "teams",
+  "players"
  ],
  "liked": [
   {
@@ -28,11 +29,35 @@
    "since": "2026-12-29"
   },
   {
+   "id": "point guards:2027:12:map",
+   "area": "players",
+   "title": "Jeremy Fears Jr. creates 38 points a game",
+   "cool": 90.0,
+   "taste": 7.3,
+   "since": "2026-12-29"
+  },
+  {
    "id": "what if:2027:12:half:99",
    "area": "styles",
    "title": "LSU is 13-0. If games ended at halftime, they’d be 8-4-1",
    "cool": 92.8,
    "since": "2026-12-28"
+  },
+  {
+   "id": "duo:2027:221:5142356",
+   "area": "players",
+   "title": "Nobody finds a teammate like George finds Ndongo",
+   "cool": 88.0,
+   "taste": 1.8,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "heavy load:2027:12:5174954",
+   "area": "players",
+   "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
+   "cool": 87.6,
+   "taste": 1.8,
+   "since": "2026-12-27"
   },
   {
    "id": "what if:2027:12:early:2250",
@@ -45,20 +70,6 @@
    "id": "champion check:2027:short:12",
    "area": "big trends",
    "title": "The next champion is probably already one of these 10 teams",
-   "cool": 88.0,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "duo:2027:221:5142356",
-   "area": "players",
-   "title": "Nobody finds a teammate like George finds Ndongo",
-   "cool": 88.0,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "heavy load:2027:12:5174954",
-   "area": "players",
-   "title": "Nobody since 2006 has done what Motiejus Krivas is doing",
    "cool": 88.0,
    "since": "2026-12-27"
   },
@@ -103,6 +114,14 @@
    "since": "2026-12-29"
   },
   {
+   "id": "bench:2027:5459998",
+   "area": "players",
+   "title": "The best player who never starts is Brian Carter Jr.",
+   "cool": 85.4,
+   "taste": 1.8,
+   "since": "2026-12-27"
+  },
+  {
    "id": "what if:2027:12:three:2250",
    "area": "styles",
    "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
@@ -133,18 +152,19 @@
    "since": "2026-12-27"
   },
   {
-   "id": "bench:2027:5459998",
-   "area": "players",
-   "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.4,
-   "since": "2026-12-27"
-  },
-  {
    "id": "shot map:2027:12:True:135",
    "area": "shots",
    "title": "Minnesota has almost deleted the midrange",
    "cool": 84.4,
    "since": "2026-12-27"
+  },
+  {
+   "id": "rare mix:2027:ast_g-stl_g:4873112",
+   "area": "players",
+   "title": "Nobody passes and steals the ball like Dellquan Warren",
+   "cool": 81.2,
+   "taste": 1.8,
+   "since": "2026-12-29"
   },
   {
    "id": "comeback:2027:401922518",
@@ -170,6 +190,14 @@
    "since": "2026-12-29"
   },
   {
+   "id": "rare mix:2027:reb_g-blk_g:5174954",
+   "area": "players",
+   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
+   "cool": 80.0,
+   "taste": 1.8,
+   "since": "2026-12-28"
+  },
+  {
    "id": "big night:2027:401919766:5239571",
    "area": "games",
    "title": "Braden Frager just had the 3rd-best game of the season",
@@ -178,18 +206,27 @@
    "since": "2026-12-27"
   },
   {
-   "id": "rare mix:2027:reb_g-blk_g:5174954",
-   "area": "players",
-   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
-   "cool": 80.3,
-   "since": "2026-12-28"
-  },
-  {
    "id": "champion check:2027:12",
    "area": "big trends",
    "title": "10 teams have started like a national champion",
    "cool": 80.0,
    "since": "2026-12-28"
+  },
+  {
+   "id": "rare mix:2027:blk_g-stl_g:5458814",
+   "area": "players",
+   "title": "Nobody blocks shots and steals the ball like Bryson Lucas",
+   "cool": 77.4,
+   "taste": 1.8,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "rare mix:2027:reb_g-ast_g:5313686",
+   "area": "players",
+   "title": "Nobody rebounds and passes like Connor Igoe",
+   "cool": 77.3,
+   "taste": 1.8,
+   "since": "2026-12-29"
   },
   {
    "id": "wild game:2027:401919038",
@@ -227,7 +264,8 @@
    "id": "rare mix:2027:ast_g-f3m_g:5060708",
    "area": "players",
    "title": "Nobody passes and makes threes like John Mobley Jr.",
-   "cool": 76.7,
+   "cool": 76.6,
+   "taste": 1.8,
    "since": "2026-12-28"
   },
   {
