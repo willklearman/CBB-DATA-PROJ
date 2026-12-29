@@ -8,11 +8,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cd site/faces
-          while read -r id; do
-            [ -s "$id.png" ] || curl -sfL --retry 2 -o "$id.png" "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/$id.png&w=350&h=254" || { echo "none for $id"; rm -f "$id.png"; }
-          done < players.txt
-          file *.png | grep -v "PNG image" | cut -d: -f1 | xargs -r rm
-          ls *.png | wc -l; du -sh .
+          pip install -q pillow; cd site/faces; mkdir -p /tmp/f
+          while read -r id; do [ -s "$id.webp" ] || echo "$id"; done < players.txt | xargs -P 6 -I{} sh -c 'curl -sfL --retry 2 -o /tmp/f/{}.png "https://a.espncdn.com/combiner/i?img=/i/headshots/mens-college-basketball/players/full/{}.png&w=350&h=254" || echo "none for {}"'
+          python3 - <<'P'
+          from pathlib import Path
+          from PIL import Image
+          for f in Path("/tmp/f").glob("*.png"):
+              try: Image.open(f).convert("RGBA").resize((263, 191), Image.LANCZOS).save(f"{f.stem}.webp", quality=82)
+              except Exception as e: print("not a picture:", f.stem)
+          P
+          ls *.webp | wc -l; du -sh .
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git diff --cached --quiet || (git commit -m "Player photos" && git pull --rebase && git push)
