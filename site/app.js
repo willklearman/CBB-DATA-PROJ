@@ -82,7 +82,7 @@ function shareButton(t){const url=new URL(`t/${t.date}/`,document.baseURI).href,
 
 // ---- where people talk about the stat: its post on X. A day without a saved link (before the morning post goes up) gets nothing here.
 // Views on X: each stat's page shows its own post's, and Past stats shows all of them together. x-views.yml counts them
-// once a day. Until there's a number, nothing shows.
+// a few times a day. Until there's a number, nothing shows.
 const TALLY='https://raw.githubusercontent.com/willklearman/CBB-DATA-PROJ/tally/views.json';let counted;
 const tally=(pick,label)=>{const box=el('div',{className:'tally',hidden:true}),num=el('strong',{}),when=el('small',{});box.append(num,' ',el('span',{},label),' ',when);
  (counted??=fetch(TALLY).then(r=>r.ok?r.json():0)).then(v=>{const n=v&&pick(v);if(!(n>0))return;const at=new Date(v.at);box.hidden=false;countUp(num,n.toLocaleString('en-US'));

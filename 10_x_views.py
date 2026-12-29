@@ -2,7 +2,7 @@
 
 python 10_x_views.py views.json   update that file with the newest numbers
 
-The file has the views on each post, by the number in its link, and the total. x-views.yml runs this once a day and keeps the file on its own branch, "tally".
+The file has the views on each post, by the number in its link, and the total. x-views.yml runs this a few times a day and keeps the file on its own branch, "tally".
 The numbers come from Buffer, which gets them from X. Only posts that went out through Buffer are counted.
 """
 import importlib, json, os, re, sys
@@ -12,7 +12,7 @@ tweet = importlib.import_module("08_tweet")
 
 
 def posts():
-    """The newest 50 posts that are up on X. Older ones keep their last number. (Buffer allows 1,000 requests a month, so this keeps it to two.)"""
+    """The newest 50 posts that are up on X. Older ones keep their last number. (Buffer allows 1,000 requests a month, so this keeps it to two each time.)"""
     out = []
     for group in tweet.buffer("{ account { organizations { id } } }")["account"]["organizations"]:
         page = tweet.buffer("query($in: PostsInput!) { posts(first: 50, input: $in) { edges { node { externalLink channelService metricsUpdatedAt metrics { type value } } } } }",
@@ -23,13 +23,14 @@ def posts():
 
 def add_up(found, old):
     """X calls views "impressions". Views only go up, so if a number is ever missing or lower, the last good one stays."""
-    each, at = {k: v for k, v in old.get("posts", {}).items() if k.isdigit()}, old.get("at", "")
+    each, at = {k: v for k, v in old.get("posts", {}).items() if k.isdigit() and v}, ""
     for p in found:
         link = re.search(r"/status/(\d+)", p["externalLink"] or "")
         if not link: continue
         n = next((int(m["value"] or 0) for m in p["metrics"] or [] if m["type"] == "impressions"), 0)
+        if not n: continue  # Buffer hasn't heard from X about this one yet, so it says nothing about how fresh the numbers are
         each[link[1]] = max(n, each.get(link[1], 0)); at = max(at, p["metricsUpdatedAt"] or "")
-    return dict(views=sum(each.values()), at=at, posts=each)
+    return dict(views=sum(each.values()), at=at or old.get("at", ""), posts=each)
 
 
 def main(file):

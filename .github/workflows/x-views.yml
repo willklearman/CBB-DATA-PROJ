@@ -1,4 +1,4 @@
-# Counts our views on X once a day, for each post and all together. research.yml starts this in the afternoon.
+# Counts our views on X, for each post and all together. research.yml starts this every couple of hours from the afternoon on.
 name: X views
 on: workflow_dispatch
 permissions: {contents: write}
@@ -13,7 +13,7 @@ jobs:
           mkdir ../tally; git fetch -q origin tally && git show FETCH_HEAD:views.json > ../tally/views.json || true
           cp ../tally/views.json ../before.json 2>/dev/null || touch ../before.json
           python3 10_x_views.py ../tally/views.json
-          # nothing new? then it isn't saved, and the next round of research tries again
+          # nothing new? then it isn't saved. Buffer only hears from X about once a day, so that's most of the time
           if [ ! -s ../tally/views.json ] || cmp -s ../tally/views.json ../before.json; then exit 0; fi
           # one commit that gets replaced every time, so the project's history doesn't fill up
           cd ../tally; git init -q -b tally; git add views.json
