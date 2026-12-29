@@ -15,7 +15,8 @@
   ]
  },
  "looked": [
-  "games"
+  "games",
+  "teams"
  ],
  "liked": [
   {
@@ -65,6 +66,38 @@
    "id": "deep holes:2027:12:sec",
    "area": "games",
    "title": "The deepest hole every SEC team has been in",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "in front:2027:12:acc",
+   "area": "teams",
+   "title": "Virginia leads for 33 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "in front:2027:12:big-12",
+   "area": "teams",
+   "title": "Houston leads for 33 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "in front:2027:12:big-east",
+   "area": "teams",
+   "title": "Marquette leads for 33 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "in front:2027:12:sec",
+   "area": "teams",
+   "title": "Ole Miss leads for 34 of every 40 minutes",
    "cool": 80.0,
    "taste": 7.5,
    "since": "2026-12-29"
@@ -129,6 +162,14 @@
    "since": "2026-12-27"
   },
   {
+   "id": "team record:2027:net:356",
+   "area": "teams",
+   "title": "Illinois is off to the best start since 2006",
+   "cool": 89.5,
+   "taste": -7.2,
+   "since": "2026-12-29"
+  },
+  {
    "id": "big night:2027:401919766:5239571",
    "area": "games",
    "title": "Braden Frager just had the 3rd-best game of the season",
@@ -159,6 +200,14 @@
    "since": "2026-12-27"
   },
   {
+   "id": "luck:three:2027:12:150",
+   "area": "teams",
+   "title": "Nobody can hit a three against Duke. That won’t last",
+   "cool": 86.2,
+   "taste": -7.2,
+   "since": "2026-12-29"
+  },
+  {
    "id": "upset:2027:401919038",
    "area": "games",
    "title": "Jacksonville State had no business beating Wichita State",
@@ -182,10 +231,27 @@
    "since": "2026-12-28"
   },
   {
+   "id": "balance:2027:12:26",
+   "area": "teams",
+   "title": "UCLA doesn’t need a go-to scorer",
+   "cool": 83.0,
+   "taste": -7.2,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "team record:2027:fg2:356",
+   "area": "teams",
+   "title": "Illinois is off to the best two-point shooting start since 2006",
+   "cool": 80.4,
+   "taste": -7.2,
+   "since": "2026-12-29"
+  },
+  {
    "id": "mover:2027:-1:130",
    "area": "teams",
    "title": "Nobody has fallen harder than Michigan",
    "cool": 76.0,
+   "taste": -7.2,
    "since": "2026-12-28"
   }
  ]
