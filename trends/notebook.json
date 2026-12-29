@@ -14,14 +14,17 @@
    "upset:2027:401919038"
   ]
  },
- "looked": [],
+ "looked": [
+  "games"
+ ],
  "liked": [
   {
-   "id": "chain:2027:12:356",
+   "id": "deep holes:2027:12:big-ten",
    "area": "games",
-   "title": "By this logic, Canisius is better than Illinois",
-   "cool": 89.0,
-   "since": "2026-12-27"
+   "title": "The deepest hole every Big Ten team has been in",
+   "cool": 91.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
   },
   {
    "id": "what if:2027:12:half:99",
@@ -31,32 +34,11 @@
    "since": "2026-12-28"
   },
   {
-   "id": "what if:2027:12:three:2250",
-   "area": "styles",
-   "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
-   "cool": 87.0,
-   "since": "2026-12-28"
-  },
-  {
    "id": "what if:2027:12:early:2250",
    "area": "styles",
    "title": "Gonzaga has 5 losses. If games ended 5 minutes sooner, they’d have 2 losses",
    "cool": 88.5,
    "since": "2026-12-28"
-  },
-  {
-   "id": "shot map:2027:12:None:251",
-   "area": "shots",
-   "title": "Texas lives at the rim",
-   "cool": 85.6,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "big night:2027:401919766:5239571",
-   "area": "games",
-   "title": "Braden Frager just had the 3rd-best game of the season",
-   "cool": 86.8,
-   "since": "2026-12-27"
   },
   {
    "id": "champion check:2027:short:12",
@@ -73,10 +55,55 @@
    "since": "2026-12-27"
   },
   {
-   "id": "upset:2027:401919038",
+   "id": "heavy load:2027:12:5174954",
+   "area": "players",
+   "title": "Nobody since 2006 has done what Motiejus Krivas is doing",
+   "cool": 88.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "deep holes:2027:12:sec",
    "area": "games",
-   "title": "Jacksonville State had no business beating Wichita State",
-   "cool": 86.3,
+   "title": "The deepest hole every SEC team has been in",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "what if:2027:12:three:2250",
+   "area": "styles",
+   "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
+   "cool": 87.0,
+   "since": "2026-12-28"
+  },
+  {
+   "id": "dry spell:2027:401928355",
+   "area": "games",
+   "title": "Fresno State didn’t score for 8 minutes and still won",
+   "cool": 89.6,
+   "taste": -2.6,
+   "since": "2026-12-28"
+  },
+  {
+   "id": "deep holes:2027:12:big-12",
+   "area": "games",
+   "title": "The deepest hole every Big 12 team has been in",
+   "cool": 79.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "shot map:2027:12:None:251",
+   "area": "shots",
+   "title": "Texas lives at the rim",
+   "cool": 85.6,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "bench:2027:5459998",
+   "area": "players",
+   "title": "The best player who never starts is Brian Carter Jr.",
+   "cool": 85.4,
    "since": "2026-12-27"
   },
   {
@@ -87,6 +114,14 @@
    "since": "2026-12-27"
   },
   {
+   "id": "comeback:2027:401922518",
+   "area": "games",
+   "title": "Northern Iowa was down 18 and won",
+   "cool": 85.4,
+   "taste": -2.6,
+   "since": "2026-12-27"
+  },
+  {
    "id": "shot map:2027:12:False:238",
    "area": "shots",
    "title": "Vanderbilt still shoots from midrange, and it’s working",
@@ -94,17 +129,11 @@
    "since": "2026-12-27"
   },
   {
-   "id": "dry spell:2027:401928355",
+   "id": "big night:2027:401919766:5239571",
    "area": "games",
-   "title": "Fresno State didn’t score for 8 minutes and still won",
-   "cool": 89.6,
-   "since": "2026-12-28"
-  },
-  {
-   "id": "wild game:2027:401919038",
-   "area": "games",
-   "title": "Jacksonville State and Wichita State traded the lead 21 times",
-   "cool": 81.6,
+   "title": "Braden Frager just had the 3rd-best game of the season",
+   "cool": 86.8,
+   "taste": -6.4,
    "since": "2026-12-27"
   },
   {
@@ -115,27 +144,6 @@
    "since": "2026-12-28"
   },
   {
-   "id": "bench:2027:5459998",
-   "area": "players",
-   "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.4,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "comeback:2027:401922518",
-   "area": "games",
-   "title": "Northern Iowa was down 18 and won",
-   "cool": 85.4,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "heavy load:2027:12:5174954",
-   "area": "players",
-   "title": "Nobody since 2006 has done what Motiejus Krivas is doing",
-   "cool": 88.0,
-   "since": "2026-12-27"
-  },
-  {
    "id": "champion check:2027:12",
    "area": "big trends",
    "title": "10 teams have started like a national champion",
@@ -143,17 +151,41 @@
    "since": "2026-12-28"
   },
   {
-   "id": "mover:2027:-1:130",
-   "area": "teams",
-   "title": "Nobody has fallen harder than Michigan",
-   "cool": 76.0,
-   "since": "2026-12-28"
+   "id": "wild game:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State and Wichita State traded the lead 21 times",
+   "cool": 81.6,
+   "taste": -2.6,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "upset:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State had no business beating Wichita State",
+   "cool": 86.8,
+   "taste": -8.1,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "chain:2027:12:356",
+   "area": "games",
+   "title": "By this logic, Canisius is better than Illinois",
+   "cool": 89.0,
+   "taste": -10.6,
+   "since": "2026-12-27"
   },
   {
    "id": "rare mix:2027:ast_g-f3m_g:5060708",
    "area": "players",
    "title": "Nobody passes and makes threes like John Mobley Jr.",
    "cool": 76.7,
+   "since": "2026-12-28"
+  },
+  {
+   "id": "mover:2027:-1:130",
+   "area": "teams",
+   "title": "Nobody has fallen harder than Michigan",
+   "cool": 76.0,
    "since": "2026-12-28"
   }
  ]
