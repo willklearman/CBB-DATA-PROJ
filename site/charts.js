@@ -1,9 +1,9 @@
 // Draws the trend charts. chart(spec) returns an element that redraws itself to fit the screen. With fill, it's as tall as the room left on the first screen.
-// Kinds: dots (scatter, with team logos when a point carries a team id), lines, bars, pairs (two dots per row), cols (one bar per game), court (shot map), strips (one stripe per game, colored by who was ahead), rings (a clock around each logo).
+// Kinds: dots (scatter, with team logos when a point carries a team id), lines, bars, pairs (two dots per row), cols (one bar per game), court (shot map), strips (one stripe per game, colored by who was ahead), rings (a clock around each logo), faces (players' photos on a map).
 // Colors: 0 gray, 1 orange (the star of the show), 2 blue. An axis has plain words (label) with the exact meaning in small print under it (small). plain.py writes both.
 {
 const NS='http://www.w3.org/2000/svg',C=c=>`var(--c${c})`;
-const s=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const n in a)if(a[n]!=null)e.setAttribute(n,a[n]);e.append(...k);return e};
+const s=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const n in a)if(a[n]!=null)e.setAttribute(n,a[n]);e.append(...k.filter(x=>x!=null));return e};
 const h=(t,p={},...k)=>{const e=document.createElement(t);Object.assign(e,p);e.append(...k);return e};
 const season=v=>`${v-1}-${String(v).slice(2)}`;
 const fmt=(ax,v)=>ax.season?`’${String(v).slice(2)}`:ax.neg?String(Math.abs(v)):(ax.plus&&v>0?'+':'')+String(+v.toFixed(2)).replace('-','−')+(ax.unit||'');
@@ -85,7 +85,7 @@ function draw(d,W,mini,room){
    if(r.id&&z>=13){svg.append(logo(r.id,x,r.v<0?b+z/2+3:a-z/2-3,z));if(d.hang)T(x,b+z+18,Math.abs(r.v),{'text-anchor':'middle',class:'b'})}else if(!r.id&&w>44)T(x,r.v<0?b+15:a-6,'not D1',{'text-anchor':'middle',class:'fine'});marks.push({x,y:(a+b)/2,col:step/2,t:`${r.label}: ${r.say||fmt(d.y,r.v)}`})});
   side(yl,top,H-bot);xl.forEach(([t,c],i)=>T(W/2,H-4-16*(xl.length-1-i),t,{'text-anchor':'middle',class:c}));
   return{svg,H,marks}}
- let line=[];const newest=d.x.season&&Math.max(...(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0])),H=mini?TH:room||(small?380:460),grow=small?1:Math.min(1.3,Math.max(1,H/480)),ends=d.type==='lines'&&d.series.length>1&&!d.step,xl=titled(d.x.label,d.x.small||(d.x.season?`${fmt(d.x,newest)} means ${season(newest)}`:'')),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=mini?(small?50:54):gutter(d.y,5,yl),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,zones=(d.corners||[]).map(t=>t||''),oneLine=[0,2].every(i=>wide(zones[i]+zones[i+1])<W-L-R-30),cut=t=>{const w=t.split(' ');if(oneLine||w.length<2)return[t];let k=1;for(let i=1;i<w.length;i++)if(Math.abs(w.slice(0,i).join(' ').length-t.length/2)<Math.abs(w.slice(0,k).join(' ').length-t.length/2))k=i;return[w.slice(0,k).join(' '),w.slice(k).join(' ')]},cs=zones.length&&!mini?(oneLine?22:38):0,top=14+cs,bot=(mini?28:28+16*xl.length)+cs;
+ let line=[];const newest=d.x.season&&Math.max(...(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0])),H=mini?TH:d.type==='faces'&&small?Math.max(room||0,540):room||(small?380:460),grow=small?1:Math.min(1.3,Math.max(1,H/480)),ends=d.type==='lines'&&d.series.length>1&&!d.step,xl=titled(d.x.label,d.x.small||(d.x.season?`${fmt(d.x,newest)} means ${season(newest)}`:'')),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=mini?(small?50:54):gutter(d.y,5,yl),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,zones=(d.corners||[]).map(t=>t||''),oneLine=[0,2].every(i=>wide(zones[i]+zones[i+1])<W-L-R-30),cut=t=>{const w=t.split(' ');if(oneLine||w.length<2)return[t];let k=1;for(let i=1;i<w.length;i++)if(Math.abs(w.slice(0,i).join(' ').length-t.length/2)<Math.abs(w.slice(0,k).join(' ').length-t.length/2))k=i;return[w.slice(0,k).join(' '),w.slice(k).join(' ')]},cs=zones.length&&!mini?(oneLine?22:38):0,heads=d.head&&d.type==='faces'&&!mini?fold(d.head,small?8:10.5,W-8):[],top=14+cs+(heads.length?heads.length*(small?20:24)+12:0),bot=(mini?28:28+16*xl.length)+cs;
  let xs=d.x;if(xs.season){const a=(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0]);xs={...xs,lo:Math.min(...a)-.6,hi:Math.max(...a)+.6}}
  const X=v=>L+(v-xs.lo)/(xs.hi-xs.lo)*(W-L-R),Y=v=>H-bot-(v-d.y.lo)/(d.y.hi-d.y.lo)*(H-bot-top);
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
@@ -108,7 +108,42 @@ function draw(d,W,mini,room){
    rows.forEach((r,n)=>{const e2=s('text',{x:e?W-R-9:L+9,y:(low?lo+16:up+16)+n*16,class:'where','text-anchor':e?'end':'start'});e2.textContent=r;g.append(e2)});boxes.push({x:e?W-R-9-w:L+9,y:low?lo:up,w,h:cs})})}
  if(d.trend){const[m,b]=d.trend,pts=[];for(let i=0;i<=60;i++){const v=xs.lo+(xs.hi-xs.lo)*i/60,w=m*v+b;if(w>=d.y.lo&&w<=d.y.hi)pts.push([X(v),Y(w)])}if(pts.length)svg.append(s('path',{d:'M'+pts.map(p=>p.join()).join('L'),stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4',fill:'none'}));line=pts}
  if(d.mark){svg.append(s('line',{x1:X(d.mark.x),x2:X(d.mark.x),y1:top,y2:H-bot,stroke:C(1),'stroke-width':2}));boxes.push({x:X(d.mark.x)-3,y:top,w:6,h:H-bot-top});label(X(d.mark.x),top+14,d.mark.text+' now',8)}
- if(d.type==='dots'){
+ if(d.type==='faces'){
+  // Players' photos. Ones that would cover each other get nudged apart, just enough to see both.
+  heads.forEach((t,i)=>T(W/2,(small?18:22)+i*(small?20:24),t,{'text-anchor':'middle',class:'b',style:`font-size:${small?16:20}px`}));
+  // The corners: everyone with the same total sits on one diagonal, so the most and the least each get a shaded corner
+  const [least10,most10]=d.ends10,x1=xs.hi,x0=xs.lo,y1=d.y.hi,y0=d.y.lo,rect=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],notes=[];
+  const corner=(c,sign)=>rect.flatMap((p,i)=>{const q=rect[(i+1)%4],a=(p[0]+p[1]-c)*sign,b=(q[0]+q[1]-c)*sign,out=a>=0?[p]:[];if(a*b<0){const f=a/(a-b);out.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f])}return out});
+  for(const[c,sign,color]of[[most10,1,1],[least10,-1,0]])svg.append(s('path',{d:'M'+corner(c,sign).map(p=>`${X(p[0])},${Y(p[1])}`).join('L')+'Z',fill:C(color),'fill-opacity':color?.1:.16}));
+  if(!mini){const lo=Math.max(x0,y0,least10/2),hi=Math.min(x1,y1);svg.append(s('path',{d:`M${X(lo)},${Y(lo)}L${X(hi)},${Y(hi)}`,stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4',fill:'none'}));
+   const note=(x,y,t,end,c)=>{T(x,y,t,{class:c,'text-anchor':end?'end':'start'});const w=wide(t);notes.push({x:end?x-w:x,y:y-13,w,h:18})};
+   note(W-R-8,top+18,'Top 10%',true,'b');note(L+8,H-bot-9,'Bottom 10%',false,'b');
+   const rows=d.sides[0].split(' than '),lines=[rows[0],'than '+rows[1]],w=Math.max(...lines.map(wide)),vx=x0+(8+w)/(W-L-R)*(x1-x0),y=Math.max(top+14,Y(most10-vx)+16);lines.forEach((t,i)=>note(L+8,y+i*16,t,false,'where'));
+   d.sides[1].split(' than ').forEach((t,i)=>note(W-R-6,H-bot-24+i*16,i?'than '+t:t,true,'where'))}
+  const z=mini?30:small?Math.min(42,W*.125):Math.min(55,H*.094),big=z*(mini?1.15:1.22),nameH=mini?0:17;
+  const block=p=>{const q=p.hi?big:z,x=X(p.x),y=Y(p.y);return{p,x,y,z:q,w:mini?q*.8:Math.max(q,wide(p.name)+(small?5:0))+4,x0:x,y0:y}},pics=d.points.filter(p=>p.face),at=[];
+  // Every name goes right under its own photo. One that would cover another takes the closest open spot on its own side of the line.
+  // Nobody crosses into or out of a shaded corner. It tries many orders and keeps the one that moves everybody the least.
+  const near=pics.slice(0,d.must).map(block),clear=(o,x,y,p,set=at)=>set.every(a=>Math.abs(a.x-x)>=(a.w+o.w)/2+p||Math.abs(a.y-y)>=(mini?.8:1)*(a.z+o.z)/2+nameH+p),inside=(o,x,y)=>x>=L+o.w/2&&x<=W-2-o.w/2&&y>=top+(mini?0:14)+o.z/2&&y<=H-bot-o.z/2-nameH-(mini?0:4)&&!notes.some(q=>hit(q,{x:x-o.w/2,y:y-o.z/2,w:o.w,h:o.z+nameH}));
+  const spot=(o,far,set,pad=0)=>{const gap=o.p.y-o.p.x,sum=o.p.x+o.p.y,m0=(d.y.hi-d.y.lo)/(H-bot-top),m1=(xs.hi-xs.lo)/(W-L-R);
+   for(let r=0;r<=far;r+=2.5)for(let k=0,m=r?Math.max(8,Math.ceil(r*1.2)):1;k<m;k++){const dx=r*Math.cos(k/m*6.2832),dy=r*Math.sin(k/m*6.2832),x=o.x0+dx,y=o.y0+dy;
+    if(inside(o,x,y)&&clear(o,x,y,pad,set)&&(Math.abs(gap)<.5||(gap-dy*m0-dx*m1)*gap>0)&&d.ends10.every(c=>(sum-c)*(sum+dx*m1-dy*m0-c)>=0))return{...o,x,y,r}}};
+  let seed=7,least=1e12;const roll=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let go=0;go<(mini?6:60);go++){const order=near.map((o,n)=>({o,n,k:go?o.p.hi?-1:roll():n})).sort((a,b)=>a.k-b.k),set=[];let cost=0;
+   for(const{o}of order){const f=spot(o,z*3,set);if(f){set.push(f);cost+=f.r**2}else cost+=1e6;if(cost>=least)break}
+   if(cost<least){least=cost;at.splice(0,at.length,...set)}}
+  // A few more get a photo where there's clear room for it. The rest are dots.
+  for(const p of pics.slice(d.must)){if(at.length>=(small||mini?13:16))break;const f=spot(block(p),z*.4,at,mini?4:small?3:8);if(f)at.push(f)}
+  const shown=new Set(at.map(o=>o.p)),strips=Array.from({length:24},(_,i)=>s('g',{class:'wave',style:`--i:${i}`}));svg.append(...strips);
+  for(const p of d.points)if(!shown.has(p)){const x=X(p.x),y=Y(p.y);strips[Math.max(0,Math.min(23,Math.floor((x-L)/(W-L-R)*24)))].append(s('circle',{cx:x,cy:y,r:mini?2.4:small?3:4.2,fill:C(0),'fill-opacity':.45}));marks.push({x,y,t:p.say,w:1})}
+  svg.dataset.moved=at.map(o=>`${o.p.name} ${Math.round(Math.hypot(o.x-o.x0,o.y-o.y0))}`).filter(x=>!/ 0$/.test(x)).join(', ')+' / '+Math.round(z);
+  const tag=Math.random().toString(36).slice(2,8);
+  at.sort((a,b)=>(a.p.hi||0)-(b.p.hi||0)).forEach(({p,x,y,z},i)=>{const k=z/205,id=`f${tag}${i}`,photo=s('image',{href:`faces/${p.face}.webp`,x:x-175*k,y:y-z/2-2*k,width:350*k,height:254*k});
+   svg.append(s('g',{class:'wave',style:`--i:${i*3}`},s('defs',{},s('clipPath',{id},s('circle',{cx:x,cy:y,r:z/2}))),s('circle',{cx:x,cy:y,r:z/2,fill:'#f1f1f3'}),s('g',{'clip-path':`url(#${id})`},photo),s('circle',{cx:x,cy:y,r:z/2,fill:'none',stroke:p.hi?C(1):'#b9bbc2','stroke-width':p.hi?(mini?2.5:4):mini?1:1.75}),
+    mini?null:s('circle',{cx:x+z*.37,cy:y+z*.35,r:z*.23,fill:'#fff',stroke:'#dcdde1'}),mini?null:logo(p.id,x+z*.37,y+z*.35,z*.34)));
+   boxes.push({x:x-z/2,y:y-z/2,w:z,h:z});marks.push({x,y,t:p.say,w:0})});
+  if(!mini)for(const{p,x,y,z}of at)T(x,y+z/2+14,p.name,{'text-anchor':'middle',class:'b name'});
+ }else if(d.type==='dots'){
   const stars=d.points.filter(p=>p[3]===1),faces=d.points.some(p=>p[6]),rank=p=>(p[3]===1?6:p[6]?4:p[3])+(p[4]?.5:0),P=[...d.points].sort((a,b)=>rank(a)-rank(b)),many=P.length>150,big=p=>p[4]&&p[3]===1&&stars.length<4;
   // Logos that would sit on top of each other turn back into dots (point at one and it still says the team)
   const size=p=>big(p)?(mini?26:d.trend?(small?25:32*grow):small?38:48*grow):mini?15:small?21:28*grow,placed=[],shown=new Set();for(const p of [...P].reverse()){if(!p[6])continue;const x=X(p[0]),y=Y(p[1]),z=size(p);if(p[3]===0&&placed.some(o=>Math.hypot(o.x-x,o.y-y)<(o.z+z)*.42))continue;shown.add(p);placed.push({x,y,z})}

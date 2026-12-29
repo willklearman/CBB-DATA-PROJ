@@ -14,8 +14,8 @@ SEEN = Path(__file__).parent / "trends" / "reactions.json"
 CAREFUL, WORTH, MOST = 2, 9, 18  # how many reactions it takes to trust a trait, points for each step of liking, and the most taste can add or take away
 
 ONE_GAME = {"comeback", "big night", "upset", "wild game", "dry spell"}
-PLAYER = {"player record", "twin", "hot shooter", "heavy load", "rare mix", "duo", "bench", "big night"}
-INSIDE = {"deep holes", "in front", "shot clock", "shot map", "runs", "whole season", "comeback", "wild game", "dry spell"}  # time, distance or the score as it moves, not a box score
+PLAYER = {"player record", "twin", "hot shooter", "heavy load", "rare mix", "duo", "bench", "big night", "point guards"}
+INSIDE = {"deep holes", "in front", "shot clock", "shot map", "runs", "whole season", "comeback", "wild game", "dry spell", "point guards"}  # time, distance or the score as it moves, not a box score
 SHOTS = {"shot map", "shot clock", "shot making", "shot quality"}
 RANKING = {"team record", "mover", "luck", "conference", "balance", "rule breaker"}  # season averages and our own ratings
 IMAGINED = {"what if", "champion check"}  # didn't happen, or hasn't yet

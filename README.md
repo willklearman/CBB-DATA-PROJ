@@ -71,7 +71,7 @@ Trends are about this season's teams and players. Past seasons are only used for
 
 ## Look to aim for
 
-- **Player graphs:** use player headshots as the dots, with the name next to each one, the way team graphs use logos. Not built yet. `player_games.player_id` should be ESPN's player ID, so the photos could come from ESPN the way `.github/workflows/logos.yml` gets team logos. Fall back to a plain dot when a player has no photo, and show faces only for the players who stand out, so names and photos never pile up.
+- **Player graphs:** use players’ photos as the dots, with the name under each one. That’s the `faces` graph in `site/charts.js`. The best 10 always get a photo, a few well-known ones (`KNOWN` in `lab.py`) get one where there’s room, and everyone else is a dot. Shade the corners for the top and bottom 10%. Photos come from ESPN: add player numbers to `site/faces/players.txt`, then run the “Player photos” action.
 
 ## Daily website update
 `.github/workflows/daily.yml` runs on GitHub every morning (out at 10 AM Eastern): it downloads new games, rebuilds the database, publishes the trend picked the night before, and updates the website (`site/` is the design, `trends/days/` is every trend so far) with GitHub Pages. It's free and needs nobody's computer.

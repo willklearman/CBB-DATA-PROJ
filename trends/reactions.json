@@ -27,5 +27,6 @@
 {"what": "Where Minnesota and its opponents hit threes", "traits": ["one team", "shots"], "said": 1},
 {"what": "The Big Ten's record against every other conference", "traits": ["whole league"], "said": 1},
 {"what": "Every loss by every Big Ten team", "traits": ["whole league"], "said": 1},
-{"what": "Minutes every team is ahead in an average game, as rings", "traits": ["whole league", "inside the game"], "said": 2}
+{"what": "Minutes every team is ahead in an average game, as rings", "traits": ["whole league", "inside the game"], "said": 2},
+{"what": "Every point guard on a map with faces: points he scores and points off his passes, top and bottom 10% shaded", "traits": ["whole league", "player"], "said": 2}
 ]

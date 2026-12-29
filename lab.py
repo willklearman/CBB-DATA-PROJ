@@ -7,12 +7,14 @@ with a player on or off the floor (link of 0.11 between halves of a season) and 
 after halftime (0.02). So nothing here ranks anyone by those.
 """
 import re
+import unicodedata
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from mathsteps import calc, step
 
 GRAY, STAR, OTHER = 0, 1, 2
+PHOTOS = Path(__file__).parent / "site" / "faces"  # players' photos, by ESPN's number for them (.github/workflows/faces.yml)
 BIG = 25  # how many of the best teams get a logo
 
 
@@ -688,6 +690,40 @@ def connection(D):
                lambda: [table("The best connections this season", ["Rank", "Passer", "Scorer", "Team", "Games", "Baskets", "Threes", "Dunks", "Layups"], [[int((q.n > r.n).sum()) + 1, r.passer, r.scorer, r.team, int(r.gm), int(r.n), int(r.threes), int(r.dunks), int(r.layups)] for r in q.head(100).itertuples()], hi=[0]), table(f"Everyone {me.passer} has set up", ["Scorer", "Baskets", "Threes", "Dunks", "Layups"], [[r.scorer, int(r.n), int(r.threes), int(r.dunks), int(r.layups)] for r in his.itertuples()], hi=[0])], "",
                math=lambda: [step(f"Count every basket {me.scorer} has made in D1 games. That’s {got}."), step(f"{me.passer} got the assist on {int(me.n)} of them.", calc("{} ÷ {} × 100", int(me.n), got, unit="%", label=f"{poss(b)} baskets that came from {a}"), end=True)]) \
         | dict(look="bars", more=[dict(title=f"Everyone {a} passes to", chart=dict(type="bars", rows=[dict(label=r.scorer, v=int(r.n), hi=int(j == 0)) for j, r in enumerate(his.head(8).itertuples())], lo=0, d=0, unit="", xlabel="Baskets he set up"))])
+
+
+# Point guards people know who aren't in the top ten, so the map has faces all over it: DeGourville, Petrovic, Boozer, Wagner, Kinney, Harding, Cadeau. This season only.
+KNOWN = [4873147, 5311835, 5041937, 4683777, 5144479, 5103589, 4869764]
+def point_guards(D):
+    """Every point guard on one map: what he scores, and what his teammates score off his passes. The top ones, and others with room around them, are photos."""
+    if not D.live or D.games < 8: return
+    letters = lambda s: re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()))
+    b = con.execute(f"SELECT p.game_id, p.team_id, p.player_id, p.player, p.pos, p.pts, p.ast, p.opp, p.game_date FROM player_games p JOIN g USING (game_id, team_id) WHERE p.season = {D.S} AND p.minutes > 0").df(); b["who"] = b.player.map(letters)
+    a = con.execute(f"SELECT game_id, team_id, text, shot_value v FROM plays WHERE season = {D.S} AND is_made_shot AND is_field_goal AND text ILIKE '%assist%'").df(); a["who"] = a.text.str.extract(r"\((.+?) assists?\)")[0].map(letters)  # the play-by-play says who made the pass, and what the shot was worth
+    b = b.merge(a.groupby(["game_id", "team_id", "who"]).agg(off=("v", "sum"), found=("v", "size")).reset_index(), on=["game_id", "team_id", "who"], how="left").fillna({"off": 0, "found": 0})
+    P = b.groupby("player_id").agg(player=("player", "last"), team_id=("team_id", "last"), pos=("pos", "last"), gm=("pts", "size"), own=("pts", "mean"), passes=("off", "mean"), ast=("ast", "mean"), n=("ast", "sum"), found=("found", "sum"), offs=("off", "sum"), pts=("pts", "sum"))
+    P = P.join(D.T[D.T.season == D.S].set_index("team_id")[["team", "conf", "ppg", "g"]], on="team_id"); P = P[P.gm >= .6 * P.g].copy(); P["all"] = P.own + P.passes; P["share"] = 100 * P["all"] / P.ppg; lead = P.groupby("team_id").ast.transform("max")
+    Q = P[P.pos.isin(["G", "PG"]) & (P.ast == lead) & (P.found >= .8 * P.n)].sort_values("ast").groupby("team_id").tail(1).sort_values("all", ascending=False)
+    if len(Q) < 200: return
+    photo = np.array([(PHOTOS / f"{int(k)}.webp").exists() for k in Q.index]); top = photo & (np.arange(len(Q)) < 10); big = photo & ~top & Q.conf.isin(["Big Ten", "SEC", "ACC", "Big 12", "Big East"]).to_numpy()
+    if not photo[0]: return
+    known = Q.index.isin(KNOWN) & big; big = big & ~known
+    Q = pd.concat([Q[top], Q[known].sort_values("all"), Q[big], Q[~top & ~known & ~big]]); face = np.arange(len(Q)) < (top | known | big).sum()  # who gets a photo first: the ten who create the most, then a few names people know, then the big conferences
+    me, i = Q.iloc[0], int(Q.index[0]); rank = int((P["all"] > me["all"]).sum()) + 1; most = P.share.idxmax(); him = P.loc[most]; dimes = int((P.ast > me.ast).sum()) + 1
+    text = lines(f"{me.player} scores {me.own:.0f} points a game for {me.team}, and his teammates score {me.passes:.0f} more off his passes. That’s {me['all']:.0f} points he creates, {'the most' if rank == 1 else f'the {nth(rank)}-most'} of any player in the country.",
+                 f"He creates {me.share:.0f}% of {poss(me.team)} points." + (f" His {me.ast:.1f} assists a game are also the most in the country." if dimes == 1 else ""),
+                 f"{him.player} has the highest share in the country. He creates {him.share:.0f}% of {poss(him.team)} points." if most != i else "")
+    lo, hi = min(Q.own.min(), Q.passes.min()), max(Q.own.max(), Q.passes.max()); game = b[b.player_id == i].iloc[-1]; short = lambda s: last_name(re.sub(r",? (Jr\.?|Sr\.?|II|III|IV|V)$", "", s))
+    yield idea("point guards", i, f"{D.S}:{D.cut:%m}:map", 86 + 4 * (rank == 1), f"{me.player} creates {me['all']:.0f} points a game", text,
+               dict(type="faces", head="Points created by every point guard", ends10=[round(float(v), 2) for v in Q["all"].quantile([.1, .9])], must=int(top.sum()), sides=["Sets up more than he scores", "Scores more than he sets up"], x=dict(label="Points he scores", lo=round(Q.own.min() - 1, 1), hi=round(Q.own.max() + 1.2, 1)), y=dict(label="Points off his passes", lo=round(Q.passes.min() - 1.5, 1), hi=round(Q.passes.max() + 2.6, 1)),
+                    points=[dict(x=round(float(r.own), 2), y=round(float(r.passes), 2), say=f"{r.player}, {r.team}: scores {r.own:.1f}, passes lead to {r.passes:.1f}", **(dict(name=short(r.player), face=int(r.Index), id=int(r.team_id), hi=int(r.Index == i)) if yes else {})) for r, yes in zip(Q.itertuples(), face)]),
+               ["A point guard here is the guard who leads his team in assists. That gives us one for almost every team.", "Points created means the points he scores plus the points teammates score off his passes. The shaded corners are the top 10% and bottom 10% of all these point guards in that total.", f"The {int(top.sum())} who create the most always get a photo. After that, a few well-known players from the biggest conferences get one where there’s room, and everyone else is a dot. Some photos are moved over a little so they don’t cover each other. Point at one, or tap it, for his exact numbers.", "The play-by-play says who made the pass on every assisted basket, so we know if each one was worth 2 or 3.", "Free throws don’t count for the passer, because nobody gets an assist on those."],
+               lambda: [table("Every point guard", ["Player", "Team", "Games", "Points he scores", "Points off his passes", "Together", "Share of team’s points %"], [[r.player, r.team, int(r.gm), round(r.own, 1), round(r.passes, 1), round(r.own + r.passes, 1), round(r.share, 1)] for r in Q.sort_values("all", ascending=False).itertuples()], hi=[0]),
+                        table("Every player in the country", ["Rank", "Player", "Team", "Points he scores", "Points off his passes", "Together", "Share of team’s points %"], [[n + 1, r.player, r.team, round(r.own, 1), round(r.passes, 1), round(r.own + r.passes, 1), round(r.share, 1)] for n, r in enumerate(P.sort_values("all", ascending=False).head(50).itertuples())], hi=[rank - 1]),
+                        table(f"{poss(me.player)} games", ["Date", "Opponent", "Points", "Assists", "Points off his passes", "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, int(r.pts), int(r.ast), int(r.off), box(r.game_id)] for r in b[b.player_id == i].sort_values("game_date").itertuples()])],
+               "",
+               math=lambda: [step(f"Take {poss(me.player)} points.", calc("{} ÷ {} games", int(me.pts), int(me.gm), to=float(me.own), label="Points he scores")), step("Then add up what every basket he passed for was worth.", calc("{} ÷ {} games", int(me.offs), int(me.gm), to=float(me.passes), label="Points off his passes")), step("Put them together.", calc("{} + {}", float(me.own), float(me.passes), to=float(me["all"]), label="Points he creates"), end=True)]) \
+        | dict(look="faces")
 
 
 def sixth_man(D):
