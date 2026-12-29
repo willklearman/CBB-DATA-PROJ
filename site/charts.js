@@ -1,5 +1,6 @@
 // Draws the trend charts. chart(spec) returns an element that redraws itself to fit the screen. With fill, it's as tall as the room left on the first screen.
-// Kinds: dots (scatter, with team logos when a point carries a team id), lines, bars, pairs (two dots per row), cols (one bar per game), court (shot map), strips (one stripe per game, colored by who was ahead).
+// Kinds: dots (scatter, with team logos when a point carries a team id), lines, bars, pairs (two dots per row), cols (one bar per game), court (shot map), strips (one stripe per game, colored by who was ahead),
+// rings (a clock around each logo), depth (logos sink by how far behind they've been).
 // Colors: 0 gray, 1 orange (the star of the show), 2 blue. An axis has plain words (label) with the exact meaning in small print under it (small). plain.py writes both.
 {
 const NS='http://www.w3.org/2000/svg',C=c=>`var(--c${c})`;
@@ -14,7 +15,6 @@ const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 
 function draw(d,W,mini,room){
  const TH=mini>1?mini:250;   // every thumbnail is this tall, so the past trends page lines up
- if(d.hang&&W<560&&!mini)d={type:'bars',tight:1,lo:0,d:0,xlabel:d.y.label,xsmall:d.y.small,rows:d.rows.map(r=>({...r,name:r.label,label:'',v:-r.v}))};   // a phone is too narrow for a whole conference side by side, so the bars run across instead
  const small=W<560,rowed=d.type==='bars'||d.type==='pairs',svg=s('svg',{role:'img'}),marks=[];
  const T=(x,y,t,a={})=>{const e=s('text',{x,y,...a});e.textContent=t;svg.append(e);return e};
  const wide=t=>String(t).length*(small?7.2:8.1);
@@ -68,12 +68,35 @@ function draw(d,W,mini,room){
   svg.append(s('line',{x1:X(20),x2:X(20),y1:mini?0:6,y2:H-bot,stroke:'var(--ink)','stroke-width':mini?1.5:2}));
   if(!mini){T(X(10),16,'First half',{'text-anchor':'middle',class:'b'});T(X(30),16,'Second half',{'text-anchor':'middle',class:'b'});for(const v of[0,10,20,30,40])T(X(v),H-bot+17,v,{'text-anchor':'middle'});cap.forEach(([t,c],i)=>T(W/2,H-4-16*(cap.length-1-i),t,{'text-anchor':'middle',class:c}))}
   return{svg,H,marks,spot:(x,y)=>{const r=d.rows[Math.floor((y-top)/rh)],v=(x-L)/(W-L-R)*40;if(!r||v<-1||v>41)return null;const m=r.lead.filter(q=>q[0]<=Math.max(0,v)).at(-1)[1],at=Math.round(Math.max(0,Math.min(40,v)));return{x:X(Math.max(0,Math.min(40,v))),y:top+(Math.floor((y-top)/rh)+.5)*rh,t:`${r.label}, ${at} minute${at===1?'':'s'} in: ${m?(m>0?'up ':'down ')+Math.abs(m):'tied'}`}}}}
+ if(d.type==='rings'){
+  // One ring per team. A full circle is a whole game, and the filled part is how much of it they get.
+  const cap=titled(d.xlabel,d.xsmall),n=d.rows.length,under=mini?6:26,foot=mini?0:12+16*cap.length,H0=mini?TH:room,big=c=>Math.min(W/c,H0?(H0-foot)/Math.ceil(n/c)-under:1e9,170),cols=H0?[3,4,5,6,7,8,9].reduce((a,b)=>big(b)>big(a)+.5?b:a):small?4:6,z=big(cols),rows=Math.ceil(n/cols),H=mini?TH:Math.round(rows*(z+under)+foot),cw=Math.min(W/cols,z*1.35),r=z*.41,fat=r*.21,size=Math.max(14,Math.min(20,z*.14));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  d.rows.forEach((q,i)=>{const row=Math.floor(i/cols),inRow=row===rows-1?n-row*cols:cols,x=W/2+(i%cols-(inRow-1)/2)*cw,y=row*(z+under)+z/2+(mini?3:0),f=Math.min(.9999,q.v/d.full),a=2*Math.PI*f;
+   svg.append(s('circle',{cx:x,cy:y,r,fill:'none',stroke:'var(--line)','stroke-width':fat}),s('path',{class:'wave',style:`--i:${i}`,d:`M${x},${y-r}A${r},${r} 0 ${+(f>.5)} 1 ${x+r*Math.sin(a)},${y-r*Math.cos(a)}`,fill:'none',stroke:q.hi?C(1):'#8b8d96','stroke-width':fat}),logo(q.id,x,y,r*1.08));
+   if(!mini)T(x,y+r+fat/2+size+1,Math.round(q.v)+' '+d.unit,{'text-anchor':'middle',class:'b',style:`font-size:${size}px`+(q.hi?`;fill:${C(1)}`:'')});marks.push({x,y,t:`${q.label}: ${q.say}`})});
+  cap.forEach(([t,c],i)=>T(W/2,H-4-16*(cap.length-1-i),t,{'text-anchor':'middle',class:c}));
+  return{svg,H,marks}}
+ if(d.type==='depth'){
+  // Logos under water: the further down, the more they've trailed by. Side to side means nothing, it only keeps logos apart.
+  const cap=titled(d.xlabel,d.xsmall),foot=mini?0:14+16*cap.length,H=mini?TH:room||(small?500:580),L=mini?0:62,top=mini?10:16,floor=H-foot,deep=Math.max(...d.rows.map(q=>q.v)),step=deep>30?10:5,list=[...d.rows].sort((a,b)=>a.v-b.v),mid=(L+W)/2;
+  let R=mini?11:small?17:25,at;const Y=v=>top+v/deep*(floor-top-R-8);
+  for(;R>8;R--){at=[{x:mid,y:Y(list[0].v)},...Array(Math.max(0,list.length-2)),{x:mid,y:Y(deep)}];let tight=false;const xs=Array.from({length:61},(_,i)=>L+R+6+(W-L-2*R-12)*i/60);
+   list.forEach((q,i)=>{if(at[i])return;const y=Y(q.v),free=x=>Math.min(...at.filter(Boolean).map(p=>Math.hypot(p.x-x,p.y-y))),worth=x=>Math.min(free(x),2*R+(small?5:16))-Math.abs(x-mid)*.004,x=xs.reduce((a,b)=>worth(b)>worth(a)?b:a);if(free(x)<2*R+2)tight=true;at[i]={x,y}});if(!tight)break}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  const id='sea'+Math.random().toString(36).slice(2,8),wave=(W-L)/Math.round((W-L)/30);let p=`M${L},${top}`;for(let x=L,k=0;x<W-1;x+=wave,k++)p+=`Q${x+wave/2},${top+(k%2?7:-7)} ${x+wave},${top}`;
+  svg.append(s('defs',{},s('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},s('stop',{offset:0,'stop-color':'#dceef9'}),s('stop',{offset:1,'stop-color':'#3f86bd'}))),s('path',{d:p+`V${floor}H${L}Z`,fill:`url(#${id})`}));
+  if(!mini)for(let v=step;v<=deep;v+=step){svg.append(s('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:'#fff','stroke-opacity':.6}));T(L-8,Y(v)+4.5,'Down '+v,{'text-anchor':'end'})}
+  list.forEach((q,i)=>{const{x,y}=at[i];svg.append(s('circle',{cx:x,cy:y,r:R,fill:'#fff',stroke:q.hi?C(1):'none','stroke-width':mini?2.5:4}),logo(q.id,x,y,R*1.4));marks.push({x,y,t:`${q.label}: ${q.say}`});
+   if(!mini&&(q.hi||i===list.length-1))T(x+R+10,y+6,'Down '+q.v,{class:'b',style:`font-size:18px;stroke:none;fill:${q.hi?'#b8430a':'#fff'}`})});
+  cap.forEach(([t,c],i)=>T(W/2,H-4-16*(cap.length-1-i),t,{'text-anchor':'middle',class:c}));
+  return{svg,H,marks}}
  if(d.type==='cols'){
-  const xl=titled(d.x.label,d.x.small),H=mini?TH:room||(small?340:400),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=gutter(d.y,5,yl),top=28,bot=(mini?14:14+16*xl.length)+12,n=d.rows.length,step=(W-L-8)/n,w=Math.min(step*.72,56),z=Math.min(w,small?20:d.hang?38:28),lo=Math.min(0,d.y.lo),hi=Math.max(0,d.y.hi),Y=v=>H-bot-(v-lo)/(hi-lo)*(H-bot-top);
+  const xl=titled(d.x.label,d.x.small),H=mini?TH:room||(small?340:400),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=gutter(d.y,5,yl),top=28,bot=(mini?14:14+16*xl.length)+12,n=d.rows.length,step=(W-L-8)/n,w=Math.min(step*.72,56),z=Math.min(w,small?20:28),lo=Math.min(0,d.y.lo),hi=Math.max(0,d.y.hi),Y=v=>H-bot-(v-lo)/(hi-lo)*(H-bot-top);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
   for(const v of ticks({...d.y,lo,hi},mini?3:5).filter(v=>Number.isInteger(v)||hi-lo<2)){svg.append(s('line',{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?'var(--line)':'var(--soft)'}));T(L-8,Y(v)+4.5,fmt(d.y,v),{'text-anchor':'end'})}
   d.rows.forEach((r,i)=>{const x=L+8+step*(i+.5)-4,a=Y(Math.max(0,r.v)),b=Y(Math.min(0,r.v));svg.append(s('rect',{class:'rise-up'+(r.v<0?' back':''),style:`--i:${i}`,x:x-w/2,y:a,width:w,height:Math.max(b-a,2),fill:C(r.hi?1:0)}));
-   if(r.id&&z>=13){svg.append(logo(r.id,x,r.v<0?b+z/2+3:a-z/2-3,z));if(d.hang)T(x,b+z+18,Math.abs(r.v),{'text-anchor':'middle',class:'b'})}else if(!r.id&&w>44)T(x,r.v<0?b+15:a-6,'not D1',{'text-anchor':'middle',class:'fine'});marks.push({x,y:(a+b)/2,col:step/2,t:`${r.label}: ${r.say||fmt(d.y,r.v)}`})});
+   if(r.id&&z>=13)svg.append(logo(r.id,x,r.v<0?b+z/2+3:a-z/2-3,z));else if(!r.id&&w>44)T(x,r.v<0?b+15:a-6,'not D1',{'text-anchor':'middle',class:'fine'});marks.push({x,y:(a+b)/2,col:step/2,t:`${r.label}: ${r.say||fmt(d.y,r.v)}`})});
   side(yl,top,H-bot);xl.forEach(([t,c],i)=>T(W/2,H-4-16*(xl.length-1-i),t,{'text-anchor':'middle',class:c}));
   return{svg,H,marks}}
  let line=[];const newest=d.x.season&&Math.max(...(d.points||d.series.flatMap(q=>q.pts)).map(p=>p[0])),H=mini?TH:room||(small?380:460),grow=small?1:Math.min(1.3,Math.max(1,H/480)),ends=d.type==='lines'&&d.series.length>1&&!d.step,xl=titled(d.x.label,d.x.small||(d.x.season?`${fmt(d.x,newest)} means ${season(newest)}`:'')),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=mini?(small?50:54):gutter(d.y,5,yl),R=ends?Math.min(W*.3,Math.max(...d.series.map(q=>q.name.length>18?0:wide(q.name)))+(mini?14:20)):18,zones=(d.corners||[]).map(t=>t||''),oneLine=[0,2].every(i=>wide(zones[i]+zones[i+1])<W-L-R-30),cut=t=>{const w=t.split(' ');if(oneLine||w.length<2)return[t];let k=1;for(let i=1;i<w.length;i++)if(Math.abs(w.slice(0,i).join(' ').length-t.length/2)<Math.abs(w.slice(0,k).join(' ').length-t.length/2))k=i;return[w.slice(0,k).join(' '),w.slice(k).join(' ')]},cs=zones.length&&!mini?(oneLine?22:38):0,top=14+cs,bot=(mini?28:28+16*xl.length)+cs;
