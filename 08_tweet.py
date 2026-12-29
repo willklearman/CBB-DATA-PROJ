@@ -1,5 +1,5 @@
 """Post today's stat on X, with just its graph (or both in one picture, on days with two), through Buffer (buffer.com, free plan).
-To post only the second graph, with its own words, put "tweet": 2 on that day in trends/picks.json.
+To post only one of the two graphs, put "tweet": 1 or "tweet": 2 on that day in trends/picks.json.
 
 python 08_tweet.py          set today's post for 10 AM Eastern (or a couple of minutes from now if it's past 10)
 python 08_tweet.py --draft  save the newest trend as a draft in Buffer, but post nothing
@@ -42,12 +42,15 @@ def words(trend, day):
     return "\n\n".join(part for part in (trend["title"], body, f"{SITE}t/{day}/") if part)
 
 
-def only_second(trend, day):
-    """The second graph as its own post, if that's what was picked for today and the picked stat is the one that went out."""
+def picked(trend, day):
+    """Which graph was picked for the post: 1, 2 or nothing. Only counts if the picked stat is the one that went out."""
     try: pick = json.loads((DAYS.parent / "picks.json").read_text()).get(day, {})
     except (OSError, ValueError): return None
+    return pick.get("tweet") if pick.get("id") == trend["id"] else None
+def only_second(trend, day):
+    """The second graph as its own post, if that's what was picked."""
     more = (trend.get("more") or [{}])[0]
-    return more if pick.get("tweet") == 2 and pick.get("id") == trend["id"] and more.get("text") and (DAYS / f"{day}-graph2.png").exists() else None
+    return more if picked(trend, day) == 2 and more.get("text") and (DAYS / f"{day}-graph2.png").exists() else None
 
 
 def buffer(query, **variables):
@@ -85,7 +88,7 @@ def main(draft=False, now=None):
         return print("No trend for today, so no post.")
     trend = json.loads(file.read_text())
     second = only_second(trend, day)
-    pictures = [f"{day}-graph2.png"] if second else [n for n in (f"{day}-both.png", f"{day}-graph.png", f"{day}.png") if (DAYS / n).exists()][:1]
+    pictures = [f"{day}-graph2.png"] if second else [n for n in (f"{day}-both.png" if picked(trend, day) != 1 else "", f"{day}-graph.png", f"{day}.png") if n and (DAYS / n).exists()][:1]
     post = {"channelId": x_account(), "text": words(second or trend, day), "schedulingType": "automatic", "needsApproval": False,
             "assets": [{"image": {"url": f"{SITE}data/trends/{n}"}} for n in pictures]}
     if draft:

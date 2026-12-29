@@ -22,7 +22,8 @@ def sent():
         found = tweet.buffer("query($in: PostsInput!) { posts(first: 50, input: $in) { edges { node { text externalLink } } } }",
                              **{"in": {"organizationId": group["id"], "filter": {"status": ["sent"]}, "sort": [{"field": "dueAt", "direction": "desc"}]}})
         out += [(e["node"]["text"], e["node"]["externalLink"] or "") for e in found["posts"]["edges"]]
-    return out
+    old = os.environ.get("OLD_POST", "").strip()  # a post that got replaced
+    return [p for p in out if not old or not p[1].endswith("/" + old)]
 
 
 def headlines(trend): return (trend["title"], *[m["title"] for m in trend.get("more") or []])
