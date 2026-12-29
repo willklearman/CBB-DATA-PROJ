@@ -192,7 +192,7 @@ def axis(label, vals, unit="", pad=.06, zero=False, plus=False):
 def labeled(chart):
     """Every graph has to say what its numbers are, in words plain.py can explain, or it doesn't get published."""
     if not all(map(known, words(chart))): print("No plain words yet for:", [w for w in words(chart) if not known(w)])
-    return chart["type"] == "court" or bool(chart.get("xlabel") if chart["type"] in ("bars", "pairs") else chart["x"].get("label") and chart["y"].get("label"))
+    return chart["type"] == "court" or bool(chart.get("xlabel") if chart["type"] in ("bars", "pairs", "strips") else chart["x"].get("label") and chart["y"].get("label"))
 def old_names(i, S, names):
     """Finds text that puts a past season next to a team or player, like "Duke 2009-10". Past seasons are for trends, not for people."""
     def walk(x):

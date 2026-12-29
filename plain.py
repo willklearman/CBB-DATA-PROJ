@@ -81,6 +81,8 @@ WORDS = {  # the exact label: (plain words that say what the number is, small pr
     "Points in a row": ("Points in a row", "Without the other team scoring"),
     "Points": ("Points", "In that game"), "Rebounds": ("Rebounds", "In that game"), "Assists": ("Assists", "In that game"), "Steals": ("Steals", "In that game"), "Blocks": ("Blocks", "In that game"), "Threes made": ("Threes made", "In that game"),
     "Minutes played": ("Minutes into the game", "Halftime is at 20"),
+    "Minutes behind per second half": ("Minutes behind in the average second half", ""), "Minutes behind per game": ("Minutes behind in the average game", ""),
+    "Minutes into every game this season": ("Minutes into the game", "Each row is one game. Darker means by more points"),
     "Games won, by the most the team was ever down": ("Percent of games they still won", "By the most points they were ever down"),
     "Wins against D1 teams this season": ("Wins", "Against D1 teams this season"),
     "Points ahead or behind at halftime": ("Points ahead or behind at halftime", "Below 0 means they were losing"),

@@ -1,5 +1,5 @@
 // Draws the trend charts. chart(spec) returns an element that redraws itself to fit the screen. With fill, it's as tall as the room left on the first screen.
-// Kinds: dots (scatter, with team logos when a point carries a team id), lines, bars, pairs (two dots per row), cols (one bar per game), court (shot map).
+// Kinds: dots (scatter, with team logos when a point carries a team id), lines, bars, pairs (two dots per row), cols (one bar per game), court (shot map), strips (one stripe per game, colored by who was ahead).
 // Colors: 0 gray, 1 orange (the star of the show), 2 blue. An axis has plain words (label) with the exact meaning in small print under it (small). plain.py writes both.
 {
 const NS='http://www.w3.org/2000/svg',C=c=>`var(--c${c})`;
@@ -54,6 +54,19 @@ function draw(d,W,mini,room){
     svg.append(s('path',{class:'grow'+(right?'':' back'),style:`--i:${i}`,d:p,fill:C(r.hi?1:0)}));T(right?b+7:a-7,y+4.5,f(r.v),{'text-anchor':right?'start':'end',class:'b val',style:`--i:${i}`});marks.push({x:(a+b)/2,y,row:rh/2,t:`${r.label}: ${f(r.v)}`})}});
   const cx=Math.max(0,...cap.map(([t])=>t.length))*7.5>W-L-R?W/2:L+(W-L-R)/2;cap.forEach(([t,c],i)=>T(cx,H-6-(cap.length-1-i)*16,t,{'text-anchor':'middle',class:c}));
   return{svg,H,marks}}
+ if(d.type==='strips'){
+  // Each row is a game from start to finish. Orange is ahead, blue is behind, and darker means by more.
+  const cap=titled(d.xlabel,d.xsmall),n=d.rows.length,top=mini?0:26,bot=mini?0:26+16*cap.length,rh=mini?TH/n:room?Math.max(small?25:27,Math.min(44,(room-top-bot)/n)):small?27:31,H=mini?TH:Math.round(top+n*rh+bot),L=mini?0:small?34:46+Math.max(...d.rows.map(r=>wide(r.label))),R=mini?0:small?66:78,X=v=>L+v/40*(W-L-R),gap=mini?1:small?3:4;
+  const tone=m=>m?`color-mix(in srgb,${C(m>0?1:2)} ${Math.abs(m)<6?45:Math.abs(m)<15?72:100}%,var(--bg))`:'#d9d9d9';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+  d.rows.forEach((r,i)=>{const y=top+i*rh,g=s('g',{class:'grow',style:`--i:${i}`});
+   for(let k=0;k<r.lead.length;){const c=tone(r.lead[k][1]);let j=k+1;while(j<r.lead.length&&tone(r.lead[j][1])===c)j++;const a=X(r.lead[k][0]),b=X(j<r.lead.length?r.lead[j][0]:40);if(b>a)g.append(s('rect',{x:a.toFixed(1),y:(y+gap/2).toFixed(1),width:(b-a+.4).toFixed(1),height:(rh-gap).toFixed(1),fill:c}));k=j}
+   svg.append(g);if(mini)return;
+   if(r.id)svg.append(logo(r.id,L-20,y+rh/2,small?20:23));else if(small)T(L-7,y+rh/2+4.5,r.label.slice(0,3).toUpperCase(),{'text-anchor':'end',class:'fine'});
+   if(!small)T(L-38,y+rh/2+4.5,r.label,{'text-anchor':'end'});T(W-2,y+rh/2+4.5,r.score,{'text-anchor':'end',class:r.won?'b':null})});
+  svg.append(s('line',{x1:X(20),x2:X(20),y1:mini?0:6,y2:H-bot,stroke:'var(--ink)','stroke-width':mini?1.5:2}));
+  if(!mini){T(X(10),16,'First half',{'text-anchor':'middle',class:'b'});T(X(30),16,'Second half',{'text-anchor':'middle',class:'b'});for(const v of[0,10,20,30,40])T(X(v),H-bot+17,v,{'text-anchor':'middle'});cap.forEach(([t,c],i)=>T(W/2,H-4-16*(cap.length-1-i),t,{'text-anchor':'middle',class:c}))}
+  return{svg,H,marks,spot:(x,y)=>{const r=d.rows[Math.floor((y-top)/rh)],v=(x-L)/(W-L-R)*40;if(!r||v<-1||v>41)return null;const m=r.lead.filter(q=>q[0]<=Math.max(0,v)).at(-1)[1],at=Math.round(Math.max(0,Math.min(40,v)));return{x:X(Math.max(0,Math.min(40,v))),y:top+(Math.floor((y-top)/rh)+.5)*rh,t:`${r.label}, ${at} minute${at===1?'':'s'} in: ${m?(m>0?'up ':'down ')+Math.abs(m):'tied'}`}}}}
  if(d.type==='cols'){
   const xl=titled(d.x.label,d.x.small),H=mini?TH:room||(small?340:400),yl=titled(d.y.label,d.y.small,H-60-16*xl.length),L=gutter(d.y,5,yl),top=28,bot=(mini?14:14+16*xl.length)+12,n=d.rows.length,step=(W-L-8)/n,w=Math.min(step*.72,56),z=Math.min(w,small?20:28),lo=Math.min(0,d.y.lo),hi=Math.max(0,d.y.hi),Y=v=>H-bot-(v-lo)/(hi-lo)*(H-bot-top);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
@@ -131,7 +144,7 @@ function draw(d,W,mini,room){
  return{svg,H,marks,line:d.type==='lines'&&{X,Y,top,bot:H-bot,span:xs.hi-xs.lo,
   at:v=>xs.season?season(v):xs.neg?-v+(v===-1?' minute left':' minutes left'):`${xs.label}: ${fmt(xs,v)}`}}}
 
-function legend(d){if(d.type==='court')return h('ul',{className:'key'},...d.legend.map((n,i)=>{const k=h('i');k.style.background=['var(--c2)','#d0d0d0','var(--c1)'][i];return h('li',{},k,n)}));
+function legend(d){if(d.type==='court'||d.type==='strips')return h('ul',{className:'key'},...d.legend.map((n,i)=>{const k=h('i');k.style.background=['var(--c2)','#d0d0d0','var(--c1)'][i];return h('li',{},k,n)}));
  const items=d.type==='pairs'?d.names.map((n,i)=>[n,i+1]):d.type==='dots'&&d.legend?d.legend.map((n,i)=>[n,d.points.some(p=>p[3]===i)?i:null]).filter(q=>q[1]!=null):d.type==='lines'&&(d.step&&d.series.length>1||d.series.some(q=>q.name.length>18))?d.series.map(q=>[q.name,q.color]).sort((a,b)=>d.step?b[1]-a[1]:0):[];
  return items.length>1||d.type==='pairs'?h('ul',{className:'key'},...items.map(([n,c])=>{const i=h('i');i.style.background=C(c);return h('li',{},i,n)})):null}
 window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?'':' full')}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide,thumb=false,held=false,timer,from;
@@ -144,6 +157,7 @@ window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?''
   tip.hidden=false;tip.replaceChildren(h('b',{},g.at(v)),...got.map(({q,p})=>{const i=h('i');i.style.background=C(q.color);return h('span',{},i,h('em',{},q.name),h('strong',{},d.y.plus?fmt(d.y,p[1]):p[1]+(d.y.unit||'')),p[2]?h('small',{},p[2]):'')}));
   const b=plot.clientWidth,tw=tip.offsetWidth;tip.style.left=(cx+18+tw<b?cx+18:Math.max(0,cx-18-tw))+'px';tip.style.top=Math.max(0,Math.min(y-30,now.H-tip.offsetHeight-40))+'px'};
  const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.col?(Math.abs(k.x-x)<=k.col?Math.abs(k.x-x):1e9):k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
+  if(now.spot){m=now.spot(x,y);best=0}
   if(!m||best>(m.row||m.col||34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row||m.col?null:s('circle',{cx:m.x,cy:m.y,r:10,fill:'none',stroke:'var(--ink)','stroke-width':2});if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-(thumb?30:14);tip.style.top=(up<(thumb?-70:0)?m.y+14:up)+'px'};  // a thumb covers more, so the box sits higher
  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();Promise.resolve(window.curtain).then(()=>plot.classList.add('play'))}},{threshold:.2}).observe(plot);  // builds itself once you can see it
  // With a mouse, point at a dot. On a phone, tap one and its box stays until you tap somewhere else. Or hold for a moment

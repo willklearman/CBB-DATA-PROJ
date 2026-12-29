@@ -520,6 +520,41 @@ def what_if(D):
             | dict(look="pairs", more=[dict(title=f"{poss(me.team)} games, {w['at']}", chart=games(mine, f"Points ahead or behind {w['at']}", lambda r: r.m, result, lambda r: (r.m > 0) != r.won, plus=True))])
 
 
+def whole_season(D):
+    """A team's whole season in one picture: every minute of every game, ahead or behind. Who is almost never losing, and who keeps winning anyway?
+    Switched off for now: it isn't in AREAS, so the bot never picks it."""
+    if not D.live or D.S < 2027 or D.games < 8: return
+    G = con.execute(f"SELECT game_id, team_id, team, game_date, opp, opp_id, won, pts, opp_pts FROM g WHERE season = {D.S} AND d1_game ORDER BY game_date, game_id").df(); p, _ = flow(D)
+    p = p[p.t < 2400]; z = pd.concat([pd.DataFrame(dict(game_id=p.game_id.unique(), t=0, m=0)), p[["game_id", "t", "m"]]]).sort_values(["game_id", "t"], kind="stable")  # who was ahead, from the winner's side. Overtime is left out
+    z["to"] = z.groupby("game_id").t.shift(-1).fillna(2400); z["early"] = z.to.clip(upper=1200) - z.t.clip(upper=1200); z["late"] = z.to - z.t - z.early; side = np.sign(z.m)
+    S_ = pd.DataFrame({f"{k}{n}": z[k].where(side == s, 0).groupby(z.game_id).sum() / 60 for k in ("early", "late") for n, s in (("_up", 1), ("_down", -1))})
+    X = G.join(S_, on="game_id"); X["e"], X["l"] = X.early_down.where(X.won, X.early_up), X.late_down.where(X.won, X.late_up); X["all"] = X.e + X.l
+    A = X.groupby("team_id").agg(team=("team", "first"), n=("won", "size"), have=("e", "count"), w=("won", "sum"), e=("e", "sum"), l=("l", "sum"), all=("all", "sum")).reset_index(); A = A[(A.n == A.have) & (A.n >= .7 * A.n.median())]; A["lost"] = A.n - A.w
+    if len(A) < 150: return
+    m = lambda v: f"{v:.0f} minute{'' if round(v) == 1 else 's'}"; good = A[(A.lost <= 2) & (A.w >= 8)]
+    for key, c, T in (("late", "l", A), ("all", "all", A), ("back", "all", good)):
+        if len(T) < 5: continue
+        R = T.assign(v=T[c] / T.n).sort_values("v", ascending=key != "back").reset_index(drop=True); me, nxt = R.iloc[0], R.iloc[1]; mine = X[X.team_id == me.team_id]; total, half = float(me[c]), int(me.n) * (20 if key == "late" else 40)
+        if key != "back" and (nxt[c] < total or me.w < .6 * me.n) or round(total) < 1: continue
+        gap = nxt.v / me.v if key != "back" else me.v / nxt.v; rec = wl(me.w, me.lost); lost = mine[~mine.won]
+        one = ""
+        if len(lost) == 1 and key != "back": o = lost.iloc[0]; v = float(o[c]); one = f"Even in its one loss, {o.opp_pts}-{o.pts} to {o.opp}, {me.team} was only behind for {m(v)}{' of the second half' if key == 'late' else ''}." if v < 6 else ""
+        if key == "late": title = f"{me.team} has trailed for just {m(total)} after halftime all season"; text = lines(f"{me.team} has played {half} minutes of second-half basketball against D1 teams this season. It was behind for {total:.0f} of them.", f"Nobody else is {'close' if gap > 2 else 'lower'}. {nxt.team} is next, at {m(nxt[c])}.", f"It’s not like {me.team} is always ahead early. It has been behind for {m(me.e)} of first halves." if me.e > 5 * total else "", one)
+        elif key == "all": title = f"Nobody has been behind less than {me.team}"; text = lines(f"{me.team} has played {half} minutes against D1 teams this season. It was behind for {total:.0f} of them.", f"That’s {me.v:.1f} minutes a game. The average D1 team has been behind for {(A['all'] / A.n).mean():.0f} minutes a game.", one)
+        else: title = f"{me.team} keeps falling behind and is still {rec}"; text = lines(f"{me.team} has been behind for {m(total)} against D1 teams this season. That’s {me.v:.0f} minutes a game, and it’s {rec} anyway.", f"No other team with 2 losses or fewer has been behind that much. {nxt.team} is next, at {nxt.v:.0f} minutes a game.", f"{me.team} has won {int(((mine.won) & (mine.l > 5)).sum())} games where it was behind for more than 5 minutes of the second half.")
+        L = {i: k for i, k in z[z.game_id.isin(mine.game_id)].groupby("game_id")}; rows = []
+        for r in mine.itertuples():
+            q = L[r.game_id].groupby("t").m.last(); rows.append(dict(label=r.opp, score=f"{'W' if r.won else 'L'} {r.pts}-{r.opp_pts}", won=int(r.won), lead=[[round(t / 60, 2), int(v if r.won else -v)] for t, v in q.items()], **({"id": int(r.opp_id)} if int(r.opp_id) in FACES else {})))
+        what = "second halves" if key == "late" else "games"; B = R.head(10); b = mine.sort_values(c).iloc[-1]
+        yield idea("whole season", me.team_id, f"{D.S}:{D.cut:%m}:{key}:{me.team_id}", 84 + min(12, 5 * (gap - 1)), title, text, dict(type="strips", rows=rows, legend=["Behind", "Tied", "Ahead"], xlabel="Minutes into every game this season"),
+                   ["We went through the play-by-play of every game between two D1 teams and timed how long each team was behind.", "Ties don’t count as being behind, and overtime isn’t counted.", "Only teams with every game in the play-by-play are ranked."],
+                   lambda me=me, mine=mine, R=R, c=c, what=what: [table(f"{poss(me.team)} games", ["Date", "Opponent", "Score", "Minutes behind, first half", "Minutes behind, second half", "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, f"{r.pts}-{r.opp_pts}", round(r.e, 1), round(r.l, 1), box(r.game_id)] for r in mine.itertuples()]),
+                                    table(f"Minutes behind in {what}, every team", ["Rank", "Team", "Games", "Minutes behind", "Per game"], [[j + 1, r.team, int(r.n), round(getattr(r, c), 1), round(r.v, 1)] for j, r in enumerate(R.itertuples())])], "",
+                   math=lambda me=me, b=b, c=c, total=total, what=what, half=half: [step(f"Take one game. Against {b.opp}, {me.team} was behind for {b[c]:.1f} minutes{' of the second half' if c == 'l' else ''}, the most in any game this season."), step(f"Add up all {int(me.n)} games. That’s {total:.1f} minutes behind."),
+                                    step(f"Now compare that with all the {'second-half ' if c == 'l' else ''}minutes it has played.", calc("{} ÷ {} minutes × 100", round(total, 1), half, unit="%", label="Time spent behind"), end=True)]) \
+            | dict(look="strips", more=[dict(title=f"{'The least' if key != 'back' else 'The most'} time spent behind{' in second halves' if key == 'late' else ''}", chart=dict(type="bars", rows=[dict(label=r.team, v=round(r.v, 1), hi=int(r.team_id == me.team_id)) for r in B.itertuples()], lo=0, d=1, unit="", xlabel=f"Minutes behind per {'second half' if key == 'late' else 'game'}"))])
+
+
 def upset(D):
     """Every result this season against what the ratings say should have happened, and the biggest shock from the last week."""
     if not D.live or D.games < 6: return
