@@ -15,7 +15,8 @@
   ]
  },
  "looked": [
-  "games"
+  "games",
+  "teams"
  ],
  "liked": [
   {
@@ -99,6 +100,30 @@
    "since": "2026-12-29"
   },
   {
+   "id": "in front:2027:12:big-12",
+   "area": "teams",
+   "title": "Houston leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "in front:2027:12:big-east",
+   "area": "teams",
+   "title": "Marquette leads for 33 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "in front:2027:12:sec",
+   "area": "teams",
+   "title": "Ole Miss leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-30"
+  },
+  {
    "id": "bench:2027:5459998",
    "area": "players",
    "title": "The best player who never starts is Brian Carter Jr.",
@@ -155,6 +180,14 @@
    "since": "2026-12-27"
   },
   {
+   "id": "team record:2027:net:356",
+   "area": "teams",
+   "title": "Illinois is off to the best start since 2006",
+   "cool": 87.6,
+   "taste": -7.2,
+   "since": "2026-12-30"
+  },
+  {
    "id": "what if:2027:12:early:2250",
    "area": "styles",
    "title": "Gonzaga has 5 losses. If games ended 5 minutes sooner, they’d have 2 losses",
@@ -168,6 +201,14 @@
    "title": "Jacksonville State and Wichita State traded the lead 21 times",
    "cool": 81.6,
    "taste": -2.6,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "luck:three:2027:12:150",
+   "area": "teams",
+   "title": "Nobody can hit a three against Duke. That won’t last",
+   "cool": 86.2,
+   "taste": -7.2,
    "since": "2026-12-30"
   },
   {
@@ -201,6 +242,22 @@
    "cool": 76.6,
    "taste": 1.8,
    "since": "2026-12-28"
+  },
+  {
+   "id": "balance:2027:12:26",
+   "area": "teams",
+   "title": "UCLA doesn’t need a go-to scorer",
+   "cool": 82.0,
+   "taste": -7.2,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "team record:2027:fg2:356",
+   "area": "teams",
+   "title": "Illinois is off to the best two-point shooting start since 2006",
+   "cool": 79.8,
+   "taste": -7.2,
+   "since": "2026-12-30"
   }
  ]
 }
