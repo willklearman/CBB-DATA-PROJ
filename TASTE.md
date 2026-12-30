@@ -22,6 +22,9 @@ What the ones he loved have in common:
 - **Crowded graphs.** Lots of small charts or labels at once.
 - **Cutoffs picked to make a stat work.**
 
+## This season next to the past
+He asked for stats that mix old seasons with this one. Keep it about **one team this season**, with its own past as the comparison: something it’s doing now that it hasn’t done in 20 years (`then_and_now` in `lab.py`). Stop every season at the same date. The past is only there to show how different this year is, so don’t name old players or tell the story of an old team. Don’t say “never”, because our games only go back to 2005-06.
+
 ## How to think about it
 1. **Start with a question a fan would ask out loud,** like "has Indiana even been losing this year?" Then find the number. Don't start from a column in the data.
 2. **Look at a lot of ideas, from different parts of the game,** before picking. When he says "keep going" he wants a new kind of idea, not another version of the last one.
@@ -34,6 +37,14 @@ What the ones he loved have in common:
 
 ## Teaching the bot
 `trends/reactions.json` is every idea he's reacted to, from 2 (loved it) to -2 (hated it), with a few traits for each. The bot turns that into points for every trait, and those points go into each new idea's score. Add a line whenever he reacts to something, using the same trait names. `python taste.py` shows what it has learned.
+
+## Headlines
+He wants the headlines on both graphs to be **a little witty**, about what everyone’s already thinking. North Carolina can’t rebound and its new coach spent 10 seasons with Jokić, so the headline is about that, not “North Carolina is getting outrebounded”.
+- Ask what a fan would joke about first: the coach, a rival, who left, who they lost to. Then make sure it’s true.
+- The joke goes in the headline. The first line under the graph says the stat plainly.
+- One joke, short. No puns that need explaining, nothing mean about a player.
+- Write these by hand in `trends/picks.json`: `title`, `title2`, `hook` (opens the tweet) and `lines`.
+- Never explain something you can see, like “the logo is who they played”.
 
 ## Tweets
 

@@ -11,7 +11,7 @@ import unicodedata
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from mathsteps import calc, step
+from mathsteps import calc, many, step
 
 GRAY, STAR, OTHER = 0, 1, 2
 PHOTOS = Path(__file__).parent / "site" / "faces"  # players' photos, by ESPN's number for them (.github/workflows/faces.yml)
@@ -690,6 +690,60 @@ def connection(D):
                lambda: [table("The best connections this season", ["Rank", "Passer", "Scorer", "Team", "Games", "Baskets", "Threes", "Dunks", "Layups"], [[int((q.n > r.n).sum()) + 1, r.passer, r.scorer, r.team, int(r.gm), int(r.n), int(r.threes), int(r.dunks), int(r.layups)] for r in q.head(100).itertuples()], hi=[0]), table(f"Everyone {me.passer} has set up", ["Scorer", "Baskets", "Threes", "Dunks", "Layups"], [[r.scorer, int(r.n), int(r.threes), int(r.dunks), int(r.layups)] for r in his.itertuples()], hi=[0])], "",
                math=lambda: [step(f"Count every basket {me.scorer} has made in D1 games. That’s {got}."), step(f"{me.passer} got the assist on {int(me.n)} of them.", calc("{} ÷ {} × 100", int(me.n), got, unit="%", label=f"{poss(b)} baskets that came from {a}"), end=True)]) \
         | dict(look="bars", more=[dict(title=f"Everyone {a} passes to", chart=dict(type="bars", rows=[dict(label=r.scorer, v=int(r.n), hi=int(j == 0)) for j, r in enumerate(his.head(8).itertuples())], lo=0, d=0, unit="", xlabel="Baskets he set up"))])
+
+
+# What a team can be doing that it has never done before. For each: how to count it in a game, the axis, whether high or low is the news, the headline, the main line, and what to call it in a table.
+PAST = {
+    "boards": ("orb + drb - opp_orb - opp_drb", "Rebounds against its opponents", -1, "{team} forgot how to rebound", "{opps} are outrebounding {team} by {v} a game. At this point in {n} past seasons, {team} was always winning the boards.", "Rebound margin"),
+    "steals": ("stl", "Steals a season", 1, "Hold on tight when you play {team}", "{team} is getting {v} steals a game. At this point in {n} past seasons, it was never above {edge}.", "Steals"),
+    "threes": ("fg3a", "Threes taken a season", 1, "{team} has fallen in love with the three", "{team} is taking {v} threes a game. At this point in {n} past seasons, it was never above {edge}.", "Threes taken"),
+    "winning by": ("pts - opp_pts", "Points ahead a season", 1, "{team} isn’t keeping many games close", "{team} is winning by {v} points a game. At this point in {n} past seasons, it was never above {edge}.", "Winning margin"),
+    "free throws": ("fta", "Free throws a season", 1, "{team} basically lives at the free throw line", "{team} is taking {v} free throws a game. At this point in {n} past seasons, it was never above {edge}.", "Free throws taken")}
+def on_the_boards(D, i, me):
+    """The second graph for rebounding: who's doing it, one bar for every game."""
+    q = con.execute(f"SELECT game_date, opp, opp_id, won, pts, opp_pts, orb + drb - opp_orb - opp_drb v FROM g WHERE season = {D.S} AND team_id = {int(i)} AND d1_game ORDER BY game_date, game_id").df()
+    beat = q[q.v < 0].assign(size=lambda x: [D.buzz.get(int(t), 0) for t in x.opp_id]).sort_values("size"); small = beat.opp.iloc[0] if len(beat) else ""
+    say = lambda r: (f"outrebounded by {-int(r.v)}" if r.v < 0 else f"{int(r.v)} more rebounds" if r.v > 0 else "even on the boards") + f", {'won' if r.won else 'lost'} {r.pts}-{r.opp_pts}"
+    return dict(title=f"Even {small} pushed {me.team} around on the glass" if small else f"{poss(me.team)} rebounding in every game", chart=games(q, "Rebounds against each opponent", lambda r: r.v, say, lambda r: r.v < 0, plus=True))
+def then_and_now(D):
+    """One team next to its own past: something it's doing this season that it hasn't done at this point in any season we have.
+    A season that started late isn't on the graph, but it still can't have beaten this one, or "in 20 years" wouldn't be true."""
+    if not D.live or D.games < 8: return
+    years = sorted(int(s) for s in D.T.season.unique()); names = D.T[D.T.season == D.S].set_index("team_id")
+    cols = ", ".join(f'avg({v[0]}) "{k}"' for k, v in PAST.items())
+    A = con.execute(f"SELECT season, team_id, count(*) n, {cols}, avg(opp_orb) back, sum((orb + drb < opp_orb + opp_drb)::INT) lost, sum((orb + drb < opp_orb + opp_drb AND won)::INT) lostwon FROM g WHERE d1_game GROUP BY 1, 2 ORDER BY season, team_id").df(); late = A[~A.season.isin(years) & (A.season < D.S) & (A.n >= 3)]; A = A[A.season.isin(years) & (A.n >= 6)]
+    for what, (_, label, way, title, main, short) in PAST.items():
+        usual = A.groupby("season")[what].transform("mean"); spread = float((A[what] - usual).std()); now = A[A.season == D.S].set_index("team_id")[what]
+        for i, v in now.items():
+            if i not in names.index or D.buzz.get(int(i), 0) < 6: continue
+            H = A[(A.team_id == i) & (A.season < D.S)].set_index("season"); past = H[what]
+            if len(past) < 15 or len(past) < len(years) - 2: continue
+            edge = float(past.max() if way > 0 else past.min()); beyond = way * (float(v) - edge) / spread
+            if beyond < .5 or (what == "boards" and not (v < 0 < edge)): continue
+            if (way * late[late.team_id == i][what] >= way * v).any(): continue
+            me, mine = names.loc[i], A[(A.season == D.S) & (A.team_id == i)].iloc[0]; rank = int((way * now > way * v).sum()) + 1; last = A[A.season == D.S - 1].set_index("team_id")[what]; place = lambda s, k: int((s > s[k]).sum()) + 1
+            if what == "boards":
+                w, l = int(mine.lostwon), int(mine.lost - mine.lostwon); before = A[(A.season == D.S - 1) & (A.team_id == i)]
+                R = con.execute(f"SELECT season, player_id, sum(orb + drb) * 1.0 / count(*) r FROM player_games WHERE team_id = {int(i)} AND season IN ({D.S - 1}, {D.S}) AND minutes > 0 GROUP BY 1, 2 HAVING count(*) >= CASE season WHEN {D.S} THEN 5 ELSE 10 END ORDER BY r DESC").df()
+                old, new = R[R.season == D.S - 1].head(2), R[R.season == D.S]; gone = len(old) == 2 and not con.execute(f"SELECT count(*) FROM player_games WHERE season = {D.S} AND team_id = {int(i)} AND minutes > 0 AND player_id IN ({', '.join(str(int(p)) for p in old.player_id)})").fetchone()[0]
+                league = con.execute(f"SELECT team_id, 100.0 * sum(opp_orb) / sum(drb + opp_orb) v FROM g WHERE season = {D.S} AND d1_game GROUP BY 1").df().set_index("team_id").v; league = league[[t for t in league.index if t in names.index and names.conf[t] == me.conf]]
+                more = [f"Its top two rebounders from last season are gone. They averaged {f1(old.r.sum())} a game between them. Nobody on this year’s team is above {f1(new.r.max())}." if gone and len(new) and new.r.max() < old.r.min() else "",
+                        f"When opponents miss, they get the ball right back {league[i]:.0f}% of the time. That’s the highest in the {me.conf}." if len(league) >= 8 and league.idxmax() == i else f"That’s {nth(place(now, i))} in the country in rebound margin." + (f" At this point last season it was {nth(place(last, i))}." if i in last.index else ""),
+                        f"{me.team} is {wl(w, l)} when it gets outrebounded and {wl(me.w - w, me.g - me.w - l)} when it doesn’t." if w + l == mine.lost and me.g == mine.n else ""]
+            else: more = [("That’s the most in the country." if rank == 1 else f"That’s {nth(rank)} in the country.") + (f" At this point last season it was {nth(place(last, i))}." if i in last.index else ""), f"It’s {wl(me.w, me.g - me.w)} so far."]
+            text = lines(main.format(opps="Opponents", team=me.team, v=f1(abs(v)), n=len(past), edge=f1(edge)), *more); S = pd.concat([past, pd.Series({D.S: float(v)})])
+            rows = [dict(label=yr(int(s)), year=f"{int(s) % 100:02d}", v=round(float(x), 1), show=f"{float(x):+.1f}".replace("-", "−") if what in ("boards", "winning by") else f1(x), hi=int(s == D.S)) for s, x in S.items()]; lo, hi = min(0, float(S.min())), max(0, float(S.max())); games = con.execute(f"SELECT game_date, opp, won, pts, opp_pts, {PAST[what][0]} v, game_id FROM g WHERE season = {D.S} AND team_id = {int(i)} AND d1_game ORDER BY game_date").df()
+            yield idea("then and now", int(i), f"{D.S}:{D.cut:%m}:{what}:{int(i)}", 82 + min(8, 4 * beyond), title.format(team=me.team), text,
+                       dict(type="cols", years=1, rows=rows, x=dict(label="Season by season"), y=dict(label=label, lo=round(lo * 1.3 - (.22 * (hi - lo) if lo < 0 else 0), 1), hi=round(hi * 1.08, 1), plus=what in ("boards", "winning by"))),
+                       [f"Each season is counted through {D.cut:%B} {D.cut.day}, so they’re all at the same point.", "Only games against D1 teams count.", f"Our games go back to {yr(years[0])}." + D.gap],
+                       lambda S=S, A=A, i=i, short=short, me=me, games=games: [table(f"{me.team} by season", ["Season", "Games", short], [[yr(int(s)), int(A[(A.season == s) & (A.team_id == i)].n.iloc[0]), round(float(x), 1)] for s, x in S[::-1].items()], hi=[0]),
+                                                                             table(f"Every {me.team} game this season", ["Date", "Opponent", "Result", short, "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, f"{'W' if r.won else 'L'} {r.pts}-{r.opp_pts}", int(r.v), box(r.game_id)] for r in games.itertuples()])], "",
+                       math=lambda games=games, v=v, short=short, me=me, past=past, edge=edge: [step(f"Add up {me.team}’s number in all {len(games)} of its games this season, then split it by game.", calc("{} ÷ {} games", int(games.v.sum()), len(games), to=float(v), label=f"{short} per game")),
+                                                                                             step(f"Do the same for {len(past)} past seasons, stopping at the same date. The closest one was {f1(edge)}.", end=True)]) | dict(look="seasons") | (dict(tweet="\n\n".join([
+                           f"{me.team} pretty much always wins the boards. Not this year.",
+                           f"Opponents get {f1(-v).removesuffix('.0')} more rebounds a game. At this point in {len(past)} past seasons, {me.team} was always ahead.",
+                           *([f"It’s still {wl(mine.lostwon, mine.lost - mine.lostwon)} when it gets outrebounded."] if mine.lostwon > mine.lost - mine.lostwon else [])]),
+                           more=lambda i=i, me=me: [on_the_boards(D, i, me)]) if what == "boards" else {})
 
 
 # Point guards people know, in the order they get a photo when room is tight: Cadeau, Boozer, Kinney, Demary, Mobley, DeGourville, Burton, Ellis, Brown. This season only.

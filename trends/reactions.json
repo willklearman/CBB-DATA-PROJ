@@ -28,5 +28,6 @@
 {"what": "The Big Ten's record against every other conference", "traits": ["whole league"], "said": 1},
 {"what": "Every loss by every Big Ten team", "traits": ["whole league"], "said": 1},
 {"what": "Minutes every team is ahead in an average game, as rings", "traits": ["whole league", "inside the game"], "said": 2},
-{"what": "Every point guard on a map with faces: points he scores and points off his passes, top and bottom 10% shaded", "traits": ["whole league", "player"], "said": 2}
+{"what": "Every point guard on a map with faces: points he scores and points off his passes, top and bottom 10% shaded", "traits": ["whole league", "player"], "said": 2},
+{"what": "One team's rebounding this season next to its own past 20 seasons, as bars", "traits": ["one team"], "said": 2}
 ]

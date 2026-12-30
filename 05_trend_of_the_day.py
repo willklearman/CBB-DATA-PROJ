@@ -459,7 +459,7 @@ def sport_wide(D):
 BIG_PICTURE = {"big picture", "coaching", "whole sport"}  # about the sport over the years, not this season's teams and players
 LAB = lab  # team_records uses "lab" for something else
 AREAS = {  # one research round each
-    "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game, lab.dry_spell, lab.deep_holes], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star, lab.in_front],
+    "games": [lab.comeback, lab.big_night, lab.upset, lab.chain, lab.wild_game, lab.dry_spell, lab.deep_holes], "teams": [team_records, movers, lucky, conferences, lab.three_luck, lab.no_star, lab.in_front, lab.then_and_now],
     "players": [player_records, twins, hot_shooters, lab.heavy_load, lab.rare_mix, lab.connection, lab.sixth_man, lab.point_guards], "shots": [lab.shot_quality, lab.shot_map, lab.shot_clock],
     "styles": [lab.rule_breakers, lab.one_of_a_kind, lab.kill_shots, lab.two_ways, lab.what_if], "big trends": [champion_starts, lab.short_list, sport_wide]}
 editor.use(con=con, f1=f1, nth=nth)
@@ -505,6 +505,17 @@ def second(i):
     """The other graphs, for the days when one isn't enough to get the point across. A problem here never costs us the stat."""
     try: return [m for m in (i["more"]() if callable(i.get("more")) else i.get("more", [])) if labeled(m["chart"])][:1]
     except Exception as e: print("Left out the second graph:", repr(e)); return []
+def by_hand(i):
+    """Wording written by hand for a picked stat, in trends/picks.json: a "title", a "title2" for the second graph, a "hook" to open the tweet,
+    and "lines" to swap in for the bot's, by number (0 is the main one). Everything else keeps updating with the newest games."""
+    p = picked()
+    if same(i["id"]) != same(p.get("id", "")): return i
+    i["title"] = p.get("title", i["title"]); said = i["text"].split("\n")
+    for n, line in p.get("lines", {}).items(): said[int(n):int(n) + 1] = [line]
+    i["text"] = "\n".join(said)
+    if p.get("title2") and i.get("more"): i["more"][0]["title"] = p["title2"]
+    if p.get("hook"): i["tweet"] = "\n\n".join([p["hook"], *(i.get("tweet") or i["text"].split("\n")[0]).split("\n\n")[1 if i.get("tweet") else 0:]])
+    return i
 same = lambda key: re.sub(r"(:(?:\d{4}|short)):\d\d(?=:|$)", r"\1", key)  # some ids have the month in them; a pick made on the 31st still counts on the 1st
 def research(I, score, notes, names, season, days):
     """Add what looks good to tomorrow's batch. At night, pick a favorite and keep the rest for the next one."""
@@ -583,6 +594,7 @@ def main():
         try: i["math"], wrong = i["math"]() if callable(i.get("math")) else i.get("math", []), None
         except Exception as e: i["math"], wrong = [], e  # still publish the trend, just without the math
         i["more"] = [] if picked().get("graphs") == 1 and same(i["id"]) == line[0] else second(i)
+        i = by_hand(i)
         bad = old_names(i, season, names)
         if bad: print("Skipped, it names someone from a past season:", i["title"], "|", bad); continue
         notes_ = editor.review(i)  # one picked by hand goes out either way
