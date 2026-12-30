@@ -30,5 +30,13 @@
 "subject": "84",
 "title": "Indiana leads for 34 of every 40 minutes",
 "look": "rings"
+},
+{
+"date": "2026-12-30",
+"id": "point guards:2027:12:map",
+"kind": "point guards",
+"subject": "4711255",
+"title": "Jeremy Fears Jr. creates 38 points a game",
+"look": "faces"
 }
 ]
