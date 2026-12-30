@@ -141,7 +141,7 @@ function draw(d,W,mini,room){
   at.sort((a,b)=>(a.p.hi||0)-(b.p.hi||0)).forEach(({p,x,y,z},i)=>{const k=z/205,id=`f${tag}${i}`,photo=s('image',{href:`faces/${p.face}.webp`,x:x-175*k,y:y-z/2-2*k,width:350*k,height:254*k});
    svg.append(s('g',{class:'wave',style:`--i:${i*3}`},s('defs',{},s('clipPath',{id},s('circle',{cx:x,cy:y,r:z/2}))),s('circle',{cx:x,cy:y,r:z/2,fill:'#f1f1f3'}),s('g',{'clip-path':`url(#${id})`},photo),s('circle',{cx:x,cy:y,r:z/2,fill:'none',stroke:p.hi?C(1):'#b9bbc2','stroke-width':p.hi?(mini?2.5:4):mini?1:1.75}),
     mini?null:s('circle',{cx:x+z*.37,cy:y+z*.35,r:z*.23,fill:'#fff',stroke:'#dcdde1'}),mini?null:logo(p.id,x+z*.37,y+z*.35,z*.34)));
-   boxes.push({x:x-z/2,y:y-z/2,w:z,h:z});marks.push({x,y,t:p.say,w:0})});
+   boxes.push({x:x-z/2,y:y-z/2,w:z,h:z});marks.push({x,y,t:p.say,face:z/2,g:svg.lastChild,half:Math.max(z,wide(p.name))/2,low:z/2+nameH})});
   if(!mini)for(const{p,x,y,z}of at)T(x,y+z/2+14,p.name,{'text-anchor':'middle',class:'b name'});
  }else if(d.type==='dots'){
   const stars=d.points.filter(p=>p[3]===1),faces=d.points.some(p=>p[6]),rank=p=>(p[3]===1?6:p[6]?4:p[3])+(p[4]?.5:0),P=[...d.points].sort((a,b)=>rank(a)-rank(b)),many=P.length>150,big=p=>p[4]&&p[3]===1&&stars.length<4;
@@ -194,16 +194,18 @@ function legend(d){if(d.type==='court'||d.type==='strips')return h('ul',{classNa
  return items.length>1||d.type==='pairs'?h('ul',{className:'key'},...items.map(([n,c])=>{const i=h('i');i.style.background=C(c);return h('li',{},i,n)})):null}
 window.chart=(d,title,mini,fill)=>{const plot=h('div',{className:'plot'+(mini?'':' full')}),tip=h('div',{className:'tip',hidden:true}),key=mini?null:legend(d);let now,w0,guide,thumb=false,held=false,timer,from;
  const paint=()=>{const w=Math.round(plot.clientWidth);if(!w||w===w0)return;if(w0)plot.classList.add('still');w0=w;now=draw(d,w,mini,fill&&fill(plot.getBoundingClientRect().top+scrollY));guide=null;now.svg.setAttribute('aria-label',title||'Chart');plot.replaceChildren(now.svg,tip);tip.hidden=true};
- const gone=()=>{tip.hidden=true;guide?.remove();guide=null};
+ const gone=()=>{tip.hidden=true;plot.style.cursor='';guide?.remove();guide=null};
  // On line charts, show every line's number at the spot you point to
  const along=(x,y)=>{const g=now.line;let v=null,best=1e9;for(const q of d.series)for(const p of q.pts){const r=Math.abs(g.X(p[0])-x);if(r<best){best=r;v=p[0]}}if(best>60)return gone();
   const got=d.series.map(q=>{const p=q.pts.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);return Math.abs(p[0]-v)<=g.span*.03?{q,p}:null}).filter(Boolean).sort((a,b)=>b.p[1]-a.p[1]),cx=g.X(v);
   guide?.remove();guide=s('g',{},s('line',{x1:cx,x2:cx,y1:g.top,y2:g.bot,stroke:'var(--soft)','stroke-width':1}),...got.map(({q,p})=>s('circle',{cx:g.X(p[0]),cy:g.Y(p[1]),r:6,fill:C(q.color),stroke:'var(--bg)','stroke-width':2.5})));now.svg.append(guide);
   tip.hidden=false;tip.replaceChildren(h('b',{},g.at(v)),...got.map(({q,p})=>{const i=h('i');i.style.background=C(q.color);return h('span',{},i,h('em',{},q.name),h('strong',{},d.y.plus?fmt(d.y,p[1]):p[1]+(d.y.unit||'')),p[2]?h('small',{},p[2]):'')}));
   const b=plot.clientWidth,tw=tip.offsetWidth;tip.style.left=(cx+18+tw<b?cx+18:Math.max(0,cx-18-tw))+'px';tip.style.top=Math.max(0,Math.min(y-30,now.H-tip.offsetHeight-40))+'px'};
- const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.col?(Math.abs(k.x-x)<=k.col?Math.abs(k.x-x):1e9):k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
+ // A photo and the name under it are one big button, so a dot next to it can't get in the way
+ const onFace=(k,x,y)=>{const far=Math.hypot(k.x-x,k.y-y),on=pad=>Math.abs(k.x-x)<=k.half+pad&&y>=k.y-k.face-pad&&y<=k.y+k.low+pad;return on(0)?far-2000:on(thumb?7:4)?far-1000:far-k.face};
+ const move=e=>{if(!now)return;const b=plot.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(now.line)return along(x,y);let m=null,best=1e9;for(const k of now.marks){const r=k.face?onFace(k,x,y):k.col?(Math.abs(k.x-x)<=k.col?Math.abs(k.x-x):1e9):k.row?(Math.abs(k.y-y)<=k.row?Math.abs(k.y-y):1e9):Math.hypot(k.x-x,k.y-y)+(k.w||0)*4;if(r<best){best=r;m=k}}
   if(now.spot){m=now.spot(x,y);best=0}
-  if(!m||best>(m.row||m.col||34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row||m.col?null:s('circle',{cx:m.x,cy:m.y,r:10,fill:'none',stroke:'var(--ink)','stroke-width':2});if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';const up=m.y-tip.offsetHeight-(thumb?30:14);tip.style.top=(up<(thumb?-70:0)?m.y+14:up)+'px'};  // a thumb covers more, so the box sits higher
+  if(!m||best>(m.row||m.col||34))return gone();tip.hidden=false;tip.textContent=m.t;guide?.remove();guide=m.row||m.col?null:s('circle',{cx:m.x,cy:m.y,r:m.face?m.face+2:10,fill:'none',stroke:'var(--ink)','stroke-width':m.face?3:2});if(m.face)m.g.insertBefore(guide,m.g.children[4]);else if(guide)now.svg.append(guide);const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(m.x-tw/2,b.width-tw))+'px';plot.style.cursor=m.face?'pointer':'';const up=m.y-tip.offsetHeight-(m.face?m.face+9:thumb?30:14);tip.style.top=(up<(thumb||m.face?-70:0)?m.y+(m.low||0)+14:up)+'px'};  // a thumb covers more, so the box sits higher
  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();Promise.resolve(window.curtain).then(()=>plot.classList.add('play'))}},{threshold:.2}).observe(plot);  // builds itself once you can see it
  // With a mouse, point at a dot. On a phone, tap one and its box stays until you tap somewhere else. Or hold for a moment
  // and slide your thumb from dot to dot: the page stays still while you do. A normal swipe still scrolls and shows nothing.
