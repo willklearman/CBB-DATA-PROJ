@@ -727,7 +727,7 @@ def point_guards(D):
         | dict(look="faces", tweet="\n\n".join([
             f"Nobody in the country creates more points for their team than {me.player}{'' if me.player.endswith('.') else '.'}" if rank == 1 else f"{me.player} creates {me['all']:.0f} points a game, the {nth(rank)}-most in the country.",
             f"He scores {me.own:.0f} a game, and his teammates score {me.passes:.0f} more off his passes.",
-            *[f"And {r.player} creates {r.share:.0f}% of {poss(r.team)} points, the {'highest' if n == 1 else nth(n) + '-highest'} share in the country." for k in ALWAYS if k in P.index and k != i for r, n in [(P.loc[k], int((P.share > P.share[k]).sum()) + 1)]]]))
+            *[f"And {r.player} scores or assists on {r.share:.0f}% of {poss(r.team)} points, the {'' if n == 1 else nth(n) + '-'}biggest share of any player." for k in ALWAYS if k in P.index and k != i for r, n in [(P.loc[k], int((P.share > P.share[k]).sum()) + 1)]]]))
 
 
 def sixth_man(D):

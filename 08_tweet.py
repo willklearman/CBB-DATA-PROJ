@@ -34,7 +34,9 @@ def sentences(text):
 
 def words(trend, day):
     """A stat can bring its own wording (`tweet`). Otherwise it's the headline and as much of the write-up as fits."""
-    if trend.get("tweet") and size(trend["tweet"]) + 2 + LINK <= MOST: return f"{trend['tweet']}\n\n{SITE}t/{day}/"
+    own = trend["tweet"].split("\n\n") if trend.get("tweet") else []
+    while own and size("\n\n".join(own)) + 2 + LINK > MOST: own.pop()  # too long? the last part goes
+    if own: return "\n\n".join([*own, f"{SITE}t/{day}/"])
     room, body = MOST - LINK - 4 - size(trend["title"]), ""
     for sentence in sentences(trend["text"]):
         if size(f"{body} {sentence}".strip()) > room:
