@@ -14,21 +14,31 @@
    "rare mix:2027:reb_g-blk_g:5174954"
   ]
  },
- "looked": [],
+ "looked": [
+  "games"
+ ],
  "liked": [
+  {
+   "id": "deep holes:2027:12:big-ten",
+   "area": "games",
+   "title": "The deepest hole every Big Ten team has been in",
+   "cool": 91.0,
+   "taste": 7.5,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "shot clock:2027:12:238",
+   "area": "shots",
+   "title": "Vanderbilt makes everyone wait",
+   "cool": 86.0,
+   "taste": 10.0,
+   "since": "2026-12-29"
+  },
   {
    "id": "shot map:2027:12:None:251",
    "area": "shots",
    "title": "Texas lives at the rim",
    "cool": 85.6,
-   "taste": 10.0,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "shot map:2027:12:False:238",
-   "area": "shots",
-   "title": "Vanderbilt still shoots from midrange, and it’s working",
-   "cool": 82.4,
    "taste": 10.0,
    "since": "2026-12-27"
   },
@@ -41,11 +51,27 @@
    "since": "2026-12-27"
   },
   {
-   "id": "shot clock:2027:12:238",
+   "id": "shot map:2027:12:False:238",
    "area": "shots",
-   "title": "Vanderbilt makes everyone wait",
-   "cool": 86.0,
+   "title": "Vanderbilt still shoots from midrange, and it’s working",
+   "cool": 82.4,
    "taste": 10.0,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "shot quality:2027:12:139",
+   "area": "shots",
+   "title": "Saint Louis gets the best shots in America",
+   "cool": 86.0,
+   "taste": 4.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "two ways to win:2027:12",
+   "area": "styles",
+   "title": "Champions usually win with shooting, not extra shots",
+   "cool": 90.0,
+   "taste": 0.0,
    "since": "2026-12-29"
   },
   {
@@ -57,46 +83,6 @@
    "since": "2026-12-27"
   },
   {
-   "id": "deep holes:2027:12:sec",
-   "area": "games",
-   "title": "The deepest hole every SEC team has been in",
-   "cool": 80.0,
-   "taste": 7.5,
-   "since": "2026-12-29"
-  },
-  {
-   "id": "deep holes:2027:12:big-12",
-   "area": "games",
-   "title": "The deepest hole every Big 12 team has been in",
-   "cool": 79.0,
-   "taste": 7.5,
-   "since": "2026-12-29"
-  },
-  {
-   "id": "what if:2027:12:half:99",
-   "area": "styles",
-   "title": "LSU is 14-0. If games ended at halftime, they’d be 9-4-1",
-   "cool": 92.8,
-   "taste": -8.6,
-   "since": "2026-12-28"
-  },
-  {
-   "id": "rare mix:2027:reb_g-blk_g:5174954",
-   "area": "players",
-   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
-   "cool": 80.0,
-   "taste": 1.8,
-   "since": "2026-12-28"
-  },
-  {
-   "id": "what if:2027:12:early:2250",
-   "area": "styles",
-   "title": "Gonzaga has 5 losses. If games ended 5 minutes sooner, they’d have 2 losses",
-   "cool": 88.5,
-   "taste": -8.6,
-   "since": "2026-12-28"
-  },
-  {
    "id": "heavy load:2027:12:5174954",
    "area": "players",
    "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
@@ -105,20 +91,12 @@
    "since": "2026-12-27"
   },
   {
-   "id": "big night:2027:401919766:5239571",
+   "id": "deep holes:2027:12:sec",
    "area": "games",
-   "title": "Braden Frager just had the 3rd-best game of the season",
-   "cool": 86.8,
-   "taste": -6.4,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "chain:2027:12:356",
-   "area": "games",
-   "title": "By this logic, Canisius is better than Illinois",
-   "cool": 89.0,
-   "taste": -10.6,
-   "since": "2026-12-27"
+   "title": "The deepest hole every SEC team has been in",
+   "cool": 80.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
   },
   {
    "id": "bench:2027:5459998",
@@ -137,20 +115,36 @@
    "since": "2026-12-28"
   },
   {
-   "id": "what if:2027:12:three:2250",
+   "id": "deep holes:2027:12:big-12",
+   "area": "games",
+   "title": "The deepest hole every Big 12 team has been in",
+   "cool": 79.0,
+   "taste": 7.5,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "what if:2027:12:half:99",
    "area": "styles",
-   "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
-   "cool": 87.0,
+   "title": "LSU is 14-0. If games ended at halftime, they’d be 9-4-1",
+   "cool": 92.8,
    "taste": -8.6,
    "since": "2026-12-28"
   },
   {
-   "id": "shot quality:2027:12:139",
-   "area": "shots",
-   "title": "Saint Louis gets the best shots in America",
-   "cool": 86.0,
-   "taste": 4.5,
-   "since": "2026-12-29"
+   "id": "comeback:2027:401922518",
+   "area": "games",
+   "title": "Northern Iowa was down 18 and won",
+   "cool": 85.4,
+   "taste": -2.6,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "rare mix:2027:reb_g-blk_g:5174954",
+   "area": "players",
+   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
+   "cool": 80.0,
+   "taste": 1.8,
+   "since": "2026-12-28"
   },
   {
    "id": "champion check:2027:short:12",
@@ -161,20 +155,52 @@
    "since": "2026-12-27"
   },
   {
+   "id": "what if:2027:12:early:2250",
+   "area": "styles",
+   "title": "Gonzaga has 5 losses. If games ended 5 minutes sooner, they’d have 2 losses",
+   "cool": 88.5,
+   "taste": -8.6,
+   "since": "2026-12-28"
+  },
+  {
+   "id": "wild game:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State and Wichita State traded the lead 21 times",
+   "cool": 81.6,
+   "taste": -2.6,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "upset:2027:401919038",
+   "area": "games",
+   "title": "Jacksonville State had no business beating Wichita State",
+   "cool": 86.6,
+   "taste": -8.1,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "chain:2027:12:356",
+   "area": "games",
+   "title": "By this logic, Canisius is better than Illinois",
+   "cool": 89.0,
+   "taste": -10.6,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "what if:2027:12:three:2250",
+   "area": "styles",
+   "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
+   "cool": 87.0,
+   "taste": -8.6,
+   "since": "2026-12-28"
+  },
+  {
    "id": "rare mix:2027:ast_g-f3m_g:5060708",
    "area": "players",
    "title": "Nobody passes and makes threes like John Mobley Jr.",
    "cool": 76.6,
    "taste": 1.8,
    "since": "2026-12-28"
-  },
-  {
-   "id": "two ways to win:2027:12",
-   "area": "styles",
-   "title": "Champions usually win with shooting, not extra shots",
-   "cool": 90.0,
-   "taste": 0.0,
-   "since": "2026-12-29"
   }
  ]
 }
