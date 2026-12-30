@@ -711,7 +711,7 @@ def then_and_now(D):
     if not D.live or D.games < 8: return
     years = sorted(int(s) for s in D.T.season.unique()); names = D.T[D.T.season == D.S].set_index("team_id")
     cols = ", ".join(f'avg({v[0]}) "{k}"' for k, v in PAST.items())
-    A = con.execute(f"SELECT season, team_id, count(*) n, {cols}, avg(opp_orb) back, sum((orb + drb < opp_orb + opp_drb)::INT) lost, sum((orb + drb < opp_orb + opp_drb AND won)::INT) lostwon FROM g WHERE d1_game GROUP BY 1, 2 ORDER BY season, team_id").df(); late = A[~A.season.isin(years) & (A.season < D.S) & (A.n >= 3)]; A = A[A.season.isin(years) & (A.n >= 6)]
+    A = con.execute(f"SELECT season, team_id, count(*) n, {cols}, avg(opp_orb) back, sum((orb + drb < opp_orb + opp_drb)::INT) lost FROM g WHERE d1_game GROUP BY 1, 2 ORDER BY season, team_id").df(); late = A[~A.season.isin(years) & (A.season < D.S) & (A.n >= 3)]; A = A[A.season.isin(years) & (A.n >= 6)]
     for what, (_, label, way, title, main, short) in PAST.items():
         usual = A.groupby("season")[what].transform("mean"); spread = float((A[what] - usual).std()); now = A[A.season == D.S].set_index("team_id")[what]
         for i, v in now.items():
@@ -723,13 +723,13 @@ def then_and_now(D):
             if (way * late[late.team_id == i][what] >= way * v).any(): continue
             me, mine = names.loc[i], A[(A.season == D.S) & (A.team_id == i)].iloc[0]; rank = int((way * now > way * v).sum()) + 1; last = A[A.season == D.S - 1].set_index("team_id")[what]; place = lambda s, k: int((s > s[k]).sum()) + 1
             if what == "boards":
-                w, l = int(mine.lostwon), int(mine.lost - mine.lostwon); before = A[(A.season == D.S - 1) & (A.team_id == i)]
+                before = A[(A.season == D.S - 1) & (A.team_id == i)]; was = int(before.lost.iloc[0]) if len(before) else 0
                 R = con.execute(f"SELECT season, player_id, sum(orb + drb) * 1.0 / count(*) r FROM player_games WHERE team_id = {int(i)} AND season IN ({D.S - 1}, {D.S}) AND minutes > 0 GROUP BY 1, 2 HAVING count(*) >= CASE season WHEN {D.S} THEN 5 ELSE 10 END ORDER BY r DESC").df()
                 old, new = R[R.season == D.S - 1].head(2), R[R.season == D.S]; gone = len(old) == 2 and not con.execute(f"SELECT count(*) FROM player_games WHERE season = {D.S} AND team_id = {int(i)} AND minutes > 0 AND player_id IN ({', '.join(str(int(p)) for p in old.player_id)})").fetchone()[0]
                 league = con.execute(f"SELECT team_id, 100.0 * sum(opp_orb) / sum(drb + opp_orb) v FROM g WHERE season = {D.S} AND d1_game GROUP BY 1").df().set_index("team_id").v; league = league[[t for t in league.index if t in names.index and names.conf[t] == me.conf]]
                 more = [f"Its top two rebounders from last season are gone. They averaged {f1(old.r.sum())} a game between them. Nobody on this year’s team is above {f1(new.r.max())}." if gone and len(new) and new.r.max() < old.r.min() else "",
                         f"When opponents miss, they get the ball right back {league[i]:.0f}% of the time. That’s the highest in the {me.conf}." if len(league) >= 8 and league.idxmax() == i else f"That’s {nth(place(now, i))} in the country in rebound margin." + (f" At this point last season it was {nth(place(last, i))}." if i in last.index else ""),
-                        f"{me.team} is {wl(w, l)} when it gets outrebounded and {wl(me.w - w, me.g - me.w - l)} when it doesn’t." if w + l == mine.lost and me.g == mine.n else ""]
+                        f"{me.team} has been outrebounded in {int(mine.lost)} of its {int(mine.n)} games. At this point last season, that had happened {'once' if was == 1 else 'twice' if was == 2 else f'{was} times' if was else 'zero times'}." if len(before) and was < mine.lost else ""]
             else: more = [("That’s the most in the country." if rank == 1 else f"That’s {nth(rank)} in the country.") + (f" At this point last season it was {nth(place(last, i))}." if i in last.index else ""), f"It’s {wl(me.w, me.g - me.w)} so far."]
             text = lines(main.format(opps="Opponents", team=me.team, v=f1(abs(v)), n=len(past), edge=f1(edge)), *more); S = pd.concat([past, pd.Series({D.S: float(v)})])
             rows = [dict(label=yr(int(s)), year=f"{int(s) % 100:02d}", v=round(float(x), 1), show=f"{float(x):+.1f}".replace("-", "−") if what in ("boards", "winning by") else f1(x), hi=int(s == D.S)) for s, x in S.items()]; lo, hi = min(0, float(S.min())), max(0, float(S.max())); games = con.execute(f"SELECT game_date, opp, won, pts, opp_pts, {PAST[what][0]} v, game_id FROM g WHERE season = {D.S} AND team_id = {int(i)} AND d1_game ORDER BY game_date").df()
@@ -742,7 +742,7 @@ def then_and_now(D):
                                                                                              step(f"Do the same for {len(past)} past seasons, stopping at the same date. The closest one was {f1(edge)}.", end=True)]) | dict(look="seasons") | (dict(tweet="\n\n".join([
                            f"{me.team} pretty much always wins the boards. Not this year.",
                            f"Opponents get {f1(-v).removesuffix('.0')} more rebounds a game. At this point in {len(past)} past seasons, {me.team} was always ahead.",
-                           *([f"It’s still {wl(mine.lostwon, mine.lost - mine.lostwon)} when it gets outrebounded."] if mine.lostwon > mine.lost - mine.lostwon else [])]),
+                           f"It’s been outrebounded in {int(mine.lost)} of its {int(mine.n)} games."]),
                            more=lambda i=i, me=me: [on_the_boards(D, i, me)]) if what == "boards" else {})
 
 

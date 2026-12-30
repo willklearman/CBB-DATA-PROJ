@@ -31,7 +31,7 @@ He asked for stats that mix old seasons with this one. Keep it about **one team 
 3. **When an idea is loved, keep the idea and fix the picture.** The simplest version usually wins.
 4. **Check how far the claim goes.** Best in the conference? See if it's best in the country. If it is, compare it with the country.
 5. **Two graphs only when both are about the same team and make one point.** The second one has to add something.
-6. **The words add to the graph.** They don't read it back. Each line makes sense by itself.
+6. **The words add to the graph.** They don't read it back. Each line makes sense by itself, and each one has to explain something: why it’s happening, how it’s happening, or how big a change it is. A record split like “6-2 when it gets outrebounded, 3-2 when it doesn’t” reveals nothing, so leave it out.
 7. **Mix up the teams.** He likes Big Ten stats, but the same team shouldn't come up again and again.
 8. **Check every number a second way,** and say when a game is missing.
 
