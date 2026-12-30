@@ -26,7 +26,7 @@ def sent():
     return [p for p in out if not old or not p[1].endswith("/" + old)]
 
 
-def headlines(trend): return (trend["title"], *[m["title"] for m in trend.get("more") or []], *[trend["tweet"].split("\n")[0]] * bool(trend.get("tweet")))
+def headlines(trend): return (trend["title"], *[m["title"] for m in trend.get("more") or []], *[line for line in [(trend.get("tweet") or "").split("\n")[0]] if line])
 def match(posts, days):
     """Which post goes with which day: the one with that day's page in it, or that starts with one of its headlines (the second graph can go out by itself)."""
     links = {}
