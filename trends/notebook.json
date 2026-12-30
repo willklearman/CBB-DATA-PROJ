@@ -16,7 +16,8 @@
  },
  "looked": [
   "games",
-  "teams"
+  "teams",
+  "players"
  ],
  "liked": [
   {
@@ -80,7 +81,7 @@
    "area": "players",
    "title": "Nobody finds a teammate like George finds Ndongo",
    "cool": 88.0,
-   "taste": 1.8,
+   "taste": 1.6,
    "since": "2026-12-27"
   },
   {
@@ -88,7 +89,7 @@
    "area": "players",
    "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
    "cool": 87.6,
-   "taste": 1.8,
+   "taste": 1.6,
    "since": "2026-12-27"
   },
   {
@@ -127,8 +128,8 @@
    "id": "bench:2027:5459998",
    "area": "players",
    "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.4,
-   "taste": 1.8,
+   "cool": 85.5,
+   "taste": 1.6,
    "since": "2026-12-27"
   },
   {
@@ -156,6 +157,14 @@
    "since": "2026-12-28"
   },
   {
+   "id": "rare mix:2027:ast_g-stl_g:4873112",
+   "area": "players",
+   "title": "Nobody passes and steals the ball like Dellquan Warren",
+   "cool": 81.3,
+   "taste": 1.6,
+   "since": "2026-12-30"
+  },
+  {
    "id": "comeback:2027:401922518",
    "area": "games",
    "title": "Northern Iowa was down 18 and won",
@@ -167,8 +176,8 @@
    "id": "rare mix:2027:reb_g-blk_g:5174954",
    "area": "players",
    "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
-   "cool": 80.0,
-   "taste": 1.8,
+   "cool": 79.9,
+   "taste": 1.6,
    "since": "2026-12-28"
   },
   {
@@ -194,6 +203,22 @@
    "cool": 88.5,
    "taste": -8.6,
    "since": "2026-12-28"
+  },
+  {
+   "id": "rare mix:2027:reb_g-ast_g:5313686",
+   "area": "players",
+   "title": "Nobody rebounds and passes like Connor Igoe",
+   "cool": 77.7,
+   "taste": 1.6,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "rare mix:2027:blk_g-stl_g:5458814",
+   "area": "players",
+   "title": "Nobody blocks shots and steals the ball like Bryson Lucas",
+   "cool": 77.5,
+   "taste": 1.6,
+   "since": "2026-12-30"
   },
   {
    "id": "wild game:2027:401919038",
@@ -239,8 +264,8 @@
    "id": "rare mix:2027:ast_g-f3m_g:5060708",
    "area": "players",
    "title": "Nobody passes and makes threes like John Mobley Jr.",
-   "cool": 76.6,
-   "taste": 1.8,
+   "cool": 76.4,
+   "taste": 1.6,
    "since": "2026-12-28"
   },
   {
