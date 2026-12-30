@@ -42,6 +42,7 @@ He asked for stats that mix old seasons with this one. Keep it about **one team 
 He wants the headlines on both graphs to be **a little witty**, about what everyone’s already thinking. North Carolina can’t rebound and its new coach spent 10 seasons with Jokić, so the headline is about that, not “North Carolina is getting outrebounded”.
 - Ask what a fan would joke about first: the coach, a rival, who left, who they lost to. Then make sure it’s true.
 - The joke goes in the headline. The first line under the graph says the stat plainly.
+- The joke stays a joke. Don’t turn it into a stat under the graph (no Jokić rebound numbers). Every number is about the team the stat is about.
 - One joke, short. No puns that need explaining, nothing mean about a player.
 - Write these by hand in `trends/picks.json`: `title`, `title2`, `hook` (opens the tweet) and `lines`.
 - Never explain something you can see, like “the logo is who they played”.
