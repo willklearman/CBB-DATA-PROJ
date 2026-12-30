@@ -726,8 +726,8 @@ def point_guards(D):
                math=lambda: [step(f"Take {poss(me.player)} points.", calc("{} ÷ {} games", int(me.pts), int(me.gm), to=float(me.own), label="Points he scores")), step("Then add up what every basket he passed for was worth.", calc("{} ÷ {} games", int(me.offs), int(me.gm), to=float(me.passes), label="Points off his passes")), step("Put them together.", calc("{} + {}", float(me.own), float(me.passes), to=float(me["all"]), label="Points he creates"), end=True)]) \
         | dict(look="faces", tweet="\n\n".join([
             f"Nobody in the country creates more points for their team than {me.player}{'' if me.player.endswith('.') else '.'}" if rank == 1 else f"{me.player} creates {me['all']:.0f} points a game, the {nth(rank)}-most in the country.",
-            f"He scores {me.own:.0f} a game, and his teammates score {me.passes:.0f} more off his passes. That’s {'almost half' if 44 <= me.share < 50 else f'{me.share:.0f}%'} of {poss(me.team)} points.",
-            "Here’s every point guard in the country on one map:"]))
+            f"He scores {me.own:.0f} a game, and his teammates score {me.passes:.0f} more off his passes.",
+            *[f"And {r.player} creates {r.share:.0f}% of {poss(r.team)} points, the {'highest' if n == 1 else nth(n) + '-highest'} share in the country." for k in ALWAYS if k in P.index and k != i for r, n in [(P.loc[k], int((P.share > P.share[k]).sum()) + 1)]]]))
 
 
 def sixth_man(D):
