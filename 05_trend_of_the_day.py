@@ -535,7 +535,8 @@ def research(I, score, notes, names, season, days):
 
 def main():
     season = con.execute(f"SELECT max(season) FROM team_games WHERE game_date <= DATE '{TODAY}'").fetchone()[0]
-    last, n = con.execute(f"SELECT max(game_date), count(*) / count(DISTINCT team_id) FROM team_games WHERE season = {season} AND game_date <= DATE '{TODAY}'").fetchone()
+    until = picked().get("through") or TODAY  # a pick can stop at a certain night, so what goes out is what was approved
+    last, n = con.execute(f"SELECT max(game_date), count(*) / count(DISTINCT team_id) FROM team_games WHERE season = {season} AND game_date <= DATE '{until}'").fetchone()
     live = n >= 6 and (TODAY - last).days <= 14 and last.month != 4
     if live: D = Data(season, last)
     elif last.month == 4 or (TODAY - last).days > 14: D = Data(season)  # offseason: the season that just ended
