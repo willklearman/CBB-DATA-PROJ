@@ -34,3 +34,9 @@ What the ones he loved have in common:
 
 ## Teaching the bot
 `trends/reactions.json` is every idea he's reacted to, from 2 (loved it) to -2 (hated it), with a few traits for each. The bot turns that into points for every trait, and those points go into each new idea's score. Add a line whenever he reacts to something, using the same trait names. `python taste.py` shows what it has learned.
+
+## Tweets
+
+- Don’t just repeat the headline and read off numbers. Open with the part that makes someone stop, say it like a person would, then back it up in a line or two.
+- Short lines with space between them. No hype, no bragging.
+- A stat can bring its own wording with `tweet` (see `point_guards` in `lab.py`).

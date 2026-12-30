@@ -33,7 +33,8 @@ def sentences(text):
 
 
 def words(trend, day):
-    """The headline, as many whole sentences as fit, and the link."""
+    """A stat can bring its own wording (`tweet`). Otherwise it's the headline and as much of the write-up as fits."""
+    if trend.get("tweet") and size(trend["tweet"]) + 2 + LINK <= MOST: return f"{trend['tweet']}\n\n{SITE}t/{day}/"
     room, body = MOST - LINK - 4 - size(trend["title"]), ""
     for sentence in sentences(trend["text"]):
         if size(f"{body} {sentence}".strip()) > room:

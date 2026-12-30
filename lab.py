@@ -724,7 +724,10 @@ def point_guards(D):
                         table(f"{poss(me.player)} games", ["Date", "Opponent", "Points", "Assists", "Points off his passes", "Box score"], [[f"{r.game_date:%b} {r.game_date.day}", r.opp, int(r.pts), int(r.ast), int(r.off), box(r.game_id)] for r in b[b.player_id == i].sort_values("game_date").itertuples()])],
                "",
                math=lambda: [step(f"Take {poss(me.player)} points.", calc("{} ÷ {} games", int(me.pts), int(me.gm), to=float(me.own), label="Points he scores")), step("Then add up what every basket he passed for was worth.", calc("{} ÷ {} games", int(me.offs), int(me.gm), to=float(me.passes), label="Points off his passes")), step("Put them together.", calc("{} + {}", float(me.own), float(me.passes), to=float(me["all"]), label="Points he creates"), end=True)]) \
-        | dict(look="faces")
+        | dict(look="faces", tweet="\n\n".join([
+            f"{me.player} scores or sets up {'almost half' if 44 <= me.share < 50 else f'{me.share:.0f}%'} of {poss(me.team)} points.",
+            f"He scores {me.own:.0f} a game, and his teammates score {me.passes:.0f} more off his passes. " + ("Nobody in the country creates more points." if rank == 1 else f"That’s the {nth(rank)}-most in the country."),
+            "Here’s every point guard in the country on one map:"]))
 
 
 def sixth_man(D):
