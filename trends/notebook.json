@@ -14,13 +14,39 @@
    "then and now:2027:12:threes:130"
   ]
  },
- "looked": [],
+ "looked": [
+  "games"
+ ],
  "liked": [
+  {
+   "id": "deep holes:2027:12:big-ten",
+   "area": "games",
+   "title": "The deepest hole every Big Ten team has been in",
+   "cool": 91.0,
+   "taste": 7.6,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "shot clock:2027:12:2641",
+   "area": "shots",
+   "title": "Texas Tech makes everyone wait",
+   "cool": 86.5,
+   "taste": 11.5,
+   "since": "2026-12-30"
+  },
   {
    "id": "shot map:2027:12:None:251",
    "area": "shots",
    "title": "Texas lives at the rim",
    "cool": 85.6,
+   "taste": 11.5,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "shot map:2027:12:True:135",
+   "area": "shots",
+   "title": "Minnesota has almost deleted the midrange",
+   "cool": 84.8,
    "taste": 11.5,
    "since": "2026-12-27"
   },
@@ -33,44 +59,20 @@
    "since": "2026-12-30"
   },
   {
-   "id": "shot clock:2027:12:2641",
+   "id": "shot quality:2027:12:139",
    "area": "shots",
-   "title": "Texas Tech makes everyone wait",
-   "cool": 86.5,
-   "taste": 11.5,
-   "since": "2026-12-30"
+   "title": "Saint Louis gets the best shots in America",
+   "cool": 86.0,
+   "taste": 6.3,
+   "since": "2026-12-29"
   },
   {
-   "id": "shot map:2027:12:True:135",
-   "area": "shots",
-   "title": "Minnesota has almost deleted the midrange",
-   "cool": 84.8,
-   "taste": 11.5,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "then and now:2027:12:free throws:251",
-   "area": "teams",
-   "title": "Texas basically lives at the free throw line",
-   "cool": 86.1,
-   "taste": 0.8,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "then and now:2027:12:steals:245",
-   "area": "teams",
-   "title": "Hold on tight when you play Texas A&M",
-   "cool": 86.9,
-   "taste": 0.8,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "then and now:2027:12:steals:145",
-   "area": "teams",
-   "title": "Hold on tight when you play Ole Miss",
-   "cool": 88.6,
-   "taste": 0.8,
-   "since": "2026-12-30"
+   "id": "two ways to win:2027:12",
+   "area": "styles",
+   "title": "Champions usually win with shooting, not extra shots",
+   "cool": 90.0,
+   "taste": 0.0,
+   "since": "2026-12-29"
   },
   {
    "id": "duo:2027:221:5142356",
@@ -81,10 +83,18 @@
    "since": "2026-12-27"
   },
   {
-   "id": "then and now:2027:12:threes:130",
+   "id": "deep holes:2027:12:big-east",
+   "area": "games",
+   "title": "The deepest hole every Big East team has been in",
+   "cool": 82.0,
+   "taste": 7.6,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "then and now:2027:12:steals:145",
    "area": "teams",
-   "title": "Michigan has fallen in love with the three",
-   "cool": 86.3,
+   "title": "Hold on tight when you play Ole Miss",
+   "cool": 88.6,
    "taste": 0.8,
    "since": "2026-12-30"
   },
@@ -97,10 +107,50 @@
    "since": "2026-12-27"
   },
   {
+   "id": "then and now:2027:12:steals:245",
+   "area": "teams",
+   "title": "Hold on tight when you play Texas A&M",
+   "cool": 86.9,
+   "taste": 0.8,
+   "since": "2026-12-30"
+  },
+  {
    "id": "deep holes:2027:12:sec",
    "area": "games",
    "title": "The deepest hole every SEC team has been in",
    "cool": 80.0,
+   "taste": 7.6,
+   "since": "2026-12-29"
+  },
+  {
+   "id": "then and now:2027:12:threes:130",
+   "area": "teams",
+   "title": "Michigan has fallen in love with the three",
+   "cool": 86.3,
+   "taste": 0.8,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "then and now:2027:12:free throws:251",
+   "area": "teams",
+   "title": "Texas basically lives at the free throw line",
+   "cool": 86.1,
+   "taste": 0.8,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "dry spell:2027:401928355",
+   "area": "games",
+   "title": "Fresno State didn’t score for 8 minutes and still won",
+   "cool": 89.6,
+   "taste": -2.9,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "deep holes:2027:12:big-12",
+   "area": "games",
+   "title": "The deepest hole every Big 12 team has been in",
+   "cool": 79.0,
    "taste": 7.6,
    "since": "2026-12-29"
   },
@@ -113,20 +163,12 @@
    "since": "2026-12-28"
   },
   {
-   "id": "chain:2027:12:356",
+   "id": "comeback:2027:401919214",
    "area": "games",
-   "title": "By this logic, Canisius is better than Illinois",
-   "cool": 89.0,
-   "taste": -8.0,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "rare mix:2027:reb_g-blk_g:5174954",
-   "area": "players",
-   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
-   "cool": 79.9,
-   "taste": 1.6,
-   "since": "2026-12-28"
+   "title": "Oakland was down 18 and won",
+   "cool": 85.4,
+   "taste": -2.9,
+   "since": "2026-12-31"
   },
   {
    "id": "what if:2027:12:early:2250",
@@ -137,28 +179,28 @@
    "since": "2026-12-28"
   },
   {
-   "id": "deep holes:2027:12:big-12",
+   "id": "rare mix:2027:reb_g-blk_g:5174954",
+   "area": "players",
+   "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
+   "cool": 79.9,
+   "taste": 1.6,
+   "since": "2026-12-28"
+  },
+  {
+   "id": "chain:2027:12:356",
    "area": "games",
-   "title": "The deepest hole every Big 12 team has been in",
-   "cool": 79.0,
-   "taste": 7.6,
-   "since": "2026-12-29"
+   "title": "By this logic, Canisius is better than Illinois",
+   "cool": 89.0,
+   "taste": -8.0,
+   "since": "2026-12-27"
   },
   {
-   "id": "two ways to win:2027:12",
+   "id": "what if:2027:12:three:2250",
    "area": "styles",
-   "title": "Champions usually win with shooting, not extra shots",
-   "cool": 90.0,
-   "taste": 0.0,
-   "since": "2026-12-29"
-  },
-  {
-   "id": "shot quality:2027:12:139",
-   "area": "shots",
-   "title": "Saint Louis gets the best shots in America",
-   "cool": 86.0,
-   "taste": 6.3,
-   "since": "2026-12-29"
+   "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
+   "cool": 87.0,
+   "taste": -6.8,
+   "since": "2026-12-28"
   },
   {
    "id": "one of a kind:2027:12:251",
@@ -169,12 +211,12 @@
    "since": "2026-12-30"
   },
   {
-   "id": "what if:2027:12:three:2250",
-   "area": "styles",
-   "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
-   "cool": 87.0,
-   "taste": -6.8,
-   "since": "2026-12-28"
+   "id": "upset:2027:401921103",
+   "area": "games",
+   "title": "Texas Southern had no business beating Rice",
+   "cool": 83.8,
+   "taste": -8.0,
+   "since": "2026-12-31"
   }
  ]
 }
