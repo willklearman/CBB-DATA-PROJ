@@ -62,7 +62,7 @@ Games, box scores and play-by-play come from ESPN, collected by [SportsDataverse
 ## How a trend gets picked
 `.github/workflows/research.yml` runs all day on GitHub, for free:
 - **9 AM to 7 PM:** six rounds of research, each in a different area (games, teams, players, shots, styles, big trends). What the bot likes goes in `trends/notebook.json`.
-- **9 PM:** it checks its list again, picks a favorite for tomorrow, and starts over. The ones it liked but didn't pick go into the next day's batch.
+- **9 PM:** it checks its list again, picks a favorite for tomorrow, and starts over. Will has the final say: whatever he puts in `trends/picks.json` goes out instead. The ones it liked but didn't pick go into the next day's batch.
 - **Morning:** the favorite is worked out again with last night's games. If it stopped being true, the runner-up goes instead.
 
 How it picks: `taste.py` knows what Will tends to like (`TASTE.md` says it in words, `trends/reactions.json` is what it learned from). On top of that, every idea gets a score for how rare or surprising it is, plus up to 10 points for how many people will care (`interest` in `05_trend_of_the_day.py`: how many fans show up, how often the team finishes ranked, and how good it is now). `what_if` in `lab.py` changes one rule and replays the season, like ending every game at halftime. To add a new one, add a line to `WORLDS`.
