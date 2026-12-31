@@ -15,7 +15,8 @@
   ]
  },
  "looked": [
-  "games"
+  "games",
+  "teams"
  ],
  "liked": [
   {
@@ -123,20 +124,52 @@
    "since": "2026-12-29"
   },
   {
-   "id": "then and now:2027:12:threes:130",
+   "id": "in front:2027:12:big-12",
    "area": "teams",
-   "title": "Michigan has fallen in love with the three",
-   "cool": 86.3,
-   "taste": 0.8,
-   "since": "2026-12-30"
+   "title": "Houston leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "in front:2027:12:big-east",
+   "area": "teams",
+   "title": "Marquette leads for 33 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "in front:2027:12:sec",
+   "area": "teams",
+   "title": "Ole Miss leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2026-12-31"
   },
   {
    "id": "then and now:2027:12:free throws:251",
    "area": "teams",
    "title": "Texas basically lives at the free throw line",
+   "cool": 86.4,
+   "taste": 0.8,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "then and now:2027:12:threes:130",
+   "area": "teams",
+   "title": "Michigan has fallen in love with the three",
    "cool": 86.1,
    "taste": 0.8,
    "since": "2026-12-30"
+  },
+  {
+   "id": "then and now:2027:12:winning by:356",
+   "area": "teams",
+   "title": "Illinois isn’t keeping many games close",
+   "cool": 86.0,
+   "taste": 0.8,
+   "since": "2026-12-31"
   },
   {
    "id": "dry spell:2027:401928355",
