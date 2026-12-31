@@ -1,80 +1,76 @@
 {
  "next": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "ids": [
-   "point guards:2027:12:map",
+   "then and now:2027:12:boards:153",
    "shot map:2027:12:None:251",
-   "shot map:2027:12:False:238",
+   "shot map:2027:12:False:248",
+   "shot clock:2027:12:2641",
    "shot map:2027:12:True:135",
-   "shot clock:2027:12:238",
+   "then and now:2027:12:free throws:251",
+   "then and now:2027:12:steals:245",
+   "then and now:2027:12:steals:145",
    "duo:2027:221:5142356",
-   "deep holes:2027:12:sec",
-   "deep holes:2027:12:big-12",
-   "what if:2027:12:half:99",
-   "rare mix:2027:reb_g-blk_g:5174954"
+   "then and now:2027:12:threes:130"
   ]
  },
- "looked": [
-  "games",
-  "teams",
-  "players"
- ],
+ "looked": [],
  "liked": [
-  {
-   "id": "deep holes:2027:12:big-ten",
-   "area": "games",
-   "title": "The deepest hole every Big Ten team has been in",
-   "cool": 91.0,
-   "taste": 7.5,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "shot clock:2027:12:238",
-   "area": "shots",
-   "title": "Vanderbilt makes everyone wait",
-   "cool": 86.0,
-   "taste": 10.0,
-   "since": "2026-12-29"
-  },
   {
    "id": "shot map:2027:12:None:251",
    "area": "shots",
    "title": "Texas lives at the rim",
    "cool": 85.6,
-   "taste": 10.0,
+   "taste": 11.5,
    "since": "2026-12-27"
+  },
+  {
+   "id": "shot map:2027:12:False:248",
+   "area": "shots",
+   "title": "Houston still shoots from midrange, and it’s working",
+   "cool": 82.8,
+   "taste": 11.5,
+   "since": "2026-12-30"
+  },
+  {
+   "id": "shot clock:2027:12:2641",
+   "area": "shots",
+   "title": "Texas Tech makes everyone wait",
+   "cool": 86.5,
+   "taste": 11.5,
+   "since": "2026-12-30"
   },
   {
    "id": "shot map:2027:12:True:135",
    "area": "shots",
    "title": "Minnesota has almost deleted the midrange",
-   "cool": 84.4,
-   "taste": 10.0,
+   "cool": 84.8,
+   "taste": 11.5,
    "since": "2026-12-27"
   },
   {
-   "id": "shot map:2027:12:False:238",
-   "area": "shots",
-   "title": "Vanderbilt still shoots from midrange, and it’s working",
-   "cool": 82.4,
-   "taste": 10.0,
-   "since": "2026-12-27"
+   "id": "then and now:2027:12:free throws:251",
+   "area": "teams",
+   "title": "Texas basically lives at the free throw line",
+   "cool": 86.1,
+   "taste": 0.8,
+   "since": "2026-12-30"
   },
   {
-   "id": "shot quality:2027:12:139",
-   "area": "shots",
-   "title": "Saint Louis gets the best shots in America",
-   "cool": 86.0,
-   "taste": 4.5,
-   "since": "2026-12-29"
+   "id": "then and now:2027:12:steals:245",
+   "area": "teams",
+   "title": "Hold on tight when you play Texas A&M",
+   "cool": 86.9,
+   "taste": 0.8,
+   "since": "2026-12-30"
   },
   {
-   "id": "two ways to win:2027:12",
-   "area": "styles",
-   "title": "Champions usually win with shooting, not extra shots",
-   "cool": 90.0,
-   "taste": 0.0,
-   "since": "2026-12-29"
+   "id": "then and now:2027:12:steals:145",
+   "area": "teams",
+   "title": "Hold on tight when you play Ole Miss",
+   "cool": 88.6,
+   "taste": 0.8,
+   "since": "2026-12-30"
   },
   {
    "id": "duo:2027:221:5142356",
@@ -83,6 +79,14 @@
    "cool": 88.0,
    "taste": 1.6,
    "since": "2026-12-27"
+  },
+  {
+   "id": "then and now:2027:12:threes:130",
+   "area": "teams",
+   "title": "Michigan has fallen in love with the three",
+   "cool": 86.3,
+   "taste": 0.8,
+   "since": "2026-12-30"
   },
   {
    "id": "heavy load:2027:12:5174954",
@@ -97,55 +101,7 @@
    "area": "games",
    "title": "The deepest hole every SEC team has been in",
    "cool": 80.0,
-   "taste": 7.5,
-   "since": "2026-12-29"
-  },
-  {
-   "id": "in front:2027:12:big-12",
-   "area": "teams",
-   "title": "Houston leads for 34 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.5,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "in front:2027:12:big-east",
-   "area": "teams",
-   "title": "Marquette leads for 33 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.5,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "in front:2027:12:sec",
-   "area": "teams",
-   "title": "Ole Miss leads for 34 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.5,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "bench:2027:5459998",
-   "area": "players",
-   "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.5,
-   "taste": 1.6,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "dry spell:2027:401928355",
-   "area": "games",
-   "title": "Fresno State didn’t score for 8 minutes and still won",
-   "cool": 89.6,
-   "taste": -2.6,
-   "since": "2026-12-28"
-  },
-  {
-   "id": "deep holes:2027:12:big-12",
-   "area": "games",
-   "title": "The deepest hole every Big 12 team has been in",
-   "cool": 79.0,
-   "taste": 7.5,
+   "taste": 7.6,
    "since": "2026-12-29"
   },
   {
@@ -153,24 +109,16 @@
    "area": "styles",
    "title": "LSU is 14-0. If games ended at halftime, they’d be 9-4-1",
    "cool": 92.8,
-   "taste": -8.6,
+   "taste": -6.8,
    "since": "2026-12-28"
   },
   {
-   "id": "rare mix:2027:ast_g-stl_g:4873112",
-   "area": "players",
-   "title": "Nobody passes and steals the ball like Dellquan Warren",
-   "cool": 81.3,
-   "taste": 1.6,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "comeback:2027:401922518",
+   "id": "chain:2027:12:356",
    "area": "games",
-   "title": "Northern Iowa was down 18 and won",
-   "cool": 85.4,
-   "taste": -2.6,
-   "since": "2026-12-30"
+   "title": "By this logic, Canisius is better than Illinois",
+   "cool": 89.0,
+   "taste": -8.0,
+   "since": "2026-12-27"
   },
   {
    "id": "rare mix:2027:reb_g-blk_g:5174954",
@@ -181,108 +129,52 @@
    "since": "2026-12-28"
   },
   {
-   "id": "champion check:2027:short:12",
-   "area": "big trends",
-   "title": "The next champion is probably already one of these 10 teams",
-   "cool": 88.0,
-   "taste": -6.8,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "team record:2027:net:356",
-   "area": "teams",
-   "title": "Illinois is off to the best start since 2006",
-   "cool": 87.6,
-   "taste": -7.2,
-   "since": "2026-12-30"
-  },
-  {
    "id": "what if:2027:12:early:2250",
    "area": "styles",
    "title": "Gonzaga has 5 losses. If games ended 5 minutes sooner, they’d have 2 losses",
    "cool": 88.5,
-   "taste": -8.6,
+   "taste": -6.8,
    "since": "2026-12-28"
   },
   {
-   "id": "rare mix:2027:reb_g-ast_g:5313686",
-   "area": "players",
-   "title": "Nobody rebounds and passes like Connor Igoe",
-   "cool": 77.7,
-   "taste": 1.6,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "rare mix:2027:blk_g-stl_g:5458814",
-   "area": "players",
-   "title": "Nobody blocks shots and steals the ball like Bryson Lucas",
-   "cool": 77.5,
-   "taste": 1.6,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "wild game:2027:401919038",
+   "id": "deep holes:2027:12:big-12",
    "area": "games",
-   "title": "Jacksonville State and Wichita State traded the lead 21 times",
-   "cool": 81.6,
-   "taste": -2.6,
-   "since": "2026-12-30"
+   "title": "The deepest hole every Big 12 team has been in",
+   "cool": 79.0,
+   "taste": 7.6,
+   "since": "2026-12-29"
   },
   {
-   "id": "luck:three:2027:12:150",
-   "area": "teams",
-   "title": "Nobody can hit a three against Duke. That won’t last",
-   "cool": 86.2,
-   "taste": -7.2,
-   "since": "2026-12-30"
+   "id": "two ways to win:2027:12",
+   "area": "styles",
+   "title": "Champions usually win with shooting, not extra shots",
+   "cool": 90.0,
+   "taste": 0.0,
+   "since": "2026-12-29"
   },
   {
-   "id": "upset:2027:401919038",
-   "area": "games",
-   "title": "Jacksonville State had no business beating Wichita State",
-   "cool": 86.6,
-   "taste": -8.1,
-   "since": "2026-12-30"
+   "id": "shot quality:2027:12:139",
+   "area": "shots",
+   "title": "Saint Louis gets the best shots in America",
+   "cool": 86.0,
+   "taste": 6.3,
+   "since": "2026-12-29"
   },
   {
-   "id": "chain:2027:12:356",
-   "area": "games",
-   "title": "By this logic, Canisius is better than Illinois",
-   "cool": 89.0,
-   "taste": -10.6,
-   "since": "2026-12-27"
+   "id": "one of a kind:2027:12:251",
+   "area": "styles",
+   "title": "Nobody plays like Texas",
+   "cool": 86.0,
+   "taste": -8.0,
+   "since": "2026-12-30"
   },
   {
    "id": "what if:2027:12:three:2250",
    "area": "styles",
    "title": "Gonzaga has 5 losses. If threes only counted for two, they’d have 3 losses",
    "cool": 87.0,
-   "taste": -8.6,
+   "taste": -6.8,
    "since": "2026-12-28"
-  },
-  {
-   "id": "rare mix:2027:ast_g-f3m_g:5060708",
-   "area": "players",
-   "title": "Nobody passes and makes threes like John Mobley Jr.",
-   "cool": 76.4,
-   "taste": 1.6,
-   "since": "2026-12-28"
-  },
-  {
-   "id": "balance:2027:12:26",
-   "area": "teams",
-   "title": "UCLA doesn’t need a go-to scorer",
-   "cool": 82.0,
-   "taste": -7.2,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "team record:2027:fg2:356",
-   "area": "teams",
-   "title": "Illinois is off to the best two-point shooting start since 2006",
-   "cool": 79.8,
-   "taste": -7.2,
-   "since": "2026-12-30"
   }
  ]
 }
