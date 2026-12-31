@@ -25,6 +25,12 @@ What the ones he loved have in common:
 ## This season next to the past
 He asked for stats that mix old seasons with this one. Keep it about **one team this season**, with its own past as the comparison: something it’s doing now that it hasn’t done in 20 years (`then_and_now` in `lab.py`). Stop every season at the same date. The past is only there to show how different this year is, so don’t name old players or tell the story of an old team. Don’t say “never”, because our games only go back to 2005-06.
 
+## Moving graphs (saved for later)
+He thinks **a graph that moves through time** would be cool, and sent this as an example: https://x.com/lakecity47/status/2138319726573187457 (nobody working on the bot has been able to open it yet, so ask him what he liked about it).
+- Only when time is the point: a season going night by night, or a game going minute by minute.
+- It should end on the finished graph, so it still makes sense to someone who only sees the last second, and in the email.
+- On X it would have to go up as a video or GIF. The tweet posts a still picture right now.
+
 ## How to think about it
 1. **Start with a question a fan would ask out loud,** like "has Indiana even been losing this year?" Then find the number. Don't start from a column in the data.
 2. **Look at a lot of ideas, from different parts of the game,** before picking. When he says "keep going" he wants a new kind of idea, not another version of the last one.
