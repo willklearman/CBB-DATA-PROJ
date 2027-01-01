@@ -16,7 +16,8 @@
  },
  "looked": [
   "games",
-  "teams"
+  "teams",
+  "players"
  ],
  "liked": [
   {
@@ -159,7 +160,7 @@
    "id": "bench:2027:5459998",
    "area": "players",
    "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.4,
+   "cool": 85.7,
    "taste": 1.6,
    "since": "2026-12-31"
   },
@@ -204,6 +205,14 @@
    "since": "2026-12-28"
   },
   {
+   "id": "rare mix:2027:ast_g-stl_g:4873112",
+   "area": "players",
+   "title": "Nobody passes and steals the ball like Dellquan Warren",
+   "cool": 81.1,
+   "taste": 1.6,
+   "since": "2027-01-01"
+  },
+  {
    "id": "comeback:2027:401919214",
    "area": "games",
    "title": "Oakland was down 18 and won",
@@ -215,7 +224,7 @@
    "id": "rare mix:2027:reb_g-blk_g:5174954",
    "area": "players",
    "title": "Nobody rebounds and blocks shots like Motiejus Krivas",
-   "cool": 80.2,
+   "cool": 80.3,
    "taste": 1.6,
    "since": "2026-12-28"
   },
@@ -244,12 +253,28 @@
    "since": "2026-12-28"
   },
   {
+   "id": "rare mix:2027:reb_g-ast_g:5313686",
+   "area": "players",
+   "title": "Nobody rebounds and passes like Connor Igoe",
+   "cool": 77.3,
+   "taste": 1.6,
+   "since": "2027-01-01"
+  },
+  {
    "id": "one of a kind:2027:12:251",
    "area": "styles",
    "title": "Nobody plays like Texas",
    "cool": 86.0,
    "taste": -8.0,
    "since": "2026-12-30"
+  },
+  {
+   "id": "rare mix:2027:blk_g-stl_g:5458814",
+   "area": "players",
+   "title": "Nobody blocks shots and steals the ball like Bryson Lucas",
+   "cool": 76.4,
+   "taste": 1.6,
+   "since": "2027-01-01"
   },
   {
    "id": "rare mix:2027:ast_g-blk_g:5174657",
