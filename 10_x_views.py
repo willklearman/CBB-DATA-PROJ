@@ -37,7 +37,9 @@ def main(file):
     if not os.environ.get("BUFFER_KEY"): return print("No Buffer key yet, so no tally.")
     try: old = json.loads(file.read_text())
     except (OSError, ValueError): old = {}
-    try: new = add_up(posts(), old)
+    try:
+        found = posts(); new = add_up(found, old)
+        for p in found: print(p["externalLink"], {m["type"]: m["value"] for m in p["metrics"] or []})  # likes, reposts and replies, to see why a post did well
     except (SystemExit, Exception) as problem: return print("Kept the last tally:", problem)  # the next try catches up
     file.write_text(json.dumps(new)); print(f"{new['views']:,} views on {len(new['posts'])} posts, as of {new['at']}")
 

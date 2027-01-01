@@ -11,6 +11,8 @@ What the ones he loved have in common:
 3. **Everybody in a group is on it,** by logo, and one team clearly sticks out. A whole conference is great. So is the top of the whole country.
 4. **It's one idea.** Big, clean, few numbers.
 
+5. **On a graph with logos, put logos all over it,** not just the top 25. Good teams bunch up in one corner. People want to find their team, so show every type of team, from Duke to Northern Arizona (`logos` in `lab.py`).
+
 ## What he turns down
 - **Two teams with nothing to do with each other.** No twins, no "closest match", no "by this logic A is better than B". One team or the whole group.
 - **Things that didn't happen.** What-ifs, odds and predictions.
