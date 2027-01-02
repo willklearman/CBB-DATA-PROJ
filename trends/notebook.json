@@ -14,15 +14,17 @@
    "what if:2027:12:early:2250"
   ]
  },
- "looked": [],
+ "looked": [
+  "games"
+ ],
  "liked": [
   {
-   "id": "shot map:2027:12:False:2250",
-   "area": "shots",
-   "title": "Gonzaga still shoots from midrange, and it’s working",
-   "cool": 84.0,
-   "taste": 11.5,
-   "since": "2027-01-01"
+   "id": "deep holes:2027:01:big-ten",
+   "area": "games",
+   "title": "The deepest hole every Big Ten team has been in",
+   "cool": 91.0,
+   "taste": 7.6,
+   "since": "2027-01-02"
   },
   {
    "id": "shot map:2027:12:True:135",
@@ -33,12 +35,76 @@
    "since": "2026-12-27"
   },
   {
+   "id": "shot map:2027:12:False:2250",
+   "area": "shots",
+   "title": "Gonzaga still shoots from midrange, and it’s working",
+   "cool": 84.0,
+   "taste": 11.5,
+   "since": "2027-01-01"
+  },
+  {
+   "id": "shot quality:2027:12:251",
+   "area": "shots",
+   "title": "Texas gets the best shots in America",
+   "cool": 86.0,
+   "taste": 6.3,
+   "since": "2026-12-31"
+  },
+  {
    "id": "duo:2027:221:5142356",
    "area": "players",
    "title": "Nobody finds a teammate like George finds Ndongo",
    "cool": 88.0,
    "taste": 1.6,
    "since": "2026-12-27"
+  },
+  {
+   "id": "deep holes:2027:01:big-east",
+   "area": "games",
+   "title": "The deepest hole every Big East team has been in",
+   "cool": 82.0,
+   "taste": 7.6,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "heavy load:2027:12:5174954",
+   "area": "players",
+   "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
+   "cool": 87.6,
+   "taste": 1.6,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "in front:2027:12:big-12",
+   "area": "teams",
+   "title": "Houston leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2027-01-01"
+  },
+  {
+   "id": "deep holes:2027:01:sec",
+   "area": "games",
+   "title": "The deepest hole every SEC team has been in",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "bench:2027:5459998",
+   "area": "players",
+   "title": "The best player who never starts is Brian Carter Jr.",
+   "cool": 85.7,
+   "taste": 1.6,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "deep holes:2027:01:big-12",
+   "area": "games",
+   "title": "The deepest hole every Big 12 team has been in",
+   "cool": 79.0,
+   "taste": 7.6,
+   "since": "2027-01-02"
   },
   {
    "id": "what if:2027:12:half:99",
@@ -49,28 +115,20 @@
    "since": "2026-12-28"
   },
   {
-   "id": "deep holes:2027:12:sec",
-   "area": "games",
-   "title": "The deepest hole every SEC team has been in",
-   "cool": 80.0,
-   "taste": 7.6,
-   "since": "2026-12-29"
+   "id": "rare mix:2027:ast_g-stl_g:4873112",
+   "area": "players",
+   "title": "Nobody passes and steals the ball like Dellquan Warren",
+   "cool": 81.1,
+   "taste": 1.6,
+   "since": "2027-01-01"
   },
   {
-   "id": "deep holes:2027:12:big-east",
+   "id": "comeback:2027:401919214",
    "area": "games",
-   "title": "The deepest hole every Big East team has been in",
-   "cool": 82.0,
-   "taste": 7.6,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "deep holes:2027:12:big-12",
-   "area": "games",
-   "title": "The deepest hole every Big 12 team has been in",
-   "cool": 79.0,
-   "taste": 7.6,
-   "since": "2026-12-29"
+   "title": "Oakland was down 18 and won",
+   "cool": 85.4,
+   "taste": -2.9,
+   "since": "2027-01-01"
   },
   {
    "id": "rare mix:2027:reb_g-blk_g:5174954",
@@ -89,12 +147,20 @@
    "since": "2026-12-28"
   },
   {
-   "id": "chain:2027:12:356",
+   "id": "chain:2027:01:356",
    "area": "games",
    "title": "By this logic, Canisius is better than Illinois",
    "cool": 89.0,
    "taste": -8.0,
-   "since": "2026-12-27"
+   "since": "2027-01-02"
+  },
+  {
+   "id": "champion check:2027:short:12",
+   "area": "big trends",
+   "title": "The next champion is probably already one of these 10 teams",
+   "cool": 88.0,
+   "taste": -7.6,
+   "since": "2027-01-01"
   },
   {
    "id": "what if:2027:12:three:2250",
@@ -103,14 +169,6 @@
    "cool": 87.0,
    "taste": -6.8,
    "since": "2026-12-28"
-  },
-  {
-   "id": "bench:2027:5459998",
-   "area": "players",
-   "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.7,
-   "taste": 1.6,
-   "since": "2026-12-31"
   },
   {
    "id": "one of a kind:2027:12:251",
@@ -129,52 +187,12 @@
    "since": "2026-12-31"
   },
   {
-   "id": "shot quality:2027:12:251",
-   "area": "shots",
-   "title": "Texas gets the best shots in America",
-   "cool": 86.0,
-   "taste": 6.3,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "champion check:2027:short:12",
-   "area": "big trends",
-   "title": "The next champion is probably already one of these 10 teams",
-   "cool": 88.0,
-   "taste": -7.6,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "heavy load:2027:12:5174954",
-   "area": "players",
-   "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
-   "cool": 87.6,
-   "taste": 1.6,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "comeback:2027:401919214",
+   "id": "upset:2027:401905606",
    "area": "games",
-   "title": "Oakland was down 18 and won",
-   "cool": 85.4,
-   "taste": -2.9,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "in front:2027:12:big-12",
-   "area": "teams",
-   "title": "Houston leads for 34 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.6,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "rare mix:2027:ast_g-stl_g:4873112",
-   "area": "players",
-   "title": "Nobody passes and steals the ball like Dellquan Warren",
-   "cool": 81.1,
-   "taste": 1.6,
-   "since": "2027-01-01"
+   "title": "Missouri State had no business beating Sam Houston",
+   "cool": 80.4,
+   "taste": -8.0,
+   "since": "2027-01-02"
   }
  ]
 }
