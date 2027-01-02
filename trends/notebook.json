@@ -1,40 +1,28 @@
 {
  "next": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "ids": [
-   "shot clock:2027:12:2641",
    "shot map:2027:12:None:251",
-   "shot map:2027:12:False:248",
-   "shot quality:2027:12:251",
+   "shot map:2027:12:False:2250",
    "shot map:2027:12:True:135",
-   "heavy load:2027:12:5174954",
-   "two ways to win:2027:12",
    "duo:2027:221:5142356",
+   "what if:2027:12:half:99",
+   "deep holes:2027:12:sec",
    "deep holes:2027:12:big-east",
-   "what if:2027:12:half:99"
+   "deep holes:2027:12:big-12",
+   "rare mix:2027:reb_g-blk_g:5174954",
+   "what if:2027:12:early:2250"
   ]
  },
- "looked": [
-  "games",
-  "teams",
-  "players"
- ],
+ "looked": [],
  "liked": [
   {
-   "id": "deep holes:2027:12:big-ten",
-   "area": "games",
-   "title": "The deepest hole every Big Ten team has been in",
-   "cool": 91.0,
-   "taste": 7.6,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "shot map:2027:12:None:251",
+   "id": "shot map:2027:12:False:2250",
    "area": "shots",
-   "title": "Texas lives at the rim",
-   "cool": 85.6,
+   "title": "Gonzaga still shoots from midrange, and it’s working",
+   "cool": 84.0,
    "taste": 11.5,
-   "since": "2026-12-27"
+   "since": "2027-01-01"
   },
   {
    "id": "shot map:2027:12:True:135",
@@ -45,156 +33,12 @@
    "since": "2026-12-27"
   },
   {
-   "id": "shot map:2027:12:False:248",
-   "area": "shots",
-   "title": "Houston still shoots from midrange, and it’s working",
-   "cool": 82.8,
-   "taste": 11.5,
-   "since": "2026-12-30"
-  },
-  {
-   "id": "shot making:2027:12:238",
-   "area": "shots",
-   "title": "Vanderbilt is scoring on shots that shouldn’t go in",
-   "cool": 87.0,
-   "taste": 6.3,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "shot quality:2027:12:251",
-   "area": "shots",
-   "title": "Texas gets the best shots in America",
-   "cool": 86.0,
-   "taste": 6.3,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "two ways to win:2027:12",
-   "area": "styles",
-   "title": "Champions usually win with shooting, not extra shots",
-   "cool": 90.0,
-   "taste": 0.0,
-   "since": "2026-12-29"
-  },
-  {
    "id": "duo:2027:221:5142356",
    "area": "players",
    "title": "Nobody finds a teammate like George finds Ndongo",
    "cool": 88.0,
    "taste": 1.6,
    "since": "2026-12-27"
-  },
-  {
-   "id": "deep holes:2027:12:big-east",
-   "area": "games",
-   "title": "The deepest hole every Big East team has been in",
-   "cool": 82.0,
-   "taste": 7.6,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "then and now:2027:12:steals:145",
-   "area": "teams",
-   "title": "Hold on tight when you play Ole Miss",
-   "cool": 88.6,
-   "taste": 0.8,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "heavy load:2027:12:5174954",
-   "area": "players",
-   "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
-   "cool": 87.6,
-   "taste": 1.6,
-   "since": "2026-12-27"
-  },
-  {
-   "id": "deep holes:2027:12:sec",
-   "area": "games",
-   "title": "The deepest hole every SEC team has been in",
-   "cool": 80.0,
-   "taste": 7.6,
-   "since": "2026-12-29"
-  },
-  {
-   "id": "in front:2027:12:big-12",
-   "area": "teams",
-   "title": "Houston leads for 34 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.6,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "in front:2027:12:sec",
-   "area": "teams",
-   "title": "Ole Miss leads for 34 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.6,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "then and now:2027:12:steals:245",
-   "area": "teams",
-   "title": "Hold on tight when you play Texas A&M",
-   "cool": 86.7,
-   "taste": 0.8,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "then and now:2027:12:free throws:52",
-   "area": "teams",
-   "title": "Florida State basically lives at the free throw line",
-   "cool": 86.6,
-   "taste": 0.8,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "then and now:2027:12:free throws:251",
-   "area": "teams",
-   "title": "Texas basically lives at the free throw line",
-   "cool": 86.5,
-   "taste": 0.8,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "bench:2027:5459998",
-   "area": "players",
-   "title": "The best player who never starts is Brian Carter Jr.",
-   "cool": 85.7,
-   "taste": 1.6,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "then and now:2027:12:threes:130",
-   "area": "teams",
-   "title": "Michigan has fallen in love with the three",
-   "cool": 86.1,
-   "taste": 0.8,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "then and now:2027:12:winning by:356",
-   "area": "teams",
-   "title": "Illinois isn’t keeping many games close",
-   "cool": 86.0,
-   "taste": 0.8,
-   "since": "2027-01-01"
-  },
-  {
-   "id": "dry spell:2027:401928355",
-   "area": "games",
-   "title": "Fresno State didn’t score for 8 minutes and still won",
-   "cool": 89.6,
-   "taste": -2.9,
-   "since": "2026-12-31"
-  },
-  {
-   "id": "deep holes:2027:12:big-12",
-   "area": "games",
-   "title": "The deepest hole every Big 12 team has been in",
-   "cool": 79.0,
-   "taste": 7.6,
-   "since": "2026-12-29"
   },
   {
    "id": "what if:2027:12:half:99",
@@ -205,20 +49,28 @@
    "since": "2026-12-28"
   },
   {
-   "id": "rare mix:2027:ast_g-stl_g:4873112",
-   "area": "players",
-   "title": "Nobody passes and steals the ball like Dellquan Warren",
-   "cool": 81.1,
-   "taste": 1.6,
-   "since": "2027-01-01"
+   "id": "deep holes:2027:12:sec",
+   "area": "games",
+   "title": "The deepest hole every SEC team has been in",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2026-12-29"
   },
   {
-   "id": "comeback:2027:401919214",
+   "id": "deep holes:2027:12:big-east",
    "area": "games",
-   "title": "Oakland was down 18 and won",
-   "cool": 85.4,
-   "taste": -2.9,
-   "since": "2027-01-01"
+   "title": "The deepest hole every Big East team has been in",
+   "cool": 82.0,
+   "taste": 7.6,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "deep holes:2027:12:big-12",
+   "area": "games",
+   "title": "The deepest hole every Big 12 team has been in",
+   "cool": 79.0,
+   "taste": 7.6,
+   "since": "2026-12-29"
   },
   {
    "id": "rare mix:2027:reb_g-blk_g:5174954",
@@ -253,12 +105,12 @@
    "since": "2026-12-28"
   },
   {
-   "id": "rare mix:2027:reb_g-ast_g:5313686",
+   "id": "bench:2027:5459998",
    "area": "players",
-   "title": "Nobody rebounds and passes like Connor Igoe",
-   "cool": 77.3,
+   "title": "The best player who never starts is Brian Carter Jr.",
+   "cool": 85.7,
    "taste": 1.6,
-   "since": "2027-01-01"
+   "since": "2026-12-31"
   },
   {
    "id": "one of a kind:2027:12:251",
@@ -269,14 +121,6 @@
    "since": "2026-12-30"
   },
   {
-   "id": "rare mix:2027:blk_g-stl_g:5458814",
-   "area": "players",
-   "title": "Nobody blocks shots and steals the ball like Bryson Lucas",
-   "cool": 76.4,
-   "taste": 1.6,
-   "since": "2027-01-01"
-  },
-  {
    "id": "rare mix:2027:ast_g-blk_g:5174657",
    "area": "players",
    "title": "Nobody passes and blocks shots like Alex Condon",
@@ -285,11 +129,51 @@
    "since": "2026-12-31"
   },
   {
-   "id": "upset:2027:401921103",
+   "id": "shot quality:2027:12:251",
+   "area": "shots",
+   "title": "Texas gets the best shots in America",
+   "cool": 86.0,
+   "taste": 6.3,
+   "since": "2026-12-31"
+  },
+  {
+   "id": "champion check:2027:short:12",
+   "area": "big trends",
+   "title": "The next champion is probably already one of these 10 teams",
+   "cool": 88.0,
+   "taste": -7.6,
+   "since": "2027-01-01"
+  },
+  {
+   "id": "heavy load:2027:12:5174954",
+   "area": "players",
+   "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
+   "cool": 87.6,
+   "taste": 1.6,
+   "since": "2026-12-27"
+  },
+  {
+   "id": "comeback:2027:401919214",
    "area": "games",
-   "title": "Texas Southern had no business beating Rice",
-   "cool": 83.8,
-   "taste": -8.0,
+   "title": "Oakland was down 18 and won",
+   "cool": 85.4,
+   "taste": -2.9,
+   "since": "2027-01-01"
+  },
+  {
+   "id": "in front:2027:12:big-12",
+   "area": "teams",
+   "title": "Houston leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2027-01-01"
+  },
+  {
+   "id": "rare mix:2027:ast_g-stl_g:4873112",
+   "area": "players",
+   "title": "Nobody passes and steals the ball like Dellquan Warren",
+   "cool": 81.1,
+   "taste": 1.6,
    "since": "2027-01-01"
   }
  ]
