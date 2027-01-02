@@ -15,7 +15,8 @@
   ]
  },
  "looked": [
-  "games"
+  "games",
+  "teams"
  ],
  "liked": [
   {
@@ -67,20 +68,20 @@
    "since": "2027-01-02"
   },
   {
+   "id": "then and now:2027:01:steals:145",
+   "area": "teams",
+   "title": "Hold on tight when you play Ole Miss",
+   "cool": 88.6,
+   "taste": 0.8,
+   "since": "2027-01-02"
+  },
+  {
    "id": "heavy load:2027:12:5174954",
    "area": "players",
    "title": "Motiejus Krivas is doing what only 1 other player since 2006 has done",
    "cool": 87.6,
    "taste": 1.6,
    "since": "2026-12-27"
-  },
-  {
-   "id": "in front:2027:12:big-12",
-   "area": "teams",
-   "title": "Houston leads for 34 of every 40 minutes",
-   "cool": 80.0,
-   "taste": 7.6,
-   "since": "2027-01-01"
   },
   {
    "id": "deep holes:2027:01:sec",
@@ -91,12 +92,68 @@
    "since": "2027-01-02"
   },
   {
+   "id": "in front:2027:01:big-12",
+   "area": "teams",
+   "title": "Houston leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "in front:2027:01:sec",
+   "area": "teams",
+   "title": "Ole Miss leads for 34 of every 40 minutes",
+   "cool": 80.0,
+   "taste": 7.6,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "then and now:2027:01:steals:245",
+   "area": "teams",
+   "title": "Hold on tight when you play Texas A&M",
+   "cool": 86.7,
+   "taste": 0.8,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "then and now:2027:01:free throws:52",
+   "area": "teams",
+   "title": "Florida State basically lives at the free throw line",
+   "cool": 86.7,
+   "taste": 0.8,
+   "since": "2027-01-02"
+  },
+  {
    "id": "bench:2027:5459998",
    "area": "players",
    "title": "The best player who never starts is Brian Carter Jr.",
    "cool": 85.7,
    "taste": 1.6,
    "since": "2026-12-31"
+  },
+  {
+   "id": "then and now:2027:01:free throws:251",
+   "area": "teams",
+   "title": "Texas basically lives at the free throw line",
+   "cool": 86.5,
+   "taste": 0.8,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "then and now:2027:01:threes:130",
+   "area": "teams",
+   "title": "Michigan has fallen in love with the three",
+   "cool": 86.1,
+   "taste": 0.8,
+   "since": "2027-01-02"
+  },
+  {
+   "id": "then and now:2027:01:winning by:356",
+   "area": "teams",
+   "title": "Illinois isn’t keeping many games close",
+   "cool": 86.0,
+   "taste": 0.8,
+   "since": "2027-01-02"
   },
   {
    "id": "deep holes:2027:01:big-12",
